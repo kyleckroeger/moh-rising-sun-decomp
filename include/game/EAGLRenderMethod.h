@@ -1,12 +1,24 @@
 // AI-assisted reconstruction from GR8E69. See docs/Rendering.md.
-#ifndef GAME_EAGL_CPT_DRAW_H
-#define GAME_EAGL_CPT_DRAW_H
+#ifndef GAME_EAGL_RENDER_METHOD_H
+#define GAME_EAGL_RENDER_METHOD_H
 #include "EAGLMaterial.h"
+#ifdef GAME_WHOLE_FILE
+#include "EAGLGCBuffer.h"
+#include "EAGLDraw.h"
+#include "EAGLDynamicLoader.h"
+#endif
 
 namespace EAGLInternal {
 
-// Common submission path for blocks 3 and 4 of the CPT materials.
-static inline void DrawCpt(PCodeData &data, StaticData &state) {
+#ifdef GAME_WHOLE_FILE
+// Every render method keeps one message for its display list and one for each vertex array, in this
+// order, but no code tests an address or prints one. The original check must have been empty in this
+// build. Its name and parameters are inferred.
+inline void CheckAddress(const void *, const char *) {}
+#endif
+
+// Common submission path: the last step of every block that draws.
+static inline void DrawPrimitive(PCodeData &data, StaticData &state) {
     using namespace EAGL;
     TevStage::SetHardware();
     if (!data.drawArrays) {

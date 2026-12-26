@@ -243,7 +243,7 @@ for GPU calls. They do not render frames.
 Each of the eight source files now compiles its two contiguous material
 blocks together. Block 3 selects a channel layout for unlit geometry. Block 4
 adds the normal matrix and point lights. Both use the same
-[draw helper](../include/game/EAGLCptDraw.h) for display lists, batch reuse
+[draw helper](../include/game/EAGLRenderMethod.h) for display lists, batch reuse
 and immediate FIFO submissions. The file record and binding of each local
 entry are checked separately. The complete generated constant pool is
 verified once for the pair.

@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69; see docs/Rendering.md.
-#include "EAGLCptDraw.h"
+#include "EAGLRenderMethod.h"
 #include "EAGLPointLighting.h"
 #include <dolphin/mtx.h>
 
@@ -80,7 +80,7 @@ static void CompBlock003Moh3_Cpt_Texture1Envmap(PCodeData& data, StaticData& sta
     TARExtension::SetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, GX_TEXMTX0, 0, GX_PTIDENTITY);
     if (data.textureDirty[1])
         ((TARExtension*)((unsigned char*)data.parameters[10].value+4))->Use(GX_TEXMAP1, 1);
-    DrawCpt(data, state);
+    DrawPrimitive(data, state);
 }
 
 static void CompBlock004Moh3_Cpt_Texture1Envmap(PCodeData& data, StaticData& state) {
@@ -156,5 +156,5 @@ static void CompBlock004Moh3_Cpt_Texture1Envmap(PCodeData& data, StaticData& sta
     TARExtension::SetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, GX_TEXMTX0, 0, GX_PTIDENTITY);
     if (data.textureDirty[1])
         ((TARExtension*)((unsigned char*)data.parameters[10].value+4))->Use(GX_TEXMAP1, 1);
-    DrawCpt(data, state);
+    DrawPrimitive(data, state);
 }

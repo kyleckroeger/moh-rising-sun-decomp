@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69; see docs/Rendering.md.
-#include "EAGLCptDraw.h"
+#include "EAGLRenderMethod.h"
 #include "EAGLPointLighting.h"
 
 using namespace EAGL;
@@ -94,7 +94,7 @@ static void CompBlock003Moh3_Cpt_Texture2Lightmap(PCodeData& data, StaticData& s
     Transform::Transpose(textureTransform, textureTransform);
     GXLoadTexMtxImm(textureTransform.m, GX_TEXMTX2, GX_MTX3x4);
     TARExtension::SetTexCoordGen(GX_TEXCOORD2, GX_TG_MTX3x4, GX_TG_TEX2, GX_TEXMTX2, 0, GX_PTIDENTITY);
-    DrawCpt(data, state);
+    DrawPrimitive(data, state);
 }
 
 static void CompBlock004Moh3_Cpt_Texture2Lightmap(PCodeData& data, StaticData& state) {
@@ -185,5 +185,5 @@ static void CompBlock004Moh3_Cpt_Texture2Lightmap(PCodeData& data, StaticData& s
     Transform::Transpose(textureTransform, textureTransform);
     GXLoadTexMtxImm(textureTransform.m, GX_TEXMTX2, GX_MTX3x4);
     TARExtension::SetTexCoordGen(GX_TEXCOORD2, GX_TG_MTX3x4, GX_TG_TEX2, GX_TEXMTX2, 0, GX_PTIDENTITY);
-    DrawCpt(data, state);
+    DrawPrimitive(data, state);
 }

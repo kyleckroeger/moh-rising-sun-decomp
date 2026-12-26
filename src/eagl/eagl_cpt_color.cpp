@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69; see docs/Rendering.md.
-#include "EAGLCptDraw.h"
+#include "EAGLRenderMethod.h"
 #include "EAGLPointLighting.h"
 
 using namespace EAGL;
@@ -33,7 +33,7 @@ static void CompBlock003Moh3_Cpt_Color(PCodeData& data, StaticData& state) {
     TevStage::SetPS2StyleOverBright(true, false);
     ((GeoPrimStateExtension*)state.state)->Use();
     if (!state.preserveVertexFormat) GeoPrimStateExtension::SetCurrentVertex(state.vertexFormat, 3);
-    DrawCpt(data, state);
+    DrawPrimitive(data, state);
 }
 
 static void CompBlock004Moh3_Cpt_Color(PCodeData& data, StaticData& state) {
@@ -63,5 +63,5 @@ static void CompBlock004Moh3_Cpt_Color(PCodeData& data, StaticData& state) {
     TevStage::SetPS2StyleOverBright(true, false);
     ((GeoPrimStateExtension*)state.state)->Use();
     if (!state.preserveVertexFormat) GeoPrimStateExtension::SetCurrentVertex(state.vertexFormat, 3);
-    DrawCpt(data, state);
+    DrawPrimitive(data, state);
 }
