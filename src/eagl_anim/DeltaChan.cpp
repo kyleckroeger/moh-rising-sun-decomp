@@ -24,83 +24,21 @@ inline void FastQuatBlendF4(float w, const float *d0, const float *d1, float *ou
     out[3] *= s;
 }
 
-inline void FnDeltaChan::EvalToPrevValues(int frame) {
-    DeltaChan *deltaChan = reinterpret_cast<DeltaChan *>(mpAnim);
-    DeltaCompressedData *deltaData = deltaChan->GetDeltaData();
-    const int numFrames = deltaChan->GetNumFrames();
+FnDeltaChan::FnDeltaChan() : mPrevFrame(-1), mBoneMask(0), mPrevValues(0), mNumDofs(0), mDofMask(0) {}
 
-    if (frame >= numFrames) {
-        frame = numFrames - 1;
-    } else if (frame < 0) {
-        frame = 0;
-    }
+bool FnDeltaChan::GetLength(float &timeLength) const {
+    timeLength = static_cast<float>(reinterpret_cast<DeltaChan *>(mpAnim)->GetNumFrames());
 
-    unsigned short numDofs = deltaData->GetNumDofs();
-    deltaData->DecompressValues(0, numDofs, mPrevFrame, frame, mPrevValues, mPrevValues);
-    mPrevFrame = frame;
+    return true;
 }
 
-inline void FnDeltaChan::EvalToPrevValues(int frame, int numDofPerBone, int, const unsigned short *) {
-    DeltaChan *deltaChan = reinterpret_cast<DeltaChan *>(mpAnim);
-    DeltaCompressedData *deltaData = deltaChan->GetDeltaData();
-    const int numFrames = deltaChan->GetNumFrames();
-
-    if (frame >= numFrames) {
-        frame = numFrames - 1;
-    } else if (frame < 0) {
-        frame = 0;
+FnDeltaChan::~FnDeltaChan() {
+    if (mPrevValues) {
+        MemoryPoolManager::DeleteBlock(mPrevValues);
     }
-
-    deltaData->DecompressValues(numDofPerBone, mPrevFrame, frame, mPrevValues, mPrevValues, mNumDofs,
-                                mDofMask);
-    mPrevFrame = frame;
-}
-
-inline void FnKeyDeltaChan::EvalToPrevValues(int key) {
-    KeyDeltaChan *keyChan = reinterpret_cast<KeyDeltaChan *>(mpAnim);
-    DeltaCompressedData *deltaData = keyChan->GetDeltaData();
-    unsigned short numDofs = keyChan->GetNumDofs();
-
-    deltaData->DecompressValues(0, numDofs, mPrevKey, key, mPrevValues, mPrevValues);
-    mPrevKey = key;
-}
-
-inline void FnKeyDeltaChan::EvalToPrevValues(int key, int numDofPerBone, int, const unsigned short *) {
-    KeyDeltaChan *keyChan = reinterpret_cast<KeyDeltaChan *>(mpAnim);
-    DeltaCompressedData *deltaData = keyChan->GetDeltaData();
-
-    deltaData->DecompressValues(numDofPerBone, mPrevKey, key, mPrevValues, mPrevValues, mNumDofs, mDofMask);
-    mPrevKey = key;
-}
-
-inline int FnKeyDeltaChan::FindLowerKey(float currTime) {
-    int floorTime = FloatToInt(currTime);
-    KeyDeltaChan *keyChan = reinterpret_cast<KeyDeltaChan *>(mpAnim);
-    int numKeys = keyChan->GetNumKeys();
-    unsigned short *keyTimes = keyChan->GetKeyTimes();
-
-    if (currTime < keyTimes[0]) {
-        return 0;
+    if (mDofMask) {
+        MemoryPoolManager::DeleteBlock(mDofMask);
     }
-
-    int lowerKey;
-    if (mPrevKey <= 0) {
-        lowerKey = 0;
-    } else {
-        lowerKey = mPrevKey - 1;
-    }
-
-    if (keyTimes[lowerKey] <= floorTime) {
-        while (lowerKey < numKeys - 2 && keyTimes[lowerKey + 1] <= floorTime) {
-            lowerKey++;
-        }
-    } else {
-        while (lowerKey > 0 && keyTimes[lowerKey] > floorTime) {
-            lowerKey--;
-        }
-    }
-
-    return lowerKey + 1;
 }
 
 void FnDeltaChan::SetAnimMemoryMap(AnimMemoryMap *anim) {
@@ -117,6 +55,38 @@ void FnDeltaChan::SetAnimMemoryMap(AnimMemoryMap *anim) {
     }
     mpAnim = deltaChan;
     mPrevFrame = -1;
+}
+
+void FnDeltaChan::EvalToPrevValues(int frame) {
+    DeltaChan *deltaChan = reinterpret_cast<DeltaChan *>(mpAnim);
+    DeltaCompressedData *deltaData = deltaChan->GetDeltaData();
+    const int numFrames = deltaChan->GetNumFrames();
+
+    if (frame >= numFrames) {
+        frame = numFrames - 1;
+    } else if (frame < 0) {
+        frame = 0;
+    }
+
+    unsigned short numDofs = deltaData->GetNumDofs();
+    deltaData->DecompressValues(0, numDofs, mPrevFrame, frame, mPrevValues, mPrevValues);
+    mPrevFrame = frame;
+}
+
+void FnDeltaChan::EvalToPrevValues(int frame, int numDofPerBone, int, const unsigned short *) {
+    DeltaChan *deltaChan = reinterpret_cast<DeltaChan *>(mpAnim);
+    DeltaCompressedData *deltaData = deltaChan->GetDeltaData();
+    const int numFrames = deltaChan->GetNumFrames();
+
+    if (frame >= numFrames) {
+        frame = numFrames - 1;
+    } else if (frame < 0) {
+        frame = 0;
+    }
+
+    deltaData->DecompressValues(numDofPerBone, mPrevFrame, frame, mPrevValues, mPrevValues, mNumDofs,
+                                mDofMask);
+    mPrevFrame = frame;
 }
 
 void FnDeltaLerpChan::Eval(float prevTime, float currTime, float *evalBuffer) {
@@ -210,6 +180,38 @@ bool FnDeltaLerpChan::EvalSQTMask(float currTime, float *sqt, const BoneMask *bo
         float t = currTime - static_cast<float>(floorFrame);
         deltaData->DecompressValuesIndexed(floorFrame, ceilFrame, mPrevValues, sqt, 1, dofIndices, t,
                                            mNumDofs, mDofMask);
+    }
+    return true;
+}
+
+bool FnDeltaLerpChan::EvalWeights(float currTime, float *weights) {
+    Eval(currTime, currTime, weights);
+    return true;
+}
+
+bool FnDeltaLerpChan::EvalVel2D(float currTime, float *vel) {
+    Eval(currTime, currTime, vel);
+    return true;
+}
+
+bool FnDeltaLerpChan::GetAnimatedBonesAux(BoneMask *boneMask, int &numBones, int &minBone, int &maxBone) {
+    DeltaChan *chan = reinterpret_cast<DeltaChan *>(mpAnim);
+    int numDofs = chan->GetNumDofs();
+    for (int i = numDofs - 1; i >= 0; i--) {
+        unsigned short boneIdx = chan->GetDofIndices()[i] / 12u;
+        if (!boneMask->GetBone(boneIdx)) {
+            if (numBones == 0) {
+                minBone = boneIdx;
+                maxBone = boneIdx;
+            } else {
+                if (boneIdx < minBone)
+                    minBone = boneIdx;
+                if (boneIdx > maxBone)
+                    maxBone = boneIdx;
+            }
+            numBones++;
+            boneMask->SetBone(boneIdx, true);
+        }
     }
     return true;
 }
@@ -320,6 +322,37 @@ bool FnDeltaQuatChan::EvalSQTMask(float currTime, float *sqt, const BoneMask *bo
     return true;
 }
 
+bool FnDeltaQuatChan::GetAnimatedBonesAux(BoneMask *boneMask, int &numBones, int &minBone, int &maxBone) {
+    DeltaChan *chan = reinterpret_cast<DeltaChan *>(mpAnim);
+    int numDofs = chan->GetNumDofs() / 4;
+    for (int i = numDofs - 1; i >= 0; i--) {
+        unsigned short boneIdx = chan->GetDofIndices()[i] / 12u;
+        if (!boneMask->GetBone(boneIdx)) {
+            if (numBones == 0) {
+                minBone = boneIdx;
+                maxBone = boneIdx;
+            } else {
+                if (boneIdx < minBone)
+                    minBone = boneIdx;
+                if (boneIdx > maxBone)
+                    maxBone = boneIdx;
+            }
+            numBones++;
+            boneMask->SetBone(boneIdx, true);
+        }
+    }
+    return true;
+}
+
+FnKeyDeltaChan::~FnKeyDeltaChan() {
+    if (mPrevValues) {
+        MemoryPoolManager::DeleteBlock(mPrevValues);
+    }
+    if (mDofMask) {
+        MemoryPoolManager::DeleteBlock(mDofMask);
+    }
+}
+
 void FnKeyDeltaChan::SetAnimMemoryMap(AnimMemoryMap *anim) {
     DeltaChan *deltaChan = reinterpret_cast<DeltaChan *>(anim);
     if (mPrevValues) {
@@ -334,6 +367,65 @@ void FnKeyDeltaChan::SetAnimMemoryMap(AnimMemoryMap *anim) {
     }
     mpAnim = deltaChan;
     mPrevKey = -1;
+}
+
+bool FnKeyDeltaChan::GetLength(float &timeLength) const {
+    KeyDeltaChan *keyChan = reinterpret_cast<KeyDeltaChan *>(mpAnim);
+    int numKeys = keyChan->GetNumKeys();
+    timeLength = static_cast<float>(keyChan->GetKeyTimes()[numKeys - 2] + 1);
+
+    return true;
+}
+
+void FnKeyDeltaChan::EvalToPrevValues(int key) {
+    KeyDeltaChan *keyChan = reinterpret_cast<KeyDeltaChan *>(mpAnim);
+    DeltaCompressedData *deltaData = keyChan->GetDeltaData();
+    unsigned short numDofs = keyChan->GetNumDofs();
+
+    deltaData->DecompressValues(0, numDofs, mPrevKey, key, mPrevValues, mPrevValues);
+    mPrevKey = key;
+}
+
+void FnKeyDeltaChan::EvalToPrevValues(int key, int numDofPerBone, int, const unsigned short *) {
+    KeyDeltaChan *keyChan = reinterpret_cast<KeyDeltaChan *>(mpAnim);
+    DeltaCompressedData *deltaData = keyChan->GetDeltaData();
+
+    deltaData->DecompressValues(numDofPerBone, mPrevKey, key, mPrevValues, mPrevValues, mNumDofs, mDofMask);
+    mPrevKey = key;
+}
+
+int FnKeyDeltaChan::FindLowerKey(float currTime) {
+    KeyDeltaChan *keyChan = reinterpret_cast<KeyDeltaChan *>(mpAnim);
+    int floorTime = FloatToInt(currTime);
+    int numKeys = keyChan->GetNumKeys();
+    unsigned short *keyTimes = keyChan->GetKeyTimes();
+
+    if (currTime < keyTimes[0]) {
+        return 0;
+    }
+
+    int lowerKey;
+    if (mPrevKey <= 0) {
+        lowerKey = 0;
+    } else {
+        lowerKey = mPrevKey - 1;
+    }
+
+    if (keyTimes[lowerKey] <= floorTime) {
+        while (lowerKey < numKeys - 2 && keyTimes[lowerKey + 1] <= floorTime) {
+            lowerKey++;
+        }
+    } else {
+        while (lowerKey > 0 && keyTimes[lowerKey] > floorTime) {
+            lowerKey--;
+        }
+    }
+
+    return lowerKey + 1;
+}
+
+void FnKeyLerpChan::Eval(float prevTime, float currTime, float *evalBuffer) {
+    EvalSQT(currTime, evalBuffer, 0);
 }
 
 bool FnKeyLerpChan::EvalSQT(float currTime, float *sqt, const BoneMask *boneMask) {
@@ -423,6 +515,32 @@ bool FnKeyLerpChan::EvalSQTMask(float currTime, float *sqt, const BoneMask *bone
                                            mDofMask);
     }
     return true;
+}
+
+bool FnKeyLerpChan::GetAnimatedBonesAux(BoneMask *boneMask, int &numBones, int &minBone, int &maxBone) {
+    KeyDeltaChan *chan = reinterpret_cast<KeyDeltaChan *>(mpAnim);
+    int numDofs = chan->GetNumDofs();
+    for (int i = numDofs - 1; i >= 0; i--) {
+        unsigned short boneIdx = chan->GetDofIndices()[i] / 12u;
+        if (!boneMask->GetBone(boneIdx)) {
+            if (numBones == 0) {
+                minBone = boneIdx;
+                maxBone = boneIdx;
+            } else {
+                if (boneIdx < minBone)
+                    minBone = boneIdx;
+                if (boneIdx > maxBone)
+                    maxBone = boneIdx;
+            }
+            numBones++;
+            boneMask->SetBone(boneIdx, true);
+        }
+    }
+    return true;
+}
+
+void FnKeyQuatChan::Eval(float prevTime, float currTime, float *evalBuffer) {
+    EvalSQT(currTime, evalBuffer, 0);
 }
 
 bool FnKeyQuatChan::EvalSQT(float currTime, float *sqt, const BoneMask *boneMask) {
@@ -533,124 +651,6 @@ bool FnKeyQuatChan::EvalSQTMask(float currTime, float *sqt, const BoneMask *bone
         }
     }
     return true;
-}
-
-FnDeltaChan::FnDeltaChan() : mPrevFrame(-1), mBoneMask(0), mPrevValues(0), mNumDofs(0), mDofMask(0) {}
-
-bool FnDeltaChan::GetLength(float &timeLength) const {
-    timeLength = static_cast<float>(reinterpret_cast<DeltaChan *>(mpAnim)->GetNumFrames());
-
-    return true;
-}
-
-FnDeltaChan::~FnDeltaChan() {
-    if (mPrevValues) {
-        MemoryPoolManager::DeleteBlock(mPrevValues);
-    }
-    if (mDofMask) {
-        MemoryPoolManager::DeleteBlock(mDofMask);
-    }
-}
-
-bool FnDeltaLerpChan::EvalWeights(float currTime, float *weights) {
-    Eval(currTime, currTime, weights);
-    return true;
-}
-
-bool FnDeltaLerpChan::EvalVel2D(float currTime, float *vel) {
-    Eval(currTime, currTime, vel);
-    return true;
-}
-
-bool FnDeltaLerpChan::GetAnimatedBonesAux(BoneMask *boneMask, int &numBones, int &minBone, int &maxBone) {
-    DeltaChan *chan = reinterpret_cast<DeltaChan *>(mpAnim);
-    int numDofs = chan->GetNumDofs();
-    for (int i = numDofs - 1; i >= 0; i--) {
-        unsigned short boneIdx = chan->GetDofIndices()[i] / 12u;
-        if (!boneMask->GetBone(boneIdx)) {
-            if (numBones == 0) {
-                minBone = boneIdx;
-                maxBone = boneIdx;
-            } else {
-                if (boneIdx < minBone)
-                    minBone = boneIdx;
-                if (boneIdx > maxBone)
-                    maxBone = boneIdx;
-            }
-            numBones++;
-            boneMask->SetBone(boneIdx, true);
-        }
-    }
-    return true;
-}
-
-bool FnDeltaQuatChan::GetAnimatedBonesAux(BoneMask *boneMask, int &numBones, int &minBone, int &maxBone) {
-    DeltaChan *chan = reinterpret_cast<DeltaChan *>(mpAnim);
-    int numDofs = chan->GetNumDofs() / 4;
-    for (int i = numDofs - 1; i >= 0; i--) {
-        unsigned short boneIdx = chan->GetDofIndices()[i] / 12u;
-        if (!boneMask->GetBone(boneIdx)) {
-            if (numBones == 0) {
-                minBone = boneIdx;
-                maxBone = boneIdx;
-            } else {
-                if (boneIdx < minBone)
-                    minBone = boneIdx;
-                if (boneIdx > maxBone)
-                    maxBone = boneIdx;
-            }
-            numBones++;
-            boneMask->SetBone(boneIdx, true);
-        }
-    }
-    return true;
-}
-
-FnKeyDeltaChan::~FnKeyDeltaChan() {
-    if (mPrevValues) {
-        MemoryPoolManager::DeleteBlock(mPrevValues);
-    }
-    if (mDofMask) {
-        MemoryPoolManager::DeleteBlock(mDofMask);
-    }
-}
-
-bool FnKeyDeltaChan::GetLength(float &timeLength) const {
-    KeyDeltaChan *keyChan = reinterpret_cast<KeyDeltaChan *>(mpAnim);
-    int numKeys = keyChan->GetNumKeys();
-    timeLength = static_cast<float>(keyChan->GetKeyTimes()[numKeys - 2] + 1);
-
-    return true;
-}
-
-void FnKeyLerpChan::Eval(float prevTime, float currTime, float *evalBuffer) {
-    EvalSQT(currTime, evalBuffer, 0);
-}
-
-bool FnKeyLerpChan::GetAnimatedBonesAux(BoneMask *boneMask, int &numBones, int &minBone, int &maxBone) {
-    KeyDeltaChan *chan = reinterpret_cast<KeyDeltaChan *>(mpAnim);
-    int numDofs = chan->GetNumDofs();
-    for (int i = numDofs - 1; i >= 0; i--) {
-        unsigned short boneIdx = chan->GetDofIndices()[i] / 12u;
-        if (!boneMask->GetBone(boneIdx)) {
-            if (numBones == 0) {
-                minBone = boneIdx;
-                maxBone = boneIdx;
-            } else {
-                if (boneIdx < minBone)
-                    minBone = boneIdx;
-                if (boneIdx > maxBone)
-                    maxBone = boneIdx;
-            }
-            numBones++;
-            boneMask->SetBone(boneIdx, true);
-        }
-    }
-    return true;
-}
-
-void FnKeyQuatChan::Eval(float prevTime, float currTime, float *evalBuffer) {
-    EvalSQT(currTime, evalBuffer, 0);
 }
 
 bool FnKeyQuatChan::GetAnimatedBonesAux(BoneMask *boneMask, int &numBones, int &minBone, int &maxBone) {

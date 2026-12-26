@@ -152,14 +152,8 @@ incoming deletion flag's low bit is set, it finally calls `EAGLFree` with the
 object pointer and size 36. The target installs the appropriate plain/keyed base
 vtable before buffer cleanup. No additional derived fields are implied.
 
-`DeltaChanDestruction.cpp` supplies scoped inline copies of the two already
-reconstructed base destructor bodies so ProDG can inline inherited cleanup into
-the four empty derived destructors. The out-of-line base bodies remain in
-`DeltaChan.cpp`; their behavior must stay synchronized. This follows the native
-compilation-fragment approach used for the channel and BoneMask interfaces,
-not a recovered historical header boundary. The resulting object contains exactly
-the four expected functions, with no generated allocated data, extra base
-functions or discarded code. It uses the existing ProDG 3.8.1 animation profile.
+No source declares these destructors: the compiler generates them at the end of
+`DeltaChan.cpp`, where `-O3` inlines the two base destructors.
 
 Isolated PowerPC fixtures compare original and compiled destructors in 576 cases:
 both nullable buffers, six deletion flags, signed virtual-call adjustments, and

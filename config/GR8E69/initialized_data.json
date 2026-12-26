@@ -112,12 +112,6 @@
     ".data._vt.23CSaveGameLanguageScreen": ["0x802ebf50", 80],
     ".data._vt.Q28EAGLAnim15FnAnimMemoryMap": ["0x802ec7d8", 184],
     ".data._vt.Q28EAGLAnim17FnCompoundChannel": ["0x802ec890", 184],
-    ".data._vt.Q28EAGLAnim13FnKeyQuatChan": ["0x802eccf0", 184],
-    ".data._vt.Q28EAGLAnim13FnKeyLerpChan": ["0x802ecda8", 184],
-    ".data._vt.Q28EAGLAnim14FnKeyDeltaChan": ["0x802ece60", 184],
-    ".data._vt.Q28EAGLAnim15FnDeltaQuatChan": ["0x802ecf18", 184],
-    ".data._vt.Q28EAGLAnim15FnDeltaLerpChan": ["0x802ecfd0", 184],
-    ".data._vt.Q28EAGLAnim11FnDeltaChan": ["0x802ed088", 184],
     ".data._vt.Q28EAGLAnim16FnRawPoseChannel": ["0x802ed1e0", 184],
     ".data._vt.Q28EAGLAnim13FnPoseBlender": ["0x802ed298", 160]
   },

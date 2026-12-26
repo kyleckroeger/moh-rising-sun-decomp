@@ -3,7 +3,6 @@
 // and original method interfaces needed by these fragments are represented.
 #ifndef MOH_EAGLANIM_DELTACHAN_H
 #define MOH_EAGLANIM_DELTACHAN_H
-#pragma interface
 
 #include "DeltaCompressedData.h"
 #include "AnimCore.h"
@@ -49,7 +48,6 @@ class FnDeltaChan : public FnAnimMemoryMap {
 class FnDeltaLerpChan : public FnDeltaChan {
   public:
     FnDeltaLerpChan();
-    virtual ~FnDeltaLerpChan();
     virtual void Eval(float prevTime, float currTime, float *evalBuffer);
     virtual bool EvalSQT(float currTime, float *sqt, const BoneMask *boneMask);
     virtual bool EvalWeights(float currTime, float *weights);
@@ -63,7 +61,6 @@ class FnDeltaLerpChan : public FnDeltaChan {
 class FnDeltaQuatChan : public FnDeltaChan {
   public:
     FnDeltaQuatChan();
-    virtual ~FnDeltaQuatChan();
     virtual void Eval(float prevTime, float currTime, float *evalBuffer);
     virtual bool EvalSQT(float currTime, float *sqt, const BoneMask *boneMask);
     virtual bool GetAnimatedBonesAux(BoneMask *, int &, int &, int &);
@@ -115,7 +112,6 @@ class KeyLerpChan : public KeyDeltaChan {};
 class FnKeyLerpChan : public FnKeyDeltaChan {
   public:
     FnKeyLerpChan();
-    virtual ~FnKeyLerpChan();
     virtual void Eval(float prevTime, float currTime, float *evalBuffer);
     virtual bool EvalSQT(float currTime, float *sqt, const BoneMask *boneMask);
     virtual bool GetAnimatedBonesAux(BoneMask *, int &, int &, int &);
@@ -127,7 +123,6 @@ class FnKeyLerpChan : public FnKeyDeltaChan {
 class FnKeyQuatChan : public FnKeyDeltaChan {
   public:
     FnKeyQuatChan();
-    virtual ~FnKeyQuatChan();
     virtual void Eval(float prevTime, float currTime, float *evalBuffer);
     virtual bool EvalSQT(float currTime, float *sqt, const BoneMask *boneMask);
     virtual bool GetAnimatedBonesAux(BoneMask *, int &, int &, int &);

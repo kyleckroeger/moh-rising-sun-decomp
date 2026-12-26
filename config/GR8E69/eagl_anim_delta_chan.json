@@ -7,14 +7,15 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
     "include/newlib-compiler",
     "include/newlib"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -24,7 +25,67 @@
     {
       "name": ".rodata",
       "address": "0x802bee68",
-      "size": 128
+      "size": 136
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim13FnKeyQuatChan",
+      "address": "0x802eccf0",
+      "size": 184,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim13FnKeyLerpChan",
+      "address": "0x802ecda8",
+      "size": 184,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim14FnKeyDeltaChan",
+      "address": "0x802ece60",
+      "size": 184,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim15FnDeltaQuatChan",
+      "address": "0x802ecf18",
+      "size": 184,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim15FnDeltaLerpChan",
+      "address": "0x802ecfd0",
+      "size": 184,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim11FnDeltaChan",
+      "address": "0x802ed088",
+      "size": 184,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q28EAGLAnim15FnDeltaLerpChan",
+      "address": "0x80293368",
+      "size": 192,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q28EAGLAnim15FnDeltaQuatChan",
+      "address": "0x80293428",
+      "size": 192,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q28EAGLAnim13FnKeyLerpChan",
+      "address": "0x802934e8",
+      "size": 192,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._._Q28EAGLAnim13FnKeyQuatChan",
+      "address": "0x802935a8",
+      "size": 192,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -177,6 +238,30 @@
       "address": "0x801fd434",
       "size": 244,
       "binding": 1
+    },
+    {
+      "name": "_._Q28EAGLAnim15FnDeltaLerpChan",
+      "address": "0x80293368",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "_._Q28EAGLAnim15FnDeltaQuatChan",
+      "address": "0x80293428",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "_._Q28EAGLAnim13FnKeyLerpChan",
+      "address": "0x802934e8",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "_._Q28EAGLAnim13FnKeyQuatChan",
+      "address": "0x802935a8",
+      "size": 192,
+      "binding": 1
     }
   ],
   "externals": {
@@ -186,14 +271,36 @@
     "DecompressValues__CQ28EAGLAnim19DeltaCompressedDataiiiPCfPfiPCUs": "0x801fddb8",
     "DecompressValuesIndexed__CQ28EAGLAnim19DeltaCompressedDataiiPCfPfiPUsfiPCUs": "0x801fe050",
     "sqrtf": "0x80270538",
-    "__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1c0",
-    "_vt.Q28EAGLAnim11FnDeltaChan": "0x802ed088",
+    "GetTargetCheckSum__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee22c",
+    "UseFPS__Q28EAGLAnim6FnAnimb": "0x801ee148",
+    "FindMatchTime__CQ28EAGLAnim6FnAnimRCQ28EAGLAnim15MatchPhaseInputRf": "0x801ee158",
+    "EvalPhase__Q28EAGLAnim6FnAnimfRQ28EAGLAnim10PhaseValue": "0x801ee168",
+    "EvalVel2D__Q28EAGLAnim6FnAnimfPf": "0x801ee170",
+    "EvalEvent__Q28EAGLAnim6FnAnimffPPQ28EAGLAnim12EventHandlerPv": "0x801ee178",
+    "EvalWeights__Q28EAGLAnim6FnAnimfPf": "0x801ee180",
+    "EvalState__Q28EAGLAnim6FnAnimfPQ28EAGLAnim5State": "0x801ee188",
+    "EvalPose__Q28EAGLAnim6FnAnimfPCQ28EAGLAnim15PosePaletteBankPf": "0x801ee190",
+    "FindTime__Q28EAGLAnim6FnAnimRCQ28EAGLAnim9StateTestfRf": "0x801ee198",
+    "GetPhaseChan__Q28EAGLAnim6FnAnim": "0x801ee1a0",
+    "GetAttributes__CQ28EAGLAnim6FnAnim": "0x801ee1b8",
+    "GetAnimatedBones__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1a8",
+    "GetAnimMemoryMap__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee21c",
+    "GetAnimMemoryMap__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee224",
+    "Eval__Q28EAGLAnim6FnAnimffPf": "0x801ee14c",
+    "EvalSQT__Q28EAGLAnim6FnAnimfPfPCQ28EAGLAnim8BoneMask": "0x801ee160",
+    "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0",
     "_._Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1e0",
     "_12EAGLInternal.EAGLFree": "0x802d2e0c",
-    "SetBone__Q28EAGLAnim8BoneMaskib": "0x801ede64",
-    "_vt.Q28EAGLAnim14FnKeyDeltaChan": "0x802ece60"
+    "__Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1c0",
+    "SetBone__Q28EAGLAnim8BoneMaskib": "0x801ede64"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "EvalToPrevValues__Q28EAGLAnim11FnDeltaChani",
+    "EvalToPrevValues__Q28EAGLAnim11FnDeltaChaniiiPCUs",
+    "EvalToPrevValues__Q28EAGLAnim14FnKeyDeltaChani",
+    "EvalToPrevValues__Q28EAGLAnim14FnKeyDeltaChaniiiPCUs",
+    "FindLowerKey__Q28EAGLAnim14FnKeyDeltaChanf"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "DeltaChan.cpp",
   "original_file_index": 2735

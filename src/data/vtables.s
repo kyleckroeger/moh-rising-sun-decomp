@@ -839,54 +839,6 @@ begin_table _vt.Q28EAGLAnim17FnCompoundChannel
     channel_map set=17FnCompoundChannel
 end_table _vt.Q28EAGLAnim17FnCompoundChannel
 
-begin_table _vt.Q28EAGLAnim13FnKeyQuatChan
-    channel_header type=13FnKeyQuatChan, checksum=15FnAnimMemoryMap
-    channel_motion eval=13FnKeyQuatChan, length=14FnKeyDeltaChan, sqt=13FnKeyQuatChan
-    channel_events
-    channel_attributes aux=13FnKeyQuatChan
-    channel_map set=14FnKeyDeltaChan
-end_table _vt.Q28EAGLAnim13FnKeyQuatChan
-
-begin_table _vt.Q28EAGLAnim13FnKeyLerpChan
-    channel_header type=13FnKeyLerpChan, checksum=15FnAnimMemoryMap
-    channel_motion eval=13FnKeyLerpChan, length=14FnKeyDeltaChan, sqt=13FnKeyLerpChan
-    channel_events
-    channel_attributes aux=13FnKeyLerpChan
-    channel_map set=14FnKeyDeltaChan
-end_table _vt.Q28EAGLAnim13FnKeyLerpChan
-
-begin_table _vt.Q28EAGLAnim14FnKeyDeltaChan
-    channel_header type=14FnKeyDeltaChan, checksum=15FnAnimMemoryMap
-    channel_motion length=14FnKeyDeltaChan
-    channel_events
-    channel_attributes
-    channel_map set=14FnKeyDeltaChan
-end_table _vt.Q28EAGLAnim14FnKeyDeltaChan
-
-begin_table _vt.Q28EAGLAnim15FnDeltaQuatChan
-    channel_header type=15FnDeltaQuatChan, checksum=15FnAnimMemoryMap
-    channel_motion eval=15FnDeltaQuatChan, length=11FnDeltaChan, sqt=15FnDeltaQuatChan
-    channel_events
-    channel_attributes aux=15FnDeltaQuatChan
-    channel_map set=11FnDeltaChan
-end_table _vt.Q28EAGLAnim15FnDeltaQuatChan
-
-begin_table _vt.Q28EAGLAnim15FnDeltaLerpChan
-    channel_header type=15FnDeltaLerpChan, checksum=15FnAnimMemoryMap
-    channel_motion eval=15FnDeltaLerpChan, length=11FnDeltaChan, sqt=15FnDeltaLerpChan, velocity=15FnDeltaLerpChan
-    channel_events weights=15FnDeltaLerpChan
-    channel_attributes aux=15FnDeltaLerpChan
-    channel_map set=11FnDeltaChan
-end_table _vt.Q28EAGLAnim15FnDeltaLerpChan
-
-begin_table _vt.Q28EAGLAnim11FnDeltaChan
-    channel_header type=11FnDeltaChan, checksum=15FnAnimMemoryMap
-    channel_motion length=11FnDeltaChan
-    channel_events
-    channel_attributes
-    channel_map set=11FnDeltaChan
-end_table _vt.Q28EAGLAnim11FnDeltaChan
-
 begin_table _vt.Q28EAGLAnim16FnRawPoseChannel
     channel_header type=16FnRawPoseChannel, checksum=15FnAnimMemoryMap
     channel_motion eval=16FnRawPoseChannel, length=16FnRawPoseChannel, sqt=16FnRawPoseChannel
