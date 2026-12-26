@@ -14,11 +14,17 @@ class FnStatelessQ : public FnAnimMemoryMap {
     bool EvalSQTMask(float currTime, float *sqt, const BoneMask *boneMask, bool lerpReqd, int floorKey,
                      float scale);
     virtual unsigned short GetTargetCheckSum() const { return mpAnim->GetTargetCheckSum(); }
+#ifdef FN_STATELESS_CALLED
+    // The files with InitAnimMemoryMap call these two; in the others they are inline.
+    FnStatelessQ();
+    virtual ~FnStatelessQ();
+#else
     FnStatelessQ() {
         mType = AnimTypeId::ANIM_STATELESSQ;
         mPrevKey = 0;
     }
     virtual ~FnStatelessQ() {}
+#endif
     virtual void SetAnimMemoryMap(AnimMemoryMap *a) { mpAnim = a; }
     virtual bool GetLength(float &timeLength) const {
         StatelessQ *a = reinterpret_cast<StatelessQ *>(mpAnim);

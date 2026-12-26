@@ -1,5 +1,6 @@
 // AI-assisted GR8E69 reconstruction. See docs/Animation.md and NOTICE.
-#include "EAGLAnim/StatelessMapBinding.h"
+#define FN_STATELESS_CALLED
+#include "EAGLAnim/FnStatelessQ.h"
 namespace EAGLAnim {
 void StatelessQ::InitAnimMemoryMap(AnimMemoryMap *anim) {
     // Populate just the vtable word in each preallocated 24-byte prefix.

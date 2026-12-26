@@ -1,5 +1,6 @@
 // AI-assisted GR8E69 reconstruction. See docs/Animation.md and NOTICE.
-#include "EAGLAnim/StatelessMapBinding.h"
+#define FN_STATELESS_CALLED
+#include "EAGLAnim/FnStatelessF3.h"
 namespace EAGLAnim {
 void StatelessF3::InitAnimMemoryMap(AnimMemoryMap *anim) {
     FnStatelessF3 temp;

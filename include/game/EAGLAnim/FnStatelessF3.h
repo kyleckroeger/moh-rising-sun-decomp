@@ -15,8 +15,14 @@ class FnStatelessF3 : public FnAnimMemoryMap {
     bool EvalSQTfast(float currTime, float *sqt, const BoneMask *boneMask, bool lerpReqd, int floorKey,
                      float scale);
     virtual unsigned short GetTargetCheckSum() const { return mpAnim->GetTargetCheckSum(); }
+#ifdef FN_STATELESS_CALLED
+    // The files with InitAnimMemoryMap call these two; in the others they are inline.
+    FnStatelessF3();
+    virtual ~FnStatelessF3();
+#else
     FnStatelessF3() { mType = AnimTypeId::ANIM_STATELESSF3; }
     virtual ~FnStatelessF3() {}
+#endif
     virtual void SetAnimMemoryMap(AnimMemoryMap *a) { mpAnim = a; }
     virtual bool GetLength(float &timeLength) const {
         StatelessF3 *a = reinterpret_cast<StatelessF3 *>(mpAnim);
