@@ -40,8 +40,17 @@ UNITS = (
 )
 
 
+# The box cases are functions of one unit.
+BOX = {
+    "box_plane_partial": "TestCollision__C7CVolBoxRC6CPlaneR10CCollisionb",
+    "box_visibility": "TestVisibility__C7CVolBoxR12CDrawContext",
+    "box_box_partial": "TestCollision__C7CVolBoxRC7CVolBoxR10CCollisionb",
+    "box_box_axis": "BoxBoxTest__Fff5EAxisRfT3R5EAxis",
+}
+
+
 def native(unit):
-    return ppc.built_unit(unit)
+    return ppc.built_unit("geometry_box" if unit in BOX else unit)
 
 
 def initialize():
@@ -61,7 +70,7 @@ B = 0x10021000
 C = 0x10022000
 T = 0x10023000
 NAMES = {
-    n: json.loads(ppc.unit_manifest(n).read_text())["functions"][0]["name"]
+    n: BOX.get(n) or json.loads(ppc.unit_manifest(n).read_text())["functions"][0]["name"]
     for n in UNITS
 }
 

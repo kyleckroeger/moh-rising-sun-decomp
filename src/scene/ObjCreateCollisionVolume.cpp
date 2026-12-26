@@ -43,7 +43,7 @@ void *CreateCollisionVolume(TriggerObject *trigger, int value) {
         CVolBox *box = (CVolBox *)AllocateBoxVolume();
         box->SetWidth(trigger->GetFloat((char *)proximity1));
         box->SetDepth(-trigger->GetFloat((char *)proximity3));
-        box->SetHeight(trigger->GetFloat((char *)proximity2) * 0.5f);
+        box->SetHeight(trigger->GetFloat((char *)proximity2));
         box->SetCenter(CVector3(0.0f, 0.0f, 0.0f));
         box->SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
         box->TransformedCopy(*box, *transform);

@@ -55,7 +55,7 @@ void CAnimatedPlayer::Init() {
     box->SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
     box->SetWidth(0.75f);
     box->halfDepth = 0.3f;
-    SetFullHeight(*box, 1.6f);
+    box->SetHeight(1.6f);
     box->SetCenter(CVector3(0.0f, 0.0f, box->halfHeight));
     anim->localVolumeType3 = box;
     anim->worldVolumeType3 = (CVolBox *)AllocateBoxVolume();

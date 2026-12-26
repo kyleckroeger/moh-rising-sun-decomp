@@ -111,7 +111,7 @@ class GameplayGeometry(unittest.TestCase):
 
         for offset, delta, apart in [(4, 0, True), (-3, 0, False), (5, -1, True), (5, -3, False),
                                      (-6, 1, True), (-6, 4, False), (-4, -1, True), (4, 1, True)]:
-            self.assertEqual(self.check('geometry_BoxCapsuleAxis', run, (offset, delta, 2, 1)), int(apart))
+            self.assertEqual(self.check('geometry_box', run, (offset, delta, 2, 1)), int(apart))
 
     def test_frustum_intersection(self):
         def run(r, start, direction, cached):

@@ -83,6 +83,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction` in `fiber.cpp` | A `1.0f` between the constants of the line constructor and `Create`. |
 | `RemovedFunction1` and `RemovedFunction2` in `capsule.cpp` | Two `1.0f`s before `Create`'s, the first constant of the surviving functions. |
 | `CCamera::UnknownVector1` and `UnknownVector2` in `Camera.h` | Two `1.0f`s after the inline default constructor's constants, at the end of `camera.cpp`'s pool. |
+| `RemovedFunction1` and `RemovedFunction2` in `box.cpp` | Two `1.0f`s between the constants of `SetCorners` and the box-box test. |
+| `CVolBox::GetCenter`, `GetAxis`, `UnknownVector1` and `UnknownVector2` in `Box.h` | Four `1.0f`s after the inline setters' three `0.5f`s, at the end of `box.cpp`'s pool. Frontline has the first two. |
 
 ## Storage the manifests can declare
 

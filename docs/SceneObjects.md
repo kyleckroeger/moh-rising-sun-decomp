@@ -450,8 +450,8 @@ square-root call stays. Applying the profile to the whole file group preserves
 all accepted bytes; it is a working reconstruction profile, not proof of the
 original setting. `GetAttachPointMatrix` is `void`, as its call in
 `CTankObject::FireSubObject` shows through the argument schedule; `CAITargeting::SetTarget`
-returns the current target, which its body loads last. `CVolBox::SetHeight` stores its argument
-unchanged for the player's box, so `SwapOut` halves the height through a local helper.
+returns the current target, which its body loads last. `SwapOut` sets the box's size through `CVolBox`'s setters,
+which all halve their argument.
 
 ## Maintained partial scene helpers
 

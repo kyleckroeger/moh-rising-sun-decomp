@@ -54,7 +54,6 @@ using EALA::Character::AimModifier;
 #define SOLDIER_UPPER (*(EALA::Character::Skeleton::Partition *)CSoldierObject::m_partitionUpper)
 #define SOLDIER_LIPSYNCH (*(EALA::Character::Skeleton::Partition *)CSoldierObject::m_partitionLipsynch)
 
-static inline void SetFullHeight(CVolBox &box, float size) { box.SetHeight(size * 0.5f); }
 static inline void SetCenter(CVolSphere &sphere, const CVector3 &center) { sphere.center = center; }
 
 static inline const EAGLAnim::Skeleton *AnimSkeleton(const Skeleton *skeleton) {

@@ -57,7 +57,7 @@ void CPlayerObject::Init() {
     ((IMovingSceneNode *)this)->Reset();
     ((CVolBox *)boxStorage)->SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
     ((CVolBox *)boxStorage)->SetWidth(0.75f);
-    ((CVolBox *)boxStorage)->SetHeight(0.75f);
+    ((CVolBox *)boxStorage)->SetHeight(1.5f);
     ((CVolBox *)boxStorage)->SetDepth(0.6f);
     ((CVolBox *)boxStorage)->SetCenter(CVector3(0.25f, 0.7f, -0.1f));
     if (!g_bInMultiplayerMode) {

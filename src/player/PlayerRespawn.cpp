@@ -26,7 +26,7 @@ void CPlayerObject::Respawn() {
     CAPSULE.line = CLine3(CVector3(0.0f, 0.0f, 0.0f), CVector3(0.0f, 0.0f, field_270));
     BOX.SetBasis(CVector3(1.0f, 0.0f, 0.0f), CVector3(0.0f, 1.0f, 0.0f), CVector3(0.0f, 0.0f, 1.0f));
     BOX.SetWidth(0.75f);
-    BOX.SetHeight(0.75f);
+    BOX.SetHeight(1.5f);
     BOX.SetDepth(0.6f);
     BOX.SetCenter(CVector3(0.25f, 0.7f, -0.1f));
     CPlayerWeaponObject *previous = currentWeapon;

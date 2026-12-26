@@ -10,7 +10,7 @@ CVolBox CollisionBox::GetVolumeBox() const {
                  CVector3(up[0], up[1], up[2]));
     box.SetWidth(extent[0]);
     box.SetDepth(extent[1]);
-    box.SetHeight(extent[2] * 0.5f);
+    box.SetHeight(extent[2]);
     return box;
 }
 

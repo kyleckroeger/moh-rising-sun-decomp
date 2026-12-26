@@ -34,14 +34,13 @@ files, so they are out of line and are each class's key function: the unit defin
 one also emits the class table. `CVolSphere` and `CVolBox` destructors follow the last
 regular method, with the sphere's radius accessors, which is how GCC 2 emits inline
 virtual functions along with a table whose key function is `Create`. Those functions
-can only be emitted by a source that also defines `Create`, so they wait for the rest
-of those files. `CLight::IsVisible` inlines the sphere destructor, confirming that it
+can only be emitted by a source that also defines `Create`. `CLight::IsVisible` inlines the sphere destructor, confirming that it
 is inline. Fragment files here are project boundaries, not original ones.
 
-`src/geometry/sphere.cpp` is one source again, so `Create` is its key function and the tail follows without a
-pragma. `box_tail.cpp` still emits its destructor and class table with `#pragma implementation`, because that
-file is still in parts. `CVolBox::Create` uses `__builtin_new` and has no label. The literal of its inline
-constructor is placed by inference at `0x802a80e4`: no instruction reads that word, so the position is not proven.
+`src/geometry/sphere.cpp` and `src/geometry/box.cpp` are one source each again, so `Create` is the key function and
+the tail follows without a pragma. `CVolBox::Create` uses `__builtin_new` and has no label. The end of `box.cpp`'s
+pool holds the constants of the class's inline members: `1.0f` for each one that copies a vector and `0.5f` for each
+of `SetWidth`, `SetDepth` and `SetHeight`. So `SetHeight` halves its argument like the others, as in Frontline.
 
 **The label in `Sphere.h`.** `.rodata` holds strings from inline functions even when no code uses them, because
 ProDG writes them at parse time. 124 files store the label `source/volume/sphere.h:29`, yet `CVolSphere::Create`,
@@ -164,7 +163,7 @@ infinite cylinder, then each hemisphere. Its locals are declared at function sco
 that is what reproduces their register assignment; their names are descriptive. Frontline's
 reconstruction of the caller has no source for it.
 
-`box_distance.cpp` holds the point, line and segment distances against a box. `Face`,
+`box.cpp` also holds the point, line and segment distances against a box. `Face`,
 `CaseNoZeros`, `Case0`, `Case00` and `Case000` are `box.cpp`'s local functions, named by their
 own symbols; the structure is the usual case split on which direction components are zero.
 Which of a function's zero-initialized extents is the literal and which are copies changes

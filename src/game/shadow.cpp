@@ -189,7 +189,7 @@ void CCharacterShadow::Draw(CDrawContext &context) {
         float halfHeight = Height(box);
         box.SetWidth(Width(box) * g_ShadowScale);
         box.SetDepth(Depth(box) * g_ShadowScale);
-        box.SetHeight(g_ProjectionDistance * 0.5f);
+        box.SetHeight(g_ProjectionDistance);
         center.z = center.z - halfHeight - Height(box) + g_ProjectionHeight;
         box.SetCenter(center);
         if (projector) {

@@ -18,5 +18,5 @@ CCDBVolBox::CCDBVolBox(const CDBBox &box) {
     SetWidth(box.halfSize.x);
     SetDepth(box.halfSize.y);
     // SetHeight stores its argument directly, unlike SetWidth and SetDepth.
-    SetHeight(box.halfSize.z * 0.5f);
+    SetHeight(box.halfSize.z);
 }
