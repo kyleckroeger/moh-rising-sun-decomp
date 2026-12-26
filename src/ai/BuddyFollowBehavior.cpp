@@ -1,5 +1,8 @@
 // AI-assisted reconstruction from GR8E69. Fragments of the original BuddyFollowBehavior.cpp;
 // method and static names come from the symbol table, other member names are inferred.
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
 #include "SceneNode.h"
 #include "AIBehavior.h"
 #include "AIFilterGlobal.h"
