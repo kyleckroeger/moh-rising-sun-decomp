@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import project_build
-from project_build import compile_unit, include_flags
+from project_build import compile_unit, include_flags, section_file
 
 
 class IncludePaths(unittest.TestCase):
@@ -22,6 +22,12 @@ class IncludePaths(unittest.TestCase):
             with mock.patch.object(project_build, "ROOT", Path(root)):
                 flags.add(tuple(include_flags(self.unit, Path(root) / "build/reconstruction/units/name")))
         self.assertEqual(flags, {("-I../../../../include/game", "-I../../../../include/newlib")})
+
+    def test_sections_with_long_names_get_distinct_short_files(self):
+        self.assertEqual(section_file(".rodata"), "rodata.bin")
+        names = [f".gnu.linkonce.t.{'x' * 400}{end}" for end in "ab"]
+        self.assertEqual(len({section_file(name) for name in names}), 2)
+        self.assertTrue(all(len(section_file(name)) <= 200 for name in names))
 
     def test_success_without_code_is_an_error(self):
         """SN's tools can report success after writing only a file header."""

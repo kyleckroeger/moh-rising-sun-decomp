@@ -969,6 +969,12 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
         check_weak_copies(unit, original, obj, Elf32((work / "compiled.elf").read_bytes()))
 
 
+def section_file(name):
+    """A file name for one section's bytes. Weak functions of templates can have longer names than a file may."""
+    plain = name[1:] + ".bin"
+    return plain if len(plain) <= 200 else hashlib.sha256(name.encode()).hexdigest() + ".bin"
+
+
 def build_project():
     directory = ROOT / "build/reconstruction"
     if directory.exists():
@@ -999,7 +1005,7 @@ def build_project():
                 continue
             data = blob.pop("data")
             if data is not None:
-                blob["path"] = str(work / (blob["source_section"][1:] + ".bin"))
+                blob["path"] = str(work / section_file(blob["source_section"]))
                 Path(blob["path"]).write_bytes(data)
             blobs.append(blob)
         reports.append(dict(id=unit["id"], category=unit["category"],
