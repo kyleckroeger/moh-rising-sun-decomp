@@ -1227,13 +1227,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/gx/GXLoadPosMtxImm.c",
-      "upstream_path": "src/gx/GXTransform.c",
-      "upstream_sha256": "2e99c84f499da2e7cfd89159fd691d332514c7bbe8303df8007b5d618ca5ff56",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/gx/GXLoadTexMtxImm.c",
+      "path": "src/dolphin/gx/GXTransform.c",
       "upstream_path": "src/gx/GXTransform.c",
       "upstream_sha256": "2e99c84f499da2e7cfd89159fd691d332514c7bbe8303df8007b5d618ca5ff56",
       "modified": true
@@ -1257,12 +1251,6 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/gx/GXSetProjection.c",
-      "upstream_path": "src/gx/GXTransform.c",
-      "upstream_sha256": "2e99c84f499da2e7cfd89159fd691d332514c7bbe8303df8007b5d618ca5ff56",
-      "modified": true
-    },
-    {
       "path": "src/dolphin/gx/GXTev.c",
       "upstream_path": "src/gx/GXTev.c",
       "upstream_sha256": "916fe62c2bd88e378da5b71a523b26dbb068ed5bbda8311fe3668065e98eac1a",
@@ -1273,12 +1261,6 @@
       "upstream_path": "src/gx/GXTexture.c",
       "upstream_sha256": "6a4338c827df7f3eaf9a80f7d1ed1719f9467eb2efd3e7cd425e08e47ce19148",
       "modified": false
-    },
-    {
-      "path": "src/dolphin/gx/GXViewport.c",
-      "upstream_path": "src/gx/GXTransform.c",
-      "upstream_sha256": "2e99c84f499da2e7cfd89159fd691d332514c7bbe8303df8007b5d618ca5ff56",
-      "modified": true
     },
     {
       "path": "src/dolphin/gx/GXWriteMtx.h",

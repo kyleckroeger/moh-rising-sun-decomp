@@ -102,7 +102,7 @@ class DolphinFrames(unittest.TestCase):
     def test_viewport_fifo_order(self):
         from unicorn import UC_HOOK_MEM_WRITE
 
-        for r in self.runs("GXViewport"):
+        for r in self.runs("GXTransform"):
             fifo = 0xCC008000
             r.u.mem_map(fifo, 0x1000)
             r.wr(addr("__GXData"), BUFFER)

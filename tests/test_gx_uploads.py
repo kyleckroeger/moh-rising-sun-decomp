@@ -81,7 +81,7 @@ class GXUploads(unittest.TestCase):
 
     def test_matrix_rows(self):
         values = [i - 3.5 for i in range(12)]
-        for r in self.runs("GXLoadPosMtxImm"):
+        for r in self.runs("GXTransform"):
             position = r.send("GXLoadPosMtxImm", values, 3)
             self.assertEqual(position, [struct.pack(">I", 0xB000C)] +
                              [floats(values[i:i + 2]) for i in range(0, 12, 2)])
@@ -91,7 +91,7 @@ class GXUploads(unittest.TestCase):
 
     def test_texture_matrix_types(self):
         values = [i + 0.5 for i in range(12)]
-        for r in self.runs("GXLoadTexMtxImm"):
+        for r in self.runs("GXTransform"):
             for index, kind, command, count in ((30, 1, 0x70078, 8), (30, 0, 0xB0078, 12),
                                                  (64, 0, 0xB0500, 12), (67, 0, 0xB050C, 12)):
                 writes = r.send("GXLoadTexMtxImm", values, index, kind)
@@ -100,7 +100,7 @@ class GXUploads(unittest.TestCase):
 
     def test_projection_layouts(self):
         matrix = [i - 4.25 for i in range(16)]
-        for r in self.runs("GXSetProjection"):
+        for r in self.runs("GXTransform"):
             for kind in (0, 1):
                 values = [matrix[i] for i in (0, 2 + kind, 5, 6 + kind, 10, 11)]
                 forms = (("GXSetProjection", matrix, kind), ("GXSetProjectionv", [kind] + values))
@@ -124,7 +124,7 @@ class GXUploads(unittest.TestCase):
                 self.assertEqual(r.u.mem_read(STATE + 2, 2), b"\x00\x01")
 
     def test_viewport_readback(self):
-        for r in self.runs("GXViewport"):
+        for r in self.runs("GXTransform"):
             values = floats((6.0, 17.5, 640.0, 480.0, 0.25, 0.75))
             r.u.mem_write(STATE + 1268, values)
             r.u.mem_write(INPUT - 4, b"\xa5" * 32)

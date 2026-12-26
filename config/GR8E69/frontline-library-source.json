@@ -10,7 +10,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/gx/GXCurrentMtx.c",
+      "path": "src/dolphin/gx/GXTransform.c",
       "upstream_path": "src/dolsdk2001/gx/GXTransform.c",
       "upstream_sha256": "8e66108896275d89af0e84a76099bf3bdf295ec9ded0e4cfa384b7757a46358b",
       "modified": true
@@ -19,18 +19,6 @@
       "path": "src/dolphin/gx/GXLightSetup.c",
       "upstream_path": "src/dolsdk2001/gx/GXLight.c",
       "upstream_sha256": "facc34df81acba09dff51d4dbbfaa8b3b47917bdc9b53d41f1bd611e07f52879",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/gx/GXScissor.c",
-      "upstream_path": "src/dolsdk2001/gx/GXTransform.c",
-      "upstream_sha256": "8e66108896275d89af0e84a76099bf3bdf295ec9ded0e4cfa384b7757a46358b",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/gx/GXViewport.c",
-      "upstream_path": "src/dolsdk2001/gx/GXTransform.c",
-      "upstream_sha256": "8e66108896275d89af0e84a76099bf3bdf295ec9ded0e4cfa384b7757a46358b",
       "modified": true
     },
     {
