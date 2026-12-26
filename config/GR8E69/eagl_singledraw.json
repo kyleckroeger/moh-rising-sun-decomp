@@ -1,0 +1,244 @@
+{
+  "id": "eagl_singledraw",
+  "source": "src/eagl/singledraw.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-DGAME_WHOLE_FILE",
+    "-finline-functions"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e604c",
+      "size": 9436
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bdac0",
+      "size": 348
+    },
+    {
+      "name": ".bss",
+      "address": "0x803ff380",
+      "size": 16,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "SetUpGeoPrim__Q24EAGL9DrawArrayi",
+      "address": "0x801e604c",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL11DrawGouraud",
+      "address": "0x801e6138",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL11DrawGouraud",
+      "address": "0x801e6228",
+      "size": 240,
+      "binding": 1
+    },
+    {
+      "name": "Init__Q24EAGL11DrawGouraud",
+      "address": "0x801e6318",
+      "size": 1164,
+      "binding": 1
+    },
+    {
+      "name": "Begin__Q24EAGL11DrawGouraudQ24EAGL13PrimitiveType",
+      "address": "0x801e67a4",
+      "size": 436,
+      "binding": 1
+    },
+    {
+      "name": "End__Q24EAGL11DrawGouraud",
+      "address": "0x801e6958",
+      "size": 584,
+      "binding": 1
+    },
+    {
+      "name": "AddVertex__Q24EAGL11DrawGouraudRC6COORD3RCQ24EAGL6Colour",
+      "address": "0x801e6ba0",
+      "size": 576,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL12DrawTextured",
+      "address": "0x801e6de0",
+      "size": 248,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL12DrawTextured",
+      "address": "0x801e6ed8",
+      "size": 276,
+      "binding": 1
+    },
+    {
+      "name": "Init__Q24EAGL12DrawTextured",
+      "address": "0x801e6fec",
+      "size": 1420,
+      "binding": 1
+    },
+    {
+      "name": "Begin__Q24EAGL12DrawTexturedQ24EAGL13PrimitiveType",
+      "address": "0x801e7578",
+      "size": 436,
+      "binding": 1
+    },
+    {
+      "name": "End__Q24EAGL12DrawTextured",
+      "address": "0x801e772c",
+      "size": 584,
+      "binding": 1
+    },
+    {
+      "name": "AddVertex__Q24EAGL12DrawTexturedRC6COORD3RCQ24EAGL6ColourRC6COORD2",
+      "address": "0x801e7974",
+      "size": 636,
+      "binding": 1
+    },
+    {
+      "name": "SetTexture__Q24EAGL12DrawTexturedPQ24EAGL3TAR",
+      "address": "0x801e7bf0",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL9DrawArray",
+      "address": "0x801e7d48",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL9DrawArray",
+      "address": "0x801e7df0",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "SetGeoPrim__Q24EAGL9DrawArrayPQ24EAGL7GeoPrim",
+      "address": "0x801e7e88",
+      "size": 272,
+      "binding": 1
+    },
+    {
+      "name": "SetPrimitiveType__Q24EAGL9DrawArrayQ24EAGL13PrimitiveType",
+      "address": "0x801e7f98",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "SetParamName__Q24EAGL9DrawArrayPCc",
+      "address": "0x801e8038",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "SetVar__Q24EAGL9DrawArrayPCcPvii",
+      "address": "0x801e80c0",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "SetVar__Q24EAGL9DrawArrayiPvii",
+      "address": "0x801e8158",
+      "size": 204,
+      "binding": 1
+    },
+    {
+      "name": "Draw__Q24EAGL9DrawArrayi",
+      "address": "0x801e8224",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "SetLocalMatrix__Q24EAGL9DrawArrayRC7MATRIX4",
+      "address": "0x801e82fc",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "InternalFlush__Q24EAGL11DrawGouraud",
+      "address": "0x801e8324",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "GetState__Q24EAGL11DrawGouraud",
+      "address": "0x801e840c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "InternalFlush__Q24EAGL12DrawTextured",
+      "address": "0x801e8414",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "GetState__Q24EAGL12DrawTextured",
+      "address": "0x801e84fc",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetModelMatrix__Q24EAGL12DrawTexturedRC7MATRIX4",
+      "address": "0x801e8504",
+      "size": 36,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "__Q24EAGL12DynamicModel": "0x801da5a0",
+    "rm_SingleDrawGouraud": "0x803ff0e8",
+    "GetRegisteredVar__Q24EAGL13DynamicLoaderPCcRb": "0x801eb08c",
+    "__Q24EAGL12GeoPrimState": "0x801df114",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "_._Q24EAGL12GeoPrimState": "0x801df144",
+    "_._Q24EAGL12DynamicModel": "0x801dac38",
+    "SetPrimitiveType__Q24EAGL12GeoPrimStateQ24EAGL13PrimitiveType": "0x801df198",
+    "AddGeoPrim__Q24EAGL12DynamicModelPQ24EAGL7GeoPrim": "0x801da610",
+    "strcmp": "0x802669b4",
+    "_Q24EAGL8ViewPort.gpModelViewProjectionMatrix": "0x802d2a44",
+    "gpDisplayList": "0x802d2df8",
+    "gDisplayListSize": "0x802d2dfc",
+    "Draw__Q24EAGL12DynamicModel": "0x801da784",
+    "WaitForDrawsToComplete__Q24EAGL22RenderContextExtension": "0x801dcc5c",
+    "DCStoreRangeNoSync": "0x80254660",
+    "GXInvalidateVtxCache": "0x802444b4",
+    "PPCSync": "0x80231650",
+    "rm_SingleDrawTexture": "0x803ff0fc",
+    "PrintMessage__4EAGLiPCce": "0x801e8890",
+    "SetModelMatrix__Q24EAGL12DynamicModelRC7MATRIX4": "0x801dad2c"
+  },
+  "discarded_functions": [
+    "BeginEdit__Q24EAGL9DrawArray",
+    "EndEdit__Q24EAGL9DrawArray"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "singledraw.cpp",
+  "original_file_index": 2668
+}

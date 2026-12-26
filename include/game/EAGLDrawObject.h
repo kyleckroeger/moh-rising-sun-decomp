@@ -21,13 +21,4 @@ inline GeoPrim_SingleDrawTexture::GeoPrim_SingleDrawTexture() {
     modelViewMatrix.value = EAGL::DynamicLoader::GetRegisteredVar("EAGL::ViewPort::gpModelViewMatrix", found);
     modelViewMatrix.elementCount = 1;
 }
-
-namespace EAGL {
-inline void FreeDrawBuffer(void* data) {
-    if (data) {
-        unsigned int* p = (unsigned int*)data - 1;
-        EAGLInternal::EAGLFree(p, *p + 4);
-    }
-}
-} // namespace EAGL
 #endif

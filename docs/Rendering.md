@@ -422,17 +422,7 @@ from their zero and one results.
 
 | Linked fragment | Functions | Code bytes |
 | --- | ---: | ---: |
-| [Set up a batch](../src/eagl/eagl_draw_setup.cpp) | 1 | 236 |
-| [DrawArray construction and deletion](../include/game/EAGLDrawAllocation.h) and [geometry binding](../include/game/EAGLDrawGeometry.h) | 3 | 592 |
-| [Parameter lookup](../include/game/EAGLDrawNames.h) and [assignment](../src/eagl/eagl_draw_variable.cpp) | 3 | 492 |
-| [Draw, flush, state and matrix access](../include/game/EAGLDrawInline.h) | 7 | 772 |
-| [Gouraud Init](../src/eagl/eagl_gouraud_init.cpp) and [Begin](../src/eagl/eagl_gouraud_begin.cpp) | 2 | 1,600 |
-| [Textured Init](../src/eagl/eagl_textured_init.cpp) and [Begin](../src/eagl/eagl_textured_begin.cpp) | 2 | 1,856 |
-| [Gouraud End and AddVertex](../src/eagl/eagl_gouraud_vertices.cpp) | 2 | 1,160 |
-| [Textured End and AddVertex](../src/eagl/eagl_textured_vertices.cpp) | 2 | 1,220 |
-| [Gouraud construction and deletion](../src/eagl/eagl_gouraud_lifetime.cpp) | 2 | 480 |
-| [Textured construction and deletion](../src/eagl/eagl_textured_lifetime.cpp) | 2 | 524 |
-| [Texture binding](../src/eagl/eagl_textured_bind.cpp) | 1 | 344 |
+| [`singledraw.cpp`](../src/eagl/singledraw.cpp): draw arrays, and the Gouraud and textured paths | 28 | 9,436 |
 
 The 60-byte `DrawArray` owns an 88-byte dynamic model and a 260-byte display
 list. Binding a geometry primitive walks the render method's null-terminated
@@ -489,13 +479,9 @@ the buffer.
 Both initializers allocate size-prefixed buffers and bind the last 16 bytes
 of each draw object to `Parameters`. The `MVMatrix` binding uses
 `ViewPort::gpModelViewProjectionMatrix`. The textured version also sets
-`Texture` to null. The [shared initialization header](../include/game/EAGLDrawInit.h)
-preserves the field-name pool and color label. Both copies reproduce the
-original bytes, with the Gouraud unit owning the linked copy. The coordinate
-labels differ by a space. The allocation label for the variable table belongs
-to the geometry binding unit. The texture name belongs to the texture setter.
+`Texture` to null. The coordinate labels of the two differ by a space.
 
-The [primitive switch](../include/game/EAGLDrawPrimitive.h) now matches
+The primitive switch matches
 in the 160-byte standalone `DrawArray::SetPrimitiveType` at `0x801e7f98`
 and in all four `Init` and `Begin` callers. The public method returns a
 success flag. Its initial false value and the zero overlap share a

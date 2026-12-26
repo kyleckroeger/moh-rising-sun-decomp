@@ -343,7 +343,7 @@ class SourceVerification(unittest.TestCase):
         report = json.loads((self.build / 'report.json').read_text())
         for address, owner, size in [(0x802A54E0, 'script_bsbifunc', 3016),
                                      (0x802A6E40, 'scene_objcreate', 1864),
-                                     (0x802BDAD8, 'eagl_gouraud_lifetime', 36)]:
+                                     (0x802BDAC0, 'eagl_singledraw', 348)]:
             copies = [(b['unit'], b['size']) for b in report['source_blobs']
                       if b['address'] == address]
             self.assertEqual(copies, [(owner, size)])
@@ -359,9 +359,10 @@ class SourceVerification(unittest.TestCase):
                         verify_unit(self.original, Elf32(damaged), unit)
 
     def test_duplicate_pool_requires_explicit_sharing(self):
-        owner = self.by_name['eagl_gouraud_lifetime']
-        unit = copy.deepcopy(self.by_name['eagl_textured_lifetime'])
-        pool = next(s for s in unit['sections'] if s['name'] == '.rodata')
+        # Files keep absorbing the fragments that share a pool, so none is named here.
+        unit, pool = next((u, s) for u in map(copy.deepcopy, self.units) for s in u['sections']
+                          if s['name'] == '.rodata' and 'shared_from' in s)
+        owner = self.by_name[pool['shared_from']]
         unit['sections'].append(pool)
         with self.assertRaisesRegex(ValueError, 'Duplicate source section'):
             validate_units(self.original, [owner, unit])

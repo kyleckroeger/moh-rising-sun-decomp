@@ -33,22 +33,14 @@ class SingleDraw(unittest.TestCase):
             raise unittest.SkipTest(str(exc))
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
-    def linked(self, unit, *dependencies):
-        path = native('eagl_' + unit)
+    def linked(self):
+        path = native('eagl_singledraw')
         if not (path / 'compiled.elf').exists():
-            self.skipTest('Build the draw units first')
-        r = Run(path)
-        for name in dependencies:
-            # Additional exact fragments retain their original entry points.
-            linked = ppc.Elf32((native('eagl_' + name) / 'compiled.elf').read_bytes())
-            for s in linked.sections:
-                if s['flags'] & 2 and s['size']:
-                    data = bytes(s['size']) if s['type'] == 8 else linked.contents(s)
-                    r.u.mem_write(s['address'], data)
-        return r
+            self.skipTest('Build eagl_singledraw first')
+        return Run(path)
 
     def test_lifecycle(self):
-        r = self.linked('draw_array', 'draw_geometry')
+        r = self.linked()
         array(r, OBJ)
         allocations = []
 
@@ -77,7 +69,7 @@ class SingleDraw(unittest.TestCase):
     def test_single_draw_construction_and_deletion(self):
         for kind, symbol, offset in KINDS:
             with self.subTest(kind=kind):
-                r = self.linked(kind + '_lifetime')
+                r = self.linked()
                 base = OBJ + offset
                 textured = kind == 'textured'
                 size = 220 if textured else 200
@@ -171,12 +163,12 @@ class SingleDraw(unittest.TestCase):
             with self.subTest(kind=kind, missing=missing):
                 args = kind == 'textured', offset, symbol, missing
                 original = initialize(Run(), *args)
-                linked = self.linked(kind + '_init', 'draw_variable')
+                linked = self.linked()
                 self.assertEqual(original, initialize(linked, *args))
 
     def test_texture_flush_precedes_rebinding(self):
         for count in (0, 3):
-            r = self.linked('textured_bind', 'draw_variable')
+            r = self.linked()
             base = OBJ + 16
             array(r, base)
             r.wr(OBJ + 12, count)
@@ -191,7 +183,7 @@ class SingleDraw(unittest.TestCase):
             self.assertEqual((r.rd(GEO + 16), r.rd(GEO + 20)), (1, DATA + 1024))
 
     def test_binding_and_alignment(self):
-        r = self.linked('draw_parameters', 'draw_variable')
+        r = self.linked()
         array(r, OBJ)
         r.at('strcmp', lambda: int(r.text(r.rr(3)) != r.text(r.rr(4))))
         r.at('PrintMessage__4EAGLiPCce', lambda: r.tracecall('alignment', r.text(r.rr(5)), r.rr(6)))
@@ -207,7 +199,7 @@ class SingleDraw(unittest.TestCase):
         self.assertEqual((r.rd(VAR + 24), r.rd(VAR + 28), r.rd(VAR + 32)), (DATA, 8, 30))
 
     def test_setup_and_overlap(self):
-        r = self.linked('draw_setup')
+        r = self.linked()
         array(r, OBJ)
         r.wr(OBJ + 28, 11)
         r.wr(OBJ + 44, 2)
@@ -220,7 +212,7 @@ class SingleDraw(unittest.TestCase):
 
     def test_display_list_selection(self):
         for word, editing in product([-1, 0x90000000, 0x98000000], [0, 1]):
-            r = self.linked('draw_flush')
+            r = self.linked()
             array(r, OBJ, editing=editing)
             r.wr(LIST, word)
             ptr, size = addr('gpDisplayList'), addr('gDisplayListSize')
@@ -242,7 +234,7 @@ class SingleDraw(unittest.TestCase):
         for (kind, symbol, offset), (primitive, kept), full in product(
                 KINDS, [(0x90, 0), (0x98, 2), (0xb0, 1)], [False, True]):
             with self.subTest(kind=kind, primitive=primitive, full=full):
-                r = self.linked(kind + '_vertices')
+                r = self.linked()
                 base = OBJ + offset
                 array(r, base, primitive, True)
                 r.wr(base + 60, primitive)
@@ -282,7 +274,7 @@ class SingleDraw(unittest.TestCase):
             states = []
             supported = primitive in (-4, 0x80, 0x90, 0x98, 0xa8, 0xb8)
             overlap = 2 if primitive == 0x98 else 0
-            for r in (Run(), self.linked('draw_primitive')):
+            for r in (Run(), self.linked()):
                 array(r, OBJ)
                 result = r.call('SetPrimitiveType__Q24EAGL9DrawArrayQ24EAGL13PrimitiveType',
                                 OBJ, primitive)
@@ -296,7 +288,7 @@ class SingleDraw(unittest.TestCase):
         for (kind, symbol, offset), primitive in product(KINDS, types):
             with self.subTest(kind=kind, primitive=primitive):
                 states = []
-                for r in (Run(), self.linked(kind + '_begin')):
+                for r in (Run(), self.linked()):
                     base = OBJ + offset
                     array(r, base)
                     r.wr(base + 60, 0x90)
