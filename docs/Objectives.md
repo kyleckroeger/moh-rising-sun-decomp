@@ -17,10 +17,10 @@ descriptive.
 
 | Manifest | Functions | Code bytes |
 | --- | --- | ---: |
-| `objectives_init` | constructor (calls `Reset`), `Reset` | 112 |
-| `objectives_show` | `AddObjective`, `ShowObjective`, `ChangeObjectivePrompt` | 292 |
-| `objectives_display` | `UpdateObjectBaseKeyColor`, `UpdateUI` | 788 |
-| `objectives_status` | `SetObjectiveStatus`, `GetObjectiveStatus`, `GetNumCompletedObjectives`, `CheckIfAllMainObjectivsAreCompleted`, `GetNumBonusObjectives`, `GetNumCompletedBonusObjectives` | 252 |
+| `Objectives` | constructor (calls `Reset`), `Reset` | 112 |
+| `Objectives` | `AddObjective`, `ShowObjective`, `ChangeObjectivePrompt` | 292 |
+| `Objectives` | `UpdateObjectBaseKeyColor`, `UpdateUI` | 788 |
+| `Objectives` | `SetObjectiveStatus`, `GetObjectiveStatus`, `GetNumCompletedObjectives`, `CheckIfAllMainObjectivsAreCompleted`, `GetNumBonusObjectives`, `GetNumCompletedBonusObjectives` | 252 |
 
 - `GetNumCompletedObjectives` counts completed records that are not bonus
   objectives; `GetNumCompletedBonusObjectives` counts completed bonus records.

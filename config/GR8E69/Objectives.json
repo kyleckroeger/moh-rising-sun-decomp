@@ -1,0 +1,166 @@
+{
+  "id": "Objectives",
+  "source": "src/objectives/Objectives.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8017bf10",
+      "size": 1680
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802ad428",
+      "size": 192
+    },
+    {
+      "name": ".bss",
+      "address": "0x803e81a4",
+      "size": 212,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ad8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__17CPlayerObjectives",
+      "address": "0x8017bf10",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "Reset__17CPlayerObjectives",
+      "address": "0x8017bf40",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "AddObjective__17CPlayerObjectivesUiUibN23",
+      "address": "0x8017bf80",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "ShowObjective__17CPlayerObjectivesUi",
+      "address": "0x8017c034",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "ChangeObjectivePrompt__17CPlayerObjectivesUiUi",
+      "address": "0x8017c054",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "SetObjectiveStatus__17CPlayerObjectivesUib",
+      "address": "0x8017c0a4",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "GetObjectiveStatus__17CPlayerObjectivesUi",
+      "address": "0x8017c0c0",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetNumCompletedObjectives__17CPlayerObjectives",
+      "address": "0x8017c0e4",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "CheckIfAllMainObjectivsAreCompleted__17CPlayerObjectives",
+      "address": "0x8017c120",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetNumBonusObjectives__17CPlayerObjectives",
+      "address": "0x8017c15c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetNumCompletedBonusObjectives__17CPlayerObjectives",
+      "address": "0x8017c164",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "UpdateObjectBaseKeyColor__FP8FEObjectR7FEColor",
+      "address": "0x8017c1a0",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "UpdateUI__17CPlayerObjectivesP9FEPackage",
+      "address": "0x8017c250",
+      "size": 612,
+      "binding": 1
+    },
+    {
+      "name": "Serialize__17CPlayerObjectives",
+      "address": "0x8017c4b4",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8017c534",
+      "size": 64,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__17CPlayerObjectives",
+      "address": "0x8017c574",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_pPopUpMessageHandler": "0x80326390",
+    "GetString__17CUserMessageTablei": "0x8017bc10",
+    "GetStringLength__17CUserMessageTablei": "0x8017bccc",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "FindScript__C8FEObjectUl": "0x80050428",
+    "FindTrack__C8FEScript18FEKeyTrack_Indices": "0x80055968",
+    "SetKeyValueAt__10FEKeyTracklR7FEColor": "0x800494dc",
+    "FindObjectByName__9FEPackagePCc": "0x80051238",
+    "SetScript__8FEObjectP8FEScriptb": "0x80050ad8",
+    "sprintf": "0x80263a3c",
+    "__as__12FEWideStringPCc": "0x80056ab8",
+    "g_GameSettings": "0x802f80c8",
+    "SerializeValue__13CGameSettingsRiUi": "0x80170c14",
+    "SerializeValue__13CGameSettingsRb": "0x80170c7c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "Objectives.cpp",
+  "original_file_index": 1555
+}

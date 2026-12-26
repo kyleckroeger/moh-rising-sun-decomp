@@ -408,7 +408,7 @@ class OnlineMenuTests(unittest.TestCase):
                 self.assertIn(("profile", 1), r.trace)
 
     def test_objective_prompt_bounds(self):
-        for r in self.machines("objectives_show"):
+        for r in self.machines("Objectives"):
             r.wr(addr("g_pPopUpMessageHandler"), EXTRA)
             r.at("GetString__17CUserMessageTablei", lambda: EXTRA + r.rr(4))
             r.at("GetStringLength__17CUserMessageTablei", lambda: 7)
