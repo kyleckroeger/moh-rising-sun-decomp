@@ -18,21 +18,22 @@ class Opcode {
         virtual int Execute(Opcode &) = 0;
     };
 };
+// Only the two functions with a body have symbols of their own; the others have none, so they are pure.
 class ChoreographerClient {
   public:
-    virtual void MoveTo(const COORD3 &position, float time);
-    virtual Skeleton *GetSkeleton();
-    virtual COORD3 GetPosition();
-    virtual float GetRotation();
-    virtual void SetPosition(const COORD3 &position);
-    virtual void SetRotation(const float &rotation);
-    virtual void StartAnimCallback(const float &duration);
-    virtual void UpdateAnimCallback(const float &time);
-    virtual float GetValue(const char *name);
-    virtual int EvaluateScript(const char *script, unsigned int size, const char *name);
-    virtual void OnLocomotionEnd();
-    virtual void OnCycleEnd();
-    virtual bool IsLoopingDisabled() const;
+    virtual void MoveTo(const COORD3 &position, float time) = 0;
+    virtual Skeleton *GetSkeleton() = 0;
+    virtual COORD3 GetPosition() = 0;
+    virtual float GetRotation() = 0;
+    virtual void SetPosition(const COORD3 &position) = 0;
+    virtual void SetRotation(const float &rotation) = 0;
+    virtual void StartAnimCallback(const float &duration) = 0;
+    virtual void UpdateAnimCallback(const float &time) = 0;
+    virtual float GetValue(const char *name) = 0;
+    virtual int EvaluateScript(const char *script, unsigned int size, const char *name) = 0;
+    virtual void OnLocomotionEnd() {}
+    virtual void OnCycleEnd() = 0;
+    virtual bool IsLoopingDisabled() const { return false; }
 };
 } // namespace Character
 } // namespace EALA

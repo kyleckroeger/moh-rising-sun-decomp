@@ -883,7 +883,6 @@
     "StartAnimCallback__11CAnimObjectRCf": "0x800a2974",
     "UpdateAnimCallback__11CAnimObjectRCf": "0x800a29a8",
     "OnCycleEnd__11CAnimObject": "0x800a2794",
-    "IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient": "0x80281604",
     "MarkForDestruction__11CAnimObjecti": "0x800a55c8",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
     "GetTMLocalToWorld__C11CAnimObjectR7CMatrix": "0x800a4e7c",
@@ -1009,6 +1008,7 @@
     "GetExtents__C7IVolumeR8CVector3T1",
     "GetRadius__C7IVolume",
     "SetRadius__7IVolumef",
-    "IGO_Recycle__11IGameObject"
+    "IGO_Recycle__11IGameObject",
+    "IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient"
   ]
 }

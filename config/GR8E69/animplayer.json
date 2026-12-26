@@ -290,7 +290,6 @@
     "EvaluateScript__14CSoldierObjectPCcUiT1": "0x800c2928",
     "OnLocomotionEnd__14CSoldierObject": "0x800c1c28",
     "OnCycleEnd__11CAnimObject": "0x800a2794",
-    "IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient": "0x80281604",
     "MarkForDestruction__11CAnimObjecti": "0x800a55c8",
     "Destroy__14CSoldierObject": "0x800c1274",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
@@ -391,6 +390,7 @@
     "GetName__16IMovingSceneNode",
     "GetTeam__16IMovingSceneNode",
     "GetPlayerIndex__16IMovingSceneNode",
-    "IGO_Recycle__11IGameObject"
+    "IGO_Recycle__11IGameObject",
+    "IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient"
   ]
 }

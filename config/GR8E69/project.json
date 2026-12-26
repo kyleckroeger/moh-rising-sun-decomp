@@ -1035,8 +1035,6 @@
     "eagl_process_pcode.json",
     "eagl_profiler_draw_region.json",
     "night_runner.json",
-    "ChoreoLooping.json",
-    "ChoreoLocomotion.json",
     "sn_strtod.json",
     "sn_add_separators.json",
     "newlib_errno.json",

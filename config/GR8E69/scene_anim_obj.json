@@ -91,6 +91,12 @@
       "address": "0x80281740",
       "size": 72,
       "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.OnLocomotionEnd__Q34EALA9Character19ChoreographerClient",
+      "address": "0x80281788",
+      "size": 4,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -701,6 +707,12 @@
       "binding": 1
     },
     {
+      "name": "OnLocomotionEnd__Q34EALA9Character19ChoreographerClient",
+      "address": "0x80281788",
+      "size": 4,
+      "binding": 1
+    },
+    {
       "name": "_._11IGameObject",
       "address": "0x8028178c",
       "size": 52,
@@ -783,8 +795,6 @@
     "g_inputMgr": "0x803077c4",
     "SetFeedback__13CInputManagerUcUcUcff": "0x800d704c",
     "sprintf": "0x80263a3c",
-    "OnLocomotionEnd__Q34EALA9Character19ChoreographerClient": "0x80281788",
-    "IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient": "0x80281604",
     "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
     "Destroy__13IDestructible": "0x8014b2f4",
     "__builtin_delete": "0x801a8990"
@@ -872,6 +882,7 @@
     "AsMovingNode__C10ISceneNode",
     "AsAnimObject__10ISceneNode",
     "AsAnimObject__C10ISceneNode",
-    "IGO_Recycle__11IGameObject"
+    "IGO_Recycle__11IGameObject",
+    "IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient"
   ]
 }
