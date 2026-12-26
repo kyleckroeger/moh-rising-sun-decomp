@@ -1,6 +1,6 @@
-// FEPackage.cpp: a package's objects, resources and library references.
-#include "FEngObjects.h"
-#include "FEMessageResponse.h"
+// FEPackage.cpp's resource connection and library references: its second part. See FEPackage.cpp for why the file is
+// in parts.
+#include "FEPackage.h"
 #include <string.h>
 
 void FEPackage::ConnectObjectResources() {

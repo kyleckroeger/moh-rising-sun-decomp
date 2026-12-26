@@ -1598,7 +1598,7 @@
     "motionblur.json",
     "ObjectList.json",
     "frontend_FEPackage.json",
-    "fepackage_connectobjectresources.json",
+    "frontend_FEPackageLibraryRefs.json",
     "fengine_setnumjoypads.json",
     "fengine_checkmoviedemoscreen.json",
     "fengine_queuemessage.json",
