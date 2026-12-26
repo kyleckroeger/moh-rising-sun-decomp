@@ -91,7 +91,7 @@ class AreaPathWalk(unittest.TestCase):
 
         for code, node, mode, success in [(1, NODE, 0, 1), (2, NODE, 0, 0), (2, NODE, 1, 1), (1, 0, 1, 0)]:
             with self.subTest(code=code, node=node, mode=mode):
-                self.check('AreaPathSetup', case)
+                self.check('AIAreaPathFinding', case)
 
     def test_bot(self):
         def case(r):
@@ -106,7 +106,7 @@ class AreaPathWalk(unittest.TestCase):
             self.assertEqual((COMMIT, PATH) in r.trace, bool(commit))
 
         for commit in (0, 1):
-            self.check('AreaPathSetup', case)
+            self.check('AIAreaPathFinding', case)
 
     def test_explicit_destination(self):
         def case(r):
@@ -124,7 +124,7 @@ class AreaPathWalk(unittest.TestCase):
                 self.assertEqual(r.rd(PATH + 152), 1)
 
         for supplied in (GOAL, 0):
-            self.check('AreaPathBot', case)
+            self.check('AIAreaPathFinding', case)
 
     def test_retry(self):
         def case(r):
@@ -144,7 +144,7 @@ class AreaPathWalk(unittest.TestCase):
 
         for code, node in [(-1, 0), (1, 0), (1, NODE)]:
             with self.subTest(code=code, node=node):
-                self.check('AreaPathRetry', case)
+                self.check('AIAreaPathFinding', case)
 
 
     def test_script_point(self):
@@ -171,7 +171,7 @@ class AreaPathWalk(unittest.TestCase):
             self.assertEqual(r.trace[-1], ('setup',))
 
         for multiplayer, success in [(0, 1), (1, 0)]:
-            self.check('AreaPathPoint', case)
+            self.check('AIAreaPathFinding', case)
 
     def test_greedy_search(self):
         def case(r):
@@ -193,7 +193,7 @@ class AreaPathWalk(unittest.TestCase):
 
         for distance, expected in [(1, AREA), (2, GOAL), (3, 0)]:
             with self.subTest(distance=distance):
-                self.check('AreaPathGreedy', case)
+                self.check('AIAreaPathFinding', case)
 
     def test_update_stall(self):
         def case(r):
@@ -217,7 +217,7 @@ class AreaPathWalk(unittest.TestCase):
             (0, 3, True, 0, 1000), (1, 3, False, 4, 3), (0, 4, False, 3, 3)
         ]:
             with self.subTest(multiplayer=multiplayer, previous=previous):
-                self.check('AreaPathUpdate', case)
+                self.check('AIAreaPathFinding', case)
 
     def test_update_phase(self):
         def case(r):
@@ -238,7 +238,7 @@ class AreaPathWalk(unittest.TestCase):
 
         for phase, distance, retrying in [(0, 0, True), (2, 0.5, False), (2, 0.49, True)]:
             with self.subTest(phase=phase, distance=distance):
-                self.check('AreaPathUpdate', case)
+                self.check('AIAreaPathFinding', case)
 
     def test_update_crossing(self):
         def case(r):
@@ -263,7 +263,7 @@ class AreaPathWalk(unittest.TestCase):
 
         for x, advance in [(1, 0), (1.5, 1), (3, 1), (4, 0)]:
             with self.subTest(x=x):
-                self.check('AreaPathUpdate', case)
+                self.check('AIAreaPathFinding', case)
 
     def test_path_cost(self):
         def case(r):
@@ -283,7 +283,7 @@ class AreaPathWalk(unittest.TestCase):
             self.assertEqual(r.fr(1), 7)
             self.assertEqual(r.trace, [('cost', AREA, NODE), ('cost', GOAL, AREA)])
 
-        self.check('AreaPathDistance', case)
+        self.check('AIAreaPathFinding', case)
 
     def test_edge_queries(self):
         def case(r):

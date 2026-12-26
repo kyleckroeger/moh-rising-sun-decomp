@@ -120,7 +120,7 @@ class AreaPathSearch(unittest.TestCase):
             (7, 0, GOAL, 1, 0.24, -3), (7, 0, GOAL, 1, 0.25, 2), (7, 0, GOAL, 0, 1, 1)
         ]:
             with self.subTest(code=code):
-                self.check('AreaPathDestination', run)
+                self.check('AIAreaPathFinding', run)
 
     def test_search(self):
         def run(r):
@@ -148,7 +148,7 @@ class AreaPathSearch(unittest.TestCase):
 
         for reuse, second, success in [(1, SECOND, 0), (1, 0, 0), (0, 0, 1), (0, 0, 0)]:
             with self.subTest(reuse=reuse, second=second, success=success):
-                self.check('AreaPathSearch', run)
+                self.check('AIAreaPathFinding', run)
 
     def test_fallback(self):
         def run(r):
@@ -184,7 +184,7 @@ class AreaPathSearch(unittest.TestCase):
 
         for solution in (0, SECOND):
             with self.subTest(solution=solution):
-                self.check('AreaSearchCompute', run)
+                self.check('AIAreaPathFinding', run)
 
     def test_link_existing_networks(self):
         def run(r):
@@ -204,4 +204,4 @@ class AreaPathSearch(unittest.TestCase):
                                        (dest, SECOND + 20, BODY, 3, 8, 16)])
             return r.trace
 
-        self.check('AStarLinkPoint', run)
+        self.check('AIAreaPathFinding', run)

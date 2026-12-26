@@ -1,0 +1,416 @@
+{
+  "id": "ai_AIAreaPathFinding",
+  "source": "src/ai/AIAreaPathFinding.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800e8d88",
+      "size": 16152
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a4200",
+      "size": 1176
+    },
+    {
+      "name": ".data",
+      "address": "0x802c3490",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x8031cfac",
+      "size": 24,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a6c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "RegisterLinkTo__18PathFindingNetworkP13TriggerObjectiii",
+      "address": "0x800e8d88",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "RegisterLinkFrom__18PathFindingNetworkP13TriggerObjectiii",
+      "address": "0x800e8eb8",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "GetLinkGoingTo__18PathFindingNetworkRC8CVector3UcPUcPP13TriggerObjectT4",
+      "address": "0x800e8fe8",
+      "size": 640,
+      "binding": 1
+    },
+    {
+      "name": "GetNextNetworkLink__FRC8CVector3UcUcPP13TriggerObjectT3",
+      "address": "0x800e9268",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "NetworksAreLinked__FUcUc",
+      "address": "0x800e9354",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "__18CAIAreaPathFindingP10CAIPhysicsP13CAILocomotionP8BSObject",
+      "address": "0x800e9454",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "StartAStarPathWalk__18CAIAreaPathFindingP8BSObject21EAStarDestinationInfo",
+      "address": "0x800e9548",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "StartAStarPathWalk__18CAIAreaPathFindingP9CAIObject21EAStarDestinationInfo",
+      "address": "0x800e9634",
+      "size": 600,
+      "binding": 1
+    },
+    {
+      "name": "SetupAStarPathWalk__18CAIAreaPathFindingRC8CVector3T1b21EAStarDestinationInfo",
+      "address": "0x800e988c",
+      "size": 820,
+      "binding": 1
+    },
+    {
+      "name": "SetupBotAStarPathWalk__18CAIAreaPathFindingRC8CVector3T1b",
+      "address": "0x800e9bc0",
+      "size": 780,
+      "binding": 1
+    },
+    {
+      "name": "SetupAStarPathWalkCommit__18CAIAreaPathFinding",
+      "address": "0x800e9ecc",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "SetupAStarPathWalkForPatrol__18CAIAreaPathFindingRC8CVector3",
+      "address": "0x800e9f04",
+      "size": 372,
+      "binding": 1
+    },
+    {
+      "name": "StartAStarPathWalk__18CAIAreaPathFinding21EAStarDestinationInfo",
+      "address": "0x800ea078",
+      "size": 492,
+      "binding": 1
+    },
+    {
+      "name": "PathDistance__C18CAIAreaPathFinding",
+      "address": "0x800ea264",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "UpdateAStarPathWalk__18CAIAreaPathFinding",
+      "address": "0x800ea2e0",
+      "size": 2352,
+      "binding": 1
+    },
+    {
+      "name": "RetryPath__18CAIAreaPathFindingRC8CVector3T1",
+      "address": "0x800eac10",
+      "size": 724,
+      "binding": 1
+    },
+    {
+      "name": "WalkAStarPath__18CAIAreaPathFinding",
+      "address": "0x800eaee4",
+      "size": 208,
+      "binding": 1
+    },
+    {
+      "name": "ClearSearchNodeQueue__18CAIAreaPathFindingR20CAreaSearchNodeQueue",
+      "address": "0x800eafb4",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "ClearSearchNodeList__18CAIAreaPathFindingR19CAreaSearchNodeList",
+      "address": "0x800eafd8",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "AddChildrenToSearchNodeQueue__18CAIAreaPathFindingP15CAreaSearchNodePC13CAreaPathNodeR20CAreaSearchNodeQueueR19CAreaSearchNodeListRC8CVector3T5",
+      "address": "0x800eb02c",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "AddChildNode__18CAIAreaPathFindingP15CAreaSearchNodeP13CAreaPathNodePC13CAreaPathNodeR20CAreaSearchNodeQueueR19CAreaSearchNodeListRC8CVector3T6",
+      "address": "0x800eb1cc",
+      "size": 268,
+      "binding": 1
+    },
+    {
+      "name": "GetBestPath__FR19CAreaSearchNodeList",
+      "address": "0x800eb2d8",
+      "size": 116,
+      "binding": 0
+    },
+    {
+      "name": "TrimSolutionNodeQueue__18CAIAreaPathFindingP15CAreaSearchNodeR19CAreaSearchNodeList",
+      "address": "0x800eb34c",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "CleanupAStarPathWalk__18CAIAreaPathFinding",
+      "address": "0x800eb40c",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "GetSearchNode__18CAIAreaPathFindingP13CAreaPathNodeT1RC8CVector3T3",
+      "address": "0x800eb458",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "ComputeAStarPath__18CAIAreaPathFindingP13CAreaPathNodePC13CAreaPathNodefR20CAreaSearchNodeQueueR19CAreaSearchNodeListRC8CVector3T6",
+      "address": "0x800eb5a0",
+      "size": 480,
+      "binding": 1
+    },
+    {
+      "name": "StopAStarPathWalk__18CAIAreaPathFinding",
+      "address": "0x800eb780",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "RemovePointersTo__18CAIAreaPathFindingP9CAIObject",
+      "address": "0x800eb7d0",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "FinishPath__18CAIAreaPathFinding",
+      "address": "0x800eb82c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "GetWalkType__18CAIAreaPathFinding",
+      "address": "0x800eb838",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "StopWalk__18CAIAreaPathFinding",
+      "address": "0x800eb840",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "OptimizePath__18CAIAreaPathFindingP15CAreaSearchNodeR19CAreaSearchNodeList",
+      "address": "0x800eb860",
+      "size": 412,
+      "binding": 1
+    },
+    {
+      "name": "Update__18CAIAreaPathFinding",
+      "address": "0x800eb9fc",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "GreedySearchAwayFromPoint__18CAIAreaPathFindingRC8CVector3fb",
+      "address": "0x800ebab8",
+      "size": 452,
+      "binding": 1
+    },
+    {
+      "name": "UpdateOffAStarPosition__18CAIAreaPathFinding",
+      "address": "0x800ebc7c",
+      "size": 356,
+      "binding": 1
+    },
+    {
+      "name": "GetClosestPositionOnAStar__C18CAIAreaPathFindingP8CVector3",
+      "address": "0x800ebde0",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "EnterAStarVolume__18CAIAreaPathFindingi",
+      "address": "0x800ebe20",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "ExitAStarVolume__18CAIAreaPathFindingi",
+      "address": "0x800ebe34",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "RegisterAStarLinkPoint__18CAIAreaPathFindingP13TriggerObjectiii",
+      "address": "0x800ebe50",
+      "size": 1152,
+      "binding": 1
+    },
+    {
+      "name": "ResetAStarVolumes__18CAIAreaPathFinding",
+      "address": "0x800ec2d0",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "RegisterAStarVolume__18CAIAreaPathFindingP13TriggerObjecti",
+      "address": "0x800ec344",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "WhichNetwork__18CAIAreaPathFindingRC8CVector3",
+      "address": "0x800ec3f4",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "FindDestinationOnNetwork__18CAIAreaPathFindingRC8CVector3P8CVector3P13CAreaPathNodeRP13CAreaPathNode",
+      "address": "0x800ec48c",
+      "size": 364,
+      "binding": 1
+    },
+    {
+      "name": "TeleportToNextPositionOnPath__18CAIAreaPathFinding",
+      "address": "0x800ec5f8",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "GetNextWalkToPos__18CAIAreaPathFindingR8CVector3",
+      "address": "0x800ec684",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "SkipCurrentNode__18CAIAreaPathFinding",
+      "address": "0x800ec704",
+      "size": 256,
+      "binding": 1
+    },
+    {
+      "name": "SetupBotAStarPathWalk__18CAIAreaPathFindingRC8CVector3P13CAreaPathNode",
+      "address": "0x800ec804",
+      "size": 988,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800ecbe0",
+      "size": 148,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.RegisterLinkTo__18PathFindingNetworkP13TriggerObjectiii",
+      "address": "0x800ecc74",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "__builtin_new": "0x801a8910",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "memset": "0x80266778",
+    "_vt.18CAIAreaPathFinding": "0x802e8098",
+    "__19CAreaSearchNodeList": "0x800e1760",
+    "RegisterWalkType__13CAILocomotionP19IAILocomotionMethod": "0x800ef280",
+    "StopWalkByType__13CAILocomotion23AIOBJECT_PATH_WALK_TYPE": "0x800ef2d0",
+    "GetClosestPathNode__13AIPathFindingRC8CVector3i": "0x800e75ac",
+    "ContainsPoint__C13CAreaPathNodeRC8CVector3": "0x800e7890",
+    "DebugMsg__FPCce": "0x80279094",
+    "GetIndexByPathNode__13AIPathFindingP13CAreaPathNode": "0x800e7640",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "SplineSetup__11CSplinePathR8CVector3T1P15CAreaSearchNode": "0x800a19ac",
+    "g_aigAIFilterGlobalObject": "0x80309bfc",
+    "SetArbitraryWalkMPType__13CAILocomotion14EMovePointType": "0x800ef344",
+    "UpdateArbitraryPoint__13CAILocomotion": "0x800eeeb8",
+    "sqrtf": "0x80270538",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "GetCostValue__15CAreaSearchNodePC15CAreaSearchNode": "0x800e11c0",
+    "GetNextElement__18CLinkedListElement": "0x800e0cd8",
+    "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
+    "GetClosestPointOnBorder__C13CAreaPathNodeRC8CVector3R8CVector3": "0x800e7ed0",
+    "GetClosestPosition__C13CAreaPathNodeRC8CVector3R8CVector3": "0x800e7784",
+    "GetCurrentObjectivePosition__13CAILocomotion": "0x800ef088",
+    "GetBotArea__FP13CAreaPathNode": "0x8009f434",
+    "GetJumpData__8CBotArea": "0x8009fc58",
+    "AddSplinePoint__11CSplinePathP15CAreaSearchNodeP13CAreaPathNode": "0x800a1b38",
+    "CantReachTarget__13CAILocomotion": "0x800ef310",
+    "Distance__C8CVector3RC8CVector3": "0x8007bcd4",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "Clear__20CAreaSearchNodeQueue": "0x800e19d8",
+    "RemoveElement__11CLinkedListP18CLinkedListElement": "0x800e0da0",
+    "DeleteNode__15CAreaSearchNodeP15CAreaSearchNode": "0x800e12f4",
+    "IsEmpty__11CLinkedList": "0x800e0e60",
+    "GetPathNodeByIndex__13AIPathFindingUs": "0x800e762c",
+    "GetFreeNode__15CAreaSearchNode": "0x800e12a4",
+    "Setup__15CAreaSearchNodeP15CAreaSearchNodeP13CAreaPathNodePC13CAreaPathNodeRC8CVector3T4i": "0x800e0f24",
+    "ReplaceElement__20CAreaSearchNodeQueueP15CAreaSearchNodeT1": "0x800e1874",
+    "Insert__20CAreaSearchNodeQueueP15CAreaSearchNode": "0x800e1818",
+    "AddElementAtBeginning__11CLinkedListP18CLinkedListElement": "0x800e0d20",
+    "AddElementAtEnd__11CLinkedListP18CLinkedListElement": "0x800e0d4c",
+    "PopFirst__20CAreaSearchNodeQueue": "0x800e1984",
+    "GetNextNonOptimizedNode__15CAreaSearchNode": "0x800e1370",
+    "DirectPathToPositionOk__15CAreaSearchNodeRC8CVector3P15CAreaSearchNode": "0x800e1518",
+    "WalkDirect__15CAreaSearchNodeP15CAreaSearchNodeRC8CVector3": "0x800e1600",
+    "DirectPathToSearchNodeOk__15CAreaSearchNodeP15CAreaSearchNode": "0x800e1480",
+    "DeleteOptimizedNodes__19CAreaSearchNodeList": "0x800e17b0",
+    "GetFurthestVertex__C13CAreaPathNodeRC8CVector3T1P8CVector3b": "0x800e8070",
+    "GetClosestPointSquared__C13CAreaPathNodeRC8CVector3P8CVector3": "0x800e8558",
+    "GetCloserLink__C13CAreaPathNodeRC8CVector3": "0x800e87c4",
+    "__18PathFindingNetworkRC18PathFindingNetwork": "0x80285dc8",
+    "insert_unique__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkRCQ24_STLt4pair2ZCUcZ18PathFindingNetwork": "0x802857bc",
+    "clear__Q24_STLt10_List_base2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink": "0x80285510",
+    "__builtin_delete": "0x801a8990",
+    "__as__Q24_STLt4list2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLinkRCQ24_STLt4list2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink": "0x80285a1c",
+    "_M_erase__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUcZ18PathFindingNetwork": "0x80285c14",
+    "clear__Q24_STLt10_List_base2Z11AStarVolumeZQ24_STLt9allocator1Z11AStarVolume": "0x80285c88",
+    "find__H2ZQ24_STLt14_List_iterator2Z11AStarVolumeZQ24_STLt16_Nonconst_traits1Z11AStarVolumeZ11AStarVolume_4_STLX01X01RCX11_X01": "0x80285cf0",
+    "IsPointInTrigger__FRC8CVector3R13TriggerObject": "0x80124950",
+    "TeleportTo__13CAILocomotionRC8CVector3": "0x800ef34c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AIAreaPathFinding.cpp",
+  "original_file_index": 1063
+}

@@ -54,7 +54,7 @@ request](../../src/script/bsbifunc.cpp) and then independently
 calls the A* start routine using the point it wrote. The [vertex
 search](../../src/ai/AreaPathNode.cpp#L35-L52) sets candidate Z to zero and uses
 **3D distance**. At high or low elevations the vertical difference alone can satisfy the
-[six-unit threshold](../../src/ai/AreaPathGreedy.cpp). A small adjustment toward the
+[six-unit threshold](../../src/ai/AIAreaPathFinding.cpp). A small adjustment toward the
 cell center leaves Z close to zero. That can also change which network the destination
 belongs to.
 
@@ -123,8 +123,8 @@ below isolate recovery after motion stops.
 
 Pistol Pete has four network IDs and ten connected pieces before crossing triggers. A
 shared ID does not ensure a walkable path. [Destination
-selection](../../src/ai/AreaPathDestination.cpp#L16-L38) checks network IDs. [Link
-selection](../../src/pathfinding/PathNetwork.cpp#L54-L96) favors nearer direct entrances
+selection](../../src/ai/AIAreaPathFinding.cpp#L16-L38) checks network IDs. [Link
+selection](../../src/ai/AIAreaPathFinding.cpp#L54-L96) favors nearer direct entrances
 and farther indirect ones. Both comparisons omit the cost and reachability of the complete walk.
 
 The following positions come from placed NPC and link records. The numbers 05 through 14
@@ -149,7 +149,7 @@ intentionally locked gate alongside these successes. Never bypass a scripted bar
 
 ## Stall recovery
 
-The [progress check](../../src/ai/AreaPathUpdate.cpp#L144-L158) accumulates failed
+The [progress check](../../src/ai/AIAreaPathFinding.cpp#L144-L158) accumulates failed
 checks across periods of progress. The same-cell branch returns before reaching it. The
 experiment follows a pending request into the [soldier
 update](../../src/scene/SoldierBeginUpdate.cpp#L66-L74), through the original virtual

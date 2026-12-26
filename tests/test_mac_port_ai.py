@@ -70,7 +70,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_network(self):
         """Two exits with synthetic trigger positions. Real lookup, recursion and XY costs."""
-        r = self.fixture("ai_PathNetwork")
+        r = self.fixture("ai_AIAreaPathFinding")
         header = AREA
         r.wr(addr("g_networks") + 4, header)
         r.wr(header + 4, AREA + 0x100)
@@ -118,7 +118,7 @@ class TestOriginalAI(unittest.TestCase):
                 self.check_progress(start, multiplayer, counts, pending)
 
     def check_progress(self, start, multiplayer, counts, pending):
-        r = self.fixture("ai_AreaPathUpdate")
+        r = self.fixture("ai_AIAreaPathFinding")
         path = OBJ
         r.wr(path + 8, start)
         r.wr(path + 24, 0, BODY, MOVE)

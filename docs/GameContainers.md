@@ -96,7 +96,7 @@ are named for their first function address.
 | --- | ---: | --- |
 | `0x80279424` | 84 | `__lower_bound` uses a twelve-byte `RelocationTable` stride and signed comparison of its first word. The remaining eight bytes are opaque. |
 | `0x802798e8`, `0x8027a3d0` | 208 | Both list clears free each visited node and restore the sentinel links. The mesh particle and decal storage views follow the existing 112-byte, 16-aligned particle and 56-byte decal models in `meshparticle_list.cpp` and `decal_clear.cpp`. The clears alone establish neither size. |
-| `0x80285c88` | 236 | List clear and `find` use the pathfinding volume record from `AStarVolumes.cpp`. Equality checks the network byte first and the trigger pointer at offset four second. |
+| `0x80285c88` | 236 | List clear and `find` use the pathfinding volume record from `AIAreaPathFinding.cpp`. Equality checks the network byte first and the trigger pointer at offset four second. |
 | `0x8027e24c` | 372 | Length error, block allocation, construction from a C string and copy construction. The error path loads the address `0x8029b624` for `puts` before calling `abort`, identifying which copy of the 16-byte `basic_string` pool to verify. |
 
 The scope of these declarations is limited to the named operations. No

@@ -245,7 +245,7 @@ collision, script response and what the player sees.
 ### Indirect routes favor the farther exit · `test_network`
 
 **Observed.** With two direct exits at XY distances 2 and 20,
-[GetLinkGoingTo](../../src/pathfinding/PathNetwork.cpp#L54-L96) chooses 2.
+[GetLinkGoingTo](../../src/ai/AIAreaPathFinding.cpp#L54-L96) chooses 2.
 For routes of equal depth through separate intermediate networks it chooses
 20. Reversing list order preserves both results. The comparison changes
 direction. The test measures the first exit only.
@@ -260,11 +260,11 @@ Apply this only to actors that actually cross networks.
 
 **Observed.** Start ten units from the waypoint and sample distances
 `10, 9, 9, 8, 8, 7, 7` one second apart. On an active route between nodes
-[the progress check](../../src/ai/AreaPathUpdate.cpp#L144-L158) counts
+[the progress check](../../src/ai/AIAreaPathFinding.cpp#L144-L158) counts
 `1, 1, 2, 2, 3, 3, 0` and requests a single-player teleport to (20, 0, 0).
 Setting the multiplayer flag gives a final count of 4 with no request.
 With the start and goal on one node the counter remains zero. The test ends
-at [the request](../../src/ai/PathWalkNext.cpp#L5-L9).
+at [the request](../../src/ai/AIAreaPathFinding.cpp#L5-L9).
 
 **Port test.** In [Pistol Pete](mac-port-player-reports.md#pistol-pete),
 reset the stall streak on meaningful progress toward the same waypoint.
