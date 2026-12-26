@@ -254,7 +254,7 @@ class RuntimeComparisons(unittest.TestCase):
 
     def test_read_start(self):
         self.cases(
-            "ea_filedev_read_start",
+            "ea_filedev",
             read_start,
             [
                 (0, 0, 0),

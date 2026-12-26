@@ -39,7 +39,7 @@ flags of its neighboring Rising Sun units.
   two words and the handle type use volatile loads to reproduce the observed
   ordering. The device record at offset 264 follows the existing open path.
   A zero-length disc transfer calls `QEndOp`. The transfer states agree with
-  the existing `AyncDVDRead` in `filedev_read_step.cpp`. Its 32 KiB scratch
+  the existing `AyncDVDRead` in `filedev.cpp`. Its 32 KiB scratch
   area starts at request offset 96, with a 16 KiB limit per buffered read.
   The start routine's unit defines the shared `gCurRead` record at
   `0x803ff4c0`. Its 32,864 bytes of BSS match the original symbol and

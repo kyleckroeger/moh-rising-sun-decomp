@@ -12,18 +12,114 @@
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x8020ca04",
-      "size": 240
+      "address": "0x8020c0e8",
+      "size": 2572
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf3c8",
+      "size": 68
+    },
+    {
+      "name": ".sdata",
+      "address": "0x80451248",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x803ff4c0",
+      "size": 42016,
+      "type": 8
     }
   ],
   "functions": [
+    {
+      "name": "initfiledev__Fv",
+      "address": "0x8020c0e8",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "killfiledev__Fv",
+      "address": "0x8020c160",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "openfile_plat__FPCcUiPi",
+      "address": "0x8020c188",
+      "size": 220,
+      "binding": 0
+    },
+    {
+      "name": "FixSlash__FPcPCc",
+      "address": "0x8020c264",
+      "size": 68,
+      "binding": 0
+    },
+    {
+      "name": "MyStrCmpi__FPCcT0",
+      "address": "0x8020c2a8",
+      "size": 80,
+      "binding": 0
+    },
+    {
+      "name": "openfile__FPCcUiP10HANDLE_def",
+      "address": "0x8020c2f8",
+      "size": 360,
+      "binding": 1
+    },
+    {
+      "name": "closefile__FP10HANDLE_def",
+      "address": "0x8020c460",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "QEndOp__Fv",
+      "address": "0x8020c4b4",
+      "size": 52,
+      "binding": 0
+    },
+    {
+      "name": "AyncDVDRead__FP11DVDFileInfo",
+      "address": "0x8020c4e8",
+      "size": 480,
+      "binding": 0
+    },
+    {
+      "name": "StartNonAlignedAyncRead__FP11DVDFileInfoPvll",
+      "address": "0x8020c6c8",
+      "size": 452,
+      "binding": 0
+    },
+    {
+      "name": "AyncDVDCallback__FlP11DVDFileInfo",
+      "address": "0x8020c88c",
+      "size": 48,
+      "binding": 0
+    },
+    {
+      "name": "ReadFileThreadFunc__FPv",
+      "address": "0x8020c8bc",
+      "size": 252,
+      "binding": 0
+    },
+    {
+      "name": "readfile__FP10HANDLE_defPvii",
+      "address": "0x8020c9b8",
+      "size": 76,
+      "binding": 1
+    },
     {
       "name": "writefile__FP10HANDLE_defPvii",
       "address": "0x8020ca04",
@@ -44,12 +140,34 @@
     }
   ],
   "externals": {
+    "OSCreateThread": "0x8025a398",
+    "OSInitMessageQueue": "0x8025801c",
+    "OSResumeThread": "0x8025a820",
+    "PCinit": "0x801af3d0",
+    "OSCancelThread": "0x8025a664",
+    "PCopen": "0x801af3e0",
+    "PCcreat": "0x801af3d8",
+    "REAL_abortmessage": "0x80218268",
+    "_ctype_": "0x802bfdac",
+    "PCclose": "0x801af3e8",
+    "DVDConvertPathToEntrynum": "0x802395b8",
+    "DVDFastOpen": "0x802398ac",
+    "DVDClose": "0x80239920",
+    "MEM_copy": "0x802187b0",
+    "DCInvalidateRange": "0x802545a8",
+    "DVDReadAsyncPrio": "0x80239944",
+    "OSSendMessage": "0x8025807c",
+    "OSReceiveMessage": "0x80258144",
     "PClseek": "0x801af400",
+    "PCread": "0x801af3f0",
+    "THREAD_yield": "0x80217ce8",
+    "DVDGetDriveStatus": "0x8023bbcc",
+    "iFILE_CommandCompleteCallback__Fi": "0x802084f8",
     "PCwrite": "0x801af3f8"
   },
-  "sda_externals": [],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "filedev.cpp",
-  "original_file_index": 2880
+  "original_file_index": 2880,
+  "sda_externals": []
 }
