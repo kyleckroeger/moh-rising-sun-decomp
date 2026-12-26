@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -43,6 +42,30 @@
       "address": "0x802e2f88",
       "size": 112,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_erase__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7Context",
+      "address": "0x8027c96c",
+      "size": 148,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextT1",
+      "address": "0x8027ca00",
+      "size": 468,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextRCQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7Context",
+      "address": "0x8027cbd4",
+      "size": 416,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextRCQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7Context",
+      "address": "0x8027cd74",
+      "size": 1252,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -165,11 +188,34 @@
       "address": "0x80081560",
       "size": 8,
       "binding": 1
+    },
+    {
+      "name": "_M_erase__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7Context",
+      "address": "0x8027c96c",
+      "size": 148,
+      "binding": 1
+    },
+    {
+      "name": "_M_insert__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextT1",
+      "address": "0x8027ca00",
+      "size": 468,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextRCQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7Context",
+      "address": "0x8027cbd4",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextRCQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7Context",
+      "address": "0x8027cd74",
+      "size": 1252,
+      "binding": 1
     }
   ],
   "externals": {
     "__builtin_new": "0x801a8910",
-    "_M_erase__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7Context": "0x8027c96c",
     "__builtin_delete": "0x801a8990",
     "_vt.Q24EALA8Resource": "0x802e2ed8",
     "GetMask__CQ44EALA9Character8Skeleton9Partition": "0x8008235c",
@@ -177,7 +223,6 @@
     "memcpy": "0x802665e8",
     "SetCurrent__Q44EALA9Character8Skeleton9PartitionPCQ44EALA9Character8Skeleton9Partition": "0x800822f4",
     "sqrtf": "0x80270538",
-    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
     "StorePose__Q34EALA9Character8SkeletonPf": "0x80082a68",
     "strcpy": "0x80266a7c",
     "strchr": "0x80266918",
@@ -185,7 +230,6 @@
     "DebugMsg__FPCce": "0x80279094",
     "GetSubstateIndex__Q34EALA9Character5StatePCc": "0x80084fa0",
     "Alloc__Q34EALA9Character13StateIteratorRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x800857d8",
-    "insert_unique__Q24_STLt8_Rb_tree5ZPCQ44EALA9Character8Skeleton9PartitionZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ44EALA9Character13Choreographer16PartitionCompareZQ24_STLt9allocator1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7ContextRCQ24_STLt4pair2ZCPCQ44EALA9Character8Skeleton9PartitionZQ44EALA9Character13Choreographer7Context": "0x8027cd74",
     "Set__Q34EALA9Character13StateIteratorRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5StateUif": "0x80085a58",
     "GetCurrent__Q44EALA9Character8Skeleton9Partition": "0x800822e8",
     "__eq__CQ44EALA9Character8Skeleton9PartitionRCQ44EALA9Character8Skeleton9Partition": "0x800822c0",
@@ -206,5 +250,12 @@
       "address": "0x80449d94",
       "size": 128
     }
-  }
+  },
+  "weak_copies": [
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
+  ]
 }
