@@ -773,8 +773,8 @@ with deallocation and child calls stubbed.
 
 ## Playback and root motion
 
-The AI-assisted GR8E69 reconstruction of the [constructor](../src/eala/PlaybackCtor.cpp)
-and [total root rotation](../src/eala/PlaybackRotation.cpp) verifies with
+The AI-assisted GR8E69 reconstruction of the [constructor](../src/eala/Playback.cpp)
+and [total root rotation](../src/eala/Playback.cpp) verifies with
 the existing character profile. The constructor initializes elapsed time and
 opcode time from the start argument, while cycle time starts at zero. It
 reports the duration of all loops to the parent and samples both ends of
@@ -790,7 +790,7 @@ comes from the cross product's Z component. The translation output and
 the four-float transform input share a stack slot. Its fourth word is
 unspecified and does not enter the angle.
 
-[`Playback::EvalPose`](../src/eala/PlaybackEval.cpp) clamps at total
+[`Playback::EvalPose`](../src/eala/Playback.cpp) clamps at total
 duration, advances the loop phase and processes opcodes even with no output.
 A masked root still refreshes the saved transform. Crossing the end of a
 cycle joins the old tail to the new prefix and resets accumulated rotation

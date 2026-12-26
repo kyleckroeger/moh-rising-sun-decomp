@@ -758,20 +758,6 @@ begin_table _vt.Q34EALA9Character7Message
     task_types message=7Message
 end_table _vt.Q34EALA9Character7Message
 
-begin_table _vt.Q34EALA9Character8Playback.8ISubject, -8
-    method MarkForDestruction__8ISubjecti
-    method _._Q34EALA9Character8Playback, -8
-    method Destroy__13IDestructible
-end_table _vt.Q34EALA9Character8Playback.8ISubject
-
-begin_table _vt.Q34EALA9Character8Playback
-    task_evaluate type=8Playback, busy=8Playback, pose=8Playback
-    task_motion duration=8Playback, translation=8Playback, rotation=8Playback
-    method Dump__Q34EALA9Character8PlaybackUi
-    task_messages
-    task_types
-end_table _vt.Q34EALA9Character8Playback
-
 begin_table _vt.Q34EALA9Character13PoolAllocator
     method _._Q34EALA9Character13PoolAllocator
 end_table _vt.Q34EALA9Character13PoolAllocator

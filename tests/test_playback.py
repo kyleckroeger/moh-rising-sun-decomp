@@ -177,16 +177,16 @@ class PlaybackTests(unittest.TestCase):
                 self.assertEqual(fn(Run(), case), fn(Run(path), case))
 
     def test_constructor(self):
-        self.paired("PlaybackCtor", constructor, [0, 1, 3])
+        self.paired("Playback", constructor, [0, 1, 3])
 
     def test_rotation(self):
-        self.paired("PlaybackRotation", rotation, [-1, 0, 1])
+        self.paired("Playback", rotation, [-1, 0, 1])
 
     def test_sampling(self):
         self.paired("AnimationRoot", sample_pose, [(True, 0), (True, 0.75), (False, 2)], partial=True)
 
     def test_eval_pose(self):
-        self.paired("PlaybackEval", eval_pose, [
+        self.paired("Playback", eval_pose, [
             (0, 0, 0.25, None, True),
             (1.75, 1.75, 0.5, True, True),
             (1.75, 1.75, 0.5, False, True),
