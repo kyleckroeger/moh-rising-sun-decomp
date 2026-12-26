@@ -95,7 +95,6 @@
     ".data._Q212EAGLInternal20RenderContextPrivate.gGPBreaklist": ["0x802cdc04", 1536],
     ".data._Q24EAGL21GeoPrimStateExtension.gCurrentState": ["0x802ce2f8", 60],
     ".data._Q24EAGL12TARExtension.gTexGens": ["0x802d23b0", 136],
-    ".data.fidentity": ["0x802d2a68", 64],
     ".data._Q24EAGL8Profiler.gProfiler": ["0x802d2aec", 296],
     ".data._Q24EAGL8Profiler.gUnprofiled": ["0x802d2c14", 296],
     ".data._Q28EAGLAnim17MemoryPoolManager.gFreeList": ["0x802d2ea4", 104],

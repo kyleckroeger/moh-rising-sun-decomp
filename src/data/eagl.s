@@ -17,17 +17,6 @@
     end_object \label
 .endm
 
-# Matrices used by CMatrix::InitClass and EAGL viewport code.
-.macro identity_matrix label
-    begin_object \label
-    .float 1,0,0,0
-    .float 0,1,0,0
-    .float 0,0,1,0
-    .float 0,0,0,1
-    end_object \label
-.endm
-identity_matrix fidentity
-
 # Pointer, token, callback. The queue head wraps at 128.
 clear_object _Q212EAGLInternal20RenderContextPrivate.gMessageQueue, 32
 clear_object _Q212EAGLInternal20RenderContextPrivate.gMessages, 4
