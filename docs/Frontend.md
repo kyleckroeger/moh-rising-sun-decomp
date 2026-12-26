@@ -284,14 +284,14 @@ false at the first press. A boolean return from the path overload is inferred
 from its failure exits and the movie player's result.
 
 [Shell startup and localization](research/frontend-shell-state.md) cover render context lifetime, pause-loop transitions, controller restoration and recursive label updates.
-[`InitLocalizer`](../src/frontend/shell_init_localizer.cpp) loads
+[`InitLocalizer`](../src/frontend/shellManagerScreens.cpp) loads
 `Global@<language>@<file>` only for an empty string table. It releases the forced
 load lock before asking the localizer to read the buffer and closes the buffer
-even when parsing fails. [`PlayShellSound`](../src/frontend/shell_play_sound.cpp)
+even when parsing fails. [`PlayShellSound`](../src/frontend/shellManagerScreens.cpp)
 uses individual aliases in the shell and groups the same supported event codes
 under `MenuSelect` and `Pause` outside it. Codes 12 and 13 send no event.
 
-[`DoMPJoinScreenUpdate`](../src/frontend/shell_control_masks.cpp) pushes a join
+[`DoMPJoinScreenUpdate`](../src/frontend/shellManagerScreens.cpp) pushes a join
 package for an active port without one and pops the package for a port that went
 inactive. The byte at `+0x3bd5` tracks these pushes and pops. The join and waiting
 package names belong to the 88-byte literal pool at `0x802ae3ec`, emitted by the

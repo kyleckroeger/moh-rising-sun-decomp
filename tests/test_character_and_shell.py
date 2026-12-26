@@ -249,7 +249,7 @@ class CharacterAndShellTests(unittest.TestCase):
             self.assertEqual((result, name), (int(script != 'Show'), 'FlagF1'))
 
     def test_join(self):
-        unit = 'shell_control_masks'
+        unit = 'frontend_shellManagerScreens'
         for args in [(0, 0), (1, 1)]:
             self.assertEqual(self.check(unit, join, *args), (2, []))
         count, log = self.check(unit, join, 1, 0)
@@ -275,7 +275,7 @@ class CharacterAndShellTests(unittest.TestCase):
 
     def test_localizer(self):
         for state in ('null', 'loaded', 'absent', 'invalid', 'valid'):
-            result, log = self.check('shell_init_localizer', locale, state)
+            result, log = self.check('frontend_shellManagerScreens', locale, state)
             self.assertEqual(result, 0 if state == 'valid' else 0xFFFFFFFF)
             if state in ('null', 'loaded'):
                 self.assertEqual(log, [])
@@ -288,4 +288,4 @@ class CharacterAndShellTests(unittest.TestCase):
         for shell, event, name in [(1, 1, 'ToggleOn'), (1, 16, 'TypeKeyEnd'), (0, 8, 'MenuSelect'),
                                     (0, 9, 'Pause'), (1, 12, None), (0, 13, None)]:
             expected = [('alias', name), ('send', 0x12345678)] if name else []
-            self.assertEqual(self.check('shell_play_sound', sound, shell, event), expected)
+            self.assertEqual(self.check('frontend_shellManagerScreens', sound, shell, event), expected)

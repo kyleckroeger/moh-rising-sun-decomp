@@ -1,8 +1,190 @@
-// AI-assisted GR8E69 reconstruction; see docs/research/frontend-screens.md and docs/Frontend.md.
-#include "PackageHandlers.h"
-#include "ShellManager.h"
-#include "Shell.h"
+// shellManagerScreens.cpp: the second part of shellManager.cpp, which says why the file is split. It has ShellManager's
+// localization, screens and sounds, multiplayer and co-op joining, and CShellMovieSettings, the movie paths from game.cfg.
+// AI-assisted GR8E69 reconstruction. See docs/Frontend.md, docs/research/frontend-mp-options.md and
+// docs/research/frontend-screens.md.
+#include "profile.h"
+#include <map>
+#include "FEString.h"
+#include "FEGroup.h"
+#include "FELocalizer.h"
 #include "GameSettings.h"
+#include "GameSettingsViews.h"
+#include "GameLoop.h"
+#include "Shell.h"
+#include "ShellManager.h"
+#include <string.h>
+#include <stdio.h>
+#include "SoundEvents.h"
+#include "SoundEventInit.h"
+#include "StringCRC.h"
+
+extern CInputManager g_inputMgr;
+void DebugMsg(const char *, ...);
+extern "C" int strcasecmp(const char *, const char *);
+
+int ShellManager::LocalizeObjects(FEObject *object) {
+    char buffer[256];
+    memset(buffer, 0, sizeof(buffer));
+    if (!engine) {
+        printf("ShellManager::LocalizePackage: No Feng Engine passed, so returning without doing anything.\n");
+        return 0;
+    }
+    while (object) {
+        if (object->type == 5) {
+            LocalizeObjects((FEObject *)((FEGroup *)object)->childList.head);
+        } else if (object->type == 2) {
+            FEString *field = (FEString *)object;
+            if (!field) {
+                printf("Error: Could not convert FEng string %s.\n", object->name);
+                object = (FEObject *)object->next;
+                continue;
+            }
+            char *label = field->label;
+            if (!label) {
+                char warning[256];
+                memset(warning, 0, sizeof(warning));
+                sprintf(warning, "FEString %s has no label.\n", field->name);
+            }
+            FEWideString *text = localizer->GetString(label, 0);
+            if (!text) {
+                char original[1024];
+                memset(original, 0, sizeof(original));
+                field->text.Convert(original);
+                if (strlen(label) > 1)
+                    printf("\n####### WARNING: No entry in localize.txt for >%s<.\n####### Original Text was >%s<\n", label, original);
+            } else {
+                field->text = text->text;
+                field->flags |= 0x00400000;
+            }
+        }
+        object = (FEObject *)object->next;
+    }
+    return 0;
+}
+
+void TLT_ForceLoadFileNormalLocked(bool);
+void *TLT_LoadFileNormal(const char *, int *, int);
+void TLT_CloseFile(void *);
+
+int ShellManager::InitLocalizer(const char *file, const char *language) {
+    if (!file || !language)
+        return -1;
+    if (localizer->numStrings)
+        return -1;
+    char path[512], message[512];
+    sprintf(path, "Global%s%s%s%s", "@", language, "@", file);
+    int size = 0;
+    TLT_ForceLoadFileNormalLocked(true);
+    void *data = TLT_LoadFileNormal(path, &size, 0);
+    TLT_ForceLoadFileNormalLocked(false);
+    if (!data) {
+        sprintf(message, "ERROR: Failed to load string location file %s\n", path);
+        return -1;
+    }
+    if (!localizer->ReadLocaleData(data, size)) {
+        sprintf(message, "ERROR: Failed to load string location file %s\n", path);
+        TLT_CloseFile(data);
+        return -1;
+    }
+    TLT_CloseFile(data);
+    return 0;
+}
+
+void ShellManager::DebugMessageQueued(unsigned long message, FEObject *from, FEPackage *, FEObject *to, unsigned long mask) {
+    DebugMsg("FEng Queued msg %X, from %X to %X, mask is %X\n", message, from, to, mask);
+}
+void ShellManager::DebugMessageProcessed(unsigned long message, FEObject *from, FEObject *to, FEPackage *, unsigned long mask) {
+    DebugMsg("FEng Processed msg %X, from %X to %X, mask is %X\n", message, to, from, mask);
+}
+
+void ShellManager::Reset(const char *screen) {
+    int popped = 0;
+    FEPackage *package = (FEPackage *)engine->packages.head;
+    if (package) {
+        popped = 1;
+        for (; package; package = (FEPackage *)package->next) engine->QueuePackagePop(package);
+    }
+    if (popped) Process(20);
+    if (screen) engine->QueuePackagePush(screen, 0, 255);
+    engine->resetRequested = 1;
+}
+
+int ShellManager::HasScreen(const char *name) {
+    int found = 0;
+    FEPackage *next;
+    for (FEPackage *p = (FEPackage *)engine->packages.head; p; p = next) {
+        next = (FEPackage *)p->next;
+        if (strcasecmp(p->fileName, name) == 0) {
+            found = 1;
+            break;
+        }
+    }
+    return found;
+}
+void ShellManager::InitMovies() {
+    CShellMovieSettings *settings = &movies;
+    if (!settings->loaded) {
+        CConfigFile config("data\\game.cfg");
+        settings->Load(config);
+    }
+}
+
+inline SoundAliasEvent::~SoundAliasEvent() {}
+static inline void SetAlias(SoundAliasEvent &event, const char *name) { event.alias = GetStringCRC(name); }
+
+void ShellManager::PlayShellSound(EShellSoundType type) {
+    SoundAliasEvent sound;
+    if (g_GameFlow.levelIsShell) {
+        switch ((int)type) {
+        case 0: SetAlias(sound, "ToggleOff"); break;
+        case 1: SetAlias(sound, "ToggleOn"); break;
+        case 2: SetAlias(sound, "ProjectorOn"); break;
+        case 3: SetAlias(sound, "ProjectorScreenUp"); break;
+        case 4: SetAlias(sound, "CodeAccept"); break;
+        case 5: SetAlias(sound, "CodeReject"); break;
+        case 6: SetAlias(sound, "SliderUp"); break;
+        case 7: SetAlias(sound, "SliderDown"); break;
+        case 8: SetAlias(sound, "PaperPU"); break;
+        case 9: SetAlias(sound, "DrumBack"); break;
+        case 10: SetAlias(sound, "DrumMvmt"); break;
+        case 11: SetAlias(sound, "DrumSelect"); break;
+        case 14: SetAlias(sound, "TypeKey"); break;
+        case 15: SetAlias(sound, "TypeKeyBack"); break;
+        case 16: SetAlias(sound, "TypeKeyEnd"); break;
+        default: return;
+        }
+    } else {
+        switch ((int)type) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 10:
+        case 15:
+            SetAlias(sound, "MenuSelect");
+            break;
+        case 9:
+        case 11:
+        case 14:
+        case 16:
+            SetAlias(sound, "Pause");
+            break;
+        default:
+            return;
+        }
+    }
+    sound.SendEvent();
+}
+
+void ShellManager::Push(const char *name) {
+    if (name) engine->QueuePackagePush(name, 0, 255);
+}
+void ShellManager::Swap(const char *name, FEPackage *package) { engine->QueuePackageSwitch(name, package); }
 
 void ShellManager::DoPackageControlMaskUpdating() {
     FEList *list = &engine->packages;
@@ -267,3 +449,108 @@ void ShellManager::DoCoopUnjoin(FEPackage *current, signed char controller) {
         }
     }
 }
+
+signed char ShellManager::GetDeviceIndexFromControlMask(unsigned long mask) {
+    signed char index = mask >> 1;
+    if (index == 4) index = 3;
+    return index;
+}
+signed char ShellManager::GetPortNumFromControlMask(unsigned long mask) {
+    return g_inputMgr.GetPortNum(GetDeviceIndexFromControlMask(mask));
+}
+void ShellManager::SetKeyboardString(const char *text) { strncpy(keyboardString, text, 17); }
+
+void ShellManager::SetStartMPDataFromShell() {
+    MPSetup()->flags &= ~0x40000000;
+    MPSetup()->flags |= 0x08000000;
+    g_GameSettings.profile->unknown_3201c[2] = 5;
+    g_GameSettings.profile->unknown_3201c[0] = 2;
+    g_GameFlow.startingMP = 1;
+    if (mpPlayerCount) g_GameSettings.profile->unknown_321e5 = mpPlayerCount;
+}
+
+unsigned char ShellManager::GetNumCoopPlayers() {
+    unsigned char count = 0;
+    for (unsigned char i = 0; i <= 3; i++) count += (coopJoinBits >> i) & 1;
+    return count;
+}
+
+signed char ShellManager::GetIndexPadLastPressedAccept() {
+    return engine ? engine->lastAcceptPad : -1;
+}
+
+CShellMovieSettings::CShellMovieSettings() { Reset(); }
+CShellMovieSettings::~CShellMovieSettings() {}
+void CShellMovieSettings::Reset() {
+    fontName[0] = 0;
+    backName[0] = 0;
+    for (int i = 0; i < 11; i++) {
+        paths[0][i].movie[0] = 0;
+        paths[0][i].text[0] = 0;
+        paths[0][i].time[0] = 0;
+        paths[1][i].movie[0] = 0;
+        paths[1][i].text[0] = 0;
+        paths[1][i].time[0] = 0;
+        paths[2][i].movie[0] = 0;
+        paths[2][i].text[0] = 0;
+        paths[2][i].time[0] = 0;
+        paths[3][i].movie[0] = 0;
+        paths[3][i].text[0] = 0;
+        paths[3][i].time[0] = 0;
+    }
+    demo.movie[0] = 0;
+    demo.text[0] = 0;
+    demo.time[0] = 0;
+    loaded = 0;
+}
+void CShellMovieSettings::Load(CConfigFile &config) {
+    char name[64];
+    sprintf(name, "%s", "game");
+    if (config.SetSection(name)) {
+        config.AsString("movie_font", fontName, 64);
+        config.AsString("movie_back", backName, 64);
+        config.AsString("credits_movie", credits.movie, 64);
+        config.AsString("credits_text", credits.text, 64);
+        config.AsString("credits_time", credits.time, 64);
+    }
+    for (int i = 0; i <= 10; i++) LoadSection(config, i);
+    loaded = 1;
+}
+void CShellMovieSettings::LoadSection(CConfigFile &config, int index) {
+    char name[64];
+    sprintf(name, "1_%d", index + 1);
+    if (config.SetSection(name)) {
+        {
+            _ShellMoviePaths *p = &paths[0][index];
+            config.AsString("historical_movie", p->movie, 64);
+            config.AsString("historical_text", p->text, 64);
+            config.AsString("historical_time", p->time, 64);
+        }
+        {
+            _ShellMoviePaths *p = &paths[1][index];
+            config.AsString("veteran_movie", p->movie, 64);
+            config.AsString("veteran_text", p->text, 64);
+            config.AsString("veteran_time", p->time, 64);
+        }
+        {
+            _ShellMoviePaths *p = &paths[2][index];
+            config.AsString("anim_movie", p->movie, 64);
+            config.AsString("anim_text", p->text, 64);
+            config.AsString("anim_time", p->time, 64);
+        }
+        {
+            _ShellMoviePaths *p = &paths[3][index];
+            config.AsString("letter_movie", p->movie, 64);
+            config.AsString("letter_text", p->text, 64);
+            config.AsString("letter_time", p->time, 64);
+        }
+    }
+    sprintf(name, "1_16");
+    if (config.SetSection(name)) {
+        config.AsString("demo_movie", demo.movie, 64);
+        config.AsString("demo_text", demo.text, 64);
+        config.AsString("demo_time", demo.time, 64);
+    }
+}
+_ShellMoviePaths *CShellMovieSettings::GetMoviePathsStruct(EMovieType type, int index) { int slot = index - 1;
+    return &paths[type][slot]; }
