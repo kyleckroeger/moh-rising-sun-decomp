@@ -1,0 +1,153 @@
+{
+  "id": "particlesystemmanager",
+  "source": "src/particles/particlesystemmanager.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80066544",
+      "size": 2256
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80299ea0",
+      "size": 316
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1c40",
+      "size": 8
+    },
+    {
+      "name": ".bss",
+      "address": "0x802fb1dc",
+      "size": 20,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959c8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__10CPSManager",
+      "address": "0x80066544",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Init__10CPSManagerP7CScreenP6CScene",
+      "address": "0x80066548",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "Reset__10CPSManager",
+      "address": "0x80066590",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "InitDefs__10CPSManager",
+      "address": "0x800665b4",
+      "size": 956,
+      "binding": 1
+    },
+    {
+      "name": "DeInitDefs__10CPSManager",
+      "address": "0x80066970",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "Update__10CPSManagerf",
+      "address": "0x80066a50",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentTicks__10CPSManager",
+      "address": "0x80066a64",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "Create__10CPSManagerUib15eParticleSystem",
+      "address": "0x80066a70",
+      "size": 580,
+      "binding": 1
+    },
+    {
+      "name": "Create__10CPSManagerPC13TriggerObjectUib15eParticleSystem",
+      "address": "0x80066cb4",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "DisplaySizes__Fv",
+      "address": "0x80066d68",
+      "size": 4,
+      "binding": 0
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80066d6c",
+      "size": 124,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_particleTimers",
+      "address": "0x80066de8",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "InitClass__15CParticleSystemP7CScreenP6CScene": "0x8005e89c",
+    "ResetSystem__15CParticleSystem": "0x8005e81c",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "DWI_alloc": "0x801a8670",
+    "__16CProcParticleDef": "0x8006b354",
+    "insert_unique__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZP12CParticleDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZP12CParticleDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZP12CParticleDefGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUiZP12CParticleDefZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUiZP12CParticleDefRCQ24_STLt4pair2ZCUiZP12CParticleDef": "0x80279f70",
+    "__16CMeshParticleDef": "0x8006b824",
+    "Init__18MeshParticleSystem": "0x80064404",
+    "DeInit__18MeshParticleSystem": "0x80064508",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
+    "_M_erase__Q24_STLt8_Rb_tree5ZUiZQ24_STLt4pair2ZCUiZP12CParticleDefZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUiZP12CParticleDefZQ24_STLt4less1ZUiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUiZP12CParticleDefPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCUiZP12CParticleDef": "0x8027a234",
+    "Create__15CParticleSystemP12CParticleDef": "0x800617f8",
+    "Create__18MeshParticleSystemP12CParticleDef": "0x8006479c",
+    "g_scene": "0x803e6d90",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
+    "GetChildType__C13TriggerObject": "0x80122f98",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetMatrix__C13TriggerObjectR7CMatrix": "0x80122d30",
+    "__builtin_new": "0x801a8910"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "particlesystemmanager.cpp",
+  "original_file_index": 448
+}

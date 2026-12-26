@@ -58,7 +58,7 @@ class GeometryEffects(unittest.TestCase):
             trace(r, 'Init__18MeshParticleSystem')
             return r.call('InitDefs__10CPSManager'), r.rd(NODE + 20), r.trace
 
-        self.assertEqual(self.check('particle_init_defs', duplicates), (
+        self.assertEqual(self.check('particlesystemmanager', duplicates), (
             1, DEF, [('init', FILE + 18), ('delete', OBJ, 3), ('init', FILE + 19),
                      ('delete', OBJ, 3), ('Init__18MeshParticleSystem',)]))
 
@@ -77,7 +77,7 @@ class GeometryEffects(unittest.TestCase):
             (CRC, 1, 0, 1, 0), (CRC, 2, OBJ, 0, OTHER), (CRC, 3, OBJ, 1, 0),
             (CRC, 99, OBJ, 1, 0)
         ):
-            ptr, calls = self.check('particle_factory', create, key, kind, procedural, add)
+            ptr, calls = self.check('particlesystemmanager', create, key, kind, procedural, add)
             self.assertEqual(ptr, result)
             self.assertEqual([c for c in calls if c[0] == ADD],
                              [(ADD, addr('g_scene'), ptr, 0)] if ptr and add else [])
@@ -95,7 +95,7 @@ class GeometryEffects(unittest.TestCase):
             return r.trace
 
         for key in (0, CRC + 1):
-            calls = self.check('particle_trigger', spawn, key)
+            calls = self.check('particlesystemmanager', spawn, key)
             self.assertIn((CREATE, key or CRC, 0, 2), calls)
             self.assertEqual(calls[-2:], [('transform', OBJ, 42), (ADD, addr('g_scene'), OBJ, 0)])
 
