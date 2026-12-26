@@ -65,7 +65,7 @@ is imported. The fragments generate no allocated data and use the same ProDG
 | `sound_SoundAliasEvent` | `SoundAliasEvent::SendEvent` | `0x801679b0` | 320 |
 | `sound_SoundAliasEvent` | `SoundAliasEvent` deleting destructor | `0x80167b30` | 52 |
 | `sound_GameSoundEmitter` | the whole file: `SceneNodeSoundEmitter`, `PositionSoundEmitter`, `CalculateAzimuth` | `0x80167b90` | 2000 |
-| `sound_event_defaults` | `SoundEvent::UpdateEvent`, `EndEvent`, `SetEmitter`, `SetListener` | `0x80283618` | 32 |
+| `sound_SoundAliasEvent` | `SoundEvent::UpdateEvent`, `EndEvent`, `SetEmitter`, `SetListener` | `0x80283618` | 32 |
 | `sound_emitter_defaults` | `SoundEmitter::GetFilterDef` | `0x8028366c` | 8 |
 
 `SendEvent` first clears the private `SoundAliasEvent.cpp` pool, including when

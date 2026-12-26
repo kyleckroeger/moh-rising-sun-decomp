@@ -21,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -31,7 +31,7 @@
     {
       "name": ".rodata",
       "address": "0x802ab748",
-      "size": 196
+      "size": 200
     },
     {
       "name": ".bss",
@@ -44,6 +44,42 @@
       "address": "0x802ead68",
       "size": 64,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t.UpdateEvent__10SoundEventUi",
+      "address": "0x80283618",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.EndEvent__10SoundEventUi",
+      "address": "0x80283620",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SetEmitter__10SoundEventP12SoundEmitter",
+      "address": "0x80283628",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.SetListener__10SoundEventP8Listener",
+      "address": "0x80283630",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10SoundEvent",
+      "address": "0x802e4ce8",
+      "size": 64,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._10SoundEvent",
+      "address": "0x802835e4",
+      "size": 52,
+      "target_name": ".text"
     },
     {
       "name": ".ctors",
@@ -75,6 +111,36 @@
       "address": "0x80167b64",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "_._10SoundEvent",
+      "address": "0x802835e4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "UpdateEvent__10SoundEventUi",
+      "address": "0x80283618",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "EndEvent__10SoundEventUi",
+      "address": "0x80283620",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetEmitter__10SoundEventP12SoundEmitter",
+      "address": "0x80283628",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetListener__10SoundEventP8Listener",
+      "address": "0x80283630",
+      "size": 8,
+      "binding": 1
     }
   ],
   "externals": {
@@ -83,15 +149,13 @@
     "GetSoundEntries__9cSoundManR14SoundEntryPoolUi": "0x8015d204",
     "SetEmitter__10SoundEntryPC12SoundEmitter": "0x8015b8f4",
     "AddSounds__13SoundScheduleRC14SoundEntryPool": "0x8015a284",
-    "UpdateEvent__10SoundEventUi": "0x80283618",
-    "EndEvent__10SoundEventUi": "0x80283620",
-    "SetEmitter__10SoundEventP12SoundEmitter": "0x80283628",
-    "SetListener__10SoundEventP8Listener": "0x80283630",
     "__14SoundEntryPool": "0x80168360",
-    "_vt.10SoundEvent": "0x802e4ce8",
-    "__builtin_delete": "0x801a8990"
+    "__builtin_delete": "0x801a8990",
+    "__pure_virtual": "0x8026c80c"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "__15SoundAliasEvent"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "SoundAliasEvent.cpp",
   "original_file_index": 1455
