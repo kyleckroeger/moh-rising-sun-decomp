@@ -161,7 +161,7 @@ class RuntimeCompletion(unittest.TestCase):
 
     def test_small_pool_setup(self):
         pools = [(928, 1), (544, 2), (3328, 4), (3680, 8), (5088, 16)]
-        for r in self.runs("mallocinit"):
+        for r in self.runs("startup_MallocInit"):
             table = address("g_smallPool")
             names = ["SetupVM__Fv", "OSGetArenaHi", "OSGetArenaLo", "OSInit",
                      "DVDInit", "VIInit", "PADInit"]

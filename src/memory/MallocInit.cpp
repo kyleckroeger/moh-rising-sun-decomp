@@ -1,9 +1,34 @@
+// What runs before the C library is up (MallocInit.cpp): the arena, the small-block pools and the ARAM-backed virtual memory.
 // AI-assisted GR8E69 reconstruction. See docs/Memory.md.
 #include "MemPool.h"
 #include "LoopScreen.h"
+#include <stdio.h>
 #include <string.h>
 
-void SetupVM();
+
+extern "C" {
+unsigned long ARGetBaseAddress();
+void VMInit(unsigned long, unsigned long, unsigned long);
+int VMAlloc(unsigned long, unsigned long);
+void VMSetPageReplacementPolicy(long);
+}
+extern unsigned long VMStartLoc;
+
+// Stand-in for a function that the original linker dropped. Its name is certain: the file's startup function is named after
+// its first global function. Its body is a guess; the game has no other freopen.
+extern "C" FILE *freopen(const char *, const char *, FILE *) {
+    return 0;
+}
+
+void SetupVM() {
+    const unsigned long halfAram = 8 * 1024 * 1024;
+    unsigned long base = ARGetBaseAddress() + halfAram;
+    unsigned long size = halfAram - ARGetBaseAddress();
+    VMInit(256 * 1024, base, size);
+    VMAlloc(VMStartLoc, size);
+    VMSetPageReplacementPolicy(1);
+}
+
 extern "C" {
 void *OSGetArenaHi();
 void *OSGetArenaLo();

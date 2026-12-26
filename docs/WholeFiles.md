@@ -83,6 +83,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `Unknown1` to `Unknown5` in `dlopen.cpp` | The bytes `""`, `"R"`, `"h"`, `""` and `"Id"` between and behind the type names. |
 | `CParticleSystem::RemovedFunction` in `particlesystem.cpp` | A `1.0f` and a `0.0f` between the constants of `GetParticleAcceleration` and `SetSystemInitialVelocity`. |
 | `CParticleSystem::SetSystemAcceleration` in `particlesystem.cpp` | A second copy of `SetSystemInitialVelocity`'s two constants. Frontline has the function. |
+| `freopen` in `MallocInit.cpp` | The same: the startup function is `_GLOBAL_.I.freopen`. Nothing else in the game defines it. |
 | `RemovedFunction` in `font.cpp` | The unsigned conversion constant and a `0.5f` between `DrawText`'s and `GetRenderedSize`'s constants. Frontline has `DrawTextCentered` there. |
 | `RemovedFunction1` and `RemovedFunction2` in `LoadImage.cpp` | `0.5, -0.5, 0, 1, -0.5, 0, 1, 0.5` before `LoadGameConfigFile`'s string. |
 | `RemovedShapeTypeName` in `sprite.cpp` | Eleven names from `"SHP_TYPE_4BPP"` to `"SHP_TYPE_UNKNOWN"` before the constructor's message. |

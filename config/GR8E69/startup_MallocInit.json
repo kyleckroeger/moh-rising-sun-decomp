@@ -1,28 +1,43 @@
 {
   "id": "startup_MallocInit",
-  "source": "src/startup/startup_MallocInit.cpp",
+  "source": "src/memory/MallocInit.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
+    "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801ad018",
-      "size": 84
+      "address": "0x801acd7c",
+      "size": 752
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b83f0",
+      "size": 32
+    },
+    {
+      "name": ".bss",
+      "address": "0x803f557c",
+      "size": 120,
+      "type": 8
     },
     {
       "name": ".ctors",
@@ -31,6 +46,18 @@
     }
   ],
   "functions": [
+    {
+      "name": "SetupVM__Fv",
+      "address": "0x801acd7c",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "mallocinit",
+      "address": "0x801acddc",
+      "size": 572,
+      "binding": 1
+    },
     {
       "name": "__static_initialization_and_destruction_0",
       "address": "0x801ad018",
@@ -44,8 +71,27 @@
       "binding": 0
     }
   ],
-  "externals": {},
-  "discarded_functions": [],
+  "externals": {
+    "ARGetBaseAddress": "0x8022caec",
+    "VMInit": "0x80260f3c",
+    "VMStartLoc": "0x802cc020",
+    "VMAlloc": "0x8026168c",
+    "VMSetPageReplacementPolicy": "0x80261360",
+    "OSGetArenaHi": "0x802542b4",
+    "OSGetArenaLo": "0x802542bc",
+    "OSInit": "0x80253228",
+    "DVDInit": "0x80239a38",
+    "VIInit": "0x8025f32c",
+    "PADInit": "0x8025c400",
+    "MEM_initadr": "0x8020d484",
+    "DWI_alloc": "0x801a8670",
+    "memset": "0x80266778",
+    "Reset__7MemPool": "0x80291b24",
+    "MemInit__11CScreenEAGL": "0x8005c2c0"
+  },
+  "discarded_functions": [
+    "freopen"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "MallocInit.cpp",
   "original_file_index": 2258

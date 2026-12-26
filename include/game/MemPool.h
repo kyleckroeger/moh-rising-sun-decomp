@@ -10,6 +10,7 @@ struct MemPool {
     int used;               // +0x10
     int elementWords;       // +0x14
 
+    MemPool() {}
     void Reset();
 
     bool Contains(void *p) const {
