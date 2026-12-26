@@ -191,7 +191,6 @@ pool 80299b28, BadAlloc, Buffer, MorphOps, Memory, CrcHeader
 pool 8029a890, BadAlloc, Buffer, MorphOps, Memory, CrcHeader, Sphere
 pool 8029e6b8, BadAlloc, Buffer, MorphOps, Memory, CrcHeader, Volume, AnimationBuffer, Camera, LightBlock
 pool 802b5c58, BadAlloc, Buffer, MorphOps, CrcHeader, Camera, LightBlock
-pool 8029a290, BadAlloc, Buffer, Memory, CrcHeader
 pool 802adc78, BadAlloc, Memory, Buffer, MorphOps, Volume, FrontEnd, FESimpleImage, FEImage, FEGroup
 pool 8029ed38, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum
 pool 802ac6a0, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand, FrontEnd, FESimpleImage, FEImage, CrcHeader

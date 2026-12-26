@@ -134,7 +134,7 @@ class GeometryEffects(unittest.TestCase):
             r.call('ResetSingleton__13CDecalManager')
             return r.trace, r.rd(singleton)
 
-        calls, state = self.check('decal_singleton', create)
+        calls, state = self.check('scene_decal', create)
         self.assertEqual((len(calls), calls[0][2:], calls[-1], state),
                          (4, (300, 1024), ('destroy', OBJ, 3), 0))
 
@@ -272,7 +272,7 @@ class GeometryEffects(unittest.TestCase):
             return result, r.rd(OBJ + 60), r.rf(result + 48, 1), r.rd(result + 52), r.trace
 
         for full in (True, False):
-            ptr, count, fade, owner, calls = self.check('decal_acquire', acquire, full)
+            ptr, count, fade, owner, calls = self.check('scene_decal', acquire, full)
             self.assertEqual((ptr, count, fade, owner), (OTHER + 8, 256 if full else 1, (-1,), TABLE))
             self.assertEqual(('__builtin_delete', NODE) in calls, full)
 
@@ -376,7 +376,7 @@ class GeometryEffects(unittest.TestCase):
             return r.rf(OBJ, 12), r.trace
 
         for reverse in (False, True):
-            positions, calls = self.check('decal_contact', place, reverse)
+            positions, calls = self.check('scene_decal', place, reverse)
             self.assertIn(('range', -0.25, 0.25), calls)
             self.assertIn(('range', 1, 1), calls)
             self.assertEqual(set(positions[0::3]), {8, 12})
@@ -482,7 +482,7 @@ class GeometryEffects(unittest.TestCase):
             return r.trace, stream
 
         for fog in (False, True):
-            calls, stream = self.check('decal_execute', render, fog)
+            calls, stream = self.check('scene_decal', render, fog)
             self.assertEqual(calls[-1], ('GXBegin', 128, 0, 4))
             self.assertEqual([args[1] for args in calls if args[0] == 'Use__Q24EAGL3TAR'], [TEXTURE])
             self.assertEqual(('SetFogEnable__Q24EAGL26RenderContextExtensionBaseb', CTX + 16, 0) in calls, fog)

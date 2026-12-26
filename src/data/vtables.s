@@ -591,20 +591,6 @@ begin_table _vt.15IParticleSystem
     method AsMeshParticleSystem__C15IParticleSystem
 end_table _vt.15IParticleSystem
 
-begin_table _vt.13CDecalManager
-    scene_lifetime type=13CDecalManager
-    scene_begin begin=13CDecalManager
-    scene_collision
-    scene_commit draw=13CDecalManager
-    scene_bounds
-    scene_axes
-    scene_visibility visible=13CDecalManager, get=13CDecalManager
-    scene_script
-    scene_node_casts
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-end_table _vt.13CDecalManager
 
 begin_table _vt.12CCompartment
     scene_lifetime type=12CCompartment

@@ -39,7 +39,6 @@ storage g_pScene
 storage g_pContext
 storage g_bThrottleParticles.6061
 storage missedFramesAverage.6063
-storage g_pSingleton
 storage _12CCompartment.ms_pLights
 storage g_pScreen_802c1cc0
 storage g_pFrustum

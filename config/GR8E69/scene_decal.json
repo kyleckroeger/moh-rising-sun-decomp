@@ -1,0 +1,325 @@
+{
+  "id": "scene_decal",
+  "source": "src/scene/decal.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80068b60",
+      "size": 5548
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029a290",
+      "size": 368
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1c80",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x802fb210",
+      "size": 4,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13CDecalManager",
+      "address": "0x802e23d8",
+      "size": 552,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x802959d4",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__8DecalSetRQ24_STLt9allocator1Z5Decal",
+      "address": "0x80068b60",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "__8DecalSetRC8DecalSet",
+      "address": "0x80068bb4",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "GetSingleton__13CDecalManager",
+      "address": "0x80068ce4",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "ResetSingleton__13CDecalManager",
+      "address": "0x80068d40",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "__13CDecalManager",
+      "address": "0x80068d98",
+      "size": 160,
+      "binding": 1
+    },
+    {
+      "name": "_._13CDecalManager",
+      "address": "0x80068e38",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "Init__13CDecalManager",
+      "address": "0x80068f18",
+      "size": 796,
+      "binding": 1
+    },
+    {
+      "name": "ClearDecals__13CDecalManager",
+      "address": "0x80069234",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "Reset__13CDecalManager",
+      "address": "0x80069298",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "AddBulletDecal__13CDecalManagerRC10CCollisionb",
+      "address": "0x800692d0",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "AcquireDecal__13CDecalManageri",
+      "address": "0x80069354",
+      "size": 576,
+      "binding": 1
+    },
+    {
+      "name": "InitDecalFromCollision__13CDecalManagerR5DecalPC12SClsnContactb",
+      "address": "0x80069594",
+      "size": 1388,
+      "binding": 1
+    },
+    {
+      "name": "IsVisible__C13CDecalManagerR12CDrawContext",
+      "address": "0x80069b00",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsDrawEnabled__C13CDecalManager",
+      "address": "0x80069b08",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "Draw__13CDecalManagerR12CDrawContext",
+      "address": "0x80069b10",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "ExecuteDraw__13CDecalManagerR12CDrawContextPPv",
+      "address": "0x80069b4c",
+      "size": 1380,
+      "binding": 1
+    },
+    {
+      "name": "BeginUpdate__13CDecalManagerf",
+      "address": "0x8006a0b0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8006a0b4",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.__8DecalSetRQ24_STLt9allocator1Z5Decal",
+      "address": "0x8006a0e0",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "__builtin_new": "0x801a8910",
+    "DWI_alloc": "0x801a8670",
+    "_vt.9IObserver": "0x802e9aa0",
+    "__Q24EAGL12DrawTextured": "0x801e6de0",
+    "_._Q24EAGL3TAR": "0x801e0ae0",
+    "_._Q24EAGL12DrawTextured": "0x801e6ed8",
+    "clear__Q24_STLt10_List_base2Z5DecalZQ24_STLt9allocator1Z5Decal": "0x8027a3d0",
+    "__builtin_delete": "0x801a8990",
+    "_._9IObserver": "0x8014ad64",
+    "Init__Q24EAGL12DrawTextured": "0x801e6fec",
+    "GetState__Q24EAGL12DrawTextured": "0x801e84fc",
+    "SetTransparencyMethod__Q24EAGL12GeoPrimStateQ24EAGL18TransparencyMethod": "0x801df238",
+    "SetAlphaBlendMode__Q24EAGL12GeoPrimStateQ24EAGL14AlphaBlendMode": "0x801df1f8",
+    "SetDepthTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15DepthTestMethod": "0x801df1ec",
+    "SetAlphaCompareValue__Q24EAGL12GeoPrimStatei": "0x801df210",
+    "SetAlphaTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15AlphaTestMethod": "0x801df21c",
+    "SetZWritesEnable__Q24EAGL21GeoPrimStateExtensionb": "0x801df2d0",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "__Q24EAGL3TARPC5SHAPE": "0x801e09cc",
+    "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c",
+    "DebugMsg__FPCce": "0x80279094",
+    "g_scene": "0x803e6d90",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
+    "GetDecalCRC__12CSurfaceTypeUsb": "0x8005cca8",
+    "memset": "0x80266778",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "MathFunRandomRealSigned__Fff": "0x80133ac0",
+    "BuildRotZ__7CMatrixf": "0x8007ad70",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "AddCommand__12CDrawContext11ERenderBinsRC11DrawCommand": "0x8012ea14",
+    "SetCullEnable__Q24EAGL12GeoPrimStateb": "0x801df1e0",
+    "_12EAGLInternal.gGlobalModelMatrix": "0x803ff234",
+    "_12EAGLInternal.gGlobalViewProjectionMatrix": "0x803ff2b4",
+    "BuildMatrix__Q24EAGL9TransformPC7MATRIX4": "0x801e21dc",
+    "PrependMatrix__Q24EAGL9TransformPC7MATRIX4": "0x801e24fc",
+    "_12EAGLInternal.gGlobalModelViewProjectionMatrix": "0x803ff2f4",
+    "_12EAGLInternal.gGlobalViewMatrix": "0x803ff1f4",
+    "_12EAGLInternal.gGlobalModelViewMatrix": "0x803ff274",
+    "Transpose__Q24EAGL9TransformRCQ24EAGL9TransformRQ24EAGL9Transform": "0x801e22a8",
+    "GXLoadPosMtxImm": "0x80248b30",
+    "GXSetCurrentMtx": "0x80248bd0",
+    "GXSetNumChans": "0x802464b8",
+    "GXSetChanCtrl": "0x802464f4",
+    "GXSetChanAmbColor": "0x802462d8",
+    "GXSetChanMatColor": "0x802463c8",
+    "SetPS2StyleOverBright__Q24EAGL8TevStagebT1": "0x801e1690",
+    "Get__Q24EAGL6Device": "0x801db480",
+    "GetCurrentRenderContext__CQ24EAGL6Device": "0x801db43c",
+    "GetFogEnable__CQ24EAGL26RenderContextExtensionBaseRb": "0x801dd020",
+    "SetFogEnable__Q24EAGL26RenderContextExtensionBaseb": "0x801dcffc",
+    "Use__CQ24EAGL21GeoPrimStateExtension": "0x801dea70",
+    "SetCurrentVertex__Q24EAGL21GeoPrimStateExtensionUiUi": "0x801dee90",
+    "SetAttributeFormat__Q24EAGL21GeoPrimStateExtensioni7_GXAttr10_GXCompCnt11_GXCompTypeUc": "0x801df348",
+    "SetTexCoordGen__Q24EAGL12TARExtension13_GXTexCoordID13_GXTexGenType12_GXTexGenSrcUiUcUi": "0x801e0ef8",
+    "SetNumTexGens__Q24EAGL12TARExtensioni": "0x801e0ecc",
+    "ResetToDefault__Q24EAGL8TevStage": "0x801e11bc",
+    "SetNumActiveStages__Q24EAGL8TevStageUc": "0x801e16d0",
+    "_Q24EAGL9TevStages.gTevStages": "0x802d2470",
+    "SetColourIn__Q24EAGL8TevStage14_GXTevColorArgN31": "0x801e1578",
+    "SetAlphaIn__Q24EAGL8TevStage14_GXTevAlphaArgN31": "0x801e1534",
+    "SetHardware__Q24EAGL8TevStage": "0x801e1044",
+    "Use__Q24EAGL3TAR": "0x801e0b38",
+    "GXBegin": "0x8024504c",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "decal.cpp",
+  "original_file_index": 477,
+  "weak_copies": [
+    "_vt.10ISceneNode",
+    "GetSlot__7CMatrixUi",
+    "UpdateAI__10ISceneNodef",
+    "CommitAI__10ISceneNode",
+    "AttemptUpdate__10ISceneNodef",
+    "UpdateCollisionVolumes__10ISceneNode",
+    "OnCollision__10ISceneNodeRC10CCollision",
+    "Constrain__10ISceneNodef",
+    "CommitUpdate__10ISceneNode",
+    "PostUpdate__10ISceneNodef",
+    "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi",
+    "Detach__10ISceneNode",
+    "GetLocalBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+    "GetWorldBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+    "GetTMLocalToWorld__C10ISceneNodeR7CMatrix",
+    "GetWorldLinearVelocity__C10ISceneNode",
+    "GetPosition__C10ISceneNodeR8CVector3",
+    "GetCentroid__C10ISceneNodeR8CVector3",
+    "GetRightward__C10ISceneNodeR8CVector3",
+    "GetForward__C10ISceneNodeR8CVector3",
+    "GetUpward__C10ISceneNodeR8CVector3",
+    "SetDrawEnabled__10ISceneNodeb",
+    "GetCollisionId__C10ISceneNode",
+    "SetCollisionId__10ISceneNode7EClsnId",
+    "GetScriptObject__C10ISceneNode",
+    "TriggerScriptEvent__10ISceneNodeiPvb",
+    "HandleBulletCollision__10ISceneNodeP7CBulletRC10CCollision",
+    "AsMovingNode__10ISceneNode",
+    "AsMovingNode__C10ISceneNode",
+    "AsStaticObject__10ISceneNode",
+    "AsStaticObject__C10ISceneNode",
+    "AsHierObject__10ISceneNode",
+    "AsHierObject__C10ISceneNode",
+    "AsWorldObject__10ISceneNode",
+    "AsWorldObject__C10ISceneNode",
+    "AsAnimObject__10ISceneNode",
+    "AsAnimObject__C10ISceneNode",
+    "AsSoldierObject__10ISceneNode",
+    "AsSoldierObject__C10ISceneNode",
+    "AsPlayerObject__10ISceneNode",
+    "AsPlayerObject__C10ISceneNode",
+    "AsAnimatedPlayerObject__10ISceneNode",
+    "AsAnimatedPlayerObject__C10ISceneNode",
+    "AsPlayerWeaponObject__10ISceneNode",
+    "AsPlayerWeaponObject__C10ISceneNode",
+    "AsLight__10ISceneNode",
+    "AsLight__C10ISceneNode",
+    "AsProjector__10ISceneNode",
+    "AsProjector__C10ISceneNode",
+    "AsBullet__10ISceneNode",
+    "AsBullet__C10ISceneNode",
+    "AsCollisionVolume__10ISceneNode",
+    "AsCollisionVolume__C10ISceneNode",
+    "AsBotObject__10ISceneNode",
+    "AsBotObject__C10ISceneNode",
+    "GetAIDoodad__10ISceneNode",
+    "GetAIDoodad__C10ISceneNode",
+    "GetAIObject__10ISceneNode",
+    "SetAttachedLight__10ISceneNodeP6CLightRC8CVector3",
+    "GetAttachedLight__C10ISceneNode",
+    "SerializeSaveData__10ISceneNode",
+    "_._10ISceneNode",
+    "BeginUpdate__10ISceneNodef",
+    "Draw__10ISceneNodeR12CDrawContext",
+    "IsVisible__C10ISceneNodeR12CDrawContext",
+    "IsDrawEnabled__C10ISceneNode"
+  ]
+}
