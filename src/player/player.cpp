@@ -46,7 +46,6 @@
 #include "Objectives.h"
 #include "ObserverTypes.h"
 #include "ParticleDef.h"
-#include "PlayerMatrixInit.h"
 #include "SceneNode.h"
 #include "SceneObjectDraw.h"
 #include "SceneObjects.h"
@@ -2005,7 +2004,7 @@ void CPlayerObject::HitPickup(CStaticObject *object) {
 
 void CPlayerObject::OnCollision(const CCollision &collision) {
     bool first = collision.first == this;
-    ISceneNode *other = (ISceneNode *)(collision.first != this ? collision.first : collision.second);
+    ISceneNode *other = collision.first != this ? collision.first : collision.second;
     if (g_bInMultiplayerMode && other->AsBotObject() && !other->AsBotObject()->fireBlockState)
         return;
     if (other->GetCollisionId() == 14) {
@@ -3583,7 +3582,7 @@ CPlayerWeaponObject *CPlayerObject::AddPlayerWeapon(int crc) {
 static inline void BuildCamera(CMatrix &local, CMatrix &world, CMatrix &transform, CPlayerObject::TargetFind *self) {
     local.BuildTrans(g_CameraOffset);
     float pitch = self->player->pitch;
-    RotatePlayerView(local, CVector3(1.0f, 0.0f, 0.0f), -pitch);
+    RotateBasis(local, CVector3(1.0f, 0.0f, 0.0f), -pitch);
     MultiplyRows(world.row, local, transform);
 }
 

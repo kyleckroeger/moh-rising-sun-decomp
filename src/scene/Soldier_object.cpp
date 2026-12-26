@@ -18,7 +18,7 @@
 #include "Camera.h"
 #include "PlayerObject.h"
 #include "AnimatedVolume.h"
-#include "BoxSetters.h"
+#include "Box.h"
 #include "EAGLDraw.h"
 #include "AttachableObject.h"
 #include "CAISoldierObject.h"
@@ -40,7 +40,6 @@
 #include "HitByBulletInfo.h"
 #include "AITargeting.h"
 #include "ScriptRuntime.h"
-#include "Box.h"
 #include "SceneNode.h"
 #include "CollisionConstraints.h"
 #include "AIBehavior.h"
@@ -1040,7 +1039,7 @@ void CSoldierObject::OnCollision(const CCollision &collision) {
     CAnimObject::OnCollision(collision);
     int bumped = 0;
     bool first = collision.first == this;
-    ISceneNode *other = (ISceneNode *)(collision.first != this ? collision.first : collision.second);
+    ISceneNode *other = collision.first != this ? collision.first : collision.second;
     if (canBePushed || (!other->AsPlayerObject() && !other->AsSoldierObject()))
         constraints.AddConstraints(collision, first);
     int climbing = 0;

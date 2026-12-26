@@ -74,7 +74,6 @@ extern int g_bAudioIsDone;
 #include "Objectives.h"
 #include "ParticleClock.h"
 #include "PauseMenu.h"
-#include "PlayerMatrixInit.h"
 #include "SceneNode.h"
 #include "Screen.h"
 #include "Shell.h"

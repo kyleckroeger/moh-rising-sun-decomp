@@ -85,7 +85,7 @@ void CHearingVolume::HandleBulletCollision(CBullet *bullet, const CCollision &co
             callback(owner, bullet);
             bullet->SetExclusionPair(this);
             bullet->Penetrate(collision);
-            g_scene.ExcludeCollision(*(ISceneNode *)collision.first, *(ISceneNode *)collision.second, -1);
+            g_scene.ExcludeCollision(*collision.first, *collision.second, -1);
         }
         return;
     }

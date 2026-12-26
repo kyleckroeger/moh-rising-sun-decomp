@@ -22,6 +22,7 @@ typedef dwi::CFactory<SClsnContact> SClsnContactPool;
 
 // 36 bytes (CCSGVolume strides by 36). Field names are descriptive; the two words
 // at +0 are what SwapOrder exchanges, and the contacts form a list through +44.
+class ISceneNode;
 class CCollision {
   public:
     CCollision();
@@ -43,8 +44,8 @@ class CCollision {
 
     static SClsnContactPool ms_contactPool;
 
-    void *first;
-    void *second;
+    ISceneNode *first;
+    ISceneNode *second;
     float unknown_08;
     float depth;
     unsigned int lineTest : 1;

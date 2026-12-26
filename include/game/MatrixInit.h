@@ -8,7 +8,6 @@
 // defaulted argument there; matched code asks for the identity with it. Rising
 // Sun code shows the same argument as an extra zero that later stores share.
 static inline CMatrix &InitMatrix(CMatrix &matrix, int identity = 0) {
-    CMatrix::CheckClass();
     if (identity)
         matrix.Ident();
     return matrix;

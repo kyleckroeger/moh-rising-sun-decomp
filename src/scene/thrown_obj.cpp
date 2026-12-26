@@ -105,8 +105,8 @@ static inline float ContactDot(const CVector3 &a, const CVector3 &b) {
     return sum;
 }
 void CThrownObject::OnCollision(const CCollision &collision) {
-    bool first = collision.first == (void *)this;
-    ISceneNode *other = (ISceneNode *)(collision.first != (void *)this ? collision.first : collision.second);
+    bool first = collision.first == this;
+    ISceneNode *other = collision.first != this ? collision.first : collision.second;
     if (state == -1) {
         if (!other->AsBullet()) {
             for (SClsnContact *contact = collision.contacts; contact; contact = contact->next) {

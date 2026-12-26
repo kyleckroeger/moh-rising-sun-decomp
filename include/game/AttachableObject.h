@@ -47,11 +47,11 @@ class CAttachableObject : public CStaticObject {
     };
     AttachMesh **Mesh() const { return (AttachMesh **)model; } // Descriptive.
     ISceneNode *children[20];          // +0x300
-    CheckedMatrix childMatrices[20];  // +0x350
+    CMatrix childMatrices[20];  // +0x350
     int childTypes[20];                // +0x850; 1 static, 2 animated, 3 player.
     unsigned int childQueueIdentity[20]; // +0x8a0
     int childNodes[20];                // +0x8f0
-    CheckedMatrix mountBase;          // +0x940; inverted for mounted player rotation.
+    CMatrix mountBase;          // +0x940; inverted for mounted player rotation.
 };
 typedef char AttachableObjectSizeCheck[sizeof(CAttachableObject) == 0x980 ? 1 : -1];
 #endif

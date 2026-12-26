@@ -114,7 +114,7 @@ static inline void Direction(CVector3 &result, const CVector3 &to, const CVector
 }
 
 static inline ISceneNode *Other(const CCollision &collision, CStaticObject *self) {
-    return (ISceneNode *)(collision.first != self ? collision.first : collision.second);
+    return collision.first != self ? collision.first : collision.second;
 }
 
 static inline float Dot(const CVector3 &a, const CVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
@@ -1330,7 +1330,7 @@ void CStaticObject::BeginPathMotionUpdate(float) {
 void CStaticObject::AttemptCollisionDamage(const CCollision &collision) {
     if (!flags.allowCollisionDamage || (pathMaxSpeed == 0.0f && pathSpeed == 0.0f && dumpAge == 0.0f))
         return;
-    ISceneNode *other = (ISceneNode *)(collision.first == this ? collision.second : collision.first);
+    ISceneNode *other = collision.first == this ? collision.second : collision.first;
     BS_STRUCT_HitByBulletInfo_struct hit;
     hit.source = script;
     hit.damage = 1.0f;

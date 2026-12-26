@@ -13,7 +13,7 @@
 #include "DrawContext.h"
 #include "EAGLMemory.h"
 #include "EffectAttachment.h"
-#include "MatrixInit.h"
+#include "CMatrix.h"
 #include "MatrixProduct.h"
 #include "ProjectorSystemDef.h"
 #include "TARExtension.h"

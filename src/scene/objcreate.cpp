@@ -16,7 +16,6 @@
 #include "AnimatedVolume.h"
 #include "AnimObjectFactory.h"
 #include "Box.h"
-#include "BoxSetters.h"
 #include "CollisionVolume.h"
 #include "GameSettings.h"
 #include "IDestructible.h"

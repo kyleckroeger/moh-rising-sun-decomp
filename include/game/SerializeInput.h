@@ -19,8 +19,8 @@ class In : public Any {
     virtual int serialize_ptr(void *, void *);
     virtual void start(void *, unsigned int, unsigned int);
     virtual void finish(void *);
-    virtual int in() const IN_CLASS({ return 1; })
-    virtual int out() const IN_CLASS({ return 0; })
+    virtual int in() const { return 1; }
+    virtual int out() const { return 0; }
 };
 } // namespace Serialize
 

@@ -73,8 +73,8 @@ class CHierObject : public CAttachableObject {
     CHierObject *root;        // +0x990
     CCSGVolume csgVolume;     // +0x994; used on root objects.
     CHierObject *subObjects[20]; // +0x9a0; the root's table of the tree by index.
-    CheckedMatrix inheritedMatrix;   // +0x9f0
-    CheckedMatrix attachPointMatrix; // +0xa30
+    CMatrix inheritedMatrix;   // +0x9f0
+    CMatrix attachPointMatrix; // +0xa30
     CVector3 attachOffset;    // +0xa70
     CVector3 attachDelta;     // +0xa80; added to attachOffset on commit.
     dwi::fast_vec<ISceneNode *> touching; // +0xa90: the animated objects touching this one, collected from contacts.
@@ -112,7 +112,7 @@ class CHierAnimObject : public CHierObject {
     };
     CAnimObject *animObject; // +0xb40
     unsigned char unknown_b44[0xb50 - 0xb44];
-    CheckedMatrix localTransform; // +0xb50
+    CMatrix localTransform; // +0xb50
     StateDone doneState;      // +0xb90
 };
 // The factory allocates 0xba0 bytes, this size rounded up to 16.

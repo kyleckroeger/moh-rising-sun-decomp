@@ -65,7 +65,7 @@ class CPlayerWeaponObject : public CAnimObject {
     CSprite *crosshair;    // +0x2f4
     CStaticObject *muzzleFlash; // +0x2f8
     unsigned char unknown_2fc[4];
-    CheckedMatrix muzzleMatrix; // +0x300
+    CMatrix muzzleMatrix; // +0x300
     // The names from here to lastReserve follow Frontline's members of the same use.
     CVector3 modelOffset, modelRotation, modelScale; // +0x340; from the weapon's record.
     CVector3 flashPosition; // +0x370; cleared by Init.

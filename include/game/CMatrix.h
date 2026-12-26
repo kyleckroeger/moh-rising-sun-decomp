@@ -33,7 +33,6 @@ public:
     }
     // Inferred: copies go through the out-of-line operator=.
     CMatrix(const CMatrix& other) { *this = other; }
-    static void CheckClass() {}
     CMatrix& operator=(const CMatrix& other);
     void GetSlot(unsigned int slot);
     // Inferred, with Frontline's name: a wrapper like this explains why GetSlot, which is inline, is always called.
@@ -68,9 +67,6 @@ public:
 };
 
 typedef char CMatrixStorageSizeCheck[sizeof(CMatrix) == 64 ? 1 : -1];
-
-// An older name from before CMatrix had its constructor.
-typedef CMatrix CheckedMatrix;
 
 // A float view of a vector, for code written before CVector3.h.
 inline const float* Vector3Components(const CVector3& vector) {

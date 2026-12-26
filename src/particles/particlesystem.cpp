@@ -19,7 +19,7 @@
 #include "Color.h"
 #include "CharacterSkeleton.h"
 #include "EffectAttachment.h"
-#include "BoxSetters.h"
+#include "Box.h"
 #include "CollisionMath.h"
 #include "MatrixProduct.h"
 

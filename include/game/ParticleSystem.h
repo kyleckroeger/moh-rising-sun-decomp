@@ -38,11 +38,11 @@ class CParticleSystem : public IParticleSystem {
     unsigned char unknown_38[0x40 - 0x38];
     // Five vectors the constructor default-constructs; the names are placeholders.
     CVector3 vector40, vector50, vector60, vector70, vector80;
-    CheckedMatrix localToWorld;
+    CMatrix localToWorld;
     CVector3 initialVelocity;
     CVector3 acceleration;
     CVector3 particleAcceleration;
-    CheckedMatrix matrix100;   // +0x100; Attach sets this to the supplied offset or slot zero.
+    CMatrix matrix100;   // +0x100; Attach sets this to the supplied offset or slot zero.
     CProcParticleDef *definition;
     CMatrix *attachMatrix;      // +0x144
     float distanceSquared; // +0x148, camera to system center, written by Render.

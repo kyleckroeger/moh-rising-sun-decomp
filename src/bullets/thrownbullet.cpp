@@ -288,7 +288,7 @@ static inline void Negate(CVector3 &v) {
 }
 
 void CThrownBullet::OnCollision(const CCollision &collision) {
-    ISceneNode *other = (ISceneNode *)(collision.first != (void *)this ? collision.first : collision.second);
+    ISceneNode *other = collision.first != this ? collision.first : collision.second;
     if (other->GetCollisionId() == 8) {
         g_scene.ExcludeCollision(*this, *other, -1);
         return;
@@ -325,7 +325,7 @@ void CThrownBullet::OnCollision(const CCollision &collision) {
         break;
     }
     if (bit30) {
-        ISceneNode *hit = (ISceneNode *)(collision.first != (void *)this ? collision.first : collision.second);
+        ISceneNode *hit = collision.first != this ? collision.first : collision.second;
         hit->HandleBulletCollision(this, collision);
     }
 }

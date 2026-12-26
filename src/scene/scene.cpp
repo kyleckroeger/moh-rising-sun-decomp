@@ -914,9 +914,9 @@ int CScene::DetectFastCollisions(float dt) {
                 case 1:
                     break;
                 case 2: {
-                    CBullet *bullet = ((ISceneNode *)collision.first)->AsBullet();
+                    CBullet *bullet = collision.first->AsBullet();
                     if (!bullet)
-                        bullet = ((ISceneNode *)collision.second)->AsBullet();
+                        bullet = collision.second->AsBullet();
                     float limit = bullet->field_b4;
                     if (!(collision.depth >= limit)) {
                         bullet->field_b4 = collision.depth;
@@ -960,8 +960,8 @@ int CScene::DetectSlowCollisions(float dt) {
                 collision.unknown_08 = dt;
                 collision.unknown_10b = a->nodes.order > 1 ? a->nodes.order - 1 : 0;
                 bool passThru = false;
-                if (((ISceneNode *)collision.first)->AsPlayerObject() || ((ISceneNode *)collision.first)->AsAnimObject() ||
-                    ((ISceneNode *)collision.second)->AsPlayerObject() || ((ISceneNode *)collision.second)->AsAnimObject()) {
+                if (collision.first->AsPlayerObject() || collision.first->AsAnimObject() ||
+                    collision.second->AsPlayerObject() || collision.second->AsAnimObject()) {
                     CCDBObject::DisablePassThru(true);
                     passThru = true;
                 }

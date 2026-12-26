@@ -12,7 +12,7 @@
 #include "MorphNames.h"
 #include "CRC.h"
 #include "CharacterShadow.h"
-#include "BoxSetters.h"
+#include "Box.h"
 #include "CharacterSkeleton.h"
 #include "DrawContext.h"
 #include "ParticleDef.h"

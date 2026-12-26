@@ -41,6 +41,6 @@ class CAnimatedPlayer : public CSoldierObject {
     float flocoHeading;    // +0x1614; the heading PostUpdate turns toward the player's.
     float flocoRate;       // +0x1618
     int flocoCount;        // +0x161c
-    CheckedMatrix field_1620; // +0x1620; initialized to slot zero.
+    CMatrix field_1620; // +0x1620; initialized to slot zero.
 };
 #endif

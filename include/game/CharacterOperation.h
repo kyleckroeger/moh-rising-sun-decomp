@@ -7,11 +7,11 @@ namespace EALA {
 namespace Character {
 class AnimationOperation : public Operation {
   public:
-    AnimationOperation(const Serializable::NoInit &) IN_CLASS({})
+    AnimationOperation(const Serializable::NoInit &) {}
     static unsigned int size_of(int opcodes);
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return size_of(opcodeCount); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::AnimationOperation"; })
+    virtual unsigned int SizeOf() const { return size_of(opcodeCount); }
+    virtual const char *ClassName() const { return "EALA::Character::AnimationOperation"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent);
     unsigned int minLoops;         // +0x04
     unsigned int maxLoops;         // +0x08
@@ -22,18 +22,18 @@ class AnimationOperation : public Operation {
 };
 class MessageOperation : public Operation {
   public:
-    MessageOperation(const Serializable::NoInit &) IN_CLASS({})
+    MessageOperation(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(MessageOperation); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::MessageOperation"; })
+    virtual unsigned int SizeOf() const { return sizeof(MessageOperation); }
+    virtual const char *ClassName() const { return "EALA::Character::MessageOperation"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent);
 };
 class TransitionOperation : public Operation {
   public:
-    TransitionOperation(const Serializable::NoInit &) IN_CLASS({})
+    TransitionOperation(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(TransitionOperation); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::TransitionOperation"; })
+    virtual unsigned int SizeOf() const { return sizeof(TransitionOperation); }
+    virtual const char *ClassName() const { return "EALA::Character::TransitionOperation"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent);
     unsigned int target;           // +0x04
     unsigned int blendFrames;      // +0x08
@@ -41,12 +41,12 @@ class TransitionOperation : public Operation {
 };
 class CompoundOperation : public Operation {
   public:
-    CompoundOperation(const Serializable::NoInit &) IN_CLASS({})
+    CompoundOperation(const Serializable::NoInit &) {}
     virtual ~CompoundOperation();
     static unsigned int size_of(int operands);
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return size_of(operandCount); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::CompoundOperation"; })
+    virtual unsigned int SizeOf() const { return size_of(operandCount); }
+    virtual const char *ClassName() const { return "EALA::Character::CompoundOperation"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent);
     virtual bool IsAuthoredTransition(unsigned int fromPose, unsigned int toPose);
     int operandCount;              // +0x04
@@ -55,38 +55,38 @@ class CompoundOperation : public Operation {
 };
 class SequenceOperator : public Operation::Operator {
   public:
-    SequenceOperator(const Serializable::NoInit &) IN_CLASS({})
+    SequenceOperator(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(SequenceOperator); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::SequenceOperator"; })
+    virtual unsigned int SizeOf() const { return sizeof(SequenceOperator); }
+    virtual const char *ClassName() const { return "EALA::Character::SequenceOperator"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent,
                                          int count, Operation::Operand **operands);
 };
 class RandomOperator : public Operation::Operator {
   public:
-    RandomOperator(const Serializable::NoInit &) IN_CLASS({})
+    RandomOperator(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(RandomOperator); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::RandomOperator"; })
+    virtual unsigned int SizeOf() const { return sizeof(RandomOperator); }
+    virtual const char *ClassName() const { return "EALA::Character::RandomOperator"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent,
                                          int count, Operation::Operand **operands);
 };
 class SelectionOperator : public Operation::Operator {
   public:
-    SelectionOperator(const Serializable::NoInit &) IN_CLASS({})
+    SelectionOperator(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(SelectionOperator); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::SelectionOperator"; })
+    virtual unsigned int SizeOf() const { return sizeof(SelectionOperator); }
+    virtual const char *ClassName() const { return "EALA::Character::SelectionOperator"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent,
                                          int count, Operation::Operand **operands);
     OwnedSerializedString script;       // +0x04; the name of the client value that picks the operand.
 };
 class MatrixBlendOperator : public Operation::Operator {
   public:
-    MatrixBlendOperator(const Serializable::NoInit &) IN_CLASS({})
+    MatrixBlendOperator(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return size_of(weightCount); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::MatrixBlendOperator"; })
+    virtual unsigned int SizeOf() const { return size_of(weightCount); }
+    virtual const char *ClassName() const { return "EALA::Character::MatrixBlendOperator"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent,
                                          int count, Operation::Operand **operands);
     static unsigned int size_of(int weights);
@@ -99,10 +99,10 @@ class MatrixBlendOperator : public Operation::Operator {
 };
 class LinearBlendOperator : public Operation::Operator {
   public:
-    LinearBlendOperator(const Serializable::NoInit &) IN_CLASS({})
+    LinearBlendOperator(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return size_of(rangeCount); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::LinearBlendOperator"; })
+    virtual unsigned int SizeOf() const { return size_of(rangeCount); }
+    virtual const char *ClassName() const { return "EALA::Character::LinearBlendOperator"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent,
                                          int count, Operation::Operand **operands);
     static unsigned int size_of(int ranges);
@@ -114,30 +114,30 @@ class LinearBlendOperator : public Operation::Operator {
 };
 class TurnOperator : public Operation::Operator {
   public:
-    TurnOperator(const Serializable::NoInit &) IN_CLASS({})
+    TurnOperator(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(TurnOperator); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::TurnOperator"; })
+    virtual unsigned int SizeOf() const { return sizeof(TurnOperator); }
+    virtual const char *ClassName() const { return "EALA::Character::TurnOperator"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent,
                                          int count, Operation::Operand **operands);
     OwnedSerializedString name;         // +0x04; the name of the client value holding the wanted angle.
 };
 class ScriptOperator : public Operation::Operator {
   public:
-    ScriptOperator(const Serializable::NoInit &) IN_CLASS({})
+    ScriptOperator(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(ScriptOperator); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::ScriptOperator"; })
+    virtual unsigned int SizeOf() const { return sizeof(ScriptOperator); }
+    virtual const char *ClassName() const { return "EALA::Character::ScriptOperator"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent,
                                          int count, Operation::Operand **operands);
     SerializedString script;       // +0x04
 };
 class AuthoredTransitionOperator : public Operation::Operator {
   public:
-    AuthoredTransitionOperator(const Serializable::NoInit &) IN_CLASS({})
+    AuthoredTransitionOperator(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(AuthoredTransitionOperator); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::AuthoredTransitionOperator"; })
+    virtual unsigned int SizeOf() const { return sizeof(AuthoredTransitionOperator); }
+    virtual const char *ClassName() const { return "EALA::Character::AuthoredTransitionOperator"; }
     virtual Resource::Pointer<Task> Eval(Resource::Pointer<State> &state, unsigned int substate, Task *parent,
                                          int count, Operation::Operand **operands);
     virtual bool IsAuthoredTransition(unsigned int fromPose, unsigned int toPose);
@@ -146,38 +146,38 @@ class AuthoredTransitionOperator : public Operation::Operator {
 };
 class SimpleOperand : public Operation::Operand {
   public:
-    SimpleOperand(const Serializable::NoInit &) IN_CLASS({})
+    SimpleOperand(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(SimpleOperand); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::SimpleOperand"; })
-    virtual SimpleOperand *AsSimpleOperand() IN_CLASS({ return this; })
+    virtual unsigned int SizeOf() const { return sizeof(SimpleOperand); }
+    virtual const char *ClassName() const { return "EALA::Character::SimpleOperand"; }
+    virtual SimpleOperand *AsSimpleOperand() { return this; }
 };
 class WeightedOperand : public Operation::Operand {
   public:
-    WeightedOperand(const Serializable::NoInit &) IN_CLASS({})
+    WeightedOperand(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(WeightedOperand); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::WeightedOperand"; })
-    virtual WeightedOperand *AsWeightedOperand() IN_CLASS({ return this; })
+    virtual unsigned int SizeOf() const { return sizeof(WeightedOperand); }
+    virtual const char *ClassName() const { return "EALA::Character::WeightedOperand"; }
+    virtual WeightedOperand *AsWeightedOperand() { return this; }
     unsigned int weight;           // +0x08
 };
 class MatrixBlendOperand : public Operation::Operand {
   public:
-    MatrixBlendOperand(const Serializable::NoInit &) IN_CLASS({})
+    MatrixBlendOperand(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(MatrixBlendOperand); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::MatrixBlendOperand"; })
-    virtual MatrixBlendOperand *AsMatrixBlendOperand() IN_CLASS({ return this; })
+    virtual unsigned int SizeOf() const { return sizeof(MatrixBlendOperand); }
+    virtual const char *ClassName() const { return "EALA::Character::MatrixBlendOperand"; }
+    virtual MatrixBlendOperand *AsMatrixBlendOperand() { return this; }
     float x;                       // +0x08
     float y;                       // +0x0c
 };
 class TurnOperand : public Operation::Operand {
   public:
-    TurnOperand(const Serializable::NoInit &) IN_CLASS({})
+    TurnOperand(const Serializable::NoInit &) {}
     virtual void Serialize(Serialize::Any &stream);
-    virtual unsigned int SizeOf() const IN_CLASS({ return sizeof(TurnOperand); })
-    virtual const char *ClassName() const IN_CLASS({ return "EALA::Character::TurnOperand"; })
-    virtual TurnOperand *AsTurnOperand() IN_CLASS({ return this; })
+    virtual unsigned int SizeOf() const { return sizeof(TurnOperand); }
+    virtual const char *ClassName() const { return "EALA::Character::TurnOperand"; }
+    virtual TurnOperand *AsTurnOperand() { return this; }
     float GetTaskAngle(Resource::Pointer<State> &state, unsigned int substate, Task *parent);
     float UnknownBeforeGetTaskDuration(); // Stand-in; see Operations.cpp.
     float GetTaskDuration(Resource::Pointer<State> &state, unsigned int substate, Task *parent);

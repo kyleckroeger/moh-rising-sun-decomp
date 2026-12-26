@@ -73,10 +73,10 @@ class Operation::Operand : public Serializable {
         delete operation;
         operation = 0;
     }
-    virtual SimpleOperand *AsSimpleOperand() IN_CLASS({ return 0; })
-    virtual WeightedOperand *AsWeightedOperand() IN_CLASS({ return 0; })
-    virtual MatrixBlendOperand *AsMatrixBlendOperand() IN_CLASS({ return 0; })
-    virtual TurnOperand *AsTurnOperand() IN_CLASS({ return 0; })
+    virtual SimpleOperand *AsSimpleOperand() { return 0; }
+    virtual WeightedOperand *AsWeightedOperand() { return 0; }
+    virtual MatrixBlendOperand *AsMatrixBlendOperand() { return 0; }
+    virtual TurnOperand *AsTurnOperand() { return 0; }
     Operation *operation; // +0x04
 };
 // Only these members release their text before destroying the base.

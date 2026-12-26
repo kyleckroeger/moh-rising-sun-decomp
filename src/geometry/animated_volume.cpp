@@ -134,7 +134,7 @@ EClsnState CAnimatedVolume::TestCollision(const CLine3 &line, CCollision &collis
     }
     if (result == 1) {
         unknown_30->LineAlmostCollided(
-            ((ISceneNode *)collision.first)->AsBullet() ? ((ISceneNode *)collision.first)->AsBullet() : ((ISceneNode *)collision.second)->AsBullet());
+            collision.first->AsBullet() ? collision.first->AsBullet() : collision.second->AsBullet());
     }
     return (EClsnState)result;
 }

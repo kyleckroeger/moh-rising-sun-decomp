@@ -17,7 +17,6 @@
 #include "PlayerObject.h"
 #include "StaticMesh.h"
 #include "Box.h"
-#include "BoxSetters.h"
 #include "ObserverTypes.h"
 #include "GameSettings.h"
 
@@ -488,7 +487,7 @@ void CHierObject::CollisionResetMovement() {
 void CHierObject::OnCollision(const CCollision &collision) {
     if (hierFlags.disabled)
         return;
-    ISceneNode *other = (ISceneNode *)(collision.first != (void *)this ? collision.first : collision.second);
+    ISceneNode *other = collision.first != this ? collision.first : collision.second;
     if (other->AsBullet())
         return;
     if (hierFlags.root) {

@@ -5,7 +5,6 @@
 #include "SerializeAny.h"
 
 // The small members are defined in the classes, as in the original.
-#define IN_CLASS(body) body
 
 // Serialized objects restore their tables through a NoInit constructor, so they have no constructing base.
 class Serializable {

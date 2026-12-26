@@ -177,7 +177,7 @@ class CAnimObject : public IMovingSceneNode, public EALA::Character::Choreograph
     CMatrix *JointMatrices() const { return *(CMatrix **)(skeleton + 0x34); } // +0xbc
 #endif
     unsigned char unknown_cc[4];
-    CheckedMatrix transform; // +0xd0
+    CMatrix transform; // +0xd0
     // +0x110; the volumes for type 3 and for every other type.
     IVolume *localVolumeType3, *localVolumeType0, *worldVolumeType3, *worldVolumeType0;
     BSObject *script;    // +0x120
@@ -221,7 +221,7 @@ class CAnimObject : public IMovingSceneNode, public EALA::Character::Choreograph
     int attachedToLocation; // +0x23c
     float attachBlend;   // +0x240
     unsigned char unknown_244[0x250 - 0x244];
-    CheckedMatrix attachLocation; // +0x250
+    CMatrix attachLocation; // +0x250
     int moveTargetPending; // +0x290; set by SetMoveTarget, cleared by the path callbacks.
     int gravity;         // +0x294
     int groundCheck;     // +0x298

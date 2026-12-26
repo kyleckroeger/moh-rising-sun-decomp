@@ -153,7 +153,7 @@ void CProjectileBullet::Shutdown() {
 }
 void CProjectileBullet::OnCollision(const CCollision &collision) {
     if (!flags.hit) {
-        ISceneNode *other = (ISceneNode *)(collision.first != (void *)this ? collision.first : collision.second);
+        ISceneNode *other = collision.first != this ? collision.first : collision.second;
         flags.hitPending = 1;
         other->HandleBulletCollision(this, collision);
         if (flags.hitPending) {

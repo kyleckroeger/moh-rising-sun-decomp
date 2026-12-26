@@ -96,7 +96,7 @@ void CCollision::AddContact(const SClsnContact &contact) {
 }
 
 void CCollision::SwapOrder() {
-    void *swap = first;
+    ISceneNode *swap = first;
     first = second;
     second = swap;
 }
@@ -194,10 +194,10 @@ static inline bool Full(const dwi::fast_vec<CClsnConstraintsBase::ActorContact> 
 }
 
 bool CClsnConstraintsBase::AddConstraints(const CCollision &collision, bool flip) {
-    if (flip ? (((ISceneNode *)collision.second)->AsSoldierObject() || ((ISceneNode *)collision.second)->AsPlayerObject())
-             : (((ISceneNode *)collision.first)->AsSoldierObject() || ((ISceneNode *)collision.first)->AsPlayerObject())) {
+    if (flip ? (collision.second->AsSoldierObject() || collision.second->AsPlayerObject())
+             : (collision.first->AsSoldierObject() || collision.first->AsPlayerObject())) {
         ActorContact contact;
-        contact.actor = (ISceneNode *)(flip ? collision.second : collision.first);
+        contact.actor = flip ? collision.second : collision.first;
         contact.type = collision.unknown_10b;
         if (Full(actors))
             return false;

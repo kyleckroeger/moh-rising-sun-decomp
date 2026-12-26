@@ -55,7 +55,7 @@ class CBullet : public IMovingSceneNode, public IGameObject {
     unsigned char unknown_48[0x50 - 0x48];
     CVector3 position;     // +0x50
     CVector3 prevPosition; // +0x60
-    CheckedMatrix localToWorld; // +0x70
+    CMatrix localToWorld; // +0x70
     float field_b0, field_b4;
 } __attribute__((aligned(16))); // So the derived bullets' own members start at +0xc0, and the factory's pools step by 16.
 

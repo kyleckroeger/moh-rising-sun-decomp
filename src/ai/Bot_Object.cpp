@@ -1566,7 +1566,7 @@ void CBotObject::ResetWeaponSet() {
 }
 
 void CBotObject::OnCollision(const CCollision &collision) {
-    ISceneNode *other = (ISceneNode *)(collision.first == this ? collision.second : collision.first);
+    ISceneNode *other = collision.first == this ? collision.second : collision.first;
     if (!fireBlockState && other->GetCollisionId() != 0)
         return;
     if (other->AsBotObject() && !other->AsBotObject()->fireBlockState)

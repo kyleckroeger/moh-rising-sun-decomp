@@ -189,7 +189,7 @@ class CSoldierObject : public CAnimObject {
     int collidedThisFrame;  // +0xb10; descriptive.
     int canBePushed;        // +0xb14
     unsigned char unknown_b18[8];
-    CheckedMatrix defaultEmitterMatrix; // +0xb20
+    CMatrix defaultEmitterMatrix; // +0xb20
     CVector3 upperTranslation; // +0xb60; set by SetUpperTranslation.
     float upperXAngleMin;   // +0xb70; the second argument of SetUpperXAngleDifference goes to +0xb74; descriptive.
     float upperXAngleMax;   // +0xb74
@@ -203,7 +203,7 @@ class CSoldierObject : public CAnimObject {
         CStaticObject *object;
         const CMatrix *matrix;
         unsigned char unknown_8[8];
-        CheckedMatrix inverse; // +0x10
+        CMatrix inverse; // +0x10
         const char *name; // +0x50; set by GetAttachPoint.
         unsigned char unknown_54[4];
         int active;      // +0x58
@@ -219,7 +219,7 @@ class CSoldierObject : public CAnimObject {
     int emitterActive;      // +0xf24
     int emitterSlot;        // +0xf28
     unsigned char unknown_f2c[4];
-    CheckedMatrix emitterMatrix;  // +0xf30
+    CMatrix emitterMatrix;  // +0xf30
     unsigned char unknown_f70[4];
     int field_f74;
 #ifdef GAME_ANIMATION_TYPES

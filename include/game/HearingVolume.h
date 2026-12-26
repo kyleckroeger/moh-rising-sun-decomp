@@ -31,7 +31,7 @@ class CHearingVolume : public ISceneNode {
 
     IMovingSceneNode *owner;  // +0x38; followed each update.
     int unknown_3c;
-    CheckedMatrix transform; // +0x40
+    CMatrix transform; // +0x40
     CVector3 previousPosition; // +0x80
     CVolSphere localVolume;   // +0x90
     CVolSphere worldVolume;   // +0xb0

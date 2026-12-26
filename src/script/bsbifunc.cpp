@@ -27,7 +27,7 @@
 #include "SceneNode.h"
 #include "SceneObjects.h"
 #include <stdio.h>
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "Weapon.h"
 #include "CMatrix.h"
 #include "TriggerObject.h"
@@ -61,7 +61,6 @@
 #include "Fog.h"
 #include "ScriptFog.h"
 #include "WorldObject.h"
-#include "MatrixInit.h"
 #include "PopUpMessage.h"
 #include "bsbifunc.h"
 #include "CAIObjectSetup.h"
