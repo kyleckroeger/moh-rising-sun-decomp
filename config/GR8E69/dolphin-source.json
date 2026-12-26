@@ -1004,11 +1004,14 @@
       "modified": false
     },
     {
-      "path": "src/dolphin/db/DBExceptionDestination.c",
+      "path": "src/dolphin/db/db.c",
       "upstream_path": "src/db/db.c",
       "upstream_sha256": "64c663e7726bbe868514025a7cbeefd035c22614aae927af1f5181ea87da1294",
       "modified": true,
-      "assembly_definitions_sha256": "d7c040c5192e429fc13da56280754bda4596b328e22dd1a2b4745c99980b599c"
+      "assembly_definitions_sha256": "d7c040c5192e429fc13da56280754bda4596b328e22dd1a2b4745c99980b599c",
+      "assembly_functions": [
+        "__DBExceptionDestination"
+      ]
     },
     {
       "path": "src/dolphin/demo/__demo.h",
