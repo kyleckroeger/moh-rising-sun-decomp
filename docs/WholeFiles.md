@@ -112,7 +112,7 @@ supplies them, only where the pool holds a value that no surviving function uses
   `target_name` `.text`, owns that one complete function.
 - **Weak copies.** Many files emit the same inline function or class table. The original linker kept one copy
   and dropped the rest, but each file's own float constants stayed in its pool. `weak_copies` names the ones a
-  unit emits and doesn't own. Each must equal the kept copy word for word, or load an equal constant from the
+  unit emits and doesn't own. Each must equal the kept copy word for word, or use an equal number or string from the
   unit's pool. They count toward nothing. Look for one of these before adding a stand-in.
 - **Unnamed namespaces.** SN names them after the source path and six characters: the compiler's process
   number in base 62, lowest digit first (`QFaaaa` is 1964). `source_path` is the original path, which the

@@ -175,6 +175,26 @@ class CommonStorage(Compiled):
                   self.assertRaisesRegex((ValueError, RuntimeError), message)):
                 self.build(unit, "\nstatic float unknown = 2.0f;" + RADIUS % value if message == "" else RADIUS % value, Path(folder))
 
+    def test_weak_copy_may_return_an_equal_string(self):
+        unit, _ = self.copy_unit()
+        name = "ClassName__C8LeafNode"
+        rodata = next(s for s in self.original.sections if s["name"] == ".rodata")
+        pool = rodata["address"] + self.original.contents(rodata).index(b"\0LeafNode\0\0\0\0") + 1
+        unit["sections"][-1] = dict(name=".rodata", address=hex(pool), size=12)
+        unit["weak_copies"] = [name]
+        source = f"""
+struct LeafNode {{ const char *ClassName() const __attribute__((weak, section("{WEAK}{name}"))); }};
+const char *LeafNode::ClassName() const {{ return %s; }}
+"""
+        with tempfile.TemporaryDirectory() as folder:
+            verify_unit(self.original, self.build(unit, source % '"LeafNode"', Path(folder)), unit)
+        for value, message in (('"LeafNodf"', "literal differs"), ('"LeafNod\\1"', "other than a string"),
+                               ("text", "other than a string")):
+            before = 'extern const char text[]; const char text[] = "LeafNode";' if value == "text" else ""
+            with (self.subTest(value=value), tempfile.TemporaryDirectory() as folder,
+                  self.assertRaisesRegex(ValueError, message)):
+                self.build(unit, before + source % value, Path(folder))
+
     def test_weak_copy_needs_one_original_and_no_double_role(self):
         unit, _ = self.copy_unit()
         for names in ([], ["Absent__C7IVolume"], [COPY, COPY], [EMPTY]):

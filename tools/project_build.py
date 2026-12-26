@@ -302,9 +302,20 @@ def original_copies(original, unit):
     return result
 
 
+def literal_string(elf, address):
+    """The printable, NUL-terminated string at this address of .rodata, with nothing named there."""
+    section = next((s for s in elf.sections if s["name"] == ".rodata"
+                    and s["address"] <= address < s["address"] + s["size"]), None)
+    if section and not any(s["type"] == 1 and s["address"] <= address < s["address"] + s["size"] for s in elf.symbols()):
+        text, end, _ = elf.contents(section)[address - section["address"]:].partition(b"\0")
+        if text and end and all(32 <= c < 127 or c in b"\t\n\r" for c in text):
+            return text
+    raise ValueError(f"Weak copy refers to something other than a string literal: {address:#x}")
+
+
 def check_weak_copies(unit, original, obj, linked):
-    """Every word of a weak copy must equal the kept one's, except that each object's copy loads a float
-    literal from its own pool: there the instruction and the literal's value must agree."""
+    """Every word of a weak copy must equal the kept one's, except that each object's copy uses the float and
+    string literals of its own pool: there the instruction and the literal's value must agree."""
     kept, symbols = original_copies(original, unit), list(obj.symbols())
 
     def read(elf, address, size):
@@ -340,13 +351,13 @@ def check_weak_copies(unit, original, obj, linked):
                     raise ValueError(f"Weak copy uses its literals differently: {unit['id']} {name}")
                 high[mine >> 21 & 31] = (mine << 16, other << 16)
                 continue
-            width = {48: 4, 50: 8}.get(mine >> 26)  # lfs, lfd: R_PPC_ADDR16_LO
+            width = {48: 4, 50: 8, 14: None}.get(mine >> 26, 0)  # lfs, lfd, addi: R_PPC_ADDR16_LO
             base = high.get(mine >> 16 & 31)
-            if not width or not base:
-                raise ValueError(f"Weak copy uses a literal that is not a float load: {unit['id']} {name}")
+            if width == 0 or not base:
+                raise ValueError(f"Weak copy uses a literal that is neither float nor string: {unit['id']} {name}")
             low = [(value & 0xffff) - ((value & 0x8000) << 1) for value in (mine, other)]
-            values = [read(elf, (top + bottom) & 0xffffffff, width)
-                      for elf, top, bottom in zip((linked, original), base, low)]
+            places = [(elf, (top + bottom) & 0xffffffff) for elf, top, bottom in zip((linked, original), base, low)]
+            values = [read(elf, place, width) if width else literal_string(elf, place) for elf, place in places]
             if values[0] != values[1]:
                 raise ValueError(f"Weak copy's literal differs from the original's: {unit['id']} {name}")
 
