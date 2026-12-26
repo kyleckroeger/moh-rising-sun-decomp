@@ -1284,12 +1284,9 @@ int CGameSettings::Get_currentDifficulty() const {
 }
 
 int CGameSettings::GetProfilesCRCValue() {
-    CCRC *crc = NewCRC32();
-    unsigned char *bytes = (unsigned char *)profile->profiles;
-    for (int i = 0x31660; i != 0; i--) *crc += *bytes++;
-    unsigned int result;
-    if (crc->reflect) result = crc->finalXor ^ crc->u4Reflect(crc->value, crc->width);
-    else result = crc->finalXor ^ crc->value;
+    CCRC *crc = CCRC::New32();
+    crc->Add((unsigned char *)profile->profiles, 0x31660);
+    unsigned int result = crc->GetValue();
     delete crc;
     return result;
 }

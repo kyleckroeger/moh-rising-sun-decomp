@@ -863,9 +863,6 @@
     "PushSaveScreen__10CPauseMenu": "0x8017ee94",
     "strcasecmp": "0x8026680c",
     "DWI_alloc": "0x801a8670",
-    "Reset__4CCRC": "0x802868f8",
-    "__apl__4CCRCUc": "0x80286904",
-    "u4Reflect__4CCRCUiUi": "0x802869b4",
     "__builtin_delete": "0x801a8990",
     "atoi": "0x80264f14"
   },
@@ -874,5 +871,10 @@
   ],
   "undefined_in_discarded_code": [],
   "original_file": "GameSettings.cpp",
-  "original_file_index": 1479
+  "original_file_index": 1479,
+  "weak_copies": [
+    "Reset__4CCRC",
+    "__apl__4CCRCUc",
+    "u4Reflect__4CCRCUiUi"
+  ]
 }

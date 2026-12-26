@@ -50,6 +50,12 @@ end of its code and constants. The original linker dropped the unused copies, bu
 `CImpact` constructor's are near the end of `impact.cpp`'s pool. The dropped copies are listed in a manifest's
 `discarded_functions`.
 
+A small inline that its only caller *calls* instead of expanding was probably reached through another inline that stands
+before it in the class. The compiler finishes in-class bodies in order, so the first one is done before the second can be
+expanded in it; the caller then expands the first and keeps the call. `cSoundMan::Shutdown` before `RemoveSoundBanks`
+and the helpers before `CCRC::Reset` are examples. Likewise, an inline virtual only comes out if every ordinary virtual
+before it is pure or also inline, as in `ChoreographerClient`.
+
 Inlines of base classes and helpers come out the same way, as weak copies (see the last section), in the order their
 headers were read. Common ones, with the constants they leave:
 
@@ -68,7 +74,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | Stand-in | What the original still holds |
 | --- | --- |
 | `MorphOperationName` in `MorphNames.h` | Its three strings, in every file that includes the character headers. |
-| `NewUnknownCRC250`, `NewUnknownCRC259` and `NewUnknownCRC268` in `CRC.h` | Three allocation labels after `NewCRC32`'s, in every file that includes the header. |
+| `CCRC::NewUnknown250`, `NewUnknown259` and `NewUnknown268` in `CRC.h` | Three allocation labels after `New32`'s, in every file that includes the header. |
 | `DoMMGPointCheck` in `bsbifunc.cpp` | Its message, `"DoMMGPointCheck is deprecated!\n"`. Frontline has the function. |
 | `AnimShape::StepToPreviousFrame` in `anim_texture.cpp` | A `-1.0f` right after `StepToNextFrame`'s `1.0f`. |
 | `TurnOperand::UnknownBeforeGetTaskDuration` in `Operations.cpp` | A `0.0f` between the string of `ScriptOperator::Eval` and the constant of `GetTaskDuration`. |

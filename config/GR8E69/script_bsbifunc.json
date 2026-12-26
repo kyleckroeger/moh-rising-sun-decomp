@@ -54,6 +54,24 @@
       "name": ".ctors",
       "address": "0x80295a88",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.Reset__4CCRC",
+      "address": "0x802868f8",
+      "size": 12,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.__apl__4CCRCUc",
+      "address": "0x80286904",
+      "size": 176,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.u4Reflect__4CCRCUiUi",
+      "address": "0x802869b4",
+      "size": 84,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -3794,6 +3812,24 @@
       "address": "0x802868cc",
       "size": 44,
       "binding": 1
+    },
+    {
+      "name": "Reset__4CCRC",
+      "address": "0x802868f8",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "__apl__4CCRCUc",
+      "address": "0x80286904",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "u4Reflect__4CCRCUiUi",
+      "address": "0x802869b4",
+      "size": 84,
+      "binding": 1
     }
   ],
   "externals": {
@@ -4257,9 +4293,6 @@
     "SlowMOH_Start__FffffP8BSObject": "0x80171d38",
     "SlowMOH_Stop__Fv": "0x80171e48",
     "strlwr": "0x80266bdc",
-    "Reset__4CCRC": "0x802868f8",
-    "__apl__4CCRCUc": "0x80286904",
-    "u4Reflect__4CCRCUiUi": "0x802869b4",
     "__builtin_delete": "0x801a8990",
     "InitByCRC__9AnimShapeiQ29AnimShape6EStatef": "0x8006a2c0",
     "SetStateByCRC__9AnimShapeiQ29AnimShape6EState": "0x8006a3f0",

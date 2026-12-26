@@ -1405,7 +1405,7 @@ A further batch applies kyleckroeger's [PR #31](https://github.com/lifewillbeoka
 argument-loading and shared-literal leads to four built-ins, and follows the texture
 hash wrapper into its three `CCRC` dependencies. Codex independently reconstructed
 all seven functions from GR8E69. Four manifests add **1,484 executable bytes**
-(1,212 in `src/script/`, 272 in `src/crc.cpp`) and **220 read-only bytes** using
+(1,212 in `src/script/`, 272 in `CRC.h`) and **220 read-only bytes** using
 ProDG 3.8.1 with the usual script flags. No compiler output is stripped or patched.
 
 | Manifest | Function | Address | Code bytes |
@@ -1414,9 +1414,9 @@ ProDG 3.8.1 with the usual script flags. No compiler output is stripped or patch
 | `script_bsbifunc` | `BIFunc_AttachToSoldierEmptyHand` | `0x8010fcbc` | 376 |
 | `script_bsbifunc` | `BIFunc_ModifyTotalKillableEnemyCount` | `0x801124f8` | 212 |
 | `script_bsbifunc` | `BIFunc_GetAnimatedTextureCRC` | `0x80119c28` | 324 |
-| `crc` | `CCRC::Reset` | `0x802868f8` | 12 |
-| `crc` | `CCRC::operator+=(unsigned char)` | `0x80286904` | 176 |
-| `crc` | `CCRC::u4Reflect(unsigned int, unsigned int)` | `0x802869b4` | 84 |
+| `script_bsbifunc`, which keeps the first copy | `CCRC::Reset` | `0x802868f8` | 12 |
+| `script_bsbifunc`, which keeps the first copy | `CCRC::operator+=(unsigned char)` | `0x80286904` | 176 |
+| `script_bsbifunc`, which keeps the first copy | `CCRC::u4Reflect(unsigned int, unsigned int)` | `0x802869b4` | 84 |
 
 **Attachment behavior.** `AttachToSoldier` resolves the supplied script object's
 scene node, attaches it at `lt_hand` for selector 0 or `rt_hand` for selector 1,
@@ -1483,7 +1483,7 @@ bitwise class is separate from the previously accepted, table-driven
 does not do.
 
 The complete-image build verifies these fragments together with every prior unit.
-A separate host build of `src/crc.cpp` agrees with Python's `zlib.crc32` for the
+A separate host build of the class agrees with Python's `zlib.crc32` for the
 empty string, `123456789` and `texture.dds`; reflection checks also preserve upper
 bits and the zero-count input. This tests the recovered CRC interpretation, not
 game execution. All generated data is excluded from code progress. Runtime and

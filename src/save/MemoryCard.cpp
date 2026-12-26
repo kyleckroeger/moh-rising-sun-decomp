@@ -33,18 +33,10 @@ static int g_bIsBusy = 0;
 struct SaveTrailer { unsigned int crc, version; };
 
 static void GenerateScratchpadCRC() {
-    CCRC *crc = NewCRC32();
-    unsigned int count = g_uGameDataSize;
-    unsigned char *bytes = g_pScratchpad;
-    for (; count; --count)
-        *crc += *bytes++;
+    CCRC *crc = CCRC::New32();
+    crc->Add(g_pScratchpad, g_uGameDataSize);
     SaveTrailer *trailer = (SaveTrailer *)(g_pScratchpad + g_uGameDataSize);
-    unsigned int value;
-    if (crc->reflect)
-        value = crc->finalXor ^ crc->u4Reflect(crc->value, crc->width);
-    else
-        value = crc->finalXor ^ crc->value;
-    trailer->crc = value;
+    trailer->crc = crc->GetValue();
     trailer->version = SPlayerProfile::VERSION;
     delete crc;
 }
@@ -253,18 +245,10 @@ unsigned int CMemoryCard::GetScratchpadSize() const {
 }
 
 bool CMemoryCard::ScratchpadDataOkay() const {
-    CCRC *crc = NewCRC32();
-    unsigned int count = g_uGameDataSize;
-    unsigned char *bytes = g_pScratchpad;
-    while (count) {
-        *crc += *bytes;
-        ++bytes;
-        --count;
-    }
+    CCRC *crc = CCRC::New32();
+    crc->Add(g_pScratchpad, g_uGameDataSize);
     SaveTrailer *trailer = (SaveTrailer *)(g_pScratchpad + g_uGameDataSize);
-    unsigned int value;
-    if (crc->reflect) value = crc->finalXor ^ crc->u4Reflect(crc->value, crc->width);
-    else value = crc->finalXor ^ crc->value;
+    unsigned int value = crc->GetValue();
     delete crc;
     if (trailer->crc != value) return false;
     return trailer->version == SPlayerProfile::VERSION;
