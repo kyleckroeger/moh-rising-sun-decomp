@@ -1,7 +1,5 @@
 // StaticScreen.cpp: the loading screen. StartLoading picks the picture for a level and mission, by the profile's language
-// where it applies, and each draw is done twice, once per frame buffer. Constants of a function the original linker
-// dropped lie after DrawLoadingScreen's, so the file stays in parts: static_loading.cpp and StaticScreenProgress.cpp have
-// the rest.
+// where it applies, and each draw is done twice, once per frame buffer.
 // See docs/Rendering.md.
 #include "profile.h"
 #include <map>
@@ -12,6 +10,11 @@
 #include <stdio.h>
 #include "DrawContext.h"
 #include "DwiNew.h"
+#include <math.h>
+#include "Font.h"
+#include "Objectives.h"
+#include "Toilet.h"
+#include "FengColour.h"
 
 CStaticScreen::CStaticScreen() {
     screen = 0;
@@ -197,4 +200,176 @@ void CStaticScreen::DrawScreens() {
     screen->SetClear(false);
     DrawLoadingScreen(sprite);
     DrawLoadingScreen(sprite);
+}
+
+void CStaticScreen::DrawLoadingScreen(CSprite &sprite) {
+    screen->GetOrthographicDrawContext()->BeginDraw(true);
+    float width = CScreen::m_sWidth;
+    float height = CScreen::m_sHeight;
+    _spritepolyvert quad[4] = {{0, 0, 0, 0, 1.0f, {128, 128, 128, 255}},
+                               {1.0f, 0, width, 0, 1.0f, {128, 128, 128, 255}},
+                               {1.0f, 1.0f, width, height, 1.0f, {128, 128, 128, 255}},
+                               {0, 1.0f, 0, height, 1.0f, {128, 128, 128, 255}}};
+    _spritepolyvert *vertices = quad;
+    sprite.DrawPoly(vertices, 4, CSprite::Polygon);
+    screen->GetOrthographicDrawContext()->EndDraw();
+    WaitScreen();
+}
+
+// Stand-ins for two functions the original linker dropped: between the constants of DrawLoadingScreen and
+// DrawLoadingProgress the pool holds FLT_MAX, 0 and then 0, 128, FLT_MAX, 1 and both integer conversion constants.
+// What the functions did is unknown.
+float RemovedFunction1(float x) { return x < 340282346638528859811704183484516925440.0f ? x : 0.0f; }
+float RemovedFunction2(float x, unsigned int width, int height) {
+    if (x > 0.0f) x += 128.0f;
+    if (x < 340282346638528859811704183484516925440.0f) x += 1.0f;
+    return x + (float)width + (float)height;
+}
+
+void CStaticScreen::DrawLoadingProgress(float progress, char *) {
+    CDrawContext *context = screen->GetOrthographicDrawContext();
+    context->BeginDraw(true);
+    if (progressBar) {
+        _spritepolyvert bar[4] = {{0, 0, 0, CScreen::m_sHeightScale * 361.0f, 1.0f, {128, 128, 128, 255}},
+                                  {progress,
+                                   0,
+                                   progress * 640.0f * CScreen::m_sWidthScale,
+                                   CScreen::m_sHeightScale * 361.0f,
+                                   1.0f,
+                                   {128, 128, 128, 255}},
+                                  {progress,
+                                   1.0f,
+                                   progress * 640.0f * CScreen::m_sWidthScale,
+                                   CScreen::m_sHeightScale * 361.0f + CScreen::m_sHeightScale * 5.0f,
+                                   1.0f,
+                                   {128, 128, 128, 255}},
+                                  {0,
+                                   1.0f,
+                                   0,
+                                   CScreen::m_sHeightScale * 361.0f + CScreen::m_sHeightScale * 5.0f,
+                                   1.0f,
+                                   {128, 128, 128, 255}}};
+        progressBar->DrawPoly(bar, 4, CSprite::Polygon);
+    }
+
+    if (icon) {
+        float time = frame++;
+        if (frame > 32) {
+            frame = 0;
+        }
+        float theta = time * (6.283185307179586 / 33.0);
+        float widthScale = CScreen::m_sWidthScale;
+        const float &heightScale = CScreen::m_sHeightScale;
+        float halfWidth = widthScale * (cosf(theta) * 16.0f);
+        // The original calls sinf but leaves the vertical radius constant.
+        sinf(theta);
+        float halfHeight = heightScale * 16.0f;
+        float center = CScreen::m_sVideoMode == 0 ? 80.0f : 40.0f;
+        COORD4 leftBase[4] = {
+            {center * CScreen::m_sWidthScale - CScreen::m_sWidthScale * 16.0f,
+             CScreen::m_sHeightScale * 60.0f - CScreen::m_sHeightScale * 16.0f, 1.0f, 1.0f},
+            {center * CScreen::m_sWidthScale + CScreen::m_sWidthScale * 16.0f,
+             CScreen::m_sHeightScale * 60.0f - CScreen::m_sHeightScale * 16.0f, 1.0f, 1.0f},
+            {center * CScreen::m_sWidthScale + CScreen::m_sWidthScale * 16.0f,
+             CScreen::m_sHeightScale * 60.0f + CScreen::m_sHeightScale * 16.0f, 1.0f, 1.0f},
+            {center * CScreen::m_sWidthScale - CScreen::m_sWidthScale * 16.0f,
+             CScreen::m_sHeightScale * 60.0f + CScreen::m_sHeightScale * 16.0f, 1.0f, 1.0f}};
+        COORD4 rightBase[4] = {
+            {(640.0f - center) * CScreen::m_sWidthScale - CScreen::m_sWidthScale * 16.0f,
+             CScreen::m_sHeightScale * 60.0f - CScreen::m_sHeightScale * 16.0f, 1.0f, 1.0f},
+            {(640.0f - center) * CScreen::m_sWidthScale + CScreen::m_sWidthScale * 16.0f,
+             CScreen::m_sHeightScale * 60.0f - CScreen::m_sHeightScale * 16.0f, 1.0f, 1.0f},
+            {(640.0f - center) * CScreen::m_sWidthScale + CScreen::m_sWidthScale * 16.0f,
+             CScreen::m_sHeightScale * 60.0f + CScreen::m_sHeightScale * 16.0f, 1.0f, 1.0f},
+            {(640.0f - center) * CScreen::m_sWidthScale - CScreen::m_sWidthScale * 16.0f,
+             CScreen::m_sHeightScale * 60.0f + CScreen::m_sHeightScale * 16.0f, 1.0f, 1.0f}};
+
+        FengColour colors[4]; // Its constructor clears them first.
+        colors[0].packed = 255;
+        colors[1].packed = 255;
+        colors[2].packed = 255;
+        colors[3].packed = 255;
+        icon->DrawQuadNoTex(leftBase, colors);
+        icon->DrawQuadNoTex(rightBase, colors);
+        _spritepolyvert left[4] = {{0,
+                                    0,
+                                    center * CScreen::m_sWidthScale - halfWidth,
+                                    CScreen::m_sHeightScale * 60.0f - halfHeight,
+                                    1.0f,
+                                    {128, 128, 128, 255}},
+                                   {1.0f,
+                                    0,
+                                    center * CScreen::m_sWidthScale + halfWidth,
+                                    CScreen::m_sHeightScale * 60.0f - halfHeight,
+                                    1.0f,
+                                    {128, 128, 128, 255}},
+                                   {1.0f,
+                                    1.0f,
+                                    center * CScreen::m_sWidthScale + halfWidth,
+                                    CScreen::m_sHeightScale * 60.0f + halfHeight,
+                                    1.0f,
+                                    {128, 128, 128, 255}},
+                                   {0,
+                                    1.0f,
+                                    center * CScreen::m_sWidthScale - halfWidth,
+                                    CScreen::m_sHeightScale * 60.0f + halfHeight,
+                                    1.0f,
+                                    {128, 128, 128, 255}}};
+        _spritepolyvert right[4] = {{0,
+                                     0,
+                                     (640.0f - center) * CScreen::m_sWidthScale - halfWidth,
+                                     CScreen::m_sHeightScale * 60.0f - halfHeight,
+                                     1.0f,
+                                     {128, 128, 128, 255}},
+                                    {1.0f,
+                                     0,
+                                     (640.0f - center) * CScreen::m_sWidthScale + halfWidth,
+                                     CScreen::m_sHeightScale * 60.0f - halfHeight,
+                                     1.0f,
+                                     {128, 128, 128, 255}},
+                                    {1.0f,
+                                     1.0f,
+                                     (640.0f - center) * CScreen::m_sWidthScale + halfWidth,
+                                     CScreen::m_sHeightScale * 60.0f + halfHeight,
+                                     1.0f,
+                                     {128, 128, 128, 255}},
+                                    {0,
+                                     1.0f,
+                                     (640.0f - center) * CScreen::m_sWidthScale - halfWidth,
+                                     CScreen::m_sHeightScale * 60.0f + halfHeight,
+                                     1.0f,
+                                     {128, 128, 128, 255}}};
+
+        icon->DrawPoly(left, 4, CSprite::Polygon);
+        icon->DrawPoly(right, 4, CSprite::Polygon);
+    }
+    context->EndDraw();
+    WaitScreen();
+}
+
+void CStaticScreen::StopLoading() {
+    if (progressBar) {
+        delete progressBar;
+        progressBar = 0;
+    }
+    if (icon) {
+        delete icon;
+        icon = 0;
+    }
+}
+
+void CStaticScreen::DrawLoadingText() {
+    char *data = (char *)TLT_LoadFileFromLevelBigFile("objFont.gfn", 0);
+    CFont *font = new ("source/shell/StaticScreen.cpp:587") CFont(data);
+    font->SetColor(CColor(95, 95, 95, 255));
+    font->SetScale(CScreen::m_sWidthScale, CScreen::m_sHeightScale);
+    const char *text = g_pPopUpMessageHandler->tables[0].GetString(1);
+    CDrawContext *context = screen->GetOrthographicDrawContext();
+    for (int i = 3; i > 0; i--) {
+        context->BeginDraw(true);
+        font->DrawText(55.0f, CScreen::m_sHeightScale * 390.0f, text);
+        context->EndDraw();
+        WaitScreen();
+    }
+    delete font;
 }

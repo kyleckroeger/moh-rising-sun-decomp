@@ -159,8 +159,8 @@ class SpriteLoading(unittest.TestCase):
                         self.assertEqual(len(vertices), 4)
 
     def test_loading_geometry_and_frame_wrap(self):
-        for name, unit in [('Screen', 'static_loading'), ('ScreenFull', 'shell_StaticScreen'),
-                           ('Progress', 'shell_StaticScreenProgress')]:
+        for name, unit in [('Screen', 'shell_StaticScreen'), ('ScreenFull', 'shell_StaticScreen'),
+                           ('Progress', 'shell_StaticScreen')]:
             for mode, sprites, frame in [(0, True, 0), (1, True, 32), (0, False, 16)]:
                 with self.subTest(name=name, mode=mode, sprites=sprites):
                     args = name, mode, sprites, frame
