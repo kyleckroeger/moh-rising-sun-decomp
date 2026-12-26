@@ -1,0 +1,129 @@
+{
+  "id": "script_bstimer",
+  "source": "src/script/bstimer.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8011dde0",
+      "size": 1960
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a6170",
+      "size": 224
+    },
+    {
+      "name": ".bss",
+      "address": "0x80326d48",
+      "size": 28,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "BSTimerGetMemoryRequirements__Fv",
+      "address": "0x8011dde0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "BSInitTimer__Fv",
+      "address": "0x8011dde8",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "BSEndTimer__Fv",
+      "address": "0x8011dec8",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "BSUpdateTimer__Ff",
+      "address": "0x8011dee8",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "BSRegisterTimerEvent__FiUsP8BSObjectPv19ETimerReplaceMethod",
+      "address": "0x8011e034",
+      "size": 420,
+      "binding": 1
+    },
+    {
+      "name": "BSUnregisterTimerEvents__FP8BSObject",
+      "address": "0x8011e1d8",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "BSGetFreeTimerEvent__Fv",
+      "address": "0x8011e1f8",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "BSTimerRemoveTimerEvent__FP19BSTimerEvent_structPP19BSTimerEvent_struct",
+      "address": "0x8011e20c",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "BSTimerRemoveDuplicateTimerInstances__FP8BSObjectUsi",
+      "address": "0x8011e264",
+      "size": 228,
+      "binding": 1
+    },
+    {
+      "name": "BSTimerRemoveLatterTimerInstances__FP8BSObjectUsi",
+      "address": "0x8011e348",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "BSTimerRemoveTimerInstances__FP8BSObject",
+      "address": "0x8011e484",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "BSCancelTimerEvent__FUsP8BSObject",
+      "address": "0x8011e558",
+      "size": 48,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "BSUtilGetMemory__Fii": "0x800f8a90",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "g_pMemBlockAllocator": "0x80326d00",
+    "DoWeOwnThisMemory__35BSUtilObjectInstanceMemoryAllocatorPv": "0x800f84bc",
+    "BSEventIncrimentReferenceCount__FPv": "0x8011d5e0",
+    "BSEventDecrimentReferenceCount__FPv": "0x8011d5f0"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bstimer.cpp",
+  "original_file_index": 1189
+}

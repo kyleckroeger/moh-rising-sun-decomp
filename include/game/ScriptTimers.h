@@ -17,13 +17,6 @@ struct BSTimerBucketView {
     BSTimerEvent_struct *head;
     BSTimerEvent_struct *tail;
 };
-extern BSTimerBucketView *g_pTimerHashTable;
-extern BSTimerEvent_struct *g_pTimerEventArray;
-extern BSTimerEvent_struct *g_pFreeTimerEventHead;
-extern int g_LastHashIndex;
-extern float g_CurrentTime;
-extern unsigned char *g_pBSTimerMemory;
-extern int g_pBSTimerMemoryOffset;
 extern void BSEventDecrimentReferenceCount(void *);
 extern void *BSUtilGetMemory(int, int);
 extern int BSObjectTriggerEvent(BSObject *, unsigned short, void *, BSObject *, bool);
