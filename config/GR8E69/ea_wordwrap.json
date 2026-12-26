@@ -7,7 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
@@ -23,8 +24,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b865c",
-      "size": 24
+      "address": "0x802b8658",
+      "size": 28
     },
     {
       "name": ".gnu.linkonce.t.CountChar__H1Zc_PX01X01_Ui",

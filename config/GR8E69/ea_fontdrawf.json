@@ -8,7 +8,8 @@
     "-G8",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",

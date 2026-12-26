@@ -5,7 +5,9 @@
 #include "TARExtension.h"
 #include "EAGLDraw.h"
 #include "EAShape.h"
-#include "Font.h"
+#include "FontLibrary.h"
+#include "EAGLGCBuffer.h"
+#include "EAGLDrawObject.h"
 
 // Four returned floats. COORD4 describes the observed aggregate.
 static COORD4 Coord(float x, float y, float z, float w) {

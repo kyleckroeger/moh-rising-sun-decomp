@@ -6,7 +6,6 @@
 #include <string.h>
 
 namespace RCMP {
-inline void *AV_SUBTITLE::operator new[](unsigned int size) { return rcmp_sys.Allocate("", size); }
 
 AV_SUBTITLE_ARRAY::AV_SUBTITLE_ARRAY() {
     subtitles = 0;

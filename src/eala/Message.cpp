@@ -1,12 +1,20 @@
-// AI-assisted reconstruction of source/Character/Message.cpp up to its startup function; see docs/Animation.md.
+// AI-assisted reconstruction of source/Character/Message.cpp; see docs/Animation.md.
+#include "PlacementNew.h"
 #include "profile.h"
-#include "CharacterTasks.h"
+#include "CharacterOperation.h"
 #include "CharacterPool.h"
+#include "StaticInitialization.h"
+
+// The original's anonymous namespace is named after Message::ms_cfMaxPoseTime, but the program has neither that symbol nor
+// a word for it. So the names are written out here, the constructor call is the function below instead of the compiler's
+// own, and the entry that calls it is a file of its own, startup_MessageEntry.cpp.
+static unsigned int poolSize __asm__("_54_GLOBAL_.N._Q34EALA9Character7Message.ms_cfMaxPoseTime.size") =
+    64 * sizeof(EALA::Character::Message);
+extern EALA::Character::PoolAllocator
+    messagePool __asm__("_54_GLOBAL_.N._Q34EALA9Character7Message.ms_cfMaxPoseTime.g_allocator");
+
 namespace EALA {
 namespace Character {
-
-// File-local storage in Message.cpp, using its original anonymous namespace symbol.
-extern PoolAllocator messagePool __asm__("_54_GLOBAL_.N._Q34EALA9Character7Message.ms_cfMaxPoseTime.g_allocator");
 
 void *Message::operator new(unsigned int size) {
     return messagePool.Alloc(size);
@@ -49,3 +57,10 @@ void Message::Dump(unsigned int depth) {
 
 } // namespace Character
 } // namespace EALA
+
+static void initialize(int, int) GAME_FILE_INITIALIZER;
+static void initialize(int start, int priority) {
+    if (priority == 65535 && start) {
+        new (&messagePool) EALA::Character::PoolAllocator("Task Pool (Message)", poolSize);
+    }
+}

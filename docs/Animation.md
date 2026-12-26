@@ -704,7 +704,8 @@ The inline `EALA::Resource` destructor has a separate weak copy. The interface p
 release pairs refers to a distinct 36-byte pool. The external declarations use the
 original anonymous namespace labels from each file record, including the unusual
 `Message` label containing `ms_cfMaxPoseTime`. These declarations specify linker names
-only. Initialization and shutdown of the pools remain original code.
+only. `Message.cpp` is the one file of these whose compiler-made startup is written out: nothing in the program gives a
+declaration from which the compiler would take that label.
 
 `Choreographer` maps skeleton partitions to a counted `StateIterator`, an `EALA::Task`
 to run on a message, an enable word and a blend weight. `SetState` at `0x8008055c`

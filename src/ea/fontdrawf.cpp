@@ -5,7 +5,7 @@
    so the copy is inline; the header's __builtin_memcpy form calls memcpy here. */
 #define VA_START(ap) (*(ap) = *(__va_list_tag*)__builtin_saveregs())
 
-#include "Font.h"
+#include "FontLibrary.h"
 extern "C" {
 int vsprintf(char*, const char*, va_list);
 

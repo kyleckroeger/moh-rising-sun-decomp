@@ -7,7 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
@@ -25,8 +26,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b85d0",
-      "size": 88
+      "address": "0x802b8590",
+      "size": 152
     }
   ],
   "functions": [

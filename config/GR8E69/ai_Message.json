@@ -7,7 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
@@ -22,12 +23,29 @@
     {
       "name": ".text",
       "address": "0x800887e0",
-      "size": 808
+      "size": 1160
     },
     {
       "name": ".rodata",
-      "address": "0x8029c608",
-      "size": 24
+      "address": "0x8029c3bc",
+      "size": 632
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2198",
+      "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character7Message.8ISubject",
+      "address": "0x802e3390",
+      "size": 40,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character7Message",
+      "address": "0x802e33b8",
+      "size": 160,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -78,6 +96,24 @@
       "address": "0x80088a90",
       "size": 120,
       "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x80088b08",
+      "size": 80,
+      "binding": 0
+    },
+    {
+      "name": "AsMessage__Q34EALA9Character7Message",
+      "address": "0x80088b58",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character7Message",
+      "address": "0x80088b5c",
+      "size": 268,
+      "binding": 1
     }
   ],
   "externals": {
@@ -85,12 +121,31 @@
     "Alloc__Q34EALA9Character13PoolAllocatorUi": "0x8008a4e4",
     "Free__Q34EALA9Character13PoolAllocatorPv": "0x8008a670",
     "__Q34EALA9Character4TaskPQ34EALA9Character5StateUiPQ34EALA9Character4Task": "0x8008f934",
-    "_vt.Q34EALA9Character7Message.8ISubject": "0x802e3390",
-    "_vt.Q34EALA9Character7Message": "0x802e33b8",
     "Current__Q34EALA9Character13Choreographer": "0x8007fd10",
     "GetStillPose__Q34EALA9Character8SkeletonPf": "0x80082a3c",
     "DumpPrefix__Q34EALA9Character4TaskUi": "0x8008fd24",
-    "DebugMsg__FPCce": "0x80279094"
+    "DebugMsg__FPCce": "0x80279094",
+    "__Q34EALA9Character13PoolAllocatorPCcUi": "0x8008a394",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "Evaluate__Q34EALA9Character4TaskfPf": "0x8008fa34",
+    "GetAnimDuration__Q34EALA9Character4Task": "0x8008fb40",
+    "GetAnimTranslation__Q34EALA9Character4Task": "0x8008fb4c",
+    "GetTotalRootZAxisRotation__Q34EALA9Character4Task": "0x8008fb8c",
+    "HandleMessage__Q34EALA9Character4Task": "0x8008fdc0",
+    "HandleOpcode__Q34EALA9Character4TaskRQ34EALA9Character6Opcode": "0x8008fe08",
+    "HandlePose__Q34EALA9Character4TaskUi": "0x8008fe50",
+    "HandleRotation__Q34EALA9Character4Taskf": "0x8008feb0",
+    "HandleCycleEnd__Q34EALA9Character4Task": "0x8008fef8",
+    "HandleAnimDuration__Q34EALA9Character4Taskf": "0x8008ff40",
+    "Promote__Q34EALA9Character4TaskRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Task": "0x8008ff94",
+    "AsIterator__Q34EALA9Character4Task": "0x8008ff98",
+    "AsJump__Q34EALA9Character4Task": "0x8008ffa8",
+    "_vt.Q34EALA9Character4Task.8ISubject": "0x802e3f10",
+    "_vt.Q34EALA9Character4Task": "0x802e3f38",
+    "_._9IObserver": "0x8014ad64",
+    "_._8ISubject": "0x8014acd0",
+    "_vt.Q24EALA8Resource": "0x802e2ed8"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

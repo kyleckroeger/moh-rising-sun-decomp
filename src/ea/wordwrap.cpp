@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/Loading.md.
-#include "Font.h"
+#include "FontLibrary.h"
 #include "Rcmp.h"
 #include "RcmpSubtitle.h"
 #include <string.h>

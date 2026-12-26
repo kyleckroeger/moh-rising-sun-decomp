@@ -44,22 +44,6 @@ literal Lights, "Lights"
 literal Offset, "Offset"
 literal ComputationIndex, "ComputationIndex"
 literal UV1, "UV1"
-literal AnimationOperation, "EALA::Character::AnimationOperation"
-literal MessageOperation, "EALA::Character::MessageOperation"
-literal TransitionOperation, "EALA::Character::TransitionOperation"
-literal CompoundOperation, "EALA::Character::CompoundOperation"
-literal SequenceOperator, "EALA::Character::SequenceOperator"
-literal RandomOperator, "EALA::Character::RandomOperator"
-literal SelectionOperator, "EALA::Character::SelectionOperator"
-literal MatrixBlendOperator, "EALA::Character::MatrixBlendOperator"
-literal LinearBlendOperator, "EALA::Character::LinearBlendOperator"
-literal TurnOperator, "EALA::Character::TurnOperator"
-literal ScriptOperator, "EALA::Character::ScriptOperator"
-literal AuthoredTransitionOperator, "EALA::Character::AuthoredTransitionOperator"
-literal SimpleOperand, "EALA::Character::SimpleOperand"
-literal WeightedOperand, "EALA::Character::WeightedOperand"
-literal MatrixBlendOperand, "EALA::Character::MatrixBlendOperand"
-literal TurnOperand, "EALA::Character::TurnOperand"
 literal FEListBox, "source/FEngine/FEListBox.h:174"
 literal BasicString, "basic_string"
 literal Texture1, "Texture1"
@@ -68,25 +52,6 @@ literal FourStrings, "ssss"
 literal TwoStrings, "ssdd"
 literal TwoStringsLong, "ssddsdd"
 literal AnimationBuffer, "EAGLAnimationBuffer"
-
-.macro emit_CharacterTypes
-    emit_AnimationOperation
-    emit_MessageOperation
-    emit_TransitionOperation
-    emit_CompoundOperation
-    emit_SequenceOperator
-    emit_RandomOperator
-    emit_SelectionOperator
-    emit_MatrixBlendOperator
-    emit_LinearBlendOperator
-    emit_TurnOperator
-    emit_ScriptOperator
-    emit_AuthoredTransitionOperator
-    emit_SimpleOperand
-    emit_WeightedOperand
-    emit_MatrixBlendOperand
-    emit_TurnOperand
-.endm
 
 .macro emit_Volume
     emit_Sphere
@@ -146,10 +111,6 @@ pool_\address:
     pool \addr, BadAlloc
 .endr
 
-.irp addr, 8029c3bc
-    pool \addr, BadAlloc, CharacterTypes
-.endr
-
 .irp addr, 802ac558
     pool \addr, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader
 .endr
@@ -159,9 +120,7 @@ pool 802b739c, BadAlloc, Buffer, BadAlloc, CrcHeader, BadAlloc
 pool 8029a890, BadAlloc, Buffer, MorphOps, Memory, CrcHeader, Sphere
 pool 802a1b58, BadAlloc, FrontEnd, FESimpleImage, FEImage
 
-.irp addr, 802b8594, 802bdc20
-    pool \addr, Buffer
-.endr
+pool 802bdc20, Buffer
 
 .irp addr, 802beae0
     pool \addr, GCBuffer

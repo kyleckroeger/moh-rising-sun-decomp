@@ -281,39 +281,6 @@
     method SetExplosionParticleSystem__\effect\()UlQ27CBullet23EXPLOSION_PARTICLE_TYPE
 .endm
 
-# Slots at table offsets +0x08 through +0x20.
-.macro task_evaluate type:req, busy=4Task, pose:req
-    method _._Q34EALA9Character\type
-    method Busy__Q34EALA9Character\busy
-    method Evaluate__Q34EALA9Character4TaskfPf
-    method EvalPose__Q34EALA9Character\pose\()fPf
-.endm
-
-# Slots at table offsets +0x28 through +0x38.
-.macro task_motion duration=4Task, translation=4Task, rotation=4Task
-    method GetAnimDuration__Q34EALA9Character\duration
-    method GetAnimTranslation__Q34EALA9Character\translation
-    method GetTotalRootZAxisRotation__Q34EALA9Character\rotation
-.endm
-
-# Slots at table offsets +0x48 through +0x70.
-.macro task_messages message=4Task, opcode=4Task, pose=4Task, rotation=4Task, cycle=4Task, duration=4Task
-    method HandleMessage__Q34EALA9Character\message
-    method HandleOpcode__Q34EALA9Character\opcode\()RQ34EALA9Character6Opcode
-    method HandlePose__Q34EALA9Character\pose\()Ui
-    method HandleRotation__Q34EALA9Character\rotation\()f
-    method HandleCycleEnd__Q34EALA9Character\cycle
-    method HandleAnimDuration__Q34EALA9Character\duration\()f
-.endm
-
-# Slots at table offsets +0x78 through +0x90.
-.macro task_types promote=4Task, iterator=4Task, message=4Task, jump=4Task
-    method Promote__Q34EALA9Character\promote\()RQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Task
-    method AsIterator__Q34EALA9Character\iterator
-    method AsMessage__Q34EALA9Character\message
-    method AsJump__Q34EALA9Character\jump
-.endm
-
 # Slots at table offsets +0x08 through +0x18.
 .macro channel_header type:req, checksum=6FnAnim, fps=6FnAnim
     method _._Q28EAGLAnim\type
@@ -371,22 +338,6 @@
 # Front end and screen
 
 # Scene nodes and particles
-
-# Partitions and character animation
-
-begin_table _vt.Q34EALA9Character7Message.8ISubject, -8
-    method MarkForDestruction__8ISubjecti
-    method _._Q34EALA9Character7Message, -8
-    method Destroy__13IDestructible
-end_table _vt.Q34EALA9Character7Message.8ISubject
-
-begin_table _vt.Q34EALA9Character7Message
-    task_evaluate type=7Message, busy=7Message, pose=7Message
-    task_motion
-    method Dump__Q34EALA9Character7MessageUi
-    task_messages
-    task_types message=7Message
-end_table _vt.Q34EALA9Character7Message
 
 # Game objects and their secondary interfaces
 

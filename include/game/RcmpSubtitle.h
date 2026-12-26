@@ -42,7 +42,7 @@ class AV_SUBTITLE {
     void *wrapped;            // +0x30
 
     ~AV_SUBTITLE() {}
-    static void *operator new[](unsigned int);
+    static void *operator new[](unsigned int size) { return rcmp_sys.Allocate("", size); }
     static void operator delete[](void *p) { rcmp_sys.release(p); }
 };
 
