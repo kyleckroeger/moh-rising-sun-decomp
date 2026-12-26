@@ -54,6 +54,10 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `State::UnknownBeforeGetSubstateIndex` in `State.cpp` | The string `")"` between the strings of `Load` and `GetSubstateIndex`. |
 | `CAIPhysics::GetPosition` in `AIPhysics.cpp` | A `1.0f` between the constants of `UpdatePositionFrom` and `CalculateDirectionsFromCoord`. |
 | `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
+| `CCoverPoint::CCoverPoint()` in `CoverPoint.cpp` | The startup function's name, which is taken from the file's first function. |
+| `CCoverPoint::CheckLineCollision` in `CoverPoint.cpp` | `1.0f, 1.5f, 0.8f` in the middle of the pool. Frontline has the function, with these distances. |
+| `CAreaPathNode::ContainsPoint(const CVector2 &)` in `AreaPathNode.cpp` | A `0.0f` and a `1.0f` between the constants of the functions around it. |
+| `CAreaPathNode::GetClosestLink` in `AreaPathNode.cpp` | `1000000000.0f, 1.0f` between the constants of the functions around it. |
 | `RemovedFunction` in `bsutil.cpp` | A `1.0f` between the constants of `BSUtilUpdate` and the next allocation label. |
 | `RemovedFunction` in `motionblur.cpp` | A `0.0f` between the constants of `Update` and `Pause`. |
 | `CFont::CFont()` in `font.cpp` | The startup function's name, which is taken from the file's first function. |
