@@ -1,10 +1,46 @@
-// AI-assisted GR8E69 reconstruction. See docs/Animation.md.
+// AI-assisted reconstruction of source/Character/MatrixBlend.cpp; see docs/Animation.md.
 #include "profile.h"
 #include "CharacterOperation.h"
 #include "EAGLAnim/Skeleton.h"
+#include "CharacterBlendMath.h"
+#include "CharacterPool.h"
+
+namespace {
+static unsigned int size = 16 * sizeof(EALA::Character::MatrixBlend);
+// The compiler makes this symbol's file tag at random, so the original one is spelled out.
+static EALA::Character::PoolAllocator g_allocator
+    __asm__("_49_GLOBAL_.N.source_Character_MatrixBlend.cppMJaaaa.g_allocator") =
+        EALA::Character::PoolAllocator("Task Pool (MatrixBlend)", size);
+} // namespace
 
 namespace EALA {
 namespace Character {
+
+void *MatrixBlend::operator new(unsigned int size) { return g_allocator.Alloc(size); }
+
+void MatrixBlend::operator delete(void *p, unsigned int) { g_allocator.Free(p); }
+
+Resource::Pointer<MatrixBlend> MatrixBlend::Create(Pointer<State> &state, unsigned int substate, Task *parent,
+                                                   const char *rowName, const char *columnName,
+                                                   MatrixBlendOperator *op, int count, SubTaskInfo *tasks) {
+    return new MatrixBlend(state, substate, parent, rowName, columnName, op, count, tasks);
+}
+
+MatrixBlend::MatrixBlend(Pointer<State> &state, unsigned int substate, Task *parent, const char *rowName,
+                         const char *columnName, MatrixBlendOperator *op, int count, SubTaskInfo *tasks)
+    : Task(state, substate, parent), op(op), rowName(rowName), columnName(columnName), count(count) {
+    first = second = third = -1;
+    for (unsigned int i = 0; i < this->count; ++i)
+        this->tasks[i] = tasks[i];
+}
+
+MatrixBlend::~MatrixBlend() {}
+
+int MatrixBlend::Busy() {
+    if (first < 0)
+        return 1;
+    return tasks[0].task->Busy();
+}
 
 static inline void Cross(COORD3 &out, const COORD3 &a, const COORD3 &b) {
     out.x = a.y * b.z - a.z * b.y;
@@ -132,6 +168,41 @@ void MatrixBlend::EvalPose(float time, float *pose) {
     skeleton->GetStillPose(pose, Choreographer::Current()->GetBoneMask());
     DebugMsg("MATRIX BLEND: Did not find a valid region! ");
     DebugMsg("(coords: %.4f, %.4f. Locking still pose!)\n", point.x, point.y);
+}
+
+void MatrixBlend::PerformBlend(float w0, float w1, float w2, float time, float *pose) {
+    EAGLAnim::Skeleton *skeleton = Choreographer::Current()->GetClient()->GetSkeleton()->GetAnimSkeleton();
+    for (unsigned int i = 0; i < count; ++i) {
+        if (i != first && i != second && i != third) {
+            tasks[i].task->Evaluate(time, 0);
+        }
+    }
+    float weight = w1 / (w0 + w1);
+    PoseBuffer buffer;
+    tasks[first].task->Evaluate(time, pose);
+    tasks[second].task->Evaluate(time, buffer.pose);
+    int i;
+    const EAGLAnim::BoneMask *mask = Choreographer::Current()->GetBoneMask();
+    for (i = skeleton->GetNumBones() - 1; i >= 0; --i) {
+        if (mask && !mask->GetBone(i)) {
+            continue;
+        }
+        int index = i * 12 + 4;
+        BlendQuaternion(weight, pose + index, buffer.pose + index, pose + index);
+    }
+    tasks[third].task->Evaluate(time, buffer.pose);
+    for (i = skeleton->GetNumBones() - 1; i >= 0; --i) {
+        if (mask && !mask->GetBone(i)) {
+            continue;
+        }
+        int index = i * 12 + 4;
+        BlendQuaternion(w2, pose + index, buffer.pose + index, pose + index);
+    }
+}
+
+void MatrixBlend::Dump(unsigned int depth) {
+    DumpPrefix(depth);
+    DebugMsg("MatrixBlend\n");
 }
 
 } // namespace Character
