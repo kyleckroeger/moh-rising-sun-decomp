@@ -13,12 +13,4 @@ class CObjectFadeManager {
 
 #include "IGameObject.h"
 
-// Inferred: one default constructor with a flag. CCamera's two transforms pass true and start as the identity.
-struct ActorTransform : public CMatrix {
-    ActorTransform(bool identity = false) {
-        if (!s_ClassInit) InitClass();
-        if (identity) GetSlot(0);
-    }
-};
-
 #endif

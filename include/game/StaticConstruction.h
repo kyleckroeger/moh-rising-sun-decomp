@@ -21,7 +21,7 @@ class CStaticObject : public IMovingSceneNode, public IGameObject {
     static void operator delete(void *) {}
     int field_40, field_44, field_48;
     void *model;
-    ActorTransform transform;
+    CheckedMatrix transform;
     float field_90;
     unsigned char unknown_94[12];
     CAISplinePathTraversal lookTraversal, pathTraversal;
@@ -78,9 +78,9 @@ class CAttachableObject : public CStaticObject {
     virtual ~CAttachableObject();
     unsigned char unknown_2f0[16];
     ISceneNode *children[20];
-    ActorTransform childMatrices[20];
+    CheckedMatrix childMatrices[20];
     unsigned char unknown_850[0x940 - 0x850];
-    ActorTransform mountBase;
+    CheckedMatrix mountBase;
 };
 
 class CHierObject : public CAttachableObject {
@@ -90,7 +90,7 @@ class CHierObject : public CAttachableObject {
     unsigned char unknown_980[0x994 - 0x980];
     CCSGVolume volume;
     CHierObject *subObjects[20];
-    ActorTransform inheritedMatrix, attachPointMatrix;
+    CheckedMatrix inheritedMatrix, attachPointMatrix;
     CVector3 attachOffset, attachDelta;
     dwi::fast_vec<ISceneNode *> touching;
     unsigned char unknown_aa8[0xb40 - 0xaa8];
@@ -106,7 +106,7 @@ class CHierAnimObject : public CHierObject {
     };
     CAnimObject *animObject;
     unsigned char unknown_b44[12];
-    ActorTransform localTransform;
+    CheckedMatrix localTransform;
     StateDone doneState;
 };
 

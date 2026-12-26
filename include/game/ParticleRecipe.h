@@ -58,14 +58,6 @@ class IParticleSystem : public IMovingSceneNode {
     virtual MeshParticleSystem *AsMeshParticleSystem();
     virtual const MeshParticleSystem *AsMeshParticleSystem() const;
 };
-// A member matrix whose default construction runs the class-initialization check, in member order.
-struct CheckedMatrix : public CMatrix {
-    CheckedMatrix() {
-        if (!s_ClassInit)
-            InitClass();
-    }
-    CMatrix &operator=(const CMatrix &other) { return CMatrix::operator=(other); }
-};
 class CScreen;
 class CScene;
 // Offsets +56 through +143 are scoped storage views.

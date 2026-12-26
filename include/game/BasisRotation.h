@@ -8,8 +8,7 @@
 static inline void RotateBasis(CMatrix &matrix, const CVector3 &axis, float angle) {
     CMatrix storage;
     CMatrix &rotation = storage;
-    if (!CMatrix::s_ClassInit)
-        CMatrix::InitClass();
+    CMatrix::CheckClass();
     CVector3 saved = matrix.GetPos();
     matrix.SetPos(CVector3(0.0f, 0.0f, 0.0f));
     rotation.BuildRot(axis, angle);

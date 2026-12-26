@@ -109,8 +109,8 @@ class CPlayerObject : public IMovingSceneNode {
 
     CAIPlayerDoodad doodad;              // +0x38
     unsigned char unknown_44[0x50 - 0x44];
-    ActorTransform localToWorld;         // +0x50
-    ActorTransform cameraMatrix;         // +0x90
+    CheckedMatrix localToWorld;         // +0x50
+    CheckedMatrix cameraMatrix;         // +0x90
     unsigned char unknown_d0[0xe0 - 0xd0];
     CVolBox localBoxVolume;              // +0xe0
     CVolBox worldBoxVolume;              // +0x130
@@ -141,13 +141,13 @@ class CPlayerObject : public IMovingSceneNode {
     void *mmgHierarchy;
     CStaticObject *mmgBase;              // +0xe80
     unsigned char unknown_e84[0xea0 - 0xe84];
-    ActorTransform mountedOffset, mountedPlayerOffset, mountedSaved, mountedOffsetAlt; // +0xea0
+    CheckedMatrix mountedOffset, mountedPlayerOffset, mountedSaved, mountedOffsetAlt; // +0xea0
     unsigned char unknown_fa0[0xfe0 - 0xfa0];
     CVector3 mmgMuzzleScale, mmgDirection; // +0xfe0
     int field_1000;
     CSprite *mountedCrosshair;           // +0x1004
     unsigned char unknown_1008[8];
-    ActorTransform mmgShellOffset, viewProjection; // +0x1010
+    CheckedMatrix mmgShellOffset, viewProjection; // +0x1010
     BSObject *lookatTrigger;             // +0x1090
     float lookatAngle, lookatValue;
     unsigned char unknown_109c[4];

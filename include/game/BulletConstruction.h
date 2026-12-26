@@ -22,7 +22,7 @@ class CBullet : public IMovingSceneNode, public IGameObject {
     int bulletKind;
     unsigned char unknown_48[8];
     CVector3 position, prevPosition;
-    ActorTransform localToWorld;
+    CheckedMatrix localToWorld;
     float field_b0, field_b4;
 };
 

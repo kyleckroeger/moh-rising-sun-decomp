@@ -5,8 +5,7 @@
 
 // The inlined matrix constructors share the class check and return the storage.
 static inline CMatrix &InitMatrix(CMatrix &matrix) {
-    if (!CMatrix::s_ClassInit)
-        CMatrix::InitClass();
+    CMatrix::CheckClass();
     return matrix;
 }
 

@@ -14,6 +14,6 @@ class CAnimatedPlayer : public CSoldierObject {
     CPlayerObject *player;
     float flocoHeading, flocoRate;
     int flocoCount;
-    ActorTransform transform_1620; // field_1620 in CameraShake.h.
+    CheckedMatrix transform_1620; // field_1620 in CameraShake.h.
 };
 #endif

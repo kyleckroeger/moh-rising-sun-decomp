@@ -9,7 +9,7 @@ struct ViewportConstruction {
     float left, top, right, bottom, width, height;
     int view;
     int unknown1c;
-    ActorTransform clipToView;
+    CheckedMatrix clipToView;
     int clipToViewValid;
     int field64;
     unsigned char unknown68[8];

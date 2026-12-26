@@ -66,7 +66,7 @@ class CAnimObject : public IMovingSceneNode, public EALA::Character::Choreograph
     EALA::Character::Skeleton skeleton;
     EALA::Resource::Pointer<EALA::Character::Mesh> mesh;
     unsigned char unknown_cc[4];
-    ActorTransform transform;
+    CheckedMatrix transform;
     IVolume *localVolumeType3, *localVolumeType0;
     IVolume *worldVolumeType3, *worldVolumeType0;
     void *script;
@@ -84,7 +84,7 @@ class CAnimObject : public IMovingSceneNode, public EALA::Character::Choreograph
     unsigned char unknown_1f0[16];
     CVector3 pendingOffset;
     unsigned char unknown_210[0x250 - 0x210];
-    ActorTransform attachLocation;
+    CheckedMatrix attachLocation;
     unsigned char unknown_290[0x2a4 - 0x290];
     CLightVolumeManager lightVolumes;
     unsigned char unknown_2c0[4];
@@ -102,7 +102,7 @@ class CPlayerWeaponObject : public CAnimObject {
     CPlayerObject *player;
     void *weapon, *aimOverlay, *crosshair, *muzzleFlash;
     unsigned char unknown_2fc[4];
-    ActorTransform muzzleMatrix;
+    CheckedMatrix muzzleMatrix;
     CVector3 field_340, field_350, field_360, field_370;
 };
 

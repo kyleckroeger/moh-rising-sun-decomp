@@ -7,8 +7,7 @@
 
 static inline void RotatePlayerView(CMatrix &matrix, const CVector3 &axis, float angle) {
     CMatrix rotation;
-    if (!CMatrix::s_ClassInit)
-        CMatrix::InitClass();
+    CMatrix::CheckClass();
     CVector3 position = matrix.GetPos();
     matrix.SetPos(CVector3(0.0f, 0.0f, 0.0f));
     rotation.BuildRot(axis, angle);

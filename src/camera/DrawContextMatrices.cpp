@@ -16,18 +16,6 @@ struct DrawCommandQueue {
     _STL::less<DrawCommandData> comp;
 };
 
-// Local view of the three matrix initialization checks. The optional
-// identity flag follows kyleckroeger and contributors' Frontline CMatrix.h
-// (0c72cd69, CC0 1.0). Only the default path is used in this fragment.
-struct ContextMatrix : CMatrix {
-    ContextMatrix(int identity = 0) {
-        if (!CMatrix::s_ClassInit)
-            CMatrix::InitClass();
-        if (identity)
-            GetSlot(0);
-    }
-};
-
 // The four components at +0xe0 start at one.
 struct ContextFactors {
     float x, y, z, w;
@@ -46,9 +34,9 @@ public:
     virtual void ClearZBuffer() = 0;
     virtual bool IsSphereInView(const CVector3 &, float) = 0;
 
-    ContextMatrix worldToClip;
-    ContextMatrix clipToScreen;
-    ContextMatrix worldToScreen;
+    CheckedMatrix worldToClip;
+    CheckedMatrix clipToScreen;
+    CheckedMatrix worldToScreen;
     const CMatrix *modelView;
     const CMatrix *worldToCamera;
     const CMatrix *cameraToClip;

@@ -10,14 +10,6 @@
 #include "Sphere.h"
 #include "CollisionVolume.h"
 class CBullet;
-// The default CMatrix constructor checks that the class is initialized; the shared header writes that
-// out at each local, so a member needs this form to run it in member order.
-struct CCheckedMatrix : public CMatrix {
-    CCheckedMatrix() {
-        if (!CMatrix::s_ClassInit)
-            CMatrix::InitClass();
-    }
-};
 class CHearingVolume : public IMovingSceneNode {
   public:
     typedef void (*BulletCallback)(IMovingSceneNode *, CBullet *);
@@ -40,7 +32,7 @@ class CHearingVolume : public IMovingSceneNode {
 
     IMovingSceneNode *owner;  // +0x38; followed each update.
     int unknown_3c;
-    CCheckedMatrix transform; // +0x40
+    CheckedMatrix transform; // +0x40
     CVector3 previousPosition; // +0x80
     CVolSphere localVolume;   // +0x90
     CVolSphere worldVolume;   // +0xb0

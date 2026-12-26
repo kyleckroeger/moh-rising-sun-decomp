@@ -89,7 +89,7 @@ class CSoldierObject : public CAnimObject {
         explicit LookAtClient(CSoldierObject *s) : AimModifierClient(s) {}
         virtual void GetTarget(COORD3 &) const;
     };
-    typedef ActorTransform Transform;
+    typedef CheckedMatrix Transform;
     struct Attachment {
         unsigned char unknown_0[16];
         Transform inverse;
