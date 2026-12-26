@@ -25,10 +25,9 @@ imported. The existing [sound research](../Sound.md) supplies the bank, schedule
 PATHX, mixer and container views. Field names, inline accessors, enum meanings
 and return types ignored by callers are descriptive reconstructions.
 
-The fragments use the existing ProDG 3.8.1 profiles for `sound_sound`,
-`sound_sound`, `sound_SoundEntryBank`, `sound_cSoundBuss` and `sound_ssys`.
-All use `-O2 -G0 -fno-exceptions -fno-implicit-templates`. The last also uses
-`-fno-strength-reduce`. These are working profiles. The historical compiler
+The game's files are whole units with the profile in [docs/WholeFiles.md](../WholeFiles.md).
+`sound_ssys` uses ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates
+-fno-strength-reduce`. These are working profiles. The historical compiler
 release and original translation unit boundaries are uncertain.
 
 ## Exact source

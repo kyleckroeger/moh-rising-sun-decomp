@@ -362,12 +362,13 @@ class StaticInitialization(unittest.TestCase):
     def test_sound_event_lists(self):
         binary = native("sound_Moh3SoundEvent")
         if not (binary / "compiled.elf").exists():
-            self.skipTest("Build startup_Moh3SoundEvent first")
+            self.skipTest("Build sound_Moh3SoundEvent first")
         r = Run(binary)
         symbols = addresses(manifest("Moh3SoundEvent"))
         for name in symbols:
             if name.startswith(("__", "_._", "DWI_free")):
                 trace(r, name, 1)
+        trace(r, "__11NPCVocalMan", 1)  # the file's own constructor
         pool = 0x10100000
 
         def allocate():

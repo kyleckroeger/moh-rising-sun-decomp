@@ -180,8 +180,8 @@ Destruction reinstalls the two message tables and the calculator's base table.
 The [sound initializer](../src/sound/Moh3SoundEvent.cpp) constructs
 the vocal manager, reserves 64 vehicle events, constructs both sound-entry
 pools, sets up the script, weapon, ambience and vehicle lists and clears 32
-pairs of vocal words. It shares the 28-byte allocator label with
-`sound_Moh3SoundEvent`. Its eight-byte event default pool starts at `0x802ab6f0`.
+pairs of vocal words. Its eight-byte event default pool starts at `0x802ab6f0`; the
+default constructors that the linker dropped left ten more such pairs after it.
 The two common inline sound-event constructors now clear the three parameter
 words with a forward index. All previously exact parameter constructors and
 the whiz-by initializer were rechecked. The vocal pair members' roles and the

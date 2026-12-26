@@ -306,10 +306,7 @@ class SourceVerification(unittest.TestCase):
 
     def test_shared_pool_is_verified_for_every_emitter_and_linked_once(self):
         report = json.loads((self.build / 'report.json').read_text())
-        for address, owner, size in [(0x802AA878, 'sound_Moh3SoundEvent', 28),
-                                     (0x802AB3DC, 'sound_Moh3SoundEvent', 8),
-                                     (0x802AB4A0, 'sound_Moh3SoundEvent', 8),
-                                     (0x802A54E0, 'script_bsbifunc', 3016),
+        for address, owner, size in [(0x802A54E0, 'script_bsbifunc', 3016),
                                      (0x802A705C, 'scene_ObjCreateGerman', 12),
                                      (0x802A701C, 'scene_ObjCreateGerman', 36),
                                      (0x802A722C, 'scene_ObjCreateCollisionVolume', 180),
@@ -329,8 +326,8 @@ class SourceVerification(unittest.TestCase):
                         verify_unit(self.original, Elf32(damaged), unit)
 
     def test_duplicate_pool_requires_explicit_sharing(self):
-        owner = self.by_name['sound_Moh3SoundEvent']
-        unit = copy.deepcopy(self.by_name['sound_Moh3SoundEvent'])
+        owner = self.by_name['eagl_gouraud_lifetime']
+        unit = copy.deepcopy(self.by_name['eagl_textured_lifetime'])
         pool = next(s for s in unit['sections'] if s['name'] == '.rodata')
         unit['sections'].append(pool)
         with self.assertRaisesRegex(ValueError, 'Duplicate source section'):
@@ -498,9 +495,16 @@ class SourceVerification(unittest.TestCase):
 
 class SharedPoolPolicy(unittest.TestCase):
     def setUp(self):
-        config = ROOT / 'config/GR8E69'
-        self.owner = json.loads((config / 'moh_init_script.json').read_text())
-        self.unit = json.loads((config / 'moh_init_dialog.json').read_text())
+        # Two former fragments of Moh3SoundEvent.cpp, before it became one unit.
+        def fragment(name, address, **shared):
+            return dict(id=name, category='reconstructed_game', compiler_version='3.8.1',
+                        compiler_flags=['-O2', '-G0', '-fno-exceptions', '-fno-implicit-templates'],
+                        include_dirs=['include/game'], original_file='Moh3SoundEvent.cpp', original_file_index=1427,
+                        sections=[dict(name='.text', address=address, size=768),
+                                  dict(name='.rodata', address='0x802aa878', size=28, **shared)])
+
+        self.owner = fragment('moh_init_script', '0x801602e8')
+        self.unit = fragment('moh_init_dialog', '0x801617c4', shared_from='moh_init_script')
         self.pool = next(s for s in self.unit['sections'] if s['name'] == '.rodata')
         self.units = {u['id']: u for u in (self.owner, self.unit)}
 

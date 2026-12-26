@@ -28,12 +28,11 @@ the symbol table, disassembly, static data and local Ghidra analysis of
 No external source was imported. The work reuses the project's sound, weak
 pointer, list and scene-node views. File records 1406, 1414 and 1427 identify
 `soundschedule.cpp`, `SoundMan.cpp` and `Moh3SoundEvent.cpp`. Private pools and
-tables are scoped to record 1427. The separate `SoundEvent` assignment operator
-has a global symbol and no source-file claim.
+tables are scoped to record 1427. `SoundEvent`'s inline functions have weak symbols; which file's
+copies the linker kept is not known.
 
-The fragments use existing ProDG 3.8.1 profiles from `sound_soundschedule`,
-`sound_Moh3SoundEvent` and `sound_SoundAliasEvent`, all with
-`-O2 -G0 -fno-exceptions -fno-implicit-templates` and their existing include paths.
+`sound_soundschedule`, `sound_Moh3SoundEvent` and `sound_SoundAliasEvent` are whole units
+with the profile in [docs/WholeFiles.md](../WholeFiles.md).
 The compiler release, original source boundaries, field names and signatures
 unused by callers are provisional. Each partial uses its profile's normal
 options and guards its implementation with `DECOMP_COMPARE`.

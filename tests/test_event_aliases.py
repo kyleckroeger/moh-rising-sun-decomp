@@ -304,7 +304,7 @@ class EventAliases(unittest.TestCase):
                                                   (2, 9, 41, 42)]:
             for count, status in [(0, -2), (0, -1), (0, 0), (1, 1), (2, 1)]:
                 with self.subTest(flags=flags, count=count, status=status, handle=handle, scheduled=scheduled):
-                    self.check('sound_Moh3SoundEvent' if flags is None else 'sound_Moh3SoundEvent', run)
+                    self.check('sound_Moh3SoundEvent', run)
 
     def test_ambient_pause(self):
         def run(r):

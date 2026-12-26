@@ -94,14 +94,17 @@ class Startup(unittest.TestCase):
         self.assertEqual(r.rf(scale, 16), (2, 0, 0, -8, 0, -3, 0, 9, 0, 0, 4, 10, 0, 0, 0, 1))
 
     def test_event_pools_clear_grow_and_reuse(self):
-        for suffix, limits in [('script', [16]), ('dialog', [16]), ('gunshot', [6, 6]),
-                               ('impact', [3]), ('ambient', [16, 2]), ('vehicle', [16])]:
-            unit = 'moh_init_' + suffix
-            manifest = json.loads((CONFIG / (unit + '.json')).read_text())
-            lists = [int(v, 16) for k, v in manifest['externals'].items() if '.s_' in k]
-            self.assertEqual(len(lists), len(limits))
+        unit = 'sound_Moh3SoundEvent'
+        for event, names, limits in [
+                ('21ScriptSoundAliasEvent', ['s_entries'], [16]),
+                ('27ScriptDialogSoundAliasEvent', ['s_entries'], [16]),
+                ('17GunshotSoundEvent', ['s_npcActiveGunshots', 's_playerActiveGunshots'], [6, 6]),
+                ('20ProjImpactSoundEvent', ['s_activeProjImpacts'], [3]),
+                ('23AmbientStreamSoundEvent', ['s_entries', 's_ActiveAmbiences'], [16, 2]),
+                ('21VehicleMvmtSoundEvent', ['s_entries'], [16])]:
+            lists = [addr(f'_{event}.{name}') for name in names]
             for capacity, owned in [(0, True), (1, True), (1, False), (20, True)]:
-                with self.subTest(unit=unit, capacity=capacity, owned=owned):
+                with self.subTest(event=event, capacity=capacity, owned=owned):
                     r = self.run_unit(unit)
                     allocations = []
 
@@ -122,7 +125,7 @@ class Startup(unittest.TestCase):
                         for j in range(1, capacity):
                             following = old + (j + 1) * 12 if j + 1 < capacity else 0
                             r.wr(old + j * 12, 0, following)
-                    r.call(manifest['functions'][0]['name'])
+                    r.call('InitStaticData__' + event)
                     self.assertEqual(allocations, [('source/tl/dwi_memory.h:56', n * 12, 16, 1024)
                                                    for n in limits if n > capacity])
                     self.assertEqual(r.trace, [('DWI_free', DATA + i * 512 if capacity else 0)
