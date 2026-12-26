@@ -1,0 +1,85 @@
+{
+  "id": "frontend_FETypeLib",
+  "source": "src/frontend/FETypeLib.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80055f5c",
+      "size": 1472
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802984b0",
+      "size": 576
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1818",
+      "size": 20
+    }
+  ],
+  "functions": [
+    {
+      "name": "CreateBaseObjectType__9FETypeLibPCc",
+      "address": "0x80055f5c",
+      "size": 452,
+      "binding": 1
+    },
+    {
+      "name": "CreateImageObjectType__9FETypeLibPCc",
+      "address": "0x80056120",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "Startup__9FETypeLib",
+      "address": "0x800561f8",
+      "size": 752,
+      "binding": 1
+    },
+    {
+      "name": "FindType__9FETypeLibUl",
+      "address": "0x800564e8",
+      "size": 52,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_alloc": "0x801a8670",
+    "__6FENode": "0x8004966c",
+    "_vt.10FETypeNode": "0x802e1480",
+    "_vt.9FEMinList": "0x802e1180",
+    "SetName__6FENodePCc": "0x80049700",
+    "AddField__10FETypeNodePCcl": "0x80056590",
+    "__7FEColorUl": "0x800566b4",
+    "__as__7FEColorRC7FEColor": "0x8005678c",
+    "SetDefault__11FEFieldNodePv": "0x8005651c",
+    "GetField__10FETypeNodePCc": "0x80056660",
+    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FETypeLib.cpp",
+  "original_file_index": 343
+}

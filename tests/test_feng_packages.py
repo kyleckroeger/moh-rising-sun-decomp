@@ -616,7 +616,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("fetypenode_fields", itertools.product(["offsets", "find", "default", "add"], [0, 1, 3]), type_fields)
 
     def test_type_find(self):
-        self.cases("fetype_find", [0, 1, 0xabcdef01], type_find)
+        self.cases("frontend_FETypeLib", [0, 1, 0xabcdef01], type_find)
 
     def test_group_copy(self):
         self.cases("frontend_FEGroup", itertools.product([0, 1], [0, 1], [0, 1, 3]), group_copy)

@@ -435,13 +435,13 @@ class LifecycleTests(unittest.TestCase):
                 self.assertEqual(a, b)
 
     def test_type_base(self):
-        self.cases('fetype_create_base', ['base'], types)
+        self.cases('frontend_FETypeLib', ['base'], types)
 
     def test_type_image(self):
-        self.cases('fetype_create_image', ['image'], types)
+        self.cases('frontend_FETypeLib', ['image'], types)
 
     def test_type_startup(self):
-        self.cases('fetype_startup', ['startup'], types)
+        self.cases('frontend_FETypeLib', ['startup'], types)
 
     def test_locale(self):
         self.cases('frontend_FELocalizer', itertools.product(['empty', 'wrong_header', 'no_languages', 'valid'], [0, 1, 3], [0, 1]), locale)

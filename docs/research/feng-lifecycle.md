@@ -148,8 +148,8 @@ the table keeps the original measurements.
 | `fepackage_lifetime` | 2 | 628 | 97.22% | 175 |
 | `fepackage_update_object` | 1 | 1,144 | 95.02% | 90 |
 | `fereader_script_tags` | 1 | 2,132 | 33.18% | 1,855 |
-| `fetype_create_base` | 1 | 452 | 74.21% | 333 |
-| `fetype_create_image` | 1 | 216 | 63.30% | 192 |
+| `frontend_FETypeLib` | 1 | 452 | 74.21% | 333 |
+| `frontend_FETypeLib` | 1 | 216 | 63.30% | 192 |
 
 ## FEPackage lifetime follow-up
 
