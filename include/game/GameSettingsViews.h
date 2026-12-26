@@ -2,16 +2,12 @@
 #ifndef GAME_GAME_SETTINGS_VIEWS_H
 #define GAME_GAME_SETTINGS_VIEWS_H
 #include "ConfigFile.h"
-#include "CQuaternion.h"
-
 #include "GameSettings.h"
 #include "MohLoader.h"
-#include "SceneNode.h"
 #include "ShellManager.h"
 #include <stdio.h>
 #include <string.h>
 
-extern CScene g_scene;
 extern int g_bCoopMultiplayer;
 extern int g_bInMultiplayerMode;
 void SoundSetVolumes(float, float);
@@ -27,7 +23,6 @@ extern int g_bSavePointSoft[32];
 struct KEYMAP { unsigned short key; unsigned short event; };
 class CPlayerHudView { public: unsigned char unknown_0[0x1c18]; int hudOption; };
 class CPlayerTimerView { public: unsigned char unknown_0[0xd4c]; unsigned int unknown_top : 1; unsigned int timerPaused : 1; };
-class CSaveGameKeyboardPopup { public: static CSaveGameKeyboardPopup *Instance(); void CreateName(); };
 #include "PauseMenu.h"
 // Absolute linker symbol: the loader's reservation for SCoreGameSettings.
 extern char GameSettingReserve[];
