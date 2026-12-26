@@ -37,7 +37,7 @@ class OSRegistration(unittest.TestCase):
             self.assertEqual(r.trace, [("report", 0x8045168C, "%s\n", 0x10002340)])
 
     def test_install_fpu_handler_before_clearing_context(self):
-        for r in self.runs("OSContextInit"):
+        for r in self.runs("OSContext"):
             r.wr(0x800000D8, 0x10001040)
             r.at("__OSSetExceptionHandler",
                  lambda: r.tracecall("install", r.rr(3), r.rr(4), r.rd(0x800000D8)))
@@ -59,7 +59,7 @@ class SDKStringPlacement(unittest.TestCase):
             raise unittest.SkipTest(str(exc))
         cls.config = ppc.ROOT / "config/GR8E69"
         cls.units = [json.loads((cls.config / f"{name}.json").read_text())
-                     for name in ("OSRegisterVersion", "OSContextInit")]
+                     for name in ("OSRegisterVersion", "OSContext")]
 
     def test_literal_requires_owning_file_and_exact_extent(self):
         from copy import deepcopy
