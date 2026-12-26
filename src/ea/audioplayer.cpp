@@ -1,25 +1,9 @@
 // RCMP::AUDIO_PLAYER: the movie player's audio, a tap-mode stream fed from a buffer
 // allocated through the RCMP system hook.
 #include "Rcmp.h"
-
-struct SNDPLAYOPTS {
-    unsigned char data[24];
-};
-
-extern "C" {
-void SNDSYS_entercritical(void);
-void SNDSYS_leavecritical(void);
-int SNDSYS_inited(void);
-void DEBUG_break(void);
-int SNDplaysetdef(SNDPLAYOPTS *opts);
-int SNDSTRM_createtap(int arg0, SNDPLAYOPTS *opts, int arg2, int arg3, void *buffer, int size);
-int SNDSTRM_overheadtap(int channels, int buffers);
-int SNDSTRM_queuerequestid(int stream, int flags, int requestid);
-int SNDSTRM_modifyhold(int request, int hold);
-int SNDSTRM_pitchmult(int stream, int multiplier);
-int SNDSTRM_vol(int stream, int volume);
-int SNDSTRM_destroy(int index);
-}
+#include "EACore.h"
+#include "SNDGlobals.h"
+#include "SNDStream.h"
 
 namespace RCMP {
 

@@ -118,7 +118,7 @@ class FontAndConversions(unittest.TestCase):
                          [('batch', 128, OUT, 1, (2, 3)), ('batch', 1, OUT, 0, (514, 3))])
 
     def test_frame_boundaries(self):
-        r = Run(self.path('ea_subtitle_find'))
+        r = Run(self.path('ea_avsubtitle'))
         name = 'FindSubtitle__Q24RCMP17AV_SUBTITLE_ARRAYUi'
         r.wr(OBJ, TABLE, 0)
         self.assertEqual(r.call(name, OBJ, 100), 0)

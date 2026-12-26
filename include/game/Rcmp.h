@@ -10,12 +10,29 @@ class DECODER;
 class STREAMER;
 class FRAME;
 
+// The memory hooks; a virtual table pointer follows them at +12.
+class RCMP_SYSTEM {
+public:
+    RCMP_SYSTEM();
+    virtual ~RCMP_SYSTEM() {}
+    void SetREALDefaults();
+    // Inferred. Each class's operator new calls it with an empty name; the files that allocate define those operators
+    // themselves, as the string is only in their pools.
+    void *Allocate(const char *name, unsigned int size) { return allocate(name, size, 0, 0, (int)field8); }
+
+    void *(*allocate)(const char *, int, int, int, int);
+    int (*release)(void *);
+    void *field8;
+};
+
+extern RCMP_SYSTEM rcmp_sys;
+
 class CHUNK {
 public:
     CHUNK();
     static void *operator new(unsigned int);
-    ~CHUNK();
-    static void operator delete(void *p);
+    static void operator delete(void *p) { rcmp_sys.release(p); }
+    ~CHUNK() {}
 
     void *data;
     void *next;
@@ -38,33 +55,15 @@ public:
 
 class CODEC {
 public:
+    static void operator delete(void *p) { rcmp_sys.release(p); }
     virtual ~CODEC() {}
-    static void *operator new(unsigned int size);
-    static void operator delete(void *p);
+    static void *operator new(unsigned int);
     virtual int Init(DECODER *, CHUNK *);
     virtual FRAME *GetFrame(unsigned int);
     virtual unsigned int GetCurrentFrameNumber();
     virtual float GetFrameRate();
     virtual void ReleaseFrame(FRAME *);
 };
-
-// The memory hooks; a virtual table pointer follows them at +12.
-class RCMP_SYSTEM {
-public:
-    RCMP_SYSTEM();
-    virtual ~RCMP_SYSTEM() {}
-    void SetREALDefaults();
-
-    void *(*allocate)(const char *, int, int, int, int);
-    int (*release)(void *);
-    void *field8;
-};
-
-extern RCMP_SYSTEM rcmp_sys;
-
-inline void CHUNK::operator delete(void *p) { rcmp_sys.release(p); }
-inline CHUNK::~CHUNK() {}
-inline void CODEC::operator delete(void *p) { rcmp_sys.release(p); }
 
 class DECODER {
 public:

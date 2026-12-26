@@ -236,7 +236,7 @@ including the subtitle lookup, private viewport and player callback loop.
 ### RCMP playback and subtitle parsing
 
 This AI-assisted reconstruction uses the [RCMP profile](#rcmp-flags). The
-[parser](../src/ea/subtitle_parser.cpp) reads a writable tab-separated
+[parser](../src/ea/avsubtitle.cpp) reads a writable tab-separated
 buffer. It recognizes 13 column names by a case-sensitive search and compares
 alignment values without regard to case. The search can cross a newline,
 so a preamble can be treated as the header. The newline count controls the
@@ -291,7 +291,7 @@ targets were checked against GR8E69.
 | [Install driver extensions](../src/ea/fontdriver.cpp) | `0x802062f4` | 1 | 48 |
 | [Width tests, lengths and wrappers](../src/ea/wordwrap.cpp) | `0x801b4960` | 6 | 280 |
 | [Wrapping templates](../src/ea/wordwrap.cpp) | `0x80291ca0` | 6 | 1,656 |
-| [Frame search](../src/ea/subtitle_find.cpp) | `0x801b1350` | 1 | 148 |
+| [Frame search](../src/ea/avsubtitle.cpp) | `0x801b1350` | 1 | 148 |
 | [Coordinate helper](../src/ea/subtitle_coord.cpp) | `0x801b341c` | 1 | 68 |
 
 The old `fontdraw.cpp` fragment emitted the four entry points and `FONT_switchcase`.

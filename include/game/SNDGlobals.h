@@ -215,6 +215,11 @@ extern SNDGSVIEW sndgs;
 int SNDSYS_getopts(SNDSYSTEM*);
 int SNDSYS_setopts(SNDSYSTEM*);
 int SNDSYS_restore();
+int SNDSYS_inited(void);
+void SNDSYS_service(void);
+void SNDSYS_entercritical(void);
+void SNDSYS_leavecritical(void);
+int SNDPROFILE_outputlatency(void);
 int SNDSYSI_init(void* heap, int size, int);
 }
 

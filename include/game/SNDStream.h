@@ -62,6 +62,20 @@ struct SNDSTREAMREQUESTSTATUS {
 };
 
 extern "C" {
+int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int players, void* memory, int size);
+int SNDSTRM_createtap(int arg0, SNDPLAYOPTS* opts, int arg2, int arg3, void* buffer, int size);
+int SNDSTRM_destroy(int stream);
+int SNDSTRM_purge(int stream);
+int SNDSTRM_overhead(int channels, int buffers);
+int SNDSTRM_overheadtap(int channels, int buffers);
+int SNDSTRM_queuefile(int stream, int user, char* name, int position);
+int SNDSTRM_queuerequestid(int stream, int flags, int request);
+int SNDSTRM_modifyhold(int request, int hold);
+int SNDSTRM_setgreedylevel(int stream, int level);
+int SNDSTRM_vol(int stream, int volume);
+int SNDSTRM_autovol(int stream, int time, int volume);
+int SNDSTRM_getprogvol(int stream);
+int SNDSTRM_pitchmult(int stream, int multiplier);
 int SNDSTRM_status(int stream, SNDSTREAMSTATUS* status);
 int SNDSTRM_requeststatus(int request, SNDSTREAMREQUESTSTATUS* status);
 }

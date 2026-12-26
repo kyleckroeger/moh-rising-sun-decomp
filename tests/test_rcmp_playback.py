@@ -154,7 +154,7 @@ class Playback(unittest.TestCase):
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
     def check(self, unit, fn, *args):
-        path = native(unit) if unit else ROOT / 'build/reconstruction/units/ea_subtitle_parser'
+        path = native(unit) if unit else ROOT / 'build/reconstruction/units/ea_avsubtitle'
         if not (path / 'compiled.elf').exists():
             self.skipTest('Build ' + path.name + ' first')
         result = fn(Run(), *args)
@@ -185,15 +185,15 @@ class Playback(unittest.TestCase):
         script = ('FRAME\tSTRINGID\tWIDTH\tHEIGHT\tJUSTIFY_X\tJUSTIFY_Y\tSHAPE\tX\tY\tA\tR\tG\tB\n'
                   '12\t7\t240\t32\tLeft\tTOP\t1\t-15\t11\t220\t55\t33\t11\n'
                   '25\t9\t\t\tCENTER\tbad\t0\t0\t22\t255\t0\t66\t77\n')
-        entries, rows, data, log = self.check('ea_subtitle_parser', parse, script)
+        entries, rows, data, log = self.check('ea_avsubtitle', parse, script)
         self.assertEqual((entries, data), (POOL + 8, script.encode()))
         self.assertEqual(log, [('allocate', '', 112, POOL)])
         self.assertEqual(rows, [(-15, 11, 240, 32, 7, 12, 3, 1, 1, 220, 55, 33, 11, 0, 0, 0),
                                 (0, 22, 240, 32, 9, 25, 2, 1, 0, 255, 0, 66, 77, 0, 0, 0)])
-        self.assertEqual(self.check('ea_subtitle_parser', parse, '  \n'), (0, [], b'  \n', []))
+        self.assertEqual(self.check('ea_avsubtitle', parse, '  \n'), (0, [], b'  \n', []))
 
     def test_subtitle_header_scan(self):
-        unit = 'ea_subtitle_parser'
+        unit = 'ea_avsubtitle'
         self.assertEqual(self.check(unit, parse, ''), (0, [], b'', []))
         script = 'B\tY\tX\tSTRINGID\tFRAME\n33\t-6\t18\t41\t7\n'
         entries, rows, data, log = self.check(unit, parse, script)

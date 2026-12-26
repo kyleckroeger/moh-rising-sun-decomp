@@ -1,11 +1,54 @@
+// The movie player's subtitles (avsubtitle.cpp): the list, sorted by frame, the reader of its text file, and one subtitle.
 // AI-assisted reconstruction from GR8E69. See docs/Loading.md.
 #include "RcmpSubtitle.h"
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
 
-inline void *RCMP::AV_SUBTITLE::operator new[](unsigned int size) {
-    return RCMP::rcmp_sys.allocate("", size, 0, 0, (int)RCMP::rcmp_sys.field8);
+namespace RCMP {
+inline void *AV_SUBTITLE::operator new[](unsigned int size) { return rcmp_sys.Allocate("", size); }
+
+AV_SUBTITLE_ARRAY::AV_SUBTITLE_ARRAY() {
+    subtitles = 0;
+    count = 0;
+}
+
+AV_SUBTITLE_ARRAY::~AV_SUBTITLE_ARRAY() {
+    if (subtitles) {
+        delete[] subtitles;
+        subtitles = 0;
+    }
+    count = 0;
+}
+
+AV_SUBTITLE *AV_SUBTITLE_ARRAY::GetSubtitle(unsigned int index) {
+    if (count < index)
+        return 0;
+    return &subtitles[index];
+}
+
+AV_SUBTITLE *AV_SUBTITLE_ARRAY::FindSubtitle(unsigned int frame) {
+    if (!count)
+        return 0;
+    AV_SUBTITLE *entries = subtitles;
+    int low = -1, high = count;
+    while (high - low > 1) {
+        int mid = (high + low) / 2;
+        if (frame <= entries[mid].frameNumber)
+            high = mid;
+        else
+            low = mid;
+    }
+    int index = high - 1;
+    if (index < 0)
+        index = 0;
+    int last = (int)count - 1;
+    if (last > index)
+        last = index;
+    return &entries[last];
+}
+
+unsigned int AV_SUBTITLE_ARRAY::GetNumberOfSubtitle() { return count; }
 }
 
 static void SkipWhiteSpace(char **input, unsigned int *size) {
@@ -323,4 +366,37 @@ void AV_SUBTITLE_ARRAY::Init(void *buffer, unsigned int size) {
         }
     }
 }
-} // namespace RCMP
+
+AV_SUBTITLE::AV_SUBTITLE() {
+    strID = 0xffffffff;
+    a = 255;
+    posX = 32;
+    posY = 350;
+    width = 600;
+    height = 50;
+    r = 255;
+    g = 255;
+    frameNumber = 0xffffffff;
+    b = 255;
+    justifyX = (JUSTIFY_ENUM)2;
+    shapeIndex = 0;
+    texture = 0;
+    source = 0;
+    justifyY = (JUSTIFY_ENUM)2;
+    wrapped = 0;
+}
+
+void AV_SUBTITLE::SetPosX(int value) { posX = value; }
+void AV_SUBTITLE::SetPosY(int value) { posY = value; }
+void AV_SUBTITLE::SetWidth(unsigned int value) { width = value; }
+void AV_SUBTITLE::SetHeight(unsigned int value) { height = value; }
+void AV_SUBTITLE::SetStrID(unsigned int value) { strID = value; }
+void AV_SUBTITLE::SetFrameNumber(unsigned int value) { frameNumber = value; }
+void AV_SUBTITLE::SetJustifyX(JUSTIFY_ENUM value) { justifyX = value; }
+void AV_SUBTITLE::SetJustifyY(JUSTIFY_ENUM value) { justifyY = value; }
+void AV_SUBTITLE::SetShapeIndex(unsigned int value) { shapeIndex = value; }
+void AV_SUBTITLE::SetA(unsigned int value) { a = value; }
+void AV_SUBTITLE::SetR(unsigned int value) { r = value; }
+void AV_SUBTITLE::SetG(unsigned int value) { g = value; }
+void AV_SUBTITLE::SetB(unsigned int value) { b = value; }
+}

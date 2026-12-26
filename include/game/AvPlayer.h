@@ -25,13 +25,8 @@ public:
         start = OSGetTime();
         speed = 0x1000;
     }
-    static void operator delete(void* p);
-    ~AV_MS_TIMER();
-    void Update();
-    unsigned int GetTime() {
-        Update();
-        return elapsed / (((OSLOWMEM*)0x80000000)->busclock / 4000);
-    }
+    static void operator delete(void* p) { rcmp_sys.release(p); }
+    ~AV_MS_TIMER() {}
     // Inferred common operation shared by Update and the speed setter.
     void Accumulate(OSTime now) {
         if (speed == 0x1000)
@@ -40,19 +35,22 @@ public:
             elapsed += ((unsigned long long)speed * (now - start)) >> 12;
         start = now;
     }
+    unsigned int GetTime() {
+        Update();
+        return elapsed / (((OSLOWMEM*)0x80000000)->busclock / 4000);
+    }
     int SetSpeed(unsigned int value) {
         Accumulate(OSGetTime());
         speed = value;
         return 0;
     }
+    // Comes after its use in GetTime, which the original calls out of line.
+    void Update() { Accumulate(OSGetTime()); }
 
     OSTime start;
     unsigned long long elapsed;
     unsigned int speed;
 };
-
-inline void AV_MS_TIMER::operator delete(void* p) { rcmp_sys.release(p); }
-inline AV_MS_TIMER::~AV_MS_TIMER() {}
 
 class AV_SUBTITLE_ARRAY;
 
