@@ -41,5 +41,5 @@ void CHeadsUpDisplay::DrawSprite(float x, float y, float width, float height,
         TempVerts[i].x += x;
         TempVerts[i].y += y;
     }
-    sprite.DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
+    sprite.DrawPoly(TempVerts, 4, CSprite::Polygon);
 }

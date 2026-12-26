@@ -7,6 +7,7 @@
 #include "FEngObjects.h"
 #include "PauseMenu.h"
 #include <map>
+#include "Sprite.h"
 // A set of UI objects. The tree and its helpers are symbols; the project has no <set>, so this is
 // the part of the STLport class these methods use.
 class CUIObjectSet {
@@ -29,20 +30,6 @@ struct ShapeFile;
 struct _spritepolyvert;
 struct COORD2;
 namespace EAGL { class Colour; }
-class CSprite {
-  public:
-    void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
-    enum EPolyPrimType { PolyPrimUnknown0 = 0 };
-    void DrawQuadNoTex(COORD4 *, EAGL::Colour *);
-    void DrawQuad(COORD4 *, EAGL::Colour *, COORD2 *);
-    static void DrawPolyNoTex(_spritepolyvert *, int, EPolyPrimType);
-    void DrawPoly(_spritepolyvert *, int, EPolyPrimType);
-    enum ESpriteLoadType { SpriteLoadUnknown0 = 0, SpriteLoadUnknown1 = 1 };
-    CSprite(const char *, ESpriteLoadType);
-    CSprite(ShapeFile *);
-    ~CSprite();
-    unsigned char unknown_0[36];
-};
 class CColor;
 class CFont {
   public:

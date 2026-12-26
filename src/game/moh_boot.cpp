@@ -4,6 +4,7 @@
 #include "MohLoader.h"
 #include "MohModule.h"
 #include <string.h>
+#include "Sprite.h"
 
 extern "C" {
 void VISetBlack(int black);
@@ -37,13 +38,6 @@ void REAL_restore();
 }
 void CheckDiscDriveSyncTask(int, int);
 
-class CSprite {
-public:
-    enum ESpriteLoadType { SpriteLoadUnknown0 = 0, SpriteLoadUnknown1 = 1, SpriteLoadUnknown2 = 2 };
-    CSprite(const char *name, ESpriteLoadType type);
-    ~CSprite();
-    unsigned char unknown[36];
-};
 class CStaticScreen {
 public:
     void DrawLoadingScreen(CSprite &sprite);

@@ -30,9 +30,9 @@ static inline void PositionAmmoIcon(CSprite *sprite, float left, float top, floa
         TempVerts[1].x = TempVerts[2].x = left + size;
         TempVerts[0].y = TempVerts[1].y = top;
         TempVerts[2].y = TempVerts[3].y = top + size;
-        sprite->field20 = sprite->field1c = 0;
+        sprite->scaleHorizontal = sprite->scaleVertical = 0;
     }
-    sprite->DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
+    sprite->DrawPoly(TempVerts, 4, CSprite::Polygon);
 }
 
 void CHeadsUpDisplay::DrawBulletStats() {

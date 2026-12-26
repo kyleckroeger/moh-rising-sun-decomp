@@ -24,7 +24,7 @@ void CBulletFactory::LoadBulletGUISprites() {
             if (!projectileProperties[i].sprite) {
                 projectileProperties[i].sprite = new ("source/weapons/bulletfactory.cpp:567") CSprite(name, CSprite::SpriteLoadUnknown1);
                 CSprite *sprite = (CSprite *)projectileProperties[i].sprite;
-                if (!sprite->loaded) {
+                if (!sprite->file) {
                     delete sprite;
                     projectileProperties[i].sprite = 0;
                 }

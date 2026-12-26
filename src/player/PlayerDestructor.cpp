@@ -1,12 +1,7 @@
 // AI-assisted GR8E69 reconstruction. See docs/research/player-lifecycle.md.
 // Frontline reference by kyleckroeger and contributors (CC0).
 #include "PlayerConstruction.h"
-
-// Destructor-only view; CameraShake.h has the members.
-class CSprite {
-  public:
-    ~CSprite();
-};
+#include "Sprite.h"
 
 extern CSprite *g_pMGCrossHair;
 

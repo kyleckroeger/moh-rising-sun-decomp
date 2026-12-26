@@ -41,7 +41,7 @@ void CFengInterface::Render(FESimpleImage *image) {
         corners[i].b = color->b;
         corners[i].a = color->a;
     }
-    CSprite::DrawPolyNoTex(corners, 4, (CSprite::EPolyPrimType)5);
+    CSprite::DrawPolyNoTex(corners, 4, CSprite::Polygon);
 }
 
 void CFengInterface::RenderImage(FEImage *image) {

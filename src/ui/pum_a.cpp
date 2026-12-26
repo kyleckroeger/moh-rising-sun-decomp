@@ -2,11 +2,7 @@
 // Part of the original pumhandler.cpp.
 #include "Objectives.h"
 #include "Font.h"
-
-class CSprite {
-public:
-    ~CSprite();
-};
+#include "Sprite.h"
 
 void PopUpMessageHandler::LoadSubtitles(char *a, char *b, char *c) {
     tables[1].Load(a, b, c);

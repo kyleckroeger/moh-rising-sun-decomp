@@ -39,6 +39,6 @@ void CSaveGamePopup::Draw() {
         {1.0f, 1.0f, ICON_RIGHT(640.0f - center - 5.0f), ICON_BOTTOM, 1.0f, 128, 128, 128, 255},
         {0.0f, 1.0f, ICON_LEFT(640.0f - center - 5.0f), ICON_BOTTOM, 1.0f, 128, 128, 128, 255},
     };
-    sprite->DrawPoly(left, 4, (CSprite::EPolyPrimType)5);
-    sprite->DrawPoly(right, 4, (CSprite::EPolyPrimType)5);
+    sprite->DrawPoly(left, 4, CSprite::Polygon);
+    sprite->DrawPoly(right, 4, CSprite::Polygon);
 }

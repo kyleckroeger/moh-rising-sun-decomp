@@ -6,17 +6,10 @@
 #include "Toilet.h"
 #include "Screen.h"
 #include "GameSettings.h"
+#include "Sprite.h"
 
 extern "C" void *DWI_alloc(const char *, int, int);
 inline void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
-
-class CSprite {
-  public:
-    enum ESpriteLoadType { SpriteLoadUnknown0 = 0, SpriteLoadUnknown1 };
-    CSprite(const char *, ESpriteLoadType);
-    ~CSprite();
-    unsigned char data[36];
-};
 
 extern int g_bInMultiplayerMode;
 extern int g_bCoopMultiplayer;

@@ -128,11 +128,11 @@ void CHeadsUpDisplay::DrawCompass() {
             }
             v.color.a = alpha;
         }
-        compassSprite->DrawPoly(TempVerts, 24, (CSprite::EPolyPrimType)3);
+        compassSprite->DrawPoly(TempVerts, 24, CSprite::Triangles);
     } else {
         float x, y;
         GetCompassPosition(x, y, compassScale);
-        compassSprite->field20 = compassSprite->field1c = 0;
+        compassSprite->scaleHorizontal = compassSprite->scaleVertical = 0;
         float size = compassScale * 128.0f + 2.0f;
         DrawSprite(x, y, size, size, *compassSprite, CColor(128, 128, 128, alpha), true, compassAngle);
     }
@@ -161,13 +161,13 @@ void CHeadsUpDisplay::DrawCompass() {
             float fade = unknown7c8 * 255.0f;
             TempVerts[i].color.a = (int)(unknown7d0 * fade);
         }
-        compassEdgeSprite->DrawPoly(TempVerts, 24, (CSprite::EPolyPrimType)3);
+        compassEdgeSprite->DrawPoly(TempVerts, 24, CSprite::Triangles);
     } else {
         int hidden = (((HudPlayerState *)player)->flags >> 29) & 1;
         if (!hidden) {
             float x, y;
             GetCompassPosition(x, y, compassScale);
-            healthSprite->field20 = healthSprite->field1c = 0;
+            healthSprite->scaleHorizontal = healthSprite->scaleVertical = 0;
             float fade = unknown7c8 * 255.0f;
             int opacity = (int)(unknown7d0 * fade);
             float size = compassScale * 128.0f;
@@ -259,7 +259,7 @@ void CHeadsUpDisplay::DrawCompass() {
         }
     }
     if (g_bInMultiplayerMode)
-        healthSprite->field20 = healthSprite->field1c = 0;
+        healthSprite->scaleHorizontal = healthSprite->scaleVertical = 0;
     if (!(health <= 0.0f))
-        healthSprite->DrawPoly(TempVerts, 24, (CSprite::EPolyPrimType)3);
+        healthSprite->DrawPoly(TempVerts, 24, CSprite::Triangles);
 }

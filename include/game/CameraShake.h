@@ -6,6 +6,7 @@
 #include "SceneNode.h"
 #include "Weapon.h"
 #include "CQuaternion.h"
+#include "Sprite.h"
 class CAISplinePath;
 class CVolSphere;
 struct BulletExtentEntry;
@@ -44,20 +45,6 @@ class CHeadsUpDisplay {
 };
 
 extern "C" void *DWI_alloc(const char *, int, int);
-// Member view of the 36-byte sprite the binocular overlay allocates.
-class CSprite {
-  public:
-    enum ESpriteLoadType { SpriteLoadUnknown0 = 0, SpriteLoadUnknown1 = 1 };
-    static void *operator new(unsigned int size, const char *label) {
-        return DWI_alloc(label, size, 1024);
-    }
-    CSprite(const char *, ESpriteLoadType);
-    ~CSprite();
-    int loaded;  // +0x00; zero when the load failed. Name inferred.
-    unsigned char unknown_4[0x1c - 4];
-    int field_1c; // Cleared by BIFunc_UseBinoculars.
-    int field_20; // Cleared by BIFunc_UseBinoculars.
-};
 // Method-only view of the multiplayer player body (CPlayerObject +0x1144).
 namespace EAGLAnim { class Skeleton; }
 namespace EALA {

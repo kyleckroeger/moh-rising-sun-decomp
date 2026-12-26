@@ -18,8 +18,8 @@ void BIFunc_UseBinoculars(int **stack, void *) {
             *extension = 0;
         sprintf(name, "%s.%s", name, "gsh");
         CSprite *sprite = new ("source/ai_script/bsbifunc.cpp:10239") CSprite(name, CSprite::SpriteLoadUnknown1);
-        sprite->field_1c = 0;
-        sprite->field_20 = 0;
+        sprite->scaleVertical = 0;
+        sprite->scaleHorizontal = 0;
         g_scene.GetPlayer(0)->binocularOverlay = sprite;
         g_scene.GetPlayer(0)->SetZoom(15.0f);
     }

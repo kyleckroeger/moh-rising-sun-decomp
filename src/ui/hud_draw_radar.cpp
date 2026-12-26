@@ -93,14 +93,14 @@ void CHeadsUpDisplay::DrawRadar() {
         if (bRadarBlips) {
             float width = compassScale * 96.0f;
             width *= 0.06f;
-            dotSprite->field1c = 0;
-            dotSprite->field20 = 0;
+            dotSprite->scaleVertical = 0;
+            dotSprite->scaleHorizontal = 0;
             DrawSprite(delta.x, delta.y, width, width, *dotSprite, CColor(160, 160, 160, 192), true, 0.0f);
         } else {
             CSprite *icon = player->GetTeam() == 0 ? g_pSmallAlliedIcon : g_pSmallJapaneseIcon;
-            icon->field1c = 0;
-            icon->field20 = 0;
-            icon->DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
+            icon->scaleVertical = 0;
+            icon->scaleHorizontal = 0;
+            icon->DrawPoly(TempVerts, 4, CSprite::Polygon);
         }
     }
 }

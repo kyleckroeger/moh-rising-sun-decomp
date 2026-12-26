@@ -142,17 +142,17 @@ void CHeadsUpDisplay::Init() {
     timerScale = ammoScale = 1.0f;
     if (g_bInMultiplayerMode) {
         if (!circleSprite)
-            circleSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:545") CSprite("data\\blackCircle.gsh", CSprite::LoadAlternate);
+            circleSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:545") CSprite("data\\blackCircle.gsh", CSprite::SpriteLoadUnknown1);
         if (!bReady) {
             bReady = 1;
-            g_pAlliedIcon = new ("source/UserInterface/HeadsUpDisplay.cpp:553") CSprite("data\\IconAllied.gsh", CSprite::LoadAlternate);
-            g_pJapaneseIcon = new ("source/UserInterface/HeadsUpDisplay.cpp:554") CSprite("data\\IconJap.gsh", CSprite::LoadAlternate);
-            g_pAlliedIcon->field1c = 0;
-            g_pAlliedIcon->field20 = 0;
-            g_pJapaneseIcon->field1c = 0;
-            g_pJapaneseIcon->field20 = 0;
-            g_pSmallAlliedIcon = new ("source/UserInterface/HeadsUpDisplay.cpp:558") CSprite("data\\smallAlliedFlag.gsh", CSprite::LoadAlternate);
-            g_pSmallJapaneseIcon = new ("source/UserInterface/HeadsUpDisplay.cpp:559") CSprite("data\\smallAxisFlag.gsh", CSprite::LoadAlternate);
+            g_pAlliedIcon = new ("source/UserInterface/HeadsUpDisplay.cpp:553") CSprite("data\\IconAllied.gsh", CSprite::SpriteLoadUnknown1);
+            g_pJapaneseIcon = new ("source/UserInterface/HeadsUpDisplay.cpp:554") CSprite("data\\IconJap.gsh", CSprite::SpriteLoadUnknown1);
+            g_pAlliedIcon->scaleVertical = 0;
+            g_pAlliedIcon->scaleHorizontal = 0;
+            g_pJapaneseIcon->scaleVertical = 0;
+            g_pJapaneseIcon->scaleHorizontal = 0;
+            g_pSmallAlliedIcon = new ("source/UserInterface/HeadsUpDisplay.cpp:558") CSprite("data\\smallAlliedFlag.gsh", CSprite::SpriteLoadUnknown1);
+            g_pSmallJapaneseIcon = new ("source/UserInterface/HeadsUpDisplay.cpp:559") CSprite("data\\smallAxisFlag.gsh", CSprite::SpriteLoadUnknown1);
         }
         if (g_NumPlayers > 2) {
             compassScale = 0.56f;
@@ -168,26 +168,26 @@ void CHeadsUpDisplay::Init() {
         dial = (const char *)level->data[99]->value;
     if (!compassSprite) {
         if (dial)
-            compassSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:590") CSprite(dial, CSprite::LoadAlternate);
+            compassSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:590") CSprite(dial, CSprite::SpriteLoadUnknown1);
         if (!compassSprite)
-            compassSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:593") CSprite(DialPath(), CSprite::LoadAlternate);
+            compassSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:593") CSprite(DialPath(), CSprite::SpriteLoadUnknown1);
     }
     if (!compassEdgeSprite)
-        compassEdgeSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:596") CSprite(EdgePath(), CSprite::LoadAlternate);
+        compassEdgeSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:596") CSprite(EdgePath(), CSprite::SpriteLoadUnknown1);
     if (!healthSprite)
-        healthSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:602") CSprite(HealthPath(), CSprite::LoadAlternate);
+        healthSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:602") CSprite(HealthPath(), CSprite::SpriteLoadUnknown1);
     if (!hitMeterSprite)
-        hitMeterSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:605") CSprite(HitPath(), CSprite::LoadAlternate);
+        hitMeterSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:605") CSprite(HitPath(), CSprite::SpriteLoadUnknown1);
     if (g_bInMultiplayerMode) {
         if (!dotSprite)
-            dotSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:633") CSprite("data\\dot.gsh", CSprite::LoadAlternate);
+            dotSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:633") CSprite("data\\dot.gsh", CSprite::SpriteLoadUnknown1);
         if (!greySprite)
-            greySprite = new ("source/UserInterface/HeadsUpDisplay.cpp:636") CSprite("data\\grey.gsh", CSprite::LoadAlternate);
+            greySprite = new ("source/UserInterface/HeadsUpDisplay.cpp:636") CSprite("data\\grey.gsh", CSprite::SpriteLoadUnknown1);
         if (!starSprite)
-            starSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:639") CSprite("data\\star.gsh", CSprite::LoadAlternate);
+            starSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:639") CSprite("data\\star.gsh", CSprite::SpriteLoadUnknown1);
     }
     if (!blackSprite)
-        blackSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:654") CSprite(BlackPath(), CSprite::LoadAlternate);
+        blackSprite = new ("source/UserInterface/HeadsUpDisplay.cpp:654") CSprite(BlackPath(), CSprite::SpriteLoadUnknown1);
     if (!timestampFont)
         InitTimeStampStuff();
     LevelFileContentsStruct_ *fonts = TLT_FindNextResourceByType((TLTResourceID)25, 0);
@@ -297,7 +297,7 @@ void CHeadsUpDisplay::Draw(float elapsed) {
                                     v[0].v = v[1].v = 0.2f;
                                     v[2].v = v[3].v = 0.8f;
                                 }
-                                weapon->aimOverlay->DrawPoly(v, 4, (CSprite::EPolyPrimType)5);
+                                weapon->aimOverlay->DrawPoly(v, 4, CSprite::Polygon);
                             } else if (weapon->crosshair) {
                                 float scale = 1.0f;
                                 if (g_bInMultiplayerMode && g_NumPlayers > 2)
@@ -353,7 +353,7 @@ void CHeadsUpDisplay::Draw(float elapsed) {
                                 {1.0f, 1.0f, right, bottom, 0.0f, {128, 128, 128, 255}},
                                 {0.0f, 1.0f, 0.0f, bottom, 0.0f, {128, 128, 128, 255}},
                             };
-                            weapon->aimOverlay->DrawPoly(v, 4, (CSprite::EPolyPrimType)5);
+                            weapon->aimOverlay->DrawPoly(v, 4, CSprite::Polygon);
                         } else if (weapon->crosshair) {
                             CSprite *cursor = weapon->crosshair;
                             float x = (int)CScreen::m_sWidth * 0.5f - cursor->width * 0.5f;
@@ -371,7 +371,7 @@ void CHeadsUpDisplay::Draw(float elapsed) {
                     {1.0f, 1.0f, right, bottom, 0.0f, {128, 128, 128, 255}},
                     {0.0f, 1.0f, 0.0f, bottom, 0.0f, {128, 128, 128, 255}},
                 };
-                ((CPlayerObject *)player)->binocularOverlay->DrawPoly(v, 4, (CSprite::EPolyPrimType)5);
+                ((CPlayerObject *)player)->binocularOverlay->DrawPoly(v, 4, CSprite::Polygon);
             }
         } else {
             memcpy(TempVerts, LetterBoxVerts, sizeof(LetterBoxVerts));
@@ -414,8 +414,8 @@ void CHeadsUpDisplay::Draw(float elapsed) {
                 break;
             }
             }
-            blackSprite->DrawPoly(TempVerts, 4, (CSprite::EPolyPrimType)5);
-            blackSprite->DrawPoly(TempVerts + 4, 4, (CSprite::EPolyPrimType)5);
+            blackSprite->DrawPoly(TempVerts, 4, CSprite::Polygon);
+            blackSprite->DrawPoly(TempVerts + 4, 4, CSprite::Polygon);
         }
     }
     firstframe = 0;

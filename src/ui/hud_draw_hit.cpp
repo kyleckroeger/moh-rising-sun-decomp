@@ -33,8 +33,8 @@ void CHeadsUpDisplay::DrawHitStatus() {
                 }
             }
             if (g_bInMultiplayerMode)
-                hitMeterSprite->field20 = hitMeterSprite->field1c = 0;
-            hitMeterSprite->DrawPoly(TempVerts, 3, (CSprite::EPolyPrimType)3);
+                hitMeterSprite->scaleHorizontal = hitMeterSprite->scaleVertical = 0;
+            hitMeterSprite->DrawPoly(TempVerts, 3, CSprite::Triangles);
         }
     }
 }
