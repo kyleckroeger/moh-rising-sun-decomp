@@ -1079,8 +1079,6 @@
     "startup_SaveSlotPopup.json",
     "startup_SoundDebug.json",
     "eagl_device.json",
-    "startup_device_cmn.json",
-    "startup_device_cmnEntry.json",
     "eaglparticlesystem.json",
     "startup_fonteagl.json",
     "startup_fonteaglEntry.json",
