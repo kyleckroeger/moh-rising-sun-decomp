@@ -10,7 +10,7 @@
 #include "StringCRC.h"
 #include <stdio.h>
 #include <string.h>
-inline void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
+#include "DwiNew.h"
 class CMemoryCardPopup : public CSaveGamePopup {
   public:
     static void InitClass();

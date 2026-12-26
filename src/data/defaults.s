@@ -148,11 +148,6 @@ storage g_iNumPathFindingBSP
 storage g_CoverpointsOutOfAreaValid
 storage g_MessageQueueHead
 storage g_MessageQueueTail
-storage g_pScriptMemStack
-storage g_pScriptMemory
-storage g_memOffset
-storage g_memSize
-storage g_script_system_state
 storage g_pTriggeringPlayer
 storage g_numHints
 storage g_lastHintDisplayed

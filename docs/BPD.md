@@ -140,7 +140,7 @@ component accesses support the shared `PropPlane4` record view.
 
 ## Property setup and cleanup
 
-The [resource dispatcher](../src/bpd/load_property_and_pbsp.cpp) at
+The [resource dispatcher](../src/script/bsutil.cpp) at
 `0x800f8c48` matches all 108 code bytes. It requests type 7 first and
 type 6 second, passing a null previous record for each lookup. It reads
 the first entry through the table at +8, then takes the payload pointer

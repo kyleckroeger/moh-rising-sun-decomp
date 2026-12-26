@@ -4,9 +4,8 @@
 #ifndef GAME_AI_DOODAD_H
 #define GAME_AI_DOODAD_H
 #include "AIBehavior.h"
-extern "C" void *DWI_alloc(const char *, int, int);
 #include "SceneNode.h"
-inline void *operator new(unsigned int size, const char *label) { return DWI_alloc(label, size, 1024); }
+#include "DwiNew.h"
 struct BSObject;
 class CPlayerObject;
 class CBotObject;

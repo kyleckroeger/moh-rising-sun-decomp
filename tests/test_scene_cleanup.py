@@ -78,4 +78,4 @@ class SceneCleanup(unittest.TestCase):
 
         for reset in (0, 1):
             with self.subTest(reset=reset):
-                self.check('load_property_and_pbsp', run)
+                self.check('script_bsutil', run)
