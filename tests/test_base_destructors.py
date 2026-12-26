@@ -95,7 +95,7 @@ class BaseDestructors(unittest.TestCase):
                                             address("_vt.Q211CMemoryCard8ScanTask"))])
 
     def test_stack_exact_fit_overflow_and_alignment(self):
-        for r in self.machines("memstack_alloc"):
+        for r in self.machines("memory_sys_memstack"):
             for cursor, size, alignment, result, after in [
                 (0, 4, 1, BASE, 4), (4, 8, 4, BASE + 4, 12),
                 (5, 16, 16, BASE + 16, 32), (5, 17, 16, 0, 5),

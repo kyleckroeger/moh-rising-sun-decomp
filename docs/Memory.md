@@ -60,7 +60,7 @@ extensions; follow [Progress.md](Progress.md) before updating coverage.
 
 ## MemStack lifecycle
 
-`src/memory/memstack.cpp` independently reconstructs two further game functions
+`src/memory/sys_memstack.cpp` independently reconstructs two further game functions
 with Codex assistance: the constructor at `0x801acbe8` (**80 bytes**) and destructor
 at `0x801acc38` (**76 bytes**). The complete 36-byte diagnostic pool at `0x802b83c0`
 contains `source/system/sys_memstack.cpp:7`, its terminator and alignment. All
@@ -87,7 +87,7 @@ for the startup callers. It is not claimed to be the original spelling or a
 separate recovered function. The heap implementations and all global stack
 pointers remain original dependencies.
 
-The [MemStack allocation routine](../src/memory/memstack_alloc.cpp)
+The [MemStack allocation routine](../src/memory/sys_memstack.cpp)
 at `0x801acc84` advances the cursor to the next aligned address only if
 the current one is misaligned. A signed difference checks capacity.
 An exact fit succeeds and overflow leaves the cursor unchanged. The

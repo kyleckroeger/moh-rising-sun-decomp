@@ -1,25 +1,32 @@
 {
-  "id": "memstack_lifecycle",
-  "source": "src/memory/memstack.cpp",
+  "id": "memory_sys_memstack",
+  "source": "src/memory/sys_memstack.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x801acbe8",
-      "size": 156
+      "size": 224
     },
     {
       "name": ".rodata",
@@ -39,6 +46,12 @@
       "address": "0x801acc38",
       "size": 76,
       "binding": 1
+    },
+    {
+      "name": "Alloc__8MemStackii",
+      "address": "0x801acc84",
+      "size": 68,
+      "binding": 1
     }
   ],
   "externals": {
@@ -47,5 +60,7 @@
     "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "sys_memstack.cpp",
+  "original_file_index": 2253
 }
