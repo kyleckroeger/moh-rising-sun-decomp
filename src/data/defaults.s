@@ -53,12 +53,6 @@ storage g_pDirectHitNode
 storage g_pMCInstance
 storage comment2.3246, 1
 storage _12EAGLInternal.CurrentVariation
-storage _Q212EAGLInternal13DevicePrivate.gpCurrentDevice
-storage _Q212EAGLInternal13DevicePrivate.gpCurrentRenderContext
-storage _Q212EAGLInternal13DevicePrivate.gpCurrentTextureRenderContext
-storage _Q212EAGLInternal13DevicePrivate.gpCurrentContext
-storage _12EAGLInternal.gpRenderMethodList
-storage _Q24EAGL15DeviceExtension.sVerbosityControl, 12
 storage _Q212EAGLInternal20RenderContextPrivate.gBeginEndNestLevel
 storage _Q212EAGLInternal20RenderContextPrivate.gBreakToken, 2
 storage _Q212EAGLInternal20RenderContextPrivate.gLastToken, 2

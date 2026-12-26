@@ -12,6 +12,7 @@ namespace EAGL {
 class Transform {
 public:
     float m[4][4];
+    Transform() {}
     void TransformPoint(const COORD3&, COORD3&) const;
     void TransformPoint(const COORD4&, COORD4&) const;
     void Transpose();

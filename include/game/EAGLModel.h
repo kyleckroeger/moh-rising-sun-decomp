@@ -2,6 +2,7 @@
 #define GAME_EAGL_MODEL_H
 // AI-assisted runtime view based on GR8E69 model drawing. See docs/Rendering.md.
 #include "EAGLTransform.h"
+#include "VerbosityControl.h"
 class SHAPE;
 #include "EAGLBitField.h"
 namespace EAGL {
@@ -34,9 +35,13 @@ class Model {
             int operator!=(const Iterator &other) const {
                 return variable != other.variable;
             }
+            Variable &operator*() const { return *variable; }
+            Iterator operator-(int n) const { return Iterator(variable - n); }
+            Iterator operator+(int n) const { return Iterator(variable + n); }
         };
         Variable *variables;
         int count;
+        Iterator begin() const { return Iterator(variables); }
         Iterator end() const { return Iterator(variables + count); }
         Iterator find_first(const char *) const;
         Iterator find_end(const char *) const;
@@ -130,6 +135,8 @@ class Model {
     void Draw(const MATRIX4 &);
     void Patch(Variation *);
     void CheckIfSafeToDelete();
+    static const int DEFAULT_BASE_VERBOSITY = 4;
+    static VerbosityControl sVerbosityControl;
 };
 
 // Defined after TARList, whose members therefore call them out of line.

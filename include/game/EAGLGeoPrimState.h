@@ -27,6 +27,7 @@ class Colour {
     unsigned int packed;
 #ifdef GAME_WHOLE_FILE
     Colour() {}
+    Colour(unsigned int c) : packed(c) {}
     Colour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) : packed(r << 24 | g << 16 | b << 8 | a) {}
 #endif
 };

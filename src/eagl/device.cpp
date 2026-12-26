@@ -1,10 +1,35 @@
-// AI-assisted GR8E69 reconstruction. See docs/research/device-and-queue.md.
+// EAGL's device on the GameCube: starting and stopping the library. See docs/research/device-and-queue.md.
 #include "EAGLDraw.h"
-#include "StaticInitialization.h"
-#include "VerbosityControlInit.h"
+#include "EAGLDeprecated.h"
 #include <dolphin/base/PPCArch.h>
 
+namespace EAGLInternal {
+EAGL::Device *DevicePrivate::gpCurrentDevice = 0;
+EAGL::RenderContext *DevicePrivate::gpCurrentRenderContext = 0;
+EAGL::RenderContext *DevicePrivate::gpCurrentTextureRenderContext = 0;
+EAGL::RenderContextBase *DevicePrivate::gpCurrentContext = 0;
+// This zero word stands here in the original. Nothing refers to it, and the symbol table has lost its name.
+void *DevicePrivate::gpUnknown = 0;
+EAGL::RenderMethod *gpRenderMethodList = 0;
+}
+
+namespace EAGLInternal {
+void TARConstructor(void *, EAGL::DynamicLoader *, const char *);
+void TARDestructor(void *);
+void ModelConstructor(void *, EAGL::DynamicLoader *, const char *);
+void ModelDestructor(void *);
+void *RuntimeAllocGeoPrimStateConstructor(const char *, EAGL::DynamicLoader *, int &, bool &, const char *);
+void RuntimeAllocGeoPrimStateDestructor(void *, int);
+void *RuntimeAllocTARConstructor(const char *, EAGL::DynamicLoader *, int &, bool &, const char *);
+void RuntimeAllocTARDestructor(void *, int);
+}
+
 namespace EAGL {
+void SymbolInit();
+
+// The original keeps this one with the initialized data, though its value is set at startup.
+VerbosityControl DeviceExtension::sVerbosityControl __attribute__((section(".data"))) = 3;
+
 Device::~Device() {
     while (privateData.contexts)
         RemoveRenderContext(privateData.contexts);
@@ -28,19 +53,10 @@ Device::~Device() {
     for (RenderMethod *method = EAGLInternal::gpRenderMethodList; method; method = method->next)
         DynamicLoader::UnRegisterVar(method->name);
 }
-} // namespace EAGL
 
-extern VerbosityControlView deviceExtension __asm__("_Q24EAGL15DeviceExtension.sVerbosityControl");
-
-static void initialize(int, int) GAME_FILE_INITIALIZER;
-static void initialize(int start, int priority) {
-    if (priority == 65535 && start) {
-        deviceExtension.initialize(3);
-    }
-}
-
-EAGL::Device::Device() : extension(this) {
+Device::Device() : extension(this) {
     EAGLInternal::DevicePrivate::gpCurrentDevice = this;
+}
 }
 
 // The hardware fast-cast sequence uses r3 as its scratch register.
@@ -58,22 +74,10 @@ static inline void InitFastCast() {
 #undef INIT_FAST_CAST_PAIR
 }
 
-namespace EAGLInternal {
-void TARConstructor(void *, EAGL::DynamicLoader *, const char *);
-void TARDestructor(void *);
-void ModelConstructor(void *, EAGL::DynamicLoader *, const char *);
-void ModelDestructor(void *);
-void *RuntimeAllocGeoPrimStateConstructor(const char *, EAGL::DynamicLoader *, int &, bool &, const char *);
-void RuntimeAllocGeoPrimStateDestructor(void *, int);
-void *RuntimeAllocTARConstructor(const char *, EAGL::DynamicLoader *, int &, bool &, const char *);
-void RuntimeAllocTARDestructor(void *, int);
-}
+using namespace EAGLInternal;
 
 namespace EAGL {
-void SymbolInit();
-
 int Device::Init() {
-    using namespace EAGLInternal;
     privateData.initialized = 1;
     InitFastCast();
     SymbolInit();
@@ -90,4 +94,27 @@ int Device::Init() {
         DynamicLoader::RegisterVar(method->name, method);
     return 1;
 }
-} // namespace EAGL
+}
+
+namespace EAGLInternal {
+DevicePrivate::DevicePrivate() {
+    contexts = 0;
+    initialized = 0;
+}
+DevicePrivate::~DevicePrivate() {}
+}
+
+namespace EAGL {
+DeviceExtension::DeviceExtension(Device *device) : owner(device) {}
+DeviceExtension::~DeviceExtension() {}
+
+// Stand-ins for two functions that the linker dropped. Their names and texts are in the string pool; the empty parameter
+// lists are a guess, and what they did after the notice is lost.
+void DeviceExtension::NewTextureRenderContext() {
+    EAGL_DEPRECATED("DeviceExtension::NewTextureRenderContext", "4.09.00", "Device::NewTextureRenderContext");
+}
+
+void DeviceExtension::DeleteTextureRenderContext() {
+    EAGL_DEPRECATED("DeviceExtension::DeleteTextureRenderContext", "4.09.00", "Device::DeleteTextureRenderContext");
+}
+}

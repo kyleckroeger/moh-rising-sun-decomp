@@ -21,7 +21,7 @@ typedef _STL::map<_STL::string, EALA::Character::SkeletonData *, Compare> Skelet
 
 static SkeletonMap g_mapData;
 static int alreadyRegistered = 0;
-static EAGL::Transform g_pSkinningMatrices[69] __attribute__((aligned(32)));
+static MATRIX4 g_pSkinningMatrices[69] __attribute__((aligned(32)));
 } // namespace
 
 namespace EALA {
@@ -136,7 +136,7 @@ namespace EALA {
 namespace Character {
 
 void SkeletonData::PrepForSkinning(EAGL::Transform *matrices) {
-    skeleton->PoseGlobalToSkin(matrices, g_pSkinningMatrices, 0);
+    skeleton->PoseGlobalToSkin(matrices, (EAGL::Transform *)g_pSkinningMatrices, 0);
 }
 
 } // namespace Character

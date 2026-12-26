@@ -3,11 +3,10 @@
 // AI-assisted runtime view of EAGL's viewport; see docs/Rendering.md. Class, method and static names
 // come from the symbol table; instance member names are inferred from use. NewViewPort allocates 428
 // bytes and the destructor frees 428, so that extent is established by more than one function.
-// EndView has an out-of-line copy and is also inlined by ReBegin, so it is an inline body here.
-#pragma interface
 #include "EAGLGeoPrimState.h"
 #include "EAGLTransform.h"
 #include "EAGLMemory.h"
+#include "VerbosityControl.h"
 namespace EAGL {
 enum ClearFlags { ClearColour = 1, ClearDepth = 2 };
 class RenderContextBase;
@@ -18,10 +17,13 @@ class ViewPortExtension {
     ViewPortExtension(ViewPort *);
     ~ViewPortExtension();
     static ViewPort *gpFirstViewPort;
+    static int DEFAULT_BASE_VERBOSITY; // Inferred: the level 4 stands in the data, but its name is lost.
+    static VerbosityControl sVerbosityControl;
 };
 }
 namespace EAGLInternal {
-extern MATRIX4 gGlobalViewMatrix;
+extern MATRIX4 gGlobalProjectionMatrix, gGlobalViewMatrix, gGlobalModelMatrix, gGlobalModelViewMatrix;
+extern MATRIX4 gGlobalViewProjectionMatrix, gGlobalModelViewProjectionMatrix;
 // Offsets are relative to this object, which sits at +12 in EAGL::ViewPort.
 class ViewPortPrivate {
   public:
@@ -48,7 +50,7 @@ class ViewPortPrivate {
     ViewPortPrivate(EAGL::ViewPort *);
     void EnactFogSettings();
     void ReBegin();
-    static unsigned int gScreenColour;
+    static EAGL::Colour gScreenColour;
 };
 }
 namespace EAGL {
@@ -60,12 +62,11 @@ class ViewPort {
     EAGLInternal::ViewPortPrivate privateData; // +12
     ViewPort(RenderContextBase *);
     ~ViewPort();
-    // No out-of-line copies exist, so the bodies are in the files that use them.
-    inline static void *operator new(unsigned int);
-    inline static void operator delete(void *, unsigned int);
+    static void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
+    static void operator delete(void *p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
     void BeginView();
     void ClearViewPort(ClearFlags);
-    inline void EndView();
+    void EndView();
     void SetShape(float, float, float, float, float, float);
     void GetShape(float &, float &, float &, float &, float &, float &) const;
     void SetPerspective(float, float, float, float);
@@ -76,7 +77,14 @@ class ViewPort {
     int GetEnableModelSphereCull();
     int GetProjectionType() const;
     void SetBackgroundColour(Colour);
+    // Stand-ins: the constants of two dropped functions.
+    static float UnknownSign(float);
+    static float UnknownScale();
     bool IsSphereInView(const COORD3 &, float);
+    static int DEFAULT_BASE_VERBOSITY;
+    static VerbosityControl sVerbosityControl;
+    static MATRIX4 *gpViewMatrix, *gpModelMatrix, *gpModelViewMatrix;
+    static void *gpUnknown; // Zero and never used.
     static MATRIX4 *gpProjectionMatrix;
     static MATRIX4 *gpViewProjectionMatrix;
     static MATRIX4 *gpModelViewProjectionMatrix;

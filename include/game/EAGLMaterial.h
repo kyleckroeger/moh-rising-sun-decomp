@@ -15,14 +15,19 @@ class GeoPrim;
 class DeviceExtension {
 public:
     Device *owner;
+    static VerbosityControl sVerbosityControl;
     DeviceExtension(Device *);
     ~DeviceExtension();
+    // Old functions that the linker dropped. Only their names are known.
+    void NewTextureRenderContext();
+    void DeleteTextureRenderContext();
 };
 
 class Device {
 public:
     DeviceExtension extension;
     EAGLInternal::DevicePrivate privateData; // +4
+    void AddRenderContext(RenderContextBase *);
     void RemoveRenderContext(RenderContextBase *);
     static void operator delete(void *p, unsigned int size) { EAGLInternal::EAGLFree(p, size); }
     Device();
@@ -38,6 +43,8 @@ public:
     void DeleteRenderContext(RenderContext *);
     RenderContext* GetCurrentRenderContext() const;
     RenderContextBase* GetCurrentContext() const;
+    static void *gGameLink; // Never used. The type is unknown.
+    static VerbosityControl sVerbosityControl;
 };
 
 // The constructor prepends one 20-byte registration to the global method list.
@@ -52,6 +59,7 @@ public:
 
     RenderMethod(Draw, char**, int*, char*);
     static void (*gCleanUpFunction)();
+    static unsigned int gUnknown[9]; // Zero and never used.
     static unsigned char* gVertexArrays[26];
     static unsigned char gVertexStrides[26];
     static void IncrementArray(GXAttr, int);

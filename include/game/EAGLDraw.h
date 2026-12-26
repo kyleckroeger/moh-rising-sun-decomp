@@ -30,6 +30,12 @@ public:
     int AddGeoPrim(GeoPrim*);
     void Draw();
     void SetModelMatrix(const MATRIX4&);
+    // Stand-ins: the strings and constants of dropped functions in model.cpp.
+    static void UnknownIdentity(float*);
+    static const char* UnknownDisplayList();
+    static const char* UnknownDrawName();
+    static float UnknownUnsigned(unsigned int);
+    static float UnknownSigned(int);
 };
 
 class GeoPrim {

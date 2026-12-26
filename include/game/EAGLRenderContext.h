@@ -27,6 +27,8 @@ class DevicePrivate {
     ~DevicePrivate();
     static EAGL::Device *gpCurrentDevice;
     static EAGL::RenderContext *gpCurrentRenderContext, *gpCurrentTextureRenderContext;
+    static EAGL::RenderContextBase *gpCurrentContext;
+    static void *gpUnknown; // Zero and never used.
     void SetCurrentRenderContext(EAGL::RenderContext *);
 };
 
@@ -84,10 +86,10 @@ class RenderContextPrivate : public RenderContextPrivateBase {
     static volatile int gWaitingForEndFrameToken;
     static volatile int gGPBreakPointHead;
     static volatile int gGPBreakPointTail;
+    static OSMessageQueue gMessageQueue;
+    static void *gMessages[1];
     static GPBreak gGPBreaklist[128];
     void DrawMotionBlurPoly();
-    static OSMessageQueue gMessageQueue;
-    static void *gMessages[];
     static void VSyncCallback(unsigned long);
     static void BreakPtCallback(unsigned int);
     static void ReceiveToken(unsigned short);
@@ -111,6 +113,16 @@ class RenderContextExtension : public RenderContextExtensionBase {
     static void SetVolatileBufferSize(unsigned int);
     static void *GetCurrentVolatileBuffer();
     static void StartDataStuffing(void *, unsigned int);
+    // Old functions that the linker dropped. Only their names are known.
+    static void StartDataStuffing(void *);
+    static void SetPS2StyleOverBright(bool, bool);
+    static void GetPS2StyleOverBright();
+    void SetFogParameters();
+    void GetFogParameters();
+    // Stand-ins: the constants of dropped functions whose names are unknown.
+    static float UnknownFrameCycles();
+    static void UnknownIndirectMatrix();
+    static void UnknownProfile();
     static void StuffData(const void *, unsigned int);
     static void StopDataStuffing();
     void EnableMotionBlur(float, bool);
@@ -125,12 +137,15 @@ class RenderContextExtension : public RenderContextExtensionBase {
     void SetFifoSize(unsigned int);
     void SetEFBCopy(int, int, int, int, int, int, GXTexFmt, unsigned char);
     void GetEFBAsTAR(TAR *, bool, bool, bool);
+    static int DEFAULT_BASE_VERBOSITY; // Inferred: the level 3 stands in the data, but its name is lost.
+    static VerbosityControl sVerbosityControl;
     static unsigned char gDoScreenClear;
     static bool gIsDebugTokenEnabled;
     static void *gVolatileBuffers[2];
     static unsigned int gVolatileBufferSize;
     static int gCurrentVolatileBuffer;
     static bool gDataStuffing;
+    static int gUnknown3[6]; // Zero and never used.
 };
 }
 #include "EAGLRenderContextBase.h"
@@ -142,6 +157,7 @@ class RenderContext : public RenderContextBase {
     Device *device;                             // +236
     RenderContext(Device *);
     virtual ~RenderContext();
+    static void *operator new(unsigned int n) { return EAGLInternal::EAGLMalloc(n, 0); }
     static void operator delete(void *p, unsigned int n) { EAGLInternal::EAGLFree(p, n); }
     virtual void BeginFrame();
     virtual void EndFrame();
@@ -153,6 +169,7 @@ class RenderContext : public RenderContextBase {
     void SetSyncToVBL(bool);
     bool SetZWritesEnable(bool);
     static int gCurrentFrameNumber;
+    static VerbosityControl sVerbosityControl;
 };
 }
 #endif
