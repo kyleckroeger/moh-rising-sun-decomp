@@ -122,7 +122,7 @@ class CharacterAndRender(unittest.TestCase):
 
     def test_skybox_clear_and_mesh(self):
         for present in (False, True):
-            trace, fields = self.check("skybox_ctor", sky, present)
+            trace, fields = self.check("skybox", sky, present)
             self.assertEqual(fields[14:16], (OTHER, present))
             self.assertIn(("clear", OTHER + 8, not present), trace)
             self.assertEqual(fields[17:19], (not present, not present))

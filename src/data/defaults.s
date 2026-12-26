@@ -110,9 +110,6 @@ storage angVelZ
 storage g_bHulkArms
 storage g_nextLipSyncSoldier
 storage _12CWorldObject.m_sCompartmentSize
-storage _7CSkyBox.mspSingleton
-storage _7CSkyBox.mspInitialized
-storage _7CSkyBox.msbAllocated
 storage _19CPlayerWeaponObject.m_pPlayerWeaponFirst
 storage g_staticObjCount
 storage g_pStaticObjectGrenade

@@ -1,0 +1,229 @@
+{
+  "id": "skybox",
+  "source": "src/game/skybox.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800c6c68",
+      "size": 1216
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a04a8",
+      "size": 196
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2668",
+      "size": 12
+    },
+    {
+      "name": ".bss",
+      "address": "0x803075d0",
+      "size": 160,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.7CSkyBox",
+      "address": "0x802e5e58",
+      "size": 552,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__nw__7CSkyBoxUi",
+      "address": "0x800c6c68",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "__dl__7CSkyBoxPv",
+      "address": "0x800c6c80",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__7CSkyBox",
+      "address": "0x800c6c90",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownClass__7CSkyBox",
+      "address": "0x800c6ca0",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "CreateInstance__7CSkyBoxR7CScreen",
+      "address": "0x800c6cdc",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "GetInstance__7CSkyBox",
+      "address": "0x800c6d1c",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "DestroyInstance__7CSkyBox",
+      "address": "0x800c6d28",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "ClearZBufferCommand__FR12CDrawContextPPv",
+      "address": "0x800c6d80",
+      "size": 52,
+      "binding": 0
+    },
+    {
+      "name": "BeginUpdate__7CSkyBoxf",
+      "address": "0x800c6db4",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "Draw__7CSkyBoxR12CDrawContext",
+      "address": "0x800c6dd8",
+      "size": 236,
+      "binding": 1
+    },
+    {
+      "name": "__7CSkyBoxR7CScreen",
+      "address": "0x800c6ec4",
+      "size": 456,
+      "binding": 1
+    },
+    {
+      "name": "_._7CSkyBox",
+      "address": "0x800c708c",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "IsVisible__C7CSkyBoxR12CDrawContext",
+      "address": "0x800c7118",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsDrawEnabled__C7CSkyBox",
+      "address": "0x800c7120",
+      "size": 8,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "Update__11CStaticMeshf": "0x8019f264",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "FastInverse__7CMatrixRC7CMatrix": "0x8007b164",
+    "Translate__7CMatrixRC8CVector3": "0x8007af2c",
+    "Draw__11CStaticMeshR12CDrawContextiUi11ERenderBinsT4": "0x8019f3c8",
+    "AddCommand__12CDrawContext11ERenderBinsRC11DrawCommand": "0x8012ea14",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.11CStaticMesh": "0x802ebd48",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetSlot__7CMatrixUi": "0x802790e0",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "DebugMsg__FPCce": "0x80279094",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "TLT_LoadFileFromLevelBigFile__FPCcPi": "0x801a9634",
+    "Init__11CStaticMeshPvb": "0x8019d390",
+    "SetAllShapesClamped__11CStaticMesh": "0x8019eb0c",
+    "_._11CStaticMesh": "0x8019ee0c",
+    "_vt.10ISceneNode": "0x802e1680",
+    "_._9IObserver": "0x8014ad64",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
+    "UpdateAI__10ISceneNodef": "0x80279170",
+    "CommitAI__10ISceneNode": "0x80279174",
+    "AttemptUpdate__10ISceneNodef": "0x80279178",
+    "UpdateCollisionVolumes__10ISceneNode": "0x8027917c",
+    "OnCollision__10ISceneNodeRC10CCollision": "0x80279180",
+    "Constrain__10ISceneNodef": "0x80279184",
+    "CommitUpdate__10ISceneNode": "0x8027918c",
+    "PostUpdate__10ISceneNodef": "0x80279190",
+    "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi": "0x80279198",
+    "Detach__10ISceneNode": "0x802791a0",
+    "GetLocalBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType": "0x802791a8",
+    "GetWorldBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType": "0x802791b0",
+    "GetTMLocalToWorld__C10ISceneNodeR7CMatrix": "0x802791b8",
+    "GetWorldLinearVelocity__C10ISceneNode": "0x802791e0",
+    "GetPosition__C10ISceneNodeR8CVector3": "0x80279208",
+    "GetCentroid__C10ISceneNodeR8CVector3": "0x80279220",
+    "GetRightward__C10ISceneNodeR8CVector3": "0x80279254",
+    "GetForward__C10ISceneNodeR8CVector3": "0x80279274",
+    "GetUpward__C10ISceneNodeR8CVector3": "0x80279294",
+    "SetDrawEnabled__10ISceneNodeb": "0x802792c4",
+    "GetCollisionId__C10ISceneNode": "0x802792c8",
+    "SetCollisionId__10ISceneNode7EClsnId": "0x802792d0",
+    "GetScriptObject__C10ISceneNode": "0x802792d4",
+    "TriggerScriptEvent__10ISceneNodeiPvb": "0x802792dc",
+    "HandleBulletCollision__10ISceneNodeP7CBulletRC10CCollision": "0x802792e0",
+    "AsMovingNode__10ISceneNode": "0x802792e4",
+    "AsMovingNode__C10ISceneNode": "0x802792ec",
+    "AsStaticObject__10ISceneNode": "0x802792f4",
+    "AsStaticObject__C10ISceneNode": "0x802792fc",
+    "AsHierObject__10ISceneNode": "0x80279304",
+    "AsHierObject__C10ISceneNode": "0x8027930c",
+    "AsWorldObject__10ISceneNode": "0x80279314",
+    "AsWorldObject__C10ISceneNode": "0x8027931c",
+    "AsAnimObject__10ISceneNode": "0x80279324",
+    "AsAnimObject__C10ISceneNode": "0x8027932c",
+    "AsSoldierObject__10ISceneNode": "0x80279334",
+    "AsSoldierObject__C10ISceneNode": "0x8027933c",
+    "AsPlayerObject__10ISceneNode": "0x80279344",
+    "AsPlayerObject__C10ISceneNode": "0x8027934c",
+    "AsAnimatedPlayerObject__10ISceneNode": "0x80279354",
+    "AsAnimatedPlayerObject__C10ISceneNode": "0x8027935c",
+    "AsPlayerWeaponObject__10ISceneNode": "0x80279364",
+    "AsPlayerWeaponObject__C10ISceneNode": "0x8027936c",
+    "AsLight__10ISceneNode": "0x80279374",
+    "AsLight__C10ISceneNode": "0x8027937c",
+    "AsProjector__10ISceneNode": "0x80279384",
+    "AsProjector__C10ISceneNode": "0x8027938c",
+    "AsBullet__10ISceneNode": "0x80279394",
+    "AsBullet__C10ISceneNode": "0x8027939c",
+    "AsCollisionVolume__10ISceneNode": "0x802793a4",
+    "AsCollisionVolume__C10ISceneNode": "0x802793ac",
+    "AsBotObject__10ISceneNode": "0x802793b4",
+    "AsBotObject__C10ISceneNode": "0x802793bc",
+    "GetAIDoodad__10ISceneNode": "0x802793c4",
+    "GetAIDoodad__C10ISceneNode": "0x802793cc",
+    "GetAIObject__10ISceneNode": "0x802793d4",
+    "SetAttachedLight__10ISceneNodeP6CLightRC8CVector3": "0x802793dc",
+    "GetAttachedLight__C10ISceneNode": "0x802793e0",
+    "SerializeSaveData__10ISceneNode": "0x802793e8"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "skybox.cpp",
+  "original_file_index": 904
+}
