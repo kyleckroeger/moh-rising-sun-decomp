@@ -1,0 +1,236 @@
+{
+  "id": "geometry_fiber",
+  "source": "src/geometry/fiber.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80140ca0",
+      "size": 5884
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a83e0",
+      "size": 260
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.9CVolFiber",
+      "address": "0x802e9890",
+      "size": 176,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__9CVolFiberRC9CVolFiber",
+      "address": "0x80140ca0",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "__9CVolFiberRC8CVector3T1",
+      "address": "0x80140d58",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "__9CVolFiberRC6CLine3",
+      "address": "0x80140db0",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "_._9CVolFiber",
+      "address": "0x80140e54",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Create__C9CVolFiber",
+      "address": "0x80140e88",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "TransformedCopy__9CVolFiberRC7IVolumeRC7CMatrix",
+      "address": "0x80140ed4",
+      "size": 756,
+      "binding": 1
+    },
+    {
+      "name": "Set__9CVolFiberRC8CVector3T1",
+      "address": "0x801411c8",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "GetStart__C9CVolFiber",
+      "address": "0x8014128c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "GetEnd__C9CVolFiber",
+      "address": "0x801412bc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetLine__C9CVolFiber",
+      "address": "0x801412f0",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC7IVolumeR10CCollisionb",
+      "address": "0x801412f8",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC7CVolBoxR10CCollisionb",
+      "address": "0x80141358",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC10CVolSphereR10CCollisionb",
+      "address": "0x801413c4",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC11CVolCapsuleR10CCollisionb",
+      "address": "0x80141430",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC10CCDBObjectR10CCollisionb",
+      "address": "0x8014149c",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC15CAnimatedVolumeR10CCollisionb",
+      "address": "0x80141508",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC10CCSGVolumeR10CCollisionb",
+      "address": "0x80141574",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC12CWorldVolumeR10CCollisionb",
+      "address": "0x801415e0",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC8CVector3R10CCollisionb",
+      "address": "0x8014164c",
+      "size": 800,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC9CVolFiberR10CCollisionb",
+      "address": "0x8014196c",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC6CLine3R10CCollisionb",
+      "address": "0x801419dc",
+      "size": 1208,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC6CPlaneR10CCollisionb",
+      "address": "0x80141e94",
+      "size": 348,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C9CVolFiberRC9CTriangleR10CCollisionb",
+      "address": "0x80141ff0",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "TestVisibility__C9CVolFiberR12CDrawContext",
+      "address": "0x80142004",
+      "size": 332,
+      "binding": 1
+    },
+    {
+      "name": "GetExtents__C9CVolFiberR8CVector3T1",
+      "address": "0x80142150",
+      "size": 588,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__builtin_delete": "0x801a8990",
+    "__builtin_new": "0x801a8910",
+    "SwapOrder__10CCollision": "0x80134070",
+    "sqrtf": "0x80270538",
+    "GetLengthSquared__C6CLine3": "0x8027c878",
+    "AddContact__10CCollisionRC12SClsnContact": "0x80133f5c",
+    "GetIntersection__C6CPlaneRC6CLine3RfP8CVector3": "0x8007bfd0",
+    "_vt.11CVolCapsule": "0x802e9940",
+    "TestVisibility__C11CVolCapsuleR12CDrawContext": "0x8014402c",
+    "_._11CVolCapsule": "0x8014239c"
+  },
+  "discarded_functions": [
+    "RemovedFunction__FRC9CVolFiber",
+    "__9CVolFiber"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "fiber.cpp",
+  "original_file_index": 1331,
+  "weak_copies": [
+    "Set__6CLine3RC8CVector3T1",
+    "_vt.7IVolume",
+    "GetRadius__C7IVolume",
+    "SetRadius__7IVolumef",
+    "_._7IVolume",
+    "Create__C7IVolume",
+    "TransformedCopy__7IVolumeRC7IVolumeRC7CMatrix",
+    "TestCollision__C7IVolumeRC7IVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC7CVolBoxR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CVolSphereR10CCollisionb",
+    "TestCollision__C7IVolumeRC11CVolCapsuleR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CCDBObjectR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CVolFiberR10CCollisionb",
+    "TestCollision__C7IVolumeRC15CAnimatedVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC12CWorldVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC8CVector3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CLine3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
+    "TestVisibility__C7IVolumeR12CDrawContext",
+    "GetExtents__C7IVolumeR8CVector3T1"
+  ]
+}

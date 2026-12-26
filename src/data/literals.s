@@ -242,7 +242,7 @@ pool 802bdafc, MorphOps
 pool 802ad000, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader, FrontEnd, FESimpleImage, FEImage
 pool 802a0d2c, Volume, CrcHeader
 
-.irp addr, 8029ad90, 802a7f8c, 802a83e0
+.irp addr, 8029ad90, 802a7f8c
     pool \addr, Memory, Sphere, BadAlloc, CrcHeader
 .endr
 

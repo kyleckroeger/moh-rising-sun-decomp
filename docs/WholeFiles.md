@@ -63,6 +63,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `CVolFrustum::UnknownVector` in `VolFrustum.h` | The same, one `1.0f` at the end of `frustum.cpp`'s pool. |
 | `RemovedFunction1` and `RemovedFunction2` in `world_volume.cpp` | Two `1.0f`s between the constructor's constant and `UpdateExtents`'. |
 | `RemovedFunction1` and `RemovedFunction2` in `animated_volume.cpp` | Two `1.0f`s between the constructor's constant and `TransformSubVols`' label. |
+| `RemovedFunction` in `fiber.cpp` | A `1.0f` between the constants of the line constructor and `Create`. |
 
 ## Storage the manifests can declare
 
