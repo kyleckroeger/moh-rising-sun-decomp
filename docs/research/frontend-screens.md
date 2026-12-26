@@ -32,7 +32,7 @@ The retained source covers list selection and wraparound, slider key endpoints,
 multiplayer skin checks, co-op join records and controller masks, co-op menu
 setup and options, level selection, save loading, virtual keyboard input, and
 briefing/history text. Partial bodies use `DECOMP_COMPARE` and the shared
-`frontend_FECodeListBoxScroll.json` ProDG 3.8.1 profile. No function-specific flags,
+`frontend_FECodeListBox.json` ProDG 3.8.1 profile. No function-specific flags,
 instruction patches, clipped pools or discarded target bodies are used.
 Original bytes remain in the verified image for every unlinked function.
 

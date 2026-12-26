@@ -30,7 +30,7 @@ maintained partials in 12 comparison units:
 Original code stays in the verified image for every partial. These partials
 receive measured similarity, not exact or linked credit. The shared FEng profile
 is ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates`;
-comparisons inherit `frontend_FECodeListBoxScroll.json` and guard their bodies with
+comparisons inherit `frontend_FECodeListBox.json` and guard their bodies with
 `DECOMP_COMPARE`. No instruction patches, per-function flags, discarded target
 functions or clipped data pools are used.
 

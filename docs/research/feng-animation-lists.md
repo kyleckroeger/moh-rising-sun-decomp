@@ -39,7 +39,7 @@ The comparison groups include:
 
 All use the existing FEng ProDG 3.8.1 profile (`-O2 -G0 -fno-exceptions
 -fno-implicit-templates`). Comparison manifests inherit it from
-`frontend_FECodeListBoxScroll.json`; no function-specific compiler flags or patches are
+`frontend_FECodeListBox.json`; no function-specific compiler flags or patches are
 used. Unfinished bodies and helpers use `DECOMP_COMPARE`.
 
 The scalar/vector lerps and quaternion lerp share a source file. Alignment at the
@@ -62,13 +62,13 @@ the table keeps the original measurements.
 | --- | ---: | ---: | ---: |
 | `frontend_FECodeListBox` | 1 | 488 | 87.54% |
 | `frontend_FECodeListBox` | 2 | 780 | 87.62% |
-| `frontend_FECodeListBoxScroll` | 1 | 112 | 78.57% |
+| `frontend_FECodeListBox` | 1 | 112 | 78.57% |
 | `frontend_FECodeListBox` | 1 | 584 | 93.72% |
-| `frontend_FECodeListBoxScroll` | 2 | 240 | 88.17% |
+| `frontend_FECodeListBox` | 2 | 240 | 88.17% |
 | `frontend_FECodeListBox` | 1 | 556 | 90.86% |
-| `frontend_FECodeListBoxScroll` | 2 | 724 | 87.40% |
-| `frontend_FECodeListBoxScroll` | 1 | 2,404 | 37.03% |
-| `frontend_FECodeListBoxScroll` | 1 | 112 | 53.82% |
+| `frontend_FECodeListBox` | 2 | 724 | 87.40% |
+| `frontend_FECodeListBox` | 1 | 2,404 | 37.03% |
+| `frontend_FECodeListBox` | 1 | 112 | 53.82% |
 | `frontend_FEKeyTrack` | 1 | 364 | 81.30% |
 | `frontend_FEKeyTrack` | 3 | 460 | 98.48% |
 | `frontend_FEKeyTrack` | 2 | 396 | 75.51% |

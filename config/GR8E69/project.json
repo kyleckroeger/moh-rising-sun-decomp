@@ -866,7 +866,6 @@
     "shell_VolumeKnobs.json",
     "locale.json",
     "frontend_FECodeListBox.json",
-    "frontend_FECodeListBoxScroll.json",
     "festring_copy.json",
     "ai_Turn.json",
     "handler_difficulty.json",

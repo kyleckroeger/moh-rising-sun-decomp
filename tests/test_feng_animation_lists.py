@@ -498,18 +498,18 @@ class FEngAnimationLists(unittest.TestCase):
                  (-0.6, 0, 0, -0.8), (float("nan"), 0, 0, 1)], [0, 0.25, 0.5, 1])], quaternion)
 
     def test_indices(self):
-        self.cases("frontend_FECodeListBoxScroll", itertools.product(["Column", "Row"],
+        self.cases("frontend_FECodeListBox", itertools.product(["Column", "Row"],
             [-21, -7, -3, -1, 0, 2, 7, 14], [0, 1, 7], [1, 3], [0, 2]), indices)
 
     def test_current_from_target(self):
-        self.cases("frontend_FECodeListBoxScroll", itertools.product([0, 8], [0, 1, 6, 9], [1, 7], [1, 4]), current_from_target)
+        self.cases("frontend_FECodeListBox", itertools.product([0, 8], [0, 1, 6, 9], [1, 7], [1, 4]), current_from_target)
 
     def test_movement(self):
-        self.cases("frontend_FECodeListBoxScroll", itertools.product(["check", "move"],
+        self.cases("frontend_FECodeListBox", itertools.product(["check", "move"],
             [0, 2, 4, 6, 8], [-7, -1, 0, 1, 7], [0, 2], [0, 2], [7], [3, 7]), movement)
 
     def test_code_scroll(self):
-        self.cases("frontend_FECodeListBoxScroll", itertools.product([False, True], [-2, -1, 0, 1, 2],
+        self.cases("frontend_FECodeListBox", itertools.product([False, True], [-2, -1, 0, 1, 2],
             ["override", "game", "none"]), code_scroll)
 
     def test_fill_cells(self):
@@ -543,7 +543,7 @@ class FEngAnimationLists(unittest.TestCase):
         self.cases("frontend_FEKeyTrack", itertools.product([False, True], [False, True], [False, True]), track_assign)
 
     def test_select_callback(self):
-        self.cases("frontend_FECodeListBoxScroll", [-1, 0, 0.25, 0.5, 1, 2], select_callback)
+        self.cases("frontend_FECodeListBox", [-1, 0, 0.25, 0.5, 1, 2], select_callback)
 
 
 if __name__ == "__main__":
