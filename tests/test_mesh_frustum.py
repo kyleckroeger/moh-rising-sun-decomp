@@ -117,7 +117,7 @@ class MeshFrustum(unittest.TestCase):
             result = r.call('Create__C11CVolFrustum', OBJ)
             return result, memory(r, DATA, 304), r.trace
 
-        result, obj, calls = create(self.linked('geometry_frustum'))
+        result, obj, calls = create(self.linked('volfrustum_create'))
         self.assertEqual((result, obj, calls), create(Run()))
         self.assertEqual(calls, [('source/volume/frustum.h:20', 304, 1024)])
         self.assertEqual(result, DATA)

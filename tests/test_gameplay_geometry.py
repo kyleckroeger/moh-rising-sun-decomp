@@ -131,7 +131,7 @@ class GameplayGeometry(unittest.TestCase):
                                            ((2, 0, 0), (1, 0, 0), (3, 0, 0)),
                                            ((2, 0, 2), (1, 0, 0), (1, 0, 2))]:
             for cached in (0, 1):
-                ok, point, length, valid = self.check('geometry_frustum', run, start, direction, cached)
+                ok, point, length, valid = self.check('geometry_FrustumIntersection', run, start, direction, cached)
                 self.assertEqual((ok, point, valid), (1, expected + (7,), 1))
                 self.assertEqual(length, sum(v * v for v in direction) ** 0.5)
 

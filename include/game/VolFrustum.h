@@ -2,6 +2,7 @@
 #define GAME_VOL_FRUSTUM_H
 // AI-assisted scoped view of CVolFrustum; see docs/Rendering.md. Create allocates 304 bytes. The
 // bounding sphere's center at +64 and radius at +272 come from the sphere-delegating tests.
+#pragma interface
 #include "Sphere.h"
 #include "Frustum.h"
 #ifdef GAME_WHOLE_FILE
@@ -17,17 +18,19 @@ class CVolFrustum : public IVolume {
     float boundRadius;     // +272
     float projectionX, projectionY, nearClip, farClip;
     unsigned char unknown_124[304 - 292];
-    // The first virtual that is not inline decides where the table is emitted.
+    // The first virtual named here decides where the table is emitted; none of the fragments defines it yet.
     virtual EClsnState TestCollision(const CVolBox &, CCollision &, bool) const;
     virtual ~CVolFrustum();
     virtual void TransformedCopy(const IVolume &, const CMatrix &);
     virtual EClsnState TestCollision(const IVolume &, CCollision &, bool) const;
     virtual EClsnState TestCollision(const CVolSphere &, CCollision &, bool) const;
 #ifdef GAME_WHOLE_FILE
-    // As in Sphere.h: Create, in frustum.cpp, uses the label that every file including this header stores.
-    static void *operator new(unsigned int size) { return DWI_alloc("source/volume/frustum.h:20", size, 1024); }
-#endif
+    virtual IVolume *Create() const {
+        return new (DWI_alloc("source/volume/frustum.h:20", sizeof(CVolFrustum), 1024)) CVolFrustum;
+    }
+#else
     virtual IVolume *Create() const;
+#endif
     CVolFrustum() {}
     CVolFrustum(const CVolFrustum &);
     CVolFrustum &operator=(const CVolFrustum &);
@@ -45,7 +48,6 @@ class CVolFrustum : public IVolume {
     virtual EClsnState TestCollision(const CTriangle &, CCollision &, bool) const;
     virtual int TestVisibility(CDrawContext &) const;
     virtual void GetExtents(CVector3 &, CVector3 &) const;
-    CVector3 UnknownAfterGetExtents() const; // Stand-in; see frustum.cpp.
 };
 typedef char CVolFrustumSizeCheck[sizeof(CVolFrustum) == 304 ? 1 : -1];
 #endif
