@@ -1,7 +1,11 @@
-// AI-assisted adaptation of Frontline src/game/bsschedule.cpp (CC0).
+// AI-assisted reconstruction from GR8E69 bsschedule.cpp, adapted from Frontline's bsschedule.cpp (CC0).
 // See docs/research/frontline-schedules.md for target-specific layout evidence.
-#include "ScriptTimers.h"
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
 #include "ScriptSchedule.h"
+#include "ScriptSystem.h"
+#include "ScriptTimers.h"
 #include "Toilet.h"
 
 struct BSScheduleRegistrationRecord_struct {
@@ -16,10 +20,9 @@ struct BSScheduleRegistrationRecord_struct {
 typedef BSScheduleRegistrationRecord_struct Record;
 typedef char RegistrationStrideCheck[sizeof(Record) == 44 ? 1 : -1];
 
-extern Record *g_AllRecords;
-extern Record *g_FreeRecordList;
-extern int g_numRecords;
-int BSScheduleGetMemoryRequirements();
+static Record *g_AllRecords = 0;
+static Record *g_FreeRecordList = 0;
+static int g_numRecords = 0;
 Record *GetFreeScheduleRegistrationRecord();
 void FreeScheduleRegistrationRecord(Record *);
 void FreeScheduleRegistrationRecord(Record *, Record *);

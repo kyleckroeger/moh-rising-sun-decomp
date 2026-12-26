@@ -100,7 +100,7 @@ class FrontlineSchedules(unittest.TestCase):
             for delay in (0, 15):
                 for stale, once in [(False, False), (False, True), (True, False)]:
                     with self.subTest(capacity=capacity, delay=delay, stale=stale, once=once):
-                        a, b = self.runs("script_schedule")
+                        a, b = self.runs("script_bsschedule")
                         args = capacity, delay, stale, once
                         self.assertEqual(schedule(a, *args), schedule(b, *args))
 

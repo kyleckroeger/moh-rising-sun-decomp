@@ -1,18 +1,25 @@
 {
-  "id": "script_schedule",
-  "source": "src/script/schedule.cpp",
+  "id": "script_bsschedule",
+  "source": "src/script/bsschedule.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -20,6 +27,16 @@
       "name": ".text",
       "address": "0x8011e588",
       "size": 1304
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a6250",
+      "size": 196
+    },
+    {
+      "name": ".data",
+      "address": "0x802c47a8",
+      "size": 12
     }
   ],
   "functions": [
@@ -116,20 +133,12 @@
   ],
   "externals": {
     "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
-    "g_numRecords": "0x802c47b0",
-    "g_AllRecords": "0x802c47a8",
     "BSUtilGetMemory__Fii": "0x800f8a90",
-    "g_FreeRecordList": "0x802c47ac",
     "BSRegisterTimerEvent__FiUsP8BSObjectPv19ETimerReplaceMethod": "0x8011e034",
     "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "bsschedule.cpp",
-  "original_file_index": 1199,
-  "local_externals": [
-    "g_numRecords",
-    "g_AllRecords",
-    "g_FreeRecordList"
-  ]
+  "original_file_index": 1199
 }

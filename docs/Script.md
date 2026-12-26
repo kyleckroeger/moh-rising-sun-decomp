@@ -2260,7 +2260,7 @@ assembly bodies. File-record scopes remain `bsfile.cpp` 1099, `bsmessage.cpp` 11
 and `bsutil.cpp` 1136. The sole newly generated data is the verified float literal;
 all global storage and unimplemented callees remained original context in that batch. The message
 file's compiler-initialization functions now match in
-[startup_bsmessage.cpp](../src/script/bsmessage.cpp). This does not establish a complete original translation unit.
+[bsmessage.cpp](../src/script/bsmessage.cpp). This does not establish a complete original translation unit.
 
 Isolated Unicorn PowerPC fixtures execute all six production-linked functions.
 Message fixtures use the accepted object/registration/thread index helpers, real

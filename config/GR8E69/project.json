@@ -2944,7 +2944,7 @@
     "sound_sst_purge.json",
     "sound_stagpat_playtimbre.json",
     "sound_stpparse.json",
-    "script_schedule.json",
+    "script_bsschedule.json",
     "scene_dummy_views.json",
     "moving_node_local_transform.json",
     "player_weapon_shoot.json",

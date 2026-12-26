@@ -154,9 +154,6 @@ storage g_pMPWeaponSet
 storage g_prompt
 storage g_promptColumn
 storage g_bFakeBulletsEnabled
-storage g_AllRecords
-storage g_FreeRecordList
-storage g_numRecords
 storage g_pRawPropertyData
 storage g_pBPDHeader
 storage g_pPBSPHeader

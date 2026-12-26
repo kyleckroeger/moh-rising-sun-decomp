@@ -18,7 +18,7 @@ compiler release.
 
 ## The complete schedule interval
 
-The 15 functions in [schedule.cpp](../../src/script/schedule.cpp) cover
+The 15 functions in [schedule.cpp](../../src/script/bsschedule.cpp) cover
 1,304 bytes from `0x8011e588` up to `0x8011eaa0`. Eight functions had
 direct Frontline leads. The remaining seven implement allocation, recycling,
 initialization, registration and lookup for the same list.
