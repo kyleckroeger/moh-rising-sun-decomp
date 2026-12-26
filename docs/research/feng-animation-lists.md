@@ -72,10 +72,10 @@ the table keeps the original measurements.
 | `frontend_FEKeyTrack` | 1 | 364 | 81.30% |
 | `frontend_FEKeyTrack` | 3 | 460 | 98.48% |
 | `frontend_FEKeyTrack` | 2 | 396 | 75.51% |
-| `felistbox_initialize_cells` | 1 | 132 | 83.09% |
+| `frontend_FEListBoxScroll` | 1 | 132 | 83.09% |
 | `frontend_FEListBoxCells` | 2 | 844 | 91.68% |
-| `felistbox_scroll` | 1 | 1,160 | 71.77% |
-| `felistbox_update` | 1 | 336 | 63.58% |
+| `frontend_FEListBoxScroll` | 1 | 1,160 | 71.77% |
+| `frontend_FEListBoxScroll` | 1 | 336 | 63.58% |
 | `feng_interp_dispatch` | 3 | 344 | 92.37% |
 | `feng_interp_none` | 2 | 256 | 83.88% |
 | `frontend_FEKeyInterpLinear` | 1 | 1,340 | 58.62% |

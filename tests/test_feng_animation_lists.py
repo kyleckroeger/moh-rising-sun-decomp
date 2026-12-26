@@ -517,15 +517,15 @@ class FEngAnimationLists(unittest.TestCase):
             ["override", "game", "none"], [(3, 2, 7, 5), (5, 4, 2, 3), (0, 2, 7, 5), (3, 2, 0, 5)])], fill_cells)
 
     def test_list_scroll(self):
-        self.cases("felistbox_scroll", [(flags, *step) for flags, step in itertools.product(
+        self.cases("frontend_FEListBoxScroll", [(flags, *step) for flags, step in itertools.product(
             [0, 4, 0x20, 0x40, 0x60], [(-1, 0), (1, 0), (3, 0), (0, -1), (0, 1), (0, 2), (1, 1), (0, 0)])], list_scroll)
 
     def test_list_update(self):
-        self.cases("felistbox_update", itertools.product([False, True],
+        self.cases("frontend_FEListBoxScroll", itertools.product([False, True],
             [-1, 0, 0.5, 1, 2, float("nan")], [0, 0.25, 3]), list_update)
 
     def test_initialize_cells(self):
-        self.cases("felistbox_initialize_cells", [0, 1, 4], initialize_cells)
+        self.cases("frontend_FEListBoxScroll", [0, 1, 4], initialize_cells)
 
     def test_resize(self):
         self.cases("frontend_FEListBoxCells", itertools.product(["Columns", "Rows"], [0, 1, 3, 5], [False, True]), resize)
