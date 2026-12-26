@@ -5,7 +5,7 @@ and function names come from the ELF symbols. Descriptive fields, helper
 types and fragment boundaries remain inferences. The working compiler is
 ProDG 3.8.1 with the adjacent game profile, normally `-O2 -G0
 -fno-exceptions -fno-implicit-templates`. The movie clock shares the
-`-fno-strength-reduce` profile of `ea_avplayer_time`. These settings
+`-fno-strength-reduce` profile of `ea_avplayer`. These settings
 reproduce the code without establishing a historical compiler release.
 
 ## Jaw motion

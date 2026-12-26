@@ -214,20 +214,20 @@ class Playback(unittest.TestCase):
         for separate in (0, 1):
             for load, service in enumerate(('STREAM_queuefile', 'ASYNCFILE_load', 'STREAM_queuemem')):
                 for enabled, sound in ((1, 0), (0, 0), (1, 1)):
-                    fields, log = self.check('ea_avplayer_init', init, separate, load, enabled, sound)
+                    fields, log = self.check('ea_avplayer', init, separate, load, enabled, sound)
                     muted = int(not enabled or sound)
                     self.assertEqual(fields[5:8], (separate, load, muted))
                     self.assertEqual(fields[12:14], (10, 20 if separate else 30))
                     self.assertEqual(sum(c[0] == service for c in log), 1 + separate)
                     audio_filter = [c for c in log if c[0] == 'STREAM_setfilter' and c[3] == 0xFFFF]
                     self.assertEqual(audio_filter[0][-1], 0xFFFFFFFF if muted else (1 if separate else 2))
-        _, log = self.check('ea_avplayer_init', init, 0, 0, 1, 0, False)
+        _, log = self.check('ea_avplayer', init, 0, 0, 1, 0, False)
         self.assertEqual(log, [('DEBUG_break',)])
 
     def test_first_frame(self):
         for separate in (0, 1):
             for sound, stream in ((1, 42), (1, -1), (0, -1)):
-                result, fields, log = self.check('ea_avplayer_first_frame', first, separate, sound, stream)
+                result, fields, log = self.check('ea_avplayer', first, separate, sound, stream)
                 self.assertEqual((result, fields[29]), (FRAME, FRAME))
                 self.assertEqual(fields[14:17], (110, 120 if separate else 110, 47))
                 self.assertEqual(fields[19:23], (10, 0, int(sound and stream >= 0), 0))
@@ -244,12 +244,12 @@ class Playback(unittest.TestCase):
             result = r.call('GetFrame__Q24RCMP9AV_PLAYERf', PLAYER)
             return result, r.rf(PLAYER + 72, 1)[0], r.rd(PLAYER + 68), r.trace[0]
         for frame in (4.75, 2147483648.0):
-            self.assertEqual(self.check('ea_avplayer_get_frame', get, frame),
+            self.assertEqual(self.check('ea_avplayer', get, frame),
                              (FRAME, frame, 31, (GET, DECODER, int(frame))))
 
     def test_stream_chunks(self):
         for accepted, previous, status in ((0, 0, 0), (1, CODEC, 0), (1, 0, 1), (1, 0, 2)):
-            obj, words, log = self.check('ea_avplayer_get_chunk', chunk, accepted, previous, status)
+            obj, words, log = self.check('ea_avplayer', chunk, accepted, previous, status)
             self.assertEqual(obj, POOL if accepted else 0)
             if accepted:
                 self.assertEqual(words, (VIDEO, VIDEO, 0x1234))

@@ -300,5 +300,5 @@ class CharacterAndRender(unittest.TestCase):
 
         for speed in (0, 2048, 4096, 8192):
             elapsed = 0xFFFFFFFF + ((25 * speed) >> 12)
-            self.assertEqual(self.check("ea_av_timer_update", update, speed),
+            self.assertEqual(self.check("ea_avplayer", update, speed),
                              (6, 17, elapsed >> 32, elapsed & 0xFFFFFFFF, speed))

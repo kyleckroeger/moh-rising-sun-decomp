@@ -253,17 +253,17 @@ the input separately on the newline and ordinary character paths restores
 the register allocation and loop comparison order. The field names are
 inferred from setters, accesses and the command table.
 
-[Player initialization](../src/ea/avplayer_init.cpp) selects a separate
+[Player initialization](../src/ea/avplayer.cpp) selects a separate
 audio stream or a tap on the video stream. It can queue files, queue memory
 or defer queuing until the asynchronous reads finish. The
-[first-frame path](../src/ea/avplayer_first_frame.cpp) finishes those reads,
+[first-frame path](../src/ea/avplayer.cpp) finishes those reads,
 sets up the decoder, fetches frame zero and initializes the audio clock.
-[Frame retrieval](../src/ea/avplayer_get_frame.cpp) stores the float time and
+[Frame retrieval](../src/ea/avplayer.cpp) stores the float time and
 requests the truncated unsigned frame index. The [system constructor](../src/ea/rcmpbase.cpp)
 leaves the third word untouched. [Codec selection](../src/ea/rcmpbase.cpp)
 sets both pointers before calling the codec initialization slot.
 
-[Chunk retrieval](../src/ea/avplayer_get_chunk.cpp) is a comparison sharing
+[Chunk retrieval](../src/ea/avplayer.cpp) is a comparison sharing
 the empty allocation label at `0x802b8520` with the first-frame unit. The
 tag is big-endian and the size is little-endian. Rejected chunks return
 to the stream. The original writes a terminated tag to the stack on rejection.
