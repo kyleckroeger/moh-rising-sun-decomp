@@ -1,10 +1,20 @@
-// The volume wraps a scene node, a matrix and a collision shape.
-// Bullet hits trigger script event 40 with the side struck.
+// AI-assisted reconstruction from GR8E69 collisionvolume.cpp.
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
 #include "CollisionVolume.h"
 #include "Bullet.h"
 #include "ScriptRuntime.h"
 #include "ScriptTimers.h"
 
+CCollisionVolume::CCollisionVolume() {
+    volume = 0;
+}
+
+CCollisionVolume::~CCollisionVolume() {}
+
+// The volume wraps a scene node, a matrix and a collision shape.
+// Bullet hits trigger script event 40 with the side struck.
 void *BSEventGetEventMemoryBlock(unsigned int);
 
 void CCollisionVolume::Init(IVolume *newVolume, CMatrix *matrix, EClsnId id) {

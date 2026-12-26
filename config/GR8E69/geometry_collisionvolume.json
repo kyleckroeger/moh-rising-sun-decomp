@@ -1,33 +1,52 @@
 {
-  "id": "collisionvolume",
+  "id": "geometry_collisionvolume",
   "source": "src/geometry/collisionvolume.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x800c9dfc",
-      "size": 1372
+      "address": "0x800c9d34",
+      "size": 1572
     },
     {
       "name": ".rodata",
-      "address": "0x802a0bcc",
-      "size": 36
+      "address": "0x802a0b08",
+      "size": 232
     }
   ],
   "functions": [
+    {
+      "name": "__16CCollisionVolume",
+      "address": "0x800c9d34",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "_._16CCollisionVolume",
+      "address": "0x800c9dcc",
+      "size": 48,
+      "binding": 1
+    },
     {
       "name": "Init__16CCollisionVolumeP7IVolumeP7CMatrix7EClsnId",
       "address": "0x800c9dfc",
@@ -138,12 +157,18 @@
     }
   ],
   "externals": {
+    "_vt.9IObserver": "0x802e9aa0",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "_vt.16CCollisionVolume": "0x802e6648",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_vt.10ISceneNode": "0x802e1680",
+    "_._9IObserver": "0x8014ad64",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
     "BSEventGetEventMemoryBlock__FUi": "0x8011dba8",
     "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
     "MarkForDestruction__8ISubjecti": "0x8014ad2c",
-    "Remove__6CSceneR10ISceneNode": "0x80146e9c",
-    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
-    "g_scene": "0x803e6d90"
+    "g_scene": "0x803e6d90",
+    "Remove__6CSceneR10ISceneNode": "0x80146e9c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
