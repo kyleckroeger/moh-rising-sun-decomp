@@ -21,6 +21,7 @@
 #include "EffectAttachment.h"
 #include "BoxSetters.h"
 #include "CollisionMath.h"
+#include "MatrixProduct.h"
 
 using namespace EAGL;
 using namespace EAGLInternal;
@@ -1084,3 +1085,9 @@ void CParticleSystem::Reload() {
     RotateVector(particleAcceleration, inverse, v);
 }
 
+
+// Inline functions of the original's headers, which the compiler inlined nowhere. Every file that calls them wrote a weak
+// copy, and the linker kept this file's. Here the headers only declare them.
+inline float CVector3::Dot(const CVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
+
+inline void CMatrix::Multiply(const CMatrix &a, const CMatrix &b) { MultiplyRows(row, a, b); }

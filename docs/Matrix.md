@@ -46,7 +46,7 @@ row reads (`GetRight`, `GetFront`, `GetUp`, `GetPos`) that return a row as a
 | --- | --- | ---: | ---: | --- |
 | `matrix` | `0x8007a9b4` | 25 | 4,324 | 92 bytes at `0x8029af9c`, 68 initialized bytes, 128 BSS bytes and a four-byte constructor entry |
 | `Screen` | `0x802790e0` | 1 | 92 | 8 bytes at `0x80299754` |
-| `matrix_multiply` | `0x802794b8` | 1 | 836 | None |
+| `particlesystem` (the weak `Multiply`) | `0x802794b8` | 1 | 836 | None |
 
 [`matrix.cpp`](../src/matrix/matrix.cpp) is one whole file built with `-ffast-math`. The manifest records every
 function's original mangled name, address, size and binding. The constants after its pool, from `0x8029aff8` to
@@ -189,7 +189,7 @@ not recovered. The methods with original symbols are:
 | Manifest | Functions | Range | Code bytes | Generated data |
 | --- | --- | --- | ---: | --- |
 | `vector_methods` | `Constrain`, `RotateAboutX`, `RotateAboutZ`, `Distance`, `DistanceXY`, `DistanceSquared`, `DistanceSquaredXY` | `0x8007ba98`-`0x8007be5c` | 964 | 32 bytes at `0x8029b050` |
-| `vector_dot` | `Dot` | `0x80279490` | 40 | None |
+| `particlesystem` | the weak `Dot` | `0x80279490` | 40 | None |
 
 `Constrain(target, cosLimit)` copies the target when the two vectors are nearly
 opposite (`dot + 1 < 0.0001`). Otherwise, when their dot product is below

@@ -108,6 +108,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `FnRunBlender::ComputeAlignQ`, `UnknownRange`, `UnknownZero` | `1.0, 0.5, 0.0`; `9999999.0, -9999999.0`; and a `0.0f` before `EvalVel2D`'s constants. |
 | `PhaseChan::FindMatchTime` in `FnPhaseChan.cpp` | `0.0`, the integer conversion, `255, 360, 180` and `0.5` before `Eval`'s constants. The reference has the function; the body follows `FnRunBlender::FindMatchTime`. |
 | `FnPoseBlender::UnknownBlend1` to `UnknownBlend6` | Six pairs of `0.0, 1.0`, the constants of `FastQuatBlendF4`: two before `Blend`'s and four before `EvalSQT`'s. |
+| `EaglParticleSystem::AllocModel` in `eaglparticlesystem.cpp` | The name of the startup function, which is that of the first function of the file. |
 | `CParticleSystem::RemovedFunction` in `particlesystem.cpp` | A `1.0f` and a `0.0f` between the constants of `GetParticleAcceleration` and `SetSystemInitialVelocity`. |
 | `CParticleSystem::SetSystemAcceleration` in `particlesystem.cpp` | A second copy of `SetSystemInitialVelocity`'s two constants. Frontline has the function. |
 | `freopen` in `MallocInit.cpp` | The same: the startup function is `_GLOBAL_.I.freopen`. Nothing else in the game defines it. |

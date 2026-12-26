@@ -10,6 +10,7 @@
     "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE",
+    "-ffast-math",
     "-ffast-math"
   ],
   "include_dirs": [
@@ -20,7 +21,8 @@
     "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
-    "include/game-containers"
+    "include/game-containers",
+    "include"
   ],
   "strip_unused": true,
   "sections": [
@@ -222,6 +224,18 @@
       "name": ".gnu.linkonce.t.SetRadius__7IVolumef",
       "address": "0x802798e4",
       "size": 4,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Dot__C8CVector3RC8CVector3",
+      "address": "0x80279490",
+      "size": 40,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.Multiply__7CMatrixRC7CMatrixT1",
+      "address": "0x802794b8",
+      "size": 836,
       "target_name": ".text"
     }
   ],
@@ -737,6 +751,18 @@
       "binding": 0
     },
     {
+      "name": "Dot__C8CVector3RC8CVector3",
+      "address": "0x80279490",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Multiply__7CMatrixRC7CMatrixT1",
+      "address": "0x802794b8",
+      "size": 836,
+      "binding": 1
+    },
+    {
       "name": "ApplyForceTo__16IMovingSceneNodeRC8CVector3f",
       "address": "0x802797fc",
       "size": 4,
@@ -955,12 +981,10 @@
     "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
     "__as__7CMatrixRC7CMatrix": "0x8007aa38",
     "SetPartLifetime__16CProcParticleDeff": "0x8006b5a8",
-    "Dot__C8CVector3RC8CVector3": "0x80279490",
     "MarkForDestruction__8ISubjecti": "0x8014ad2c",
     "g_scene": "0x803e6d90",
     "Remove__6CSceneR10ISceneNode": "0x80146e9c",
     "_7CMatrix.s_TempMat": "0x802fbf00",
-    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
     "AddCommand__12CDrawContext11ERenderBinsRC11DrawCommand": "0x8012ea14",
     "FindJoint__CQ34EALA9Character8SkeletonUi": "0x800826e8",
     "AddObserver__8ISubjectP9IObserver": "0x8014ae44",

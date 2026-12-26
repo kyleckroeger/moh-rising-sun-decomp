@@ -1,6 +1,6 @@
 {
-  "id": "ai_MessageAs",
-  "source": "src/eala/MessageAs.cpp",
+  "id": "ai_MessageEnd",
+  "source": "src/eala/MessageEnd.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -22,7 +22,7 @@
     {
       "name": ".text",
       "address": "0x80088b58",
-      "size": 4
+      "size": 272
     }
   ],
   "functions": [
@@ -31,9 +31,24 @@
       "address": "0x80088b58",
       "size": 4,
       "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character7Message",
+      "address": "0x80088b5c",
+      "size": 268,
+      "binding": 1
     }
   ],
-  "externals": {},
+  "externals": {
+    "_vt.Q34EALA9Character7Message.8ISubject": "0x802e3390",
+    "_vt.Q34EALA9Character7Message": "0x802e33b8",
+    "_vt.Q34EALA9Character4Task.8ISubject": "0x802e3f10",
+    "_vt.Q34EALA9Character4Task": "0x802e3f38",
+    "_._9IObserver": "0x8014ad64",
+    "_._8ISubject": "0x8014acd0",
+    "_vt.Q24EALA8Resource": "0x802e2ed8",
+    "__dl__Q34EALA9Character7MessagePvUi": "0x8008880c"
+  },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "Message.cpp",

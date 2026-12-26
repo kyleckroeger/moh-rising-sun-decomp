@@ -1,28 +1,38 @@
 {
-  "id": "startup_eaglparticlesystem",
-  "source": "src/startup/startup_eaglparticlesystem.cpp",
+  "id": "eaglparticlesystem",
+  "source": "src/particles/eaglparticlesystem.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
+    "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x8006d458",
       "size": 132
+    },
+    {
+      "name": ".bss",
+      "address": "0x802fb254",
+      "size": 40,
+      "type": 8
     },
     {
       "name": ".ctors",
@@ -44,11 +54,10 @@
       "binding": 0
     }
   ],
-  "externals": {
-    "g_eaglParticleSystemOurList": "0x802fb254",
-    "g_eaglParticleSystemEaglList": "0x802fb268"
-  },
-  "discarded_functions": [],
+  "externals": {},
+  "discarded_functions": [
+    "AllocModel__18EaglParticleSystem"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "eaglparticlesystem.cpp",
   "original_file_index": 514
