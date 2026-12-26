@@ -13,6 +13,7 @@
 #include "DrawContext.h"
 #include "CharacterSkeleton.h"
 #include "EffectAttachment.h"
+#include "Camera.h"
 
 extern "C" float sqrtf(float);
 float MathFunRandomReal(float, float);
@@ -459,11 +460,6 @@ void MeshParticleSystem::BeginUpdate(float dt) {
     }
 }
 
-// A camera's matrix sits at +0x50 of the object the context holds.
-struct DrawView {
-    unsigned char unknown_0[0x50];
-    CMatrix matrix;
-};
 static inline void SetDiff(CVector3 &r, const CVector3 &a, const CVector3 &b) {
     r.x = a.x - b.x;
     r.y = a.y - b.y;
@@ -473,7 +469,7 @@ void MeshParticleSystem::Draw(CDrawContext &context) {
     if (flags.running) {
         DrawCommand command;
         CVector3 offset;
-        SetDiff(offset, localToWorld.GetPos(), ((DrawView *)context.camera)->matrix.GetPos());
+        SetDiff(offset, localToWorld.GetPos(), context.camera->localToWorld.GetPos());
         command.sortKey = (int)offset.LengthSquared();
         command.secondKey = (unsigned int)definition->mesh;
         command.execute = DrawParticles;

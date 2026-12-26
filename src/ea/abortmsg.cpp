@@ -3,6 +3,7 @@
 // (SYSTEM_abortmessage).
 #include "EACore.h"
 #include <stdarg.h>
+#include "RealPrint.h"
 
 /* inferred: va_start written as a copy of the record __builtin_saveregs builds,
    so the copy is inline; the header's __builtin_memcpy form calls memcpy here. */
@@ -10,7 +11,6 @@
 
 extern "C" {
 int vsprintf(char*, const char*, va_list);
-enum PRINTCHANNEL {};
 void PRINT_string(PRINTCHANNEL, const char*, ...);
 extern void (*REALabortmessage)(const char*, ...);
 extern char* REALabortfilename;

@@ -4715,7 +4715,7 @@ void BIFunc_ProjectorCreateByType(int **stack, void *object) {
         node->GetTMLocalToWorld(matrix);
         if (node->AsStaticObject() && !node->AsStaticObject()->AsThrownObject() &&
             !node->AsStaticObject()->AsHierTankObject()) {
-            BoundingVolumeView *volume = (BoundingVolumeView *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
+            CVolBox *volume = (CVolBox *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
             if (volume) {
                 CVector3 center = volume->center;
                 matrix.SetPos(center);
@@ -4742,7 +4742,7 @@ void BIFunc_ProjectorCreateByName(int **stack, void *object) {
         node->GetTMLocalToWorld(matrix);
         if (node->AsStaticObject() && !node->AsStaticObject()->AsThrownObject() &&
             !node->AsStaticObject()->AsHierTankObject()) {
-            BoundingVolumeView *volume = (BoundingVolumeView *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
+            CVolBox *volume = (CVolBox *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
             if (volume) {
                 CVector3 center = volume->center;
                 matrix.SetPos(center);
@@ -4774,7 +4774,7 @@ void BIFunc_GlareCreateByType(int **stack, void *object) {
         node->GetTMLocalToWorld(matrix);
         if (node->AsStaticObject() && !node->AsStaticObject()->AsThrownObject() &&
             !node->AsStaticObject()->AsHierTankObject()) {
-            BoundingVolumeView *volume = (BoundingVolumeView *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
+            CVolBox *volume = (CVolBox *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
             if (volume) {
                 CVector3 center = volume->center;
                 matrix.SetPos(center);
@@ -4801,7 +4801,7 @@ void BIFunc_GlareCreateByName(int **stack, void *object) {
         node->GetTMLocalToWorld(matrix);
         if (node->AsStaticObject() && !node->AsStaticObject()->AsThrownObject() &&
             !node->AsStaticObject()->AsHierTankObject()) {
-            BoundingVolumeView *volume = (BoundingVolumeView *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
+            CVolBox *volume = (CVolBox *)node->GetWorldBoundingVolume((ISceneNode::EVolumeType)3);
             if (volume) {
                 CVector3 center = volume->center;
                 matrix.SetPos(center);

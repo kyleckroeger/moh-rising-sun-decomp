@@ -41,7 +41,7 @@ class StaticObjectDefinition {
     int value54, value58, value5c, value60;
     int aim;        // +0x64
     float aimValue; // +0x68
-    int value6c;
+    int mapIcon;
 };
 // The level file's mesh fields: a frame count and that many file names.
 struct LevelFileFields_ {
@@ -199,7 +199,7 @@ CStaticObject *CStaticObjectFactory::AllocateStaticObject(int id, int variant, P
         pickup->value20 = found->value60;
     }
     if (object)
-        object->unknown_2f0 = found->value6c;
+        object->mapIcon = found->mapIcon;
     return object;
 }
 
@@ -406,9 +406,9 @@ void CStaticObjectFactory::Init() {
                 else
                     g_pStaticObjectTemplates[index].value5c = 0;
                 if (objects->data[24]->count > 0)
-                    g_pStaticObjectTemplates[index].value6c = objects->data[24]->value;
+                    g_pStaticObjectTemplates[index].mapIcon = objects->data[24]->value;
                 else
-                    g_pStaticObjectTemplates[index].value6c = 0;
+                    g_pStaticObjectTemplates[index].mapIcon = 0;
                 InitMeshData(g_pStaticObjectTemplates[index].mesh, (LevelFileFields_ *)objects->data[1], objects->data[0]->value);
                 if (IsSet(objects->data[4]))
                     g_pStaticObjectTemplates[index].mesh.ptr()->EnableLighting(false);
@@ -435,7 +435,7 @@ void CStaticObjectFactory::Init() {
             g_pStaticObjectTemplates[index].value54 = equipment->data[33]->value;
             g_pStaticObjectTemplates[index].value58 = equipment->data[34]->value;
             g_pStaticObjectTemplates[index].value60 = 3;
-            g_pStaticObjectTemplates[index].value6c = 4;
+            g_pStaticObjectTemplates[index].mapIcon = 4;
             InitMeshData(g_pStaticObjectTemplates[index].mesh, (LevelFileFields_ *)equipment->data[2], 0);
             index++;
             equipment = TLT_FindNextResourceByType((TLTResourceID)33, equipment);

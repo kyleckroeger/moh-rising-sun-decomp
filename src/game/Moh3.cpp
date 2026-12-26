@@ -72,6 +72,7 @@ extern GameFlowView g_GameFlow;
 #include "Sprite.h"
 #include "StringCRC.h"
 #include "StaticMesh.h"
+#include "CharacterTask.h"
 #include "StaticScreen.h"
 #include "SwapDiscs.h"
 #include "SoundControls.h"
@@ -114,7 +115,6 @@ int MEM_totalunused(int);
 int MEM_largestunused(int);
 void VMQuit();
 }
-namespace EALA { namespace Character { class Animation { public: static void Init(); }; } }
 namespace GBALink { void Init(); void Update(); }
 void CheckDiscDriveSyncTask(int, int);
 int DVDSafeRead(DVDFileInfo *, void *, int, int);

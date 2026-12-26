@@ -36,11 +36,6 @@ void CreateSubHierObject(CHierObject *, int, int, unsigned int, int, int);
 void CreateSubHierAnimObject(CHierObject *, int, int, unsigned int, int, int, int);
 int *CreateObject(TriggerObject *, int, int, int, void *);
 
-// Scoped view of a bounding volume; only the centre at +0x40 is read.
-struct BoundingVolumeView {
-    unsigned char unknown_0[0x40];
-    CVector3 center;
-};
 #include "Glare.h"
 
 #include "AnimShape.h"

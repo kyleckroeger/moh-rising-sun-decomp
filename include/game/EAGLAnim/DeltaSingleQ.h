@@ -3,6 +3,7 @@
 #ifndef MOH_DELTASINGLEQ_H
 #define MOH_DELTASINGLEQ_H
 #include "AnimCore.h"
+#include "DeltaQ.h" // LerpNormalizedQ.
 #include "EAGLTransform.h"
 extern "C" float sqrtf(float);
 extern "C" float cosf(float);
@@ -16,19 +17,6 @@ static inline void SingleQFromEuler(const COORD3 &e, COORD4 &q) {
     q.y = cy * (sx * sz) + sy * (cx * cz);
     q.z = cy * (cx * sz) - sy * (sx * cz);
     q.w = cy * (cx * cz) + sy * (sx * sz);
-}
-static inline void LerpNormalizedQ(const COORD4 &a, const COORD4 &b, float scale, COORD4 &result) {
-    COORD4 q;
-    q.x = a.x + scale * (b.x - a.x);
-    q.y = a.y + scale * (b.y - a.y);
-    q.z = a.z + scale * (b.z - a.z);
-    q.w = a.w + scale * (b.w - a.w);
-    float factor = 1.0f / sqrtf(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w);
-    q.x *= factor;
-    q.y *= factor;
-    q.z *= factor;
-    q.w *= factor;
-    result = q;
 }
 struct DeltaSingleQMinRangef {
     float mConst0, mConst1, mMin[2], mRange[2];

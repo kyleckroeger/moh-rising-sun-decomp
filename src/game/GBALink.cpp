@@ -8,15 +8,12 @@
 #include "CVector3.h"
 #include "GameSettings.h"
 #include "SceneNode.h"
+#include <dolphin/pad.h>
 
 void InitObjectList();
 void ObjectList_SetCurrentGBAMap(int);
 void AddObjectToList(int, int, int, int, int);
 void CreateCommsDataFromObjectList(unsigned long *);
-struct PADStatus {
-    unsigned char unknown_00[12];
-};
-extern "C" unsigned long PADRead(PADStatus *);
 unsigned char *GBAComms_GetCommsBuffer();
 void GBAComms_Loop(PADStatus *);
 void GBAComms_Init();
@@ -85,11 +82,6 @@ struct GbaMapArea {
         return inside;
     }
 };
-// Only the word used as the map icon is identified here.
-struct GbaStaticView {
-    unsigned char unknown[0x2f0];
-    int icon;
-};
 void GBALink::Update() {
     if (!g_bInitialized)
         return;
@@ -143,7 +135,7 @@ void GBALink::Update() {
                 AddObjectToList(count, 12, x, y, dir);
             ++count;
         } else if (it.node->AsStaticObject()) {
-            int icon = ((GbaStaticView *)it.node->AsStaticObject())->icon;
+            int icon = it.node->AsStaticObject()->mapIcon;
             if (icon > 0) {
                 AddObjectToList(count, icon, x, y, dir);
                 ++count;

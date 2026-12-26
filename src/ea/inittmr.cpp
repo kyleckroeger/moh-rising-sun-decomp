@@ -1,12 +1,7 @@
 // REAL timer set-up: a periodic OS alarm posts a message to the timer thread,
 // which runs the registered timer handlers.
-/* inferred: low memory as far as used here */
-struct OSLOWMEM {
-    unsigned char unknown00[248];
-    unsigned int busclock;
-};
-
 #include "EACore.h"
+#include "OSLowMem.h"
 #include "EATimer.h"
 #include <dolphin/os/OSAlarm.h>
 #include <dolphin/os/OSTime.h>

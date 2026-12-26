@@ -245,9 +245,9 @@ void CThrownObject::Draw(CDrawContext &context) {
     rollOrientation.GetMatrix(rotation);
     PostMultiply(rotation, transform);
     context.modelView = &rotation;
-    ((DrawContextView &)context).owner = (CSoldierObject *)drawArgument;
+    context.drawArgument = drawArgument;
     model->Draw(context, motionStart, 3, (ERenderBins)4, (ERenderBins)9);
-    ((DrawContextView &)context).owner = 0;
+    context.drawArgument = 0;
 }
 void CThrownObject::BeginUpdate(float dt) {
     lightVolumes.Update(dt);

@@ -18,6 +18,7 @@
 #include "OffsetPtr.h"
 #include "PropertyData.h"
 #include "PropertyReaders.h"
+#include "PlayerObject.h"
 #include "Proximity.h"
 #include "SceneObjects.h"
 #include "ScriptRuntime.h"
@@ -1102,10 +1103,6 @@ bool APlayerStartExistsForSavePoint(int savePoint) {
     return false;
 }
 
-struct PlayerStartView {
-    unsigned char unknown_0[0x1f10];
-    int last;
-};
 void RestartPlayer(CPlayerObject *player, bool create, unsigned char team) {
     FindPlayerStarts();
     if (!g_bTeamDM)
@@ -1146,7 +1143,7 @@ void RestartPlayer(CPlayerObject *player, bool create, unsigned char team) {
     float best = 0.0f;
     for (int i = 0; i < g_numPlayerStarts; ++i) {
         bool farther = !(g_playerDistances[i] <= best);
-        if (farther && !(g_playerDistances[i] >= 3.402823466e38f) && i != ((PlayerStartView *)player)->last) {
+        if (farther && !(g_playerDistances[i] >= 3.402823466e38f) && i != player->field_1f10) {
             best = g_playerDistances[i];
             chosen = i;
         }
@@ -1157,7 +1154,7 @@ void RestartPlayer(CPlayerObject *player, bool create, unsigned char team) {
     }
     int trigger = g_playerStartIndices[chosen];
     TriggerObject *start = &g_pTriggerObjects[trigger];
-    ((PlayerStartView *)player)->last = chosen;
+    player->field_1f10 = chosen;
     if (create) {
         CreateObject(start, 0xffff, start->GetNativeBindingType(), start->GetChildType(),
                      (void *)((IMovingSceneNode *)player)->GetPlayerIndex());

@@ -3,15 +3,10 @@
 
 // RCMP::AV_PLAYER, the movie player, and its timer. Class and method names come from the
 // symbols; members are named from what the code does with them and are inferred.
+#include "OSLowMem.h"
 #include "Rcmp.h"
 
 typedef long long OSTime;
-
-/* inferred: low memory as far as used here */
-struct OSLOWMEM {
-    unsigned char unknown00[248];
-    unsigned int busclock;
-};
 
 extern "C" OSTime OSGetTime(void);
 

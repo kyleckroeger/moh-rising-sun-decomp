@@ -9,6 +9,7 @@
 #include "Frustum.h"
 #include "Screen.h"
 #include <math.h>
+#include "CollisionProjection.h"
 
 const float CCamera::ASPECT_4x3 = 0.75f;
 const float CCamera::ASPECT_16x9 = 0.5625f; // Inferred: no symbol names this word, and nothing reads it.
@@ -203,21 +204,6 @@ float CCamera::GetHFOV() const { return 2.0f * atanf(projectionX); }
 float CCamera::GetVFOV() const { return 2.0f * atanf(projectionY); }
 
 extern "C" double fabs(double);
-
-// Projection retains clip-space w. CVector3 assignment would reset the
-// temporary's fourth word to one and leave the destination's unchanged.
-struct ClipPoint {
-    float x, y, z, w;
-    ClipPoint() {}
-    ClipPoint(const ClipPoint &p) : x(p.x), y(p.y), z(p.z), w(p.w) {}
-    ClipPoint operator=(const ClipPoint &p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        w = p.w;
-        return *this;
-    }
-};
 
 static inline void ProjectPoint(ClipPoint &out, const CVector3 &p, const CMatrix &m) {
     out.x = p.x * m.row[0].x + p.y * m.row[1].x + p.z * m.row[2].x + m.row[3].x;

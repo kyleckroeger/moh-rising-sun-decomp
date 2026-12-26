@@ -2,12 +2,9 @@
 // GbaThreadParam and the globals are symbols; members are inferred from what these functions do with them. See
 // docs/Frontend.md.
 #include <string.h>
+#include <dolphin/pad.h>
 
 // Scoped views of the SDK types these functions use; the SDK's os.h does not build with this compiler.
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned int u32;
-typedef long s32;
 typedef void *OSMessage;
 struct OSContext;
 struct OSThread { u8 unknown_0[792]; } __attribute__((aligned(8)));
@@ -508,12 +505,6 @@ unsigned int GBAComms_GetPacketCounter() { return gPacketCounter; }
 
 u8 *GBAComms_GetCommsBuffer() { return Pos; }
 
-struct PADStatus {
-    unsigned short button;
-    u8 unknown02[8];
-    s8 err;
-    u8 unknown0b;
-};
 void GBAComms_Loop(PADStatus *pads) {
     u32 reset = 0;
     for (int i = 0; i < 4; ++i) {

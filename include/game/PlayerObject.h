@@ -40,14 +40,6 @@ struct PlayerConstraints : public CClsnConstraintsBase {
 };
 typedef char PlayerConstraintsSizeCheck[sizeof(PlayerConstraints) == 0x9d0 ? 1 : -1];
 
-// Scoped view of the mounted gun the player holds; names are descriptive.
-struct MountedGunView {
-    unsigned char unknown_0[0x210];
-    float zoomFov;           // +0x210
-    unsigned char unknown_214[0x218 - 0x214];
-    unsigned int flags;      // +0x218; bit 19 enables the zoom limit.
-};
-
 class CPlayerObject : public IMovingSceneNode {
   public:
     typedef CCamera::Matrix Matrix;
@@ -392,7 +384,7 @@ class CPlayerObject : public IMovingSceneNode {
     CWeapon *thrownWeapon; // +0xe78; checked by BIFunc_PlayerWeaponInfo when no weapon object matches.
     CHierObject *mmgHierarchy; // +0xe7c
     CStaticObject *mmgBase; // +0xe80; set by BIFunc_AttachHierBaseToMMG.
-    MountedGunView *mountedGun; // +0xe84; SetZoom reads its zoom limit.
+    CStaticObject *mountedGun; // +0xe84; SetZoom reads the zoom limit in its aim value.
     int field_e88;           // +0xe88
     int field_e8c;           // +0xe8c
     int field_e90;           // +0xe90

@@ -203,7 +203,7 @@ CHeadsUpDisplay::CHeadsUpDisplay() {
     lastGrenades = 0;
     lastWeapon = 0;
     unknown83c = 0;
-    unknown808 = 1;
+    hudOption = 1;
     player = 0;
     lastHealth = 0.0f;
     bulletText = 0;
@@ -366,13 +366,13 @@ void CHeadsUpDisplay::Init() {
         profile = g_GameSettings.GetProfileIndexFromPlayerID(player->GetPlayerIndex());
     if (settings && settings->data[49]->value &&
         (g_bInMultiplayerMode || !g_GameSettings.profile->profiles[profile].hudOption)) {
-        unknown808 = 0;
+        hudOption = 0;
         compassTime = 0.0f;
         ammoTime = 0.0f;
         unknown7ec = 0.0f;
     }
     if (!g_bInMultiplayerMode)
-        unknown808 = g_GameSettings.profile->profiles[profile].hudOption;
+        hudOption = g_GameSettings.profile->profiles[profile].hudOption;
     ResetTimeStampStuff();
 }
 
@@ -1247,7 +1247,7 @@ void CHeadsUpDisplay::UpdateCompass(float elapsed) {
         return;
     float step = elapsed * 0.0166833512f;
     if (compassState == 0) {
-        if (unknown808 == 0) {
+        if (hudOption == 0) {
             float fade = compassTime = MathFunClamp(compassTime - step, 0.0f, 4.5f);
             if (fade > 1.0f)
                 fade = 1.0f;
@@ -1283,7 +1283,7 @@ void CHeadsUpDisplay::UpdateWeaponName(float elapsed) {
 void CHeadsUpDisplay::UpdateAmmo(float elapsed) {
     float step = elapsed * 0.0166833512f;
     if (ammoState == 0) {
-        if (unknown808 == 0) {
+        if (hudOption == 0) {
             float fade = ammoTime = MathFunClamp(ammoTime - step, 0.0f, 4.5f);
             if (fade > 1.0f)
                 fade = 1.0f;
@@ -1309,7 +1309,7 @@ void CHeadsUpDisplay::Update(float elapsed) {
         unknown7c8 = 1.0f - unknown7cc;
     else
         unknown7c8 = 1.0f;
-    if (unknown808)
+    if (hudOption)
         ammoTime = compassTime = 1.0f;
 
     float health = 0.0f;

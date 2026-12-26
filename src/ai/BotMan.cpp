@@ -243,11 +243,6 @@ void *CreateBot(TriggerObject *trigger, int slot, LevelFileContentsStruct_ *char
     return go;
 }
 
-struct SceneNodeLinkView {
-    unsigned char unknown_00[0x1c];
-    ISceneNode *next;
-};
-
 void CBotMan::Init() {
     int actors = 0;
     int botIndex = 0;
@@ -260,7 +255,7 @@ void CBotMan::Init() {
         (mmgs + i)->gun = 0;
         (mmgs + i)->field08 = 0;
     }
-    for (ISceneNode *node = g_scene.firstNode; node; node = ((SceneNodeLinkView *)node)->next) {
+    for (ISceneNode *node = g_scene.firstNode; node; node = node->nextNode) {
         if (node->AsBotObject() || node->AsPlayerObject()) {
             enemies[actors++] = node->GetAIObject();
             if (node->AsBotObject()) {

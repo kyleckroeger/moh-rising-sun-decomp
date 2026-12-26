@@ -89,7 +89,7 @@ public:
     unsigned char unknown7ff;
     float pulsePhase;            // +0x800; advances each update and wraps at two pi.
     float unknown804;            // +0x804
-    int unknown808;              // +0x808
+    int hudOption;               // +0x808; set from the profile's hudOption.
     float unknown80c;            // +0x80c
     float compassVelocity;       // +0x810
     float compassAngle;          // +0x814

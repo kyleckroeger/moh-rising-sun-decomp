@@ -886,11 +886,6 @@ void CParticleSystem::BeginUpdate(float dt) {
     }
 }
 
-// A camera's matrix sits at +0x50 of the object the context holds.
-struct DrawView {
-    unsigned char unknown_0[0x50];
-    CMatrix matrix;
-};
 static inline void SetDiff(CVector3 &r, const CVector3 &a, const CVector3 &b) {
     r.x = a.x - b.x;
     r.y = a.y - b.y;
@@ -900,7 +895,7 @@ void CParticleSystem::Draw(CDrawContext &context) {
     if (flags.unknown_31) {
         DrawCommand command;
         CVector3 offset;
-        SetDiff(offset, localToWorld.GetPos(), ((DrawView *)context.camera)->matrix.GetPos());
+        SetDiff(offset, localToWorld.GetPos(), context.camera->localToWorld.GetPos());
         command.sortKey = (int)(offset.LengthSquared() + definition->contents->data[49]->scalar);
         command.secondKey = 0;
         command.execute = ExecuteDraw;

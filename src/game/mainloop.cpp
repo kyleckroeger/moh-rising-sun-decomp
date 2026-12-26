@@ -44,6 +44,7 @@ extern int g_bAudioIsDone;
 #include "Camera.h"
 #include "PlayerObject.h"
 #include "CharacterSkeleton.h"
+#include "CharacterTask.h"
 #include "Color.h"
 #include "Compartment.h"
 #include "ConfigFile.h"
@@ -86,8 +87,6 @@ extern int g_bAudioIsDone;
 #include "WorldObject.h"
 #include "Projector.h"
 #include "SoundControls.h"
-// No header has this class yet.
-namespace EALA { namespace Character { class Animation { public: static void Update(); static void Shutdown(); }; } }
 
 extern "C" void THREAD_yieldticks(int);
 void TLT_Async_Start();

@@ -17,8 +17,6 @@ extern int g_NumPlayers;
 extern "C" unsigned int OSGetSoundMode(void);
 extern "C" void OSSetSoundMode(unsigned int);
 struct KEYMAP { unsigned short key; unsigned short event; };
-class CPlayerHudView { public: unsigned char unknown_0[0x1c18]; int hudOption; };
-class CPlayerTimerView { public: unsigned char unknown_0[0xd4c]; unsigned int unknown_top : 1; unsigned int timerPaused : 1; };
 #include "PauseMenu.h"
 // Absolute linker symbol: the loader's reservation for SCoreGameSettings.
 extern char GameSettingReserve[];

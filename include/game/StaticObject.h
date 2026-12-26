@@ -234,7 +234,7 @@ class CStaticObject : public IMovingSceneNode, public IGameObject {
     CLightVolumeManager lightVolumes; // +0x2c0
     CObjectFadeManager fade; // +0x2dc
     float destructionTimer; // +0x2ec; meaning inferred from the MarkForDestruction call.
-    int unknown_2f0;        // +0x2f0; the factory sets it from the template, and no known code reads it.
+    int mapIcon;            // +0x2f0; the icon on a linked GBA's map, none when 0 (GBALink::Update). Descriptive.
     unsigned char unknown_2f4[0x300 - 0x2f4];
 };
 typedef char StaticObjectSizeCheck[sizeof(CStaticObject) == 0x300 ? 1 : -1];

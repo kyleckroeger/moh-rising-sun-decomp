@@ -9,6 +9,7 @@
 #include "FEImage.h"
 #include "PackageHandlers.h"
 #include "GameSettingsViews.h"
+#include "PlayerObject.h"
 
 int HandlerHUDPreferences::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     int direction = 0;
@@ -42,8 +43,8 @@ int HandlerHUDPreferences::HandleEvent(unsigned int event, FEObject *, unsigned 
         g_GameSettings.profile->profiles[g_GameSettings.GetProfileIndexFromPlayerID(player)].controllerPrefs = prefs;
         g_GameSettings.profile->profiles[player].hudOption = hudOn;
         if (!g_GameFlow.levelIsShell) {
-            CPlayerHudView *view = (CPlayerHudView *)g_scene.GetPlayer(player);
-            view->hudOption = g_GameSettings.profile->profiles[player].hudOption;
+            CPlayerObject *view = g_scene.GetPlayer(player);
+            view->hud.hudOption = g_GameSettings.profile->profiles[player].hudOption;
         }
     } else if (event == FEHashUpper("HUD Config Revert")) {
         hudOn = g_GameSettings.profile->profiles[player].hudOption;

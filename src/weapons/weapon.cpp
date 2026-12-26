@@ -12,6 +12,7 @@
 #include "Toilet.h"
 #include "../game-containers/EALAResource.h"
 #include "AIBehavior.h"
+#include "CharacterTask.h"
 #include "BulletFactory.h"
 #include "CDBObject.h"
 #include "CLine3.h"
@@ -47,15 +48,6 @@ extern "C" float sqrtf(float);
 float MathFunRandomReal(float, float);
 void DebugMsg(const char *, ...);
 extern "C" int strcasecmp(const char *, const char *);
-
-namespace EALA {
-namespace Character {
-class State : public Resource {
-  public:
-    static Resource::Pointer<State> Load(const char *);
-};
-}
-}
 
 // Descriptive helper.
 static inline void Clear(CVector3 &v) { v.x = v.y = v.z = 0.0f; }

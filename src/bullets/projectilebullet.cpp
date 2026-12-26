@@ -15,6 +15,7 @@
 #include "PlayerObject.h"
 #include "SpriteDraw.h"
 #include "Volume.h"
+#include "Camera.h"
 
 void *TLT_LoadFileNormal(const char *, int *, int);
 void DebugMsg(const char *, ...);
@@ -236,11 +237,6 @@ void CProjectileBullet::Penetrate(const CCollision &collision) {
 
 EClsnId CProjectileBullet::GetCollisionId() const { return collisionId; }
 
-// A view's camera matrix at +0x50.
-struct DrawView {
-    unsigned char unknown_0[0x50];
-    CMatrix matrix;
-};
 static inline void SetDiff(CVector3 &r, const CVector3 &a, const CVector3 &b) { r.x = a.x - b.x; r.y = a.y - b.y; r.z = a.z - b.z; }
 void CProjectileBullet::Draw(CDrawContext &context) {
     if (properties->width == 0.0f) return;
@@ -249,7 +245,7 @@ void CProjectileBullet::Draw(CDrawContext &context) {
     if (!(life <= 0.0f) && !flags.hitPending) return;
     DrawCommand command;
     CVector3 offset;
-    SetDiff(offset, localToWorld.GetPos(), ((DrawView *)context.camera)->matrix.GetPos());
+    SetDiff(offset, localToWorld.GetPos(), context.camera->localToWorld.GetPos());
     command.sortKey = (int)offset.LengthSquared();
     command.secondKey = shutDown;
     command.execute = ExecuteDraw;

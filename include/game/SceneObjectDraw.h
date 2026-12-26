@@ -4,21 +4,6 @@
 #include "DrawContext.h"
 #include "SceneObjects.h"
 
-// The command a draw bin stores; only what this function writes is named.
-
-struct DrawContextView {
-    struct View {
-        unsigned char unknown00[56];
-        float nearClip; // +0x38
-    };
-    unsigned char unknown00[192];
-    MATRIX4 *viewMatrix;
-    unsigned char unknownc4[212 - 196];
-    View *view;        // +0xd4
-    unsigned char unknownd8[252 - 216];
-    CSoldierObject *owner; // +0xfc during attached mesh drawing.
-};
-
 static inline void Transform(CVector3 &out, const CMatrix &m, const CVector3 &p) {
     CVector3 r;
     r.x = p.x * m.row[0].x + p.y * m.row[1].x + p.z * m.row[2].x + m.row[3].x;

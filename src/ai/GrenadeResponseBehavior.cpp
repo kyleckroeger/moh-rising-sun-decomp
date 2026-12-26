@@ -232,11 +232,6 @@ void CGrenadeResponseBehavior::GrenadeAlive(CThrownBullet *bullet) {
 
 void DebugMsg(const char *, ...);
 
-struct GrenadeResponseScriptView {
-    unsigned char unknown00[0x88];
-    CThrownBullet *grenade;
-};
-
 void CGrenadeResponseBehavior::GrenadeDestroyed(CThrownBullet *bullet) {
     DebugMsg("Grenade destroyed %p\n", bullet);
     RespondingAIs::iterator it;
@@ -244,7 +239,7 @@ void CGrenadeResponseBehavior::GrenadeDestroyed(CThrownBullet *bullet) {
         CGrenadeResponseBehavior *response = *it;
         if (response->grenade != bullet)
             continue;
-        GrenadeResponseScriptView *data = (GrenadeResponseScriptView *)
+        AIScriptDataView *data = (AIScriptDataView *)
             response->aiObject->scriptObject->gameObject->GetScriptData();
         if (data->grenade == bullet)
             data->grenade = 0;

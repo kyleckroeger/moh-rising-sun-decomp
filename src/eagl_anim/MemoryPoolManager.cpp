@@ -24,9 +24,8 @@ inline void *operator new(unsigned int, void *storage) {
 }
 
 namespace EAGLAnim {
-// These five constructors are external calls here. Only the base and pool
-// slot size are needed for placement into the manager's existing storage.
-// The evaluation units provide the full channel layouts.
+// Second definitions of five classes, kept on purpose: the original calls these constructors, and those in the real
+// headers (FnDeltaQ.h and so on) are inline and would be expanded here. Only the base and the pool slot size matter.
 class FnDeltaQ : public FnAnimMemoryMap {
   public:
     FnDeltaQ();

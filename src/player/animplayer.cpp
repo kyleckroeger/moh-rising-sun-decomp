@@ -11,7 +11,6 @@
 #include "VolFrustum.h"
 #include "SoldierHands.h"
 #include "CRC.h"
-#define GAME_ANIMATION_TYPES
 #include "PlayerObject.h"
 #include "SceneObjects.h"
 #include "CharacterShadow.h"

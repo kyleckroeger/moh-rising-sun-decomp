@@ -9,6 +9,7 @@
 #include "EATimer.h"
 #include <dolphin/os/OSAlarm.h>
 #include <dolphin/os/OSThread.h>
+#include "OSLowMem.h"
 
 struct THREADALARM {
     OSAlarm alarm;
@@ -101,16 +102,8 @@ static void THREAD_yield64(long long ticks) {
     OSCancelAlarm(&sleep.alarm);
 }
 
-/* inferred view of the OS globals at 0x80000000: the original's symbol table
-   has __OSBusClock at +0xF8, and an OS timer tick is four bus cycles. */
-struct OSBOOTVIEW {
-    char unknown00[248];
-    unsigned int busclock;
-};
-
-
 extern "C" void THREAD_yield(int ms) {
-    THREAD_yield64((long long)ms * (((OSBOOTVIEW*)0x80000000)->busclock / 4 / 1000));
+    THREAD_yield64((long long)ms * (((OSLOWMEM*)0x80000000)->busclock / 4 / 1000));
 }
 
 extern "C" void THREAD_yieldticks(int ticks) {

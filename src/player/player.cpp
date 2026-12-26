@@ -430,8 +430,6 @@ void CPlayerObject::Respawn() {
     spawnProtectTime = 119.879990f;
 }
 
-struct BSObjectOwnerView { unsigned char unknown_0[32]; BSGO_Basic *object; };
-
 // A counted table in a level resource. Field names are descriptive.
 struct LevelIntTable {
     int unknown_0;
@@ -507,7 +505,7 @@ void CPlayerObject::InitMultiplayer(SMPPlayerData *data, bool respawn) {
         ((CAnimObject *)animated)->SetScript(script);
         body->SetPlayer(this);
         g_scene.Add(*body, 0);
-        *(int *)((char *)((BSObjectOwnerView *)script)->object->GetScriptData() + 28) = (int)body;
+        *(int *)((char *)script->gameObject->GetScriptData() + 28) = (int)body;
         body->flagTeam = teamWord;
     }
     LevelFileContentsStruct_ *resource = TLT_FindNextResourceByTypeAndVal((TLTResourceID)13, 0, g_levelWeaponSetID, 0);
@@ -597,7 +595,7 @@ void CPlayerObject::Draw(CDrawContext &context) {
                     state = held->zoomType;
                 pathBits.noShells = state == 3;
             }
-        } else if (pathBits.meleeImmune && weapon && (mountedGun->flags & 0x80000)) {
+        } else if (pathBits.meleeImmune && weapon && mountedGun->flags.aimEnabled) {
             pathBits.noShells = 1;
         }
     }
@@ -615,7 +613,7 @@ void CPlayerObject::Draw(CDrawContext &context) {
         firstFlash.BuildScale(mmgMuzzleScale);
         RotateRoll(firstFlash, angle);
         PostMultiply(firstFlash, mountedOffset);
-        ((ISceneNode *)mountedGun)->GetTMLocalToWorld(world);
+        mountedGun->GetTMLocalToWorld(world);
         PostMultiply(firstFlash, world);
         ((IMovingSceneNode *)g_pStaticObjectMuzzleFlashNPC)->SetTMLocalToWorld(firstFlash);
         ((ISceneNode *)g_pStaticObjectMuzzleFlashNPC)->Draw(context);
@@ -624,7 +622,7 @@ void CPlayerObject::Draw(CDrawContext &context) {
         flash.BuildScale(mmgMuzzleScale);
         RotateRoll(flash, angle + 3.14159274f);
         PostMultiply(flash, mountedOffsetAlt);
-        ((ISceneNode *)mountedGun)->GetTMLocalToWorld(world);
+        mountedGun->GetTMLocalToWorld(world);
         PostMultiply(flash, world);
         ((IMovingSceneNode *)g_pStaticObjectMuzzleFlashNPC)->SetTMLocalToWorld(flash);
         ((ISceneNode *)g_pStaticObjectMuzzleFlashNPC)->Draw(context);
@@ -898,8 +896,8 @@ void CPlayerObject::BeginUpdate(float dt) {
     if (pathBits.noShells || pathBits.binoculars) {
         float zoom = Input(*this, 133) / 127.0f;
         float low = 5.0f;
-        if (pathBits.meleeImmune && (mountedGun->flags & 0x80000))
-            low = MathFunClamp(35.0f / mountedGun->zoomFov, low, 35.0f);
+        if (pathBits.meleeImmune && mountedGun->flags.aimEnabled)
+            low = MathFunClamp(35.0f / mountedGun->aimValue, low, 35.0f);
         if ((float)fabs(zoom) > 0.0f) {
             targetFov += 59.94f * (0.01f * zoom * dt);
             targetFov = MathFunClamp(targetFov, low, 35.0f);
@@ -1033,9 +1031,9 @@ void CPlayerObject::BeginUpdate(float dt) {
                 if (pathBits.noShells) {
                     float low = 5.0f;
                     float minimum = 0.04f;
-                    if (pathBits.meleeImmune && (mountedGun->flags & 0x80000)) {
-                        low = MathFunClamp(35.0f / mountedGun->zoomFov, low, 35.0f);
-                        minimum = MathFunClamp(0.3f / mountedGun->zoomFov, minimum, 0.3f);
+                    if (pathBits.meleeImmune && mountedGun->flags.aimEnabled) {
+                        low = MathFunClamp(35.0f / mountedGun->aimValue, low, 35.0f);
+                        minimum = MathFunClamp(0.3f / mountedGun->aimValue, minimum, 0.3f);
                     } else if (g_bInMultiplayerMode) {
                         minimum = 0.06f;
                     }
@@ -1070,9 +1068,9 @@ void CPlayerObject::BeginUpdate(float dt) {
     }
     if (pathBits.bit11) {
         CVector3 target, front;
-        ((ISceneNode *)mountedGun)->GetPosition(target);
+        mountedGun->GetPosition(target);
         CMatrix matrix;
-        ((ISceneNode *)mountedGun)->GetTMLocalToWorld(matrix);
+        mountedGun->GetTMLocalToWorld(matrix);
         MultiplyLeft(&matrix, mountedPlayerOffset);
         front = matrix.GetFront();
         CVector3 direction;
@@ -1111,7 +1109,7 @@ void CPlayerObject::BeginUpdate(float dt) {
         }
     } else if (pathBits.meleeImmune) {
         if (pathBits.bit12) {
-            CHierObject *gun = ((ISceneNode *)mountedGun)->AsHierObject();
+            CHierObject *gun = mountedGun->AsHierObject();
             CMatrix inherited;
             mmgHierarchy->DoBeginUpdate(dt, true);
             CopyMatrix(&inherited, gun->inheritedMatrix);
@@ -1195,7 +1193,7 @@ void CPlayerObject::BeginUpdate(float dt) {
 
         CMatrix mount;
         if (!pathBits.bit12) {
-            BSObject *object = (BSObject *)((ISceneNode *)mountedGun)->GetScriptObject();
+            BSObject *object = (BSObject *)mountedGun->GetScriptObject();
             object->nativeObject->GetRotationMatrix(mount);
             CVector3 position;
             object->nativeObject->GetPosition(position);
@@ -1209,15 +1207,15 @@ void CPlayerObject::BeginUpdate(float dt) {
             MultiplyLeft(&axis, mountedPlayerOffset);
             mount.Rotate(axis.GetRight(), -field_e20 - field_284);
             mount.SetPos(position);
-            ((IMovingSceneNode *)mountedGun)->SetTMLocalToWorld(mount);
+            mountedGun->SetTMLocalToWorld(mount);
             SetPlayersMountedMGPositions(&mount);
         } else {
-            CHierObject *gun = ((ISceneNode *)mountedGun)->AsHierObject();
+            CHierObject *gun = mountedGun->AsHierObject();
             LoadIdentity(&mount);
             CVector3 position;
             ((ISceneNode *)gun)->GetPosition(position);
             CMatrix view;
-            ((ISceneNode *)mountedGun)->GetTMLocalToWorld(view);
+            mountedGun->GetTMLocalToWorld(view);
             lookAt.UpdatePlayer(view, field_e1c, field_e20, dt);
             float yaw = field_e1c;
             RotateYaw(&mount, field_288 + yaw);
@@ -1232,7 +1230,7 @@ void CPlayerObject::BeginUpdate(float dt) {
             rotation.SetFromMatrix(mount);
             gun->SetRotation(rotation);
             gun->DoBeginUpdate(dt, false);
-            ((ISceneNode *)mountedGun)->GetTMLocalToWorld(mount);
+            mountedGun->GetTMLocalToWorld(mount);
             SetPlayersMountedMGPositions(&mount);
             if (mmgBase) {
                 CMatrix base;
@@ -1429,11 +1427,11 @@ void CPlayerObject::BeginUpdate(float dt) {
                                 CMatrix matrix;
                                 CVector3 offset;
                                 if (!pathBits.bit12) {
-                                    ((ISceneNode *)mountedGun)->GetTMLocalToWorld(matrix);
+                                    mountedGun->GetTMLocalToWorld(matrix);
                                     SetScaled(offset, matrix.GetFront(), osc_dist * osc);
                                     offset += matrix.GetPos();
                                     matrix.SetPos(offset);
-                                    ((IMovingSceneNode *)mountedGun)->SetTMLocalToWorld(matrix);
+                                    mountedGun->SetTMLocalToWorld(matrix);
                                 } else {
                                     osc_dist = 0.02f;
                                     SetScaled(offset, mountedPlayerOffset.GetFront(), osc * osc_dist);
@@ -1864,7 +1862,7 @@ void CPlayerObject::PostUpdate(float dt) {
         if (pathFlags & 0x1000) {
             CMatrix gun;
             CMatrix *m = &gun;
-            ((ISceneNode *)mountedGun)->GetTMLocalToWorld(*m);
+            mountedGun->GetTMLocalToWorld(*m);
             const CMatrix *offset = &mountedOffset;
             if (flags.bit18) {
                 if (flags.bit17) offset = &mountedOffsetAlt;
@@ -2588,8 +2586,8 @@ void CPlayerObject::FireMyWeapon(float value) {
 
 void CPlayerObject::SetZoom(float zoom) {
     float low = 5.0f;
-    if (pathBits.meleeImmune && (mountedGun->flags & 0x80000))
-        low = MathFunClamp(35.0f / mountedGun->zoomFov, low, 35.0f);
+    if (pathBits.meleeImmune && mountedGun->flags.aimEnabled)
+        low = MathFunClamp(35.0f / mountedGun->aimValue, low, 35.0f);
     if (__builtin_fabsf(zoom) > 0.0f) {
         targetFov = zoom;
         targetFov = MathFunClamp(zoom, low, 35.0f);
@@ -2618,7 +2616,7 @@ static inline void SetMountedGun(CHierObject &object, bool mounted) {
 
 void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
     if (use && !pathBits.meleeImmune && !pathBits.bit11) {
-        mountedGun = (MountedGunView *)gun;
+        mountedGun = gun;
         pathBits.bit12 = ((ISceneNode *)gun)->AsHierObject() != 0;
         if (pathBits.bit12) {
             CHierObject *hier = ((ISceneNode *)gun)->AsHierObject();
@@ -2639,7 +2637,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
                 }
             }
             mmgHierarchy = hier;
-            mountedGun = (MountedGunView *)sub;
+            mountedGun = sub;
             TriggerObject *trigger = ((BSObject *)((ISceneNode *)sub)->GetScriptObject())->nativeObject;
             flags.mmgFreeDown = trigger->GetBool("MMGDontRestrictAimDown");
             flags.mmgRotateWithMech = trigger->GetBool("MMGRotatesWithMech");
@@ -2655,7 +2653,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
         }
 
         GunMesh **mesh = ((CAttachableObject *)mountedGun)->Mesh();
-        BSObject *object = (BSObject *)((ISceneNode *)mountedGun)->GetScriptObject();
+        BSObject *object = (BSObject *)mountedGun->GetScriptObject();
         TriggerObject *trigger = object->nativeObject;
         mmgPitchLimit = trigger->GetFloat("MaxVerticleAngle") * 0.01745329425f;
         mmgYawLimit = trigger->GetFloat("MaxHorizontalAngle") * 0.01745329425f;
@@ -2730,8 +2728,8 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
 
         collisionId = (EClsnId)21;
         if (!pathBits.bit12) {
-            mmgSavedId = ((ISceneNode *)mountedGun)->GetCollisionId();
-            ((ISceneNode *)mountedGun)->SetCollisionId((EClsnId)22);
+            mmgSavedId = mountedGun->GetCollisionId();
+            mountedGun->SetCollisionId((EClsnId)22);
             mountedSaved = localToWorld;
         } else {
             CVector3 offset;
@@ -2796,10 +2794,10 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
                 eye.CCamera::SetTMLocalToWorld(view);
                 eye.CCamera::AttemptUpdate(1.0f);
             }
-            ((ISceneNode *)mountedGun)->SetCollisionId(mmgSavedId);
+            mountedGun->SetCollisionId(mmgSavedId);
             CMatrix mount;
-            ((BSObject *)((ISceneNode *)mountedGun)->GetScriptObject())->nativeObject->GetMatrix(mount);
-            ((IMovingSceneNode *)mountedGun)->SetTMLocalToWorld(mount);
+            ((BSObject *)mountedGun->GetScriptObject())->nativeObject->GetMatrix(mount);
+            mountedGun->SetTMLocalToWorld(mount);
         } else {
             if (!pathBits.bit11) {
                 CVector3 position;
@@ -2822,7 +2820,7 @@ void CPlayerObject::SetUsingMountedMachineGun(bool use, CStaticObject *gun) {
             }
             ((ISceneNode *)mmgHierarchy)->SetCollisionId(mmgSavedId);
             SetDisabled(*mmgHierarchy, false);
-            CHierObject *hier = ((ISceneNode *)mountedGun)->AsHierObject();
+            CHierObject *hier = mountedGun->AsHierObject();
             SetMountedGun(*hier, false);
             CQuaternion identity;
             identity.Set(0.0f, 0.0f, 0.0f, 1.0f);
@@ -3167,7 +3165,7 @@ void CPlayerObject::EjectMountedMGShell() {
     IMovingSceneNode *node = (IMovingSceneNode *)shell;
     node->SetCollisionId((EClsnId)-1);
     CMatrix world;
-    ((ISceneNode *)mountedGun)->GetTMLocalToWorld(world);
+    mountedGun->GetTMLocalToWorld(world);
     PreMultiply(world, mmgShellOffset);
 
     float x = MathFunRandomReal(-0.5f, 0.5f);

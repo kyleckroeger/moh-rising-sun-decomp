@@ -596,7 +596,7 @@ void CGameSettings::AddMedal(int medal) {
 
 void CGameSettings::ResetLevelTimer() { profile->saveData.stats.levelTimer = 0; }
 void CGameSettings::UpdateLevelTimer(CPlayerObject *player, unsigned int elapsed) {
-    if (((CPlayerTimerView *)player)->timerPaused) return;
+    if (player->flags.hideWeapon) return;
     profile->saveData.stats.levelTimer += elapsed;
 }
 
@@ -779,8 +779,8 @@ void CGameSettings::InitControllerFromOptions(int player) {
 }
 
 void CGameSettings::InitHUDFromOptions(int player) {
-    CPlayerHudView *view = (CPlayerHudView *)g_scene.GetPlayer(player);
-    view->hudOption = g_GameSettings.profile->profiles[player].hudOption;
+    CPlayerObject *view = g_scene.GetPlayer(player);
+    view->hud.hudOption = g_GameSettings.profile->profiles[player].hudOption;
 }
 void CGameSettings::InitAudioFromOptions(int player, bool) {
     SoundSetVolumes(g_GameSettings.profile->profiles[g_GameSettings.profile->profileIndex[0]].volumeA,
