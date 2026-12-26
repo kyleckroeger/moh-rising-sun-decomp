@@ -1294,7 +1294,15 @@
           "upstream_sha256": "be3dcee43545d441d2e0f8a985f6e79de3e234bcd036f06a5813f0abaa9facf1",
           "purpose": "Older ClearArena implementation and saved-region declarations"
         }
-      ]
+      ],
+      "assembly_functions": [
+        "__OSDBIntegrator",
+        "__OSDBJump",
+        "OSExceptionVector",
+        "OSDefaultExceptionHandler",
+        "__OSFPRInit"
+      ],
+      "assembly_definitions_sha256": "2485cf86373ac2dd22dc41eb5b734125fbddf0bf318a28f681bc4d2ed833420d"
     },
     {
       "path": "src/dolphin/os/OSAlarm.c",
@@ -1356,13 +1364,6 @@
       "assembly_definitions_sha256": "79ce17f07660c5fe5265300a019a005eb0b0cef78bf75ba102f5bd1ab650fa45"
     },
     {
-      "path": "src/dolphin/os/OSDebugVectors.c",
-      "upstream_path": "src/os/OS.c",
-      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
-      "modified": true,
-      "assembly_definitions_sha256": "51922a8b066fad527a9f91b9503d11a059012813ecf2993f1e14b3679a173094"
-    },
-    {
       "path": "src/dolphin/os/OSDumpContext.c",
       "upstream_path": "src/os/OSContext.c",
       "upstream_sha256": "456e43f94d38575b70546c7e9a103cbbac3fc540172710746c43a86c474b1469",
@@ -1373,20 +1374,6 @@
       "upstream_path": "src/os/OSError.c",
       "upstream_sha256": "5e03f95da7a21b9b9de8de421a9611006e9bd16212a6207c2bc63e29297f3b00",
       "modified": false
-    },
-    {
-      "path": "src/dolphin/os/OSExceptionVector.c",
-      "upstream_path": "src/os/OS.c",
-      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
-      "modified": true,
-      "assembly_definitions_sha256": "976ba646814d0c72cedf459757c4533816772261ef94a39279cd3dabc7695da3"
-    },
-    {
-      "path": "src/dolphin/os/OSFPRInit.c",
-      "upstream_path": "src/os/OS.c",
-      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
-      "modified": true,
-      "assembly_definitions_sha256": "362f17ba8a7ff98ba4e0d07ba62dbea9dcebc54a64034c87a444950534c3d54c"
     },
     {
       "path": "src/dolphin/os/OSFPUContext.c",
@@ -1482,18 +1469,6 @@
       "upstream_path": "src/os/OSMutex.c",
       "upstream_sha256": "4e604e4f34cbea5246aff955fd852e988cc1a784b6d0fcdabf85326baa50f37e",
       "modified": false
-    },
-    {
-      "path": "src/dolphin/os/OSPSInit.c",
-      "upstream_path": "src/os/OS.c",
-      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/os/OSRegisterVersion.c",
-      "upstream_path": "src/os/OS.c",
-      "upstream_sha256": "6947478948831f23881fe744bd3a6850a37b09677ab8f0dc601d58512a2a8caf",
-      "modified": true
     },
     {
       "path": "src/dolphin/os/OSReset.c",

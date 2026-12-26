@@ -2,7 +2,6 @@
   "id": "OS",
   "source": "src/dolphin/os/OS.c",
   "category": "restored_library",
-  "compiler_family": "GC",
   "compiler_version": "1.2.5n",
   "compiler_flags": [
     "-char",
@@ -28,9 +27,7 @@
     "cats off",
     "-D__GEKKO__",
     "-DSDK_REVISION=1",
-    "-DRELEASE",
-    "-opt",
-    "nopeep"
+    "-DRELEASE"
   ],
   "include_dirs": [
     "include/dolphin-sdk",
@@ -40,15 +37,13 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8025309c",
-      "size": 2020,
-      "type": 1
+      "address": "0x80252f74",
+      "size": 2796
     },
     {
       "name": ".data",
       "address": "0x802ddf18",
-      "size": 503,
-      "type": 1
+      "size": 503
     },
     {
       "name": ".bss",
@@ -59,8 +54,7 @@
     {
       "name": ".sdata",
       "address": "0x80451680",
-      "size": 10,
-      "type": 1
+      "size": 16
     },
     {
       "name": ".sbss",
@@ -70,6 +64,18 @@
     }
   ],
   "functions": [
+    {
+      "name": "__OSFPRInit",
+      "address": "0x80252f74",
+      "size": 296,
+      "binding": 1
+    },
+    {
+      "name": "OSGetConsoleType",
+      "address": "0x8025309c",
+      "size": 40,
+      "binding": 1
+    },
     {
       "name": "ClearArena",
       "address": "0x802530c4",
@@ -83,21 +89,69 @@
       "binding": 0
     },
     {
+      "name": "OSInit",
+      "address": "0x80253228",
+      "size": 984,
+      "binding": 1
+    },
+    {
       "name": "OSExceptionInit",
       "address": "0x80253600",
       "size": 640,
       "binding": 0
     },
     {
-      "name": "OSGetConsoleType",
-      "address": "0x8025309c",
-      "size": 40,
+      "name": "__OSDBIntegrator",
+      "address": "0x80253880",
+      "size": 36,
+      "binding": 0
+    },
+    {
+      "name": "__OSDBJump",
+      "address": "0x802538a4",
+      "size": 4,
+      "binding": 0
+    },
+    {
+      "name": "__OSSetExceptionHandler",
+      "address": "0x802538a8",
+      "size": 28,
       "binding": 1
     },
     {
-      "name": "OSInit",
-      "address": "0x80253228",
-      "size": 984,
+      "name": "__OSGetExceptionHandler",
+      "address": "0x802538c4",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "OSExceptionVector",
+      "address": "0x802538d8",
+      "size": 156,
+      "binding": 0
+    },
+    {
+      "name": "OSDefaultExceptionHandler",
+      "address": "0x80253974",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "__OSPSInit",
+      "address": "0x802539cc",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "__OSGetDIConfig",
+      "address": "0x80253a20",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "OSRegisterVersion",
+      "address": "0x80253a34",
+      "size": 44,
       "binding": 1
     }
   ],
@@ -142,50 +196,48 @@
     "__OSInitAudioSystem": "0x80254300",
     "__OSInitMemoryProtection": "0x802583ec",
     "OSReport": "0x80255298",
-    "OSRegisterVersion": "0x80253a34",
     "EnableMetroTRKInterrupts": "0x801ad1e8",
     "OSEnableInterrupts": "0x802577ac",
     "DVDInit": "0x80239a38",
     "DCInvalidateRange": "0x802545a8",
     "DVDInquiryAsync": "0x8023ba6c",
-    "__OSEVSetNumber": "0x80253940",
-    "__OSEVStart": "0x802538d8",
-    "__OSEVEnd": "0x80253970",
     "DBPrintf": "0x802389cc",
-    "__OSDBINTSTART": "0x80253880",
-    "__OSDBINTEND": "0x802538a4",
     "memcpy": "0x802665e8",
     "DCFlushRangeNoSync": "0x80254634",
     "ICInvalidateRange": "0x8025468c",
-    "__OSDBJUMPSTART": "0x802538a4",
-    "__OSDBJUMPEND": "0x802538a8",
-    "__DBVECTOR": "0x80253930",
     "__DBIsExceptionMarked": "0x802389b0",
-    "OSDefaultExceptionHandler": "0x80253974",
-    "__OSSetExceptionHandler": "0x802538a8"
+    "__OSUnhandledException": "0x8025565c",
+    "ICFlashInvalidate": "0x802546c0"
   },
-  "undefined_in_discarded_code": [
-    "__flush_cache",
-    "__copy_rom_section",
-    "__init_bss_section",
-    "__init_registers",
-    "__init_data"
-  ],
   "discarded_functions": [
     "DisableWriteGatherPipe",
     "__OSIsDebuggerPresent"
+  ],
+  "undefined_in_discarded_code": [
+    "__copy_rom_section",
+    "__flush_cache",
+    "__init_bss_section",
+    "__init_data",
+    "__init_registers"
+  ],
+  "original_file": "OS.c",
+  "original_file_index": 4275,
+  "compiler_family": "GC",
+  "sda_externals": [
+    "__DVDLongFileNameFlag",
+    "__PADSpec"
   ],
   "upstream": {
     "repository": "https://github.com/doldecomp/dolsdk2004",
     "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",
     "path": "src/os/OS.c"
   },
-  "original_file": "OS.c",
+  "additional_upstream": {
+    "repository": "https://github.com/kyleckroeger/moh-frontline-decomp",
+    "commit": "0c72cd69ec2edfdf286e1ebfe90cb466daaca801",
+    "path": "src/dolsdk2001/os/OS.c"
+  },
   "discarded_local_functions": [
     "DisableWriteGatherPipe"
-  ],
-  "sda_externals": [
-    "__DVDLongFileNameFlag",
-    "__PADSpec"
   ]
 }

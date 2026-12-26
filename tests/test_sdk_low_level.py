@@ -72,7 +72,7 @@ class SDKLowLevel(unittest.TestCase):
                                      b"\xa5" * 4 + struct.pack(">12f", *values) + b"\xa5" * 4)
 
     def test_quantization_reset_order(self):
-        for r in self.runs("OSPSInit"):
+        for r in self.runs("OS"):
             r.at("PPCMfhid2", lambda: 0x04561234)
             r.at("PPCMthid2", lambda: r.tracecall("hid2", r.rr(3)))
             r.at("ICFlashInvalidate", lambda: r.tracecall("icache"))

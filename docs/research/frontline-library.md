@@ -56,7 +56,7 @@ reproduce the compared code. The original compiler release is uncertain.
   `0x804520b8` and `0x804520bc`. Its low-level exception destination
   remains an external dependency. The OS context helpers use the SDK
   low-memory addresses. The exception getter and setter share the
-  original private `OSExceptionTable` from OS.c.
+  original private `OS` from OS.c.
 * Memory protection sets up the handlers before choosing 24 or 48 MiB
   mappings. On a larger machine configured for 24 MiB it invalidates
   24 MiB beginning at `0x81800000`. The privileged mapping routines

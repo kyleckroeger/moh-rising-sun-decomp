@@ -1,23 +1,23 @@
+// AI-assisted adaptation of dolsdk2004 src/os/OS.c (see docs/Dolphin.md) and Frontline v1.0
+// dolsdk2001/os/OS.c. Attribution and GR8E69 changes in docs/research/frontline-library.md.
 #include <dolphin.h>
-#include <dolphin/exi.h>
 #include <dolphin/os.h>
+#include "os/__os.h"
+#include <dolphin/exi.h>
 #include <dolphin/si.h>
 #include <dolphin/db.h>
-
 #include "__os.h"
+#include <dolphin/base/PPCArch.h>
 
 #define NOP 0x60000000
-
 // external functions
 extern void EnableMetroTRKInterrupts(void);
 extern void __OSInitMemoryProtection(void);
-
 #define DB_EXCEPTIONRET_OFFSET 0xC
 #define DB_EXCEPTIONDEST_OFFSET 0x8
 #define OS_CURRENTCONTEXT_PADDR 0x00C0
 #define OS_EXCEPTIONTABLE_ADDR 0x3000
 #define OS_DBJUMPPOINT_ADDR 0x60
-
 #if SDK_REVISION < 1
 #define BUILD_DATE  "Apr  5 2004"
 #define DBUILD_TIME "03:55:13"
@@ -31,25 +31,19 @@ extern void __OSInitMemoryProtection(void);
 #define DBUILD_TIME "06:08:19"
 #define RBUILD_TIME "06:26:41"
 #endif
-
 #ifdef DEBUG
 const char* __OSVersion = "<< Dolphin SDK - OS\tdebug build: "BUILD_DATE" "DBUILD_TIME" (0x2301) >>";
 #else
 const char* __OSVersion = "<< Dolphin SDK - OS\trelease build: "BUILD_DATE" "RBUILD_TIME" (0x2301) >>";
 #endif
-
 static DVDDriveInfo DriveInfo __attribute__((aligned(32)));
 static DVDCommandBlock DriveBlock;
-
-
 extern u32 __DVDLongFileNameFlag;
 extern u32 __PADSpec;
-
 // defined in link script
 extern u8 __ArenaLo[];
 extern char _stack_addr[];
 extern u8 __ArenaHi[];
-
 static OSBootInfo* BootInfo;
 static u32* BI2DebugFlag;
 static u32 BI2DebugFlagHolder;
@@ -60,11 +54,9 @@ static BOOL AreWeInitialized = FALSE;
 static void (**OSExceptionTable)(u8, OSContext*);
 OSTime __OSStartTime;
 BOOL __OSInIPL;
-
 // prototypes
 static void __OSInitFPRs(void);
 static void OSExceptionInit(void);
-
 // dummy entry points to the OS Exception vector
 void __OSEVStart(void);
 void __OSEVEnd(void);
@@ -75,6 +67,92 @@ void __OSDBINTSTART(void);
 void __OSDBINTEND(void);
 void __OSDBJUMPSTART(void);
 void __OSDBJUMPEND(void);
+
+asm void __OSFPRInit(void) {
+    // clang-format off
+    nofralloc
+
+    mfmsr r3
+    ori r3, r3, 0x2000
+    mtmsr r3
+
+    mfspr r3, 0x398
+    rlwinm. r3, r3, 3, 0x1f, 0x1f
+    beq skip_ps_init
+
+    lis r3, ZeroPS@ha
+    addi r3, r3, ZeroPS@l
+    psq_l f0, 0(r3), 0, 0
+    ps_mr f1, f0
+    ps_mr f2, f0
+    ps_mr f3, f0
+    ps_mr f4, f0
+    ps_mr f5, f0
+    ps_mr f6, f0
+    ps_mr f7, f0
+    ps_mr f8, f0
+    ps_mr f9, f0
+    ps_mr f10, f0
+    ps_mr f11, f0
+    ps_mr f12, f0
+    ps_mr f13, f0
+    ps_mr f14, f0
+    ps_mr f15, f0
+    ps_mr f16, f0
+    ps_mr f17, f0
+    ps_mr f18, f0
+    ps_mr f19, f0
+    ps_mr f20, f0
+    ps_mr f21, f0
+    ps_mr f22, f0
+    ps_mr f23, f0
+    ps_mr f24, f0
+    ps_mr f25, f0
+    ps_mr f26, f0
+    ps_mr f27, f0
+    ps_mr f28, f0
+    ps_mr f29, f0
+    ps_mr f30, f0
+    ps_mr f31, f0
+
+skip_ps_init:
+    lfd f0, ZeroF(r13)
+    fmr f1, f0
+    fmr f2, f0
+    fmr f3, f0
+    fmr f4, f0
+    fmr f5, f0
+    fmr f6, f0
+    fmr f7, f0
+    fmr f8, f0
+    fmr f9, f0
+    fmr f10, f0
+    fmr f11, f0
+    fmr f12, f0
+    fmr f13, f0
+    fmr f14, f0
+    fmr f15, f0
+    fmr f16, f0
+    fmr f17, f0
+    fmr f18, f0
+    fmr f19, f0
+    fmr f20, f0
+    fmr f21, f0
+    fmr f22, f0
+    fmr f23, f0
+    fmr f24, f0
+    fmr f25, f0
+    fmr f26, f0
+    fmr f27, f0
+    fmr f28, f0
+    fmr f29, f0
+    fmr f30, f0
+    fmr f31, f0
+
+    mtfsf 0xff, f0
+    blr
+    // clang-format on
+}
 
 u32 __OSIsDebuggerPresent(void) {
     return *(u32*)OSPhysicalToCached(0x40);
@@ -98,13 +176,12 @@ u32 OSGetConsoleType(void) {
 // needed for assert
 #undef NULL
 #define NULL 0
-
 void* __OSSavedRegionStart;
 void* __OSSavedRegionEnd;
-
-extern u32 BOOT_REGION_START : 0x812FDFF0; //(*(u32 *)0x812fdff0)
-extern u32 BOOT_REGION_END : 0x812FDFEC;   //(*(u32 *)0x812fdfec)
-
+extern u32 BOOT_REGION_START : 0x812FDFF0;
+//(*(u32 *)0x812fdff0)
+extern u32 BOOT_REGION_END : 0x812FDFEC;
+//(*(u32 *)0x812fdfec)
 static void ClearArena(void) {
   if ((u32)(OSGetResetCode() + 0x80000000) != 0U) {
     __OSSavedRegionStart = 0U;
@@ -275,6 +352,7 @@ static u32 __OSExceptionLocations[] = {
 };
 
 #if DEBUG
+
 char * __OSExceptionNames[17] = {
 	"System reset",
 	"MachineCheck",
@@ -294,6 +372,7 @@ char * __OSExceptionNames[17] = {
     "Protection error",
     "FP Exception",
 };
+
 #endif
 
 static void OSExceptionInit(void) {
@@ -376,3 +455,159 @@ static void OSExceptionInit(void) {
     DBPrintf("Exceptions initialized...\n");
 }
 
+static asm void __OSDBIntegrator(void) {
+    nofralloc
+entry __OSDBINTSTART
+    li      r5, OS_DBINTERFACE_ADDR
+    mflr    r3
+    stw     r3, DB_EXCEPTIONRET_OFFSET(r5)
+    lwz     r3, DB_EXCEPTIONDEST_OFFSET(r5)
+    oris    r3, r3, OS_CACHED_REGION_PREFIX
+    mtlr    r3
+    li      r3, 0x30 // MSR_IR | MSR_DR     // turn on memory addressing
+    mtmsr   r3
+    blr
+entry __OSDBINTEND
+}
+
+static asm void __OSDBJump(void) {
+    nofralloc
+entry __OSDBJUMPSTART
+    bla     OS_DBJUMPPOINT_ADDR
+entry __OSDBJUMPEND
+}
+
+
+__OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
+    __OSExceptionHandler oldHandler;
+
+    ASSERTMSGLINE(0x37F, exception < __OS_EXCEPTION_MAX, "__OSSetExceptionHandler(): unknown exception.");
+
+    oldHandler = OSExceptionTable[exception];
+    OSExceptionTable[exception] = handler;
+    return oldHandler;
+}
+
+__OSExceptionHandler __OSGetExceptionHandler(__OSException exception) {
+    ASSERTMSGLINE(0x396, exception < __OS_EXCEPTION_MAX, "__OSGetExceptionHandler(): unknown exception.");
+    return OSExceptionTable[exception];
+}
+
+static asm void OSExceptionVector(void) {
+    nofralloc
+
+entry __OSEVStart
+    // Save r4 into SPRG0
+    mtsprg  0, r4
+
+    // Load current context physical address into r4
+    lwz     r4, OS_CURRENTCONTEXT_PADDR
+
+    // Save r3 - r5 into the current context
+    stw     r3, OS_CONTEXT_R3(r4)
+    mfsprg  r3, 0
+    stw     r3, OS_CONTEXT_R4(r4)
+    stw     r5, OS_CONTEXT_R5(r4)
+
+    lhz     r3, OS_CONTEXT_STATE(r4)
+    ori     r3, r3, OS_CONTEXT_STATE_EXC
+    sth     r3, OS_CONTEXT_STATE(r4)
+
+    // Save misc registers
+    mfcr    r3
+    stw     r3, OS_CONTEXT_CR(r4)
+    mflr    r3
+    stw     r3, OS_CONTEXT_LR(r4)
+    mfctr   r3
+    stw     r3, OS_CONTEXT_CTR(r4)
+    mfxer   r3
+    stw     r3, OS_CONTEXT_XER(r4)
+    mfsrr0  r3
+    stw     r3, OS_CONTEXT_SRR0(r4)
+    mfsrr1  r3
+    stw     r3, OS_CONTEXT_SRR1(r4)
+    mr      r5, r3
+
+entry __DBVECTOR
+    nop
+
+    // Set SRR1[IR|DR] to turn on address
+    // translation at the next RFI
+    mfmsr   r3
+    ori     r3, r3, 0x30
+    mtsrr1  r3
+
+    // This lets us change the exception number based on the
+    // exception we're installing.
+entry __OSEVSetNumber
+    addi    r3, 0, 0x0000
+
+    // Load current context virtual address into r4
+    lwz     r4, 0xD4
+
+    // Check non-recoverable interrupt
+    rlwinm. r5, r5, 0, MSR_RI_BIT, MSR_RI_BIT
+    bne     recoverable
+    addis   r5, 0,  OSDefaultExceptionHandler@ha
+    addi    r5, r5, OSDefaultExceptionHandler@l
+    mtsrr0  r5
+    rfi
+    // NOT REACHED HERE
+
+recoverable:
+    // Locate exception handler.
+    rlwinm  r5, r3, 2, 22, 29               // r5 contains exception*4
+    lwz     r5, OS_EXCEPTIONTABLE_ADDR(r5)
+    mtsrr0  r5
+
+    // Final state
+    // r3 - exception number
+    // r4 - pointer to context
+    // r5 - garbage
+    // srr0 - exception handler
+    // srr1 - address translation enalbed, not yet recoverable
+
+    rfi
+    // NOT REACHED HERE
+    // The handler will restore state
+
+entry __OSEVEnd
+    nop
+}
+
+asm void OSDefaultExceptionHandler(register __OSException exception, register OSContext* context) {
+    nofralloc
+    OS_EXCEPTION_SAVE_GPRS(context)
+    mfdsisr r5
+    mfdar   r6
+
+    stwu r1, -8(r1)
+    b       __OSUnhandledException
+}
+
+void __OSPSInit(void) {
+	PPCMthid2(PPCMfhid2() | 0x80000000 | 0x20000000);
+	ICFlashInvalidate();
+	__sync();
+
+    asm
+    {
+        li      r3, 0
+        mtspr   GQR0, r3
+        mtspr   GQR1, r3
+        mtspr   GQR2, r3
+        mtspr   GQR3, r3
+        mtspr   GQR4, r3
+        mtspr   GQR5, r3
+        mtspr   GQR6, r3
+        mtspr   GQR7, r3
+    }
+}
+
+u32 __OSGetDIConfig(void) {
+    return (u8)__DIRegs[9];
+}
+
+void OSRegisterVersion(const char* id) {
+    OSReport("%s\n", id);
+}

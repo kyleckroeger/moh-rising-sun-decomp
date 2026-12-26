@@ -62,7 +62,7 @@ The two labels carry no separate code credit.
 
 The two exception entries in [VMBase.c](../../src/dolphin/vm/VMBase.c) run before
 a C stack is available. Its context save adapts the repository's
-[OS exception vector](../../src/dolphin/os/OSExceptionVector.c) from
+[OS exception vector](../../src/dolphin/os/OS.c) from
 [dolsdk2004](../../config/GR8E69/dolphin-source.json). The preparation
 routines use the existing SDK `OS_EXCEPTION_SAVE_GPRS` macro. The address
 filter, status tests, fallback and virtual handoffs follow the two original

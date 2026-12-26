@@ -30,7 +30,7 @@ class OSRegistration(unittest.TestCase):
                 yield r
 
     def test_version_string_and_identifier(self):
-        for r in self.runs("OSRegisterVersion"):
+        for r in self.runs("OS"):
             r.at("OSReport", lambda: r.tracecall("report", r.rr(3), r.text(r.rr(3)), r.rr(4)))
             r.cstring(0x10002340, "library identifier")
             r.call("OSRegisterVersion", 0x10002340)
