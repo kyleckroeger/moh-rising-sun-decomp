@@ -1,10 +1,11 @@
-// AI-assisted reconstruction/adaptation; see docs/Animation.md and NOTICE.
+// AI-assisted reconstruction from GR8E69. The whole file; see docs/Animation.md and NOTICE.
 #pragma implementation "FnTurnBlender.h"
+#include <stdio.h>
 #include "EAGLAnim/BlenderMath.h"
 #include "EAGLAnim/FnTurnBlender.h"
 #include "EAGLAnim/ScratchBuffer.h"
 #include "EAGLAnim/RawPoseMath.h"
-#include <stdio.h>
+
 namespace EAGLAnim {
 static inline void Rotate(COORD4 &out, const COORD4 &v, const COORD4 &q) {
     float x2 = q.x + q.x, y2 = q.y + q.y, z2 = q.z + q.z;
@@ -135,7 +136,7 @@ void FnTurnBlender::AlignCycleBeginEnd(int cycle) {
         float begin[2], end[2];
         BlendBeginFacing(begin);
         BlendEndFacing(end);
-        ComputeAlignQ(begin, end, q);
+        AlignDirections(begin, end, q);
         if (mCycleIdx - 1 == cycle)
             q.y = -q.y;
         MultiplyQ(&mAlignQ.x, &q.x, &result.x);
@@ -216,4 +217,23 @@ void FnTurnBlender::AlignRootQ(float *sqt) const {
     *reinterpret_cast<COORD4 *>(sqt + 4) = out;
 }
 
+// Stand-in for a function that the original linker dropped. Its three constants are left between those of the
+// constructor and CycleTime; they are AlignDirections'. FnRunBlender.cpp has the same three.
+void FnTurnBlender::ComputeAlignQ(const float *from, const float *to, COORD4 &q) const { AlignDirections(from, to, q); }
+
+float FnTurnBlender::CycleTime(float t, float start, float end) const {
+    float length = end - start;
+    int periods;
+    float delta;
+    if (t < start) {
+        delta = start - t;
+        periods = FloatToInt(delta / length);
+        return end - (delta - periods * length);
+    } else if (t >= end) {
+        delta = t - end;
+        periods = FloatToInt(delta / length);
+        return start + (delta - periods * length);
+    }
+    return t;
+}
 } // namespace EAGLAnim

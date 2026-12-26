@@ -23,6 +23,13 @@ class FnPoseBlender : public FnAnim {
     void AlignRoot(float *);
     void BlendRoot(int, float, float *);
     void BlendRotation(int, float, float *);
+    // Stand-ins; see FnPoseBlender.cpp.
+    static void UnknownBlend1(float w, const float *a, const float *b, float *out);
+    static void UnknownBlend2(float w, const float *a, const float *b, float *out);
+    static void UnknownBlend3(float w, const float *a, const float *b, float *out);
+    static void UnknownBlend4(float w, const float *a, const float *b, float *out);
+    static void UnknownBlend5(float w, const float *a, const float *b, float *out);
+    static void UnknownBlend6(float w, const float *a, const float *b, float *out);
 
     Skeleton *mSkeleton;
     float *mPose[2];

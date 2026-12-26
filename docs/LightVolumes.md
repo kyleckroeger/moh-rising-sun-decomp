@@ -5,13 +5,11 @@ and their managers from the pinned GR8E69 executable. Claude Code and
 Codex assisted the analysis and verification. The [BPD evidence](BPD.md)
 supplies the light-volume prefix used here.
 
-## Accepted fragments
+## The verified unit
 
 | Manifest | Functions | Range | Code bytes | Generated data |
 | --- | --- | --- | ---: | --- |
-| `light_volume_manager` | constructor, destructor, `Reset`, `Update`, `AddVolume`, `RemoveVolume` | `0x80131758`-`0x801319c0` | 616 | 12 bytes at `0x802a7a64` |
-| `lighting_LightVolumeBlend` | `GetVolume` | `0x801319c0` | 1,020 | 8-byte constant pool and 240 bytes at `0x802c4c48` |
-| `light_volume_transition` | `UpdateTransition` | `0x80131dbc` | 136 | 68-byte message at `0x802a7a78` |
+| `lightvolman` | the whole of `lightvolman.cpp`: constructor, destructor, `Reset`, `Update`, `AddVolume`, `RemoveVolume`, `GetVolume`, `UpdateTransition` | `0x80131758`-`0x80131e44` | 1,772 | 100 bytes of constants at `0x802a7a58` and 240 bytes at `0x802c4c48` |
 
 ## Storage
 

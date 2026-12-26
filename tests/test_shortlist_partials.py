@@ -14,7 +14,7 @@ import test_explosion_grenade as ppc
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "build/comparisons"
 PROMOTED = {
-    "loading_SymbolPoolSearch": "loading_SymbolPoolSearch",
+    "eagl_sympool": "eagl_sympool",
     "script_bsbifunc": "script_bsbifunc",
     "scene_static_init": "scene_StaticObjectInit",
     "scene_static_anim_attempt": "scene_StaticObjectMotionAttempt",
@@ -591,7 +591,7 @@ class ShortlistComparisons(unittest.TestCase):
 
     def test_symbol_search(self):
         self.cases(
-            "loading_SymbolPoolSearch",
+            "eagl_sympool",
             ["no_table", "direct", "collision", "missing"],
             symbol_search,
         )
@@ -608,7 +608,7 @@ class ShortlistComparisons(unittest.TestCase):
 
     def test_stateless_evaluation(self):
         self.cases(
-            "FnStatelessQEval",
+            "eagl_anim_FnStatelessQ",
             (
                 (s, f, p, t, m, c, False)
                 for s, f, p, t, m, c in itertools.product(
@@ -625,7 +625,7 @@ class ShortlistComparisons(unittest.TestCase):
 
     def test_stateless_masked_entry(self):
         self.cases(
-            "FnStatelessQEval",
+            "eagl_anim_FnStatelessQ",
             (
                 (False, False, p, 0.0, m, False, True)
                 for p, m in itertools.product([0, 1, 2], [0, 4, 5, 10, 15])

@@ -227,7 +227,7 @@ class AimAndStateless(unittest.TestCase):
                             self.assertEqual(struct.unpack_from('>3f', value[2], 144), (1.5, 2.25, -4.0))
 
     def test_stateless_time_selection(self):
-        code = self.linked('eagl_anim_fn_stateless_f3_eval')
+        code = self.linked('eagl_anim_FnStatelessF3')
         original = Run()
         for time, sparse, fps, previous, mask in [
             (0, False, False, 0, None), (0.75, False, True, 0, 7), (2, False, False, 0, 2),

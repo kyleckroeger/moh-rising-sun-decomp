@@ -2,8 +2,10 @@
 #include "EAGLAnim/AnimCore.h"
 #include <string.h>
 namespace EAGLAnim {
-inline BoneMask::BoneMask(bool allOn) { SetAll(allOn); }
-inline BoneMask::BoneMask(const BoneMask &bm) { *this = bm; }
+// operator~ has both constructors inlined, though they are ordinary functions: the library was built with -O3, which
+// inlines small ones (-finline-functions in this unit's flags).
+BoneMask::BoneMask(bool allOn) { SetAll(allOn); }
+BoneMask::BoneMask(const BoneMask &bm) { *this = bm; }
 void BoneMask::SetAll(bool on) {
     if (on)
         memset(mMask, 255, sizeof(mMask));

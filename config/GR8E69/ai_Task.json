@@ -2,17 +2,21 @@
   "id": "ai_Task",
   "source": "src/eala/Task.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
+    "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
     "include/game-containers"
@@ -22,12 +26,24 @@
     {
       "name": ".text",
       "address": "0x8008f934",
-      "size": 1660
+      "size": 1840
     },
     {
       "name": ".rodata",
-      "address": "0x8029d074",
-      "size": 20
+      "address": "0x8029d068",
+      "size": 32
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character4Task.8ISubject",
+      "address": "0x802e3f10",
+      "size": 40,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q34EALA9Character4Task",
+      "address": "0x802e3f38",
+      "size": 160,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -180,16 +196,27 @@
       "address": "0x8008ffa8",
       "size": 8,
       "binding": 1
+    },
+    {
+      "name": "_._Q34EALA9Character4Task",
+      "address": "0x8008ffb0",
+      "size": 180,
+      "binding": 1
     }
   ],
   "externals": {
-    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
-    "DebugMsg__FPCce": "0x80279094",
     "_vt.9IObserver": "0x802e9aa0",
-    "_vt.Q34EALA9Character4Task": "0x802e3f38",
-    "_vt.Q34EALA9Character4Task.8ISubject": "0x802e3f10",
     "_vt.t7WeakPtr2ZQ34EALA9Character4Taski8": "0x802e3fd8",
-    "memset": "0x80266778"
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "memset": "0x80266778",
+    "DebugMsg__FPCce": "0x80279094",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "__pure_virtual": "0x8026c80c",
+    "_._9IObserver": "0x8014ad64",
+    "_._8ISubject": "0x8014acd0",
+    "_vt.Q24EALA8Resource": "0x802e2ed8",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

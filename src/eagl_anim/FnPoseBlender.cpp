@@ -1,8 +1,41 @@
-// AI-assisted GR8E69 reconstruction. See docs/Animation.md and NOTICE.
+// AI-assisted reconstruction from GR8E69. The whole file; see docs/Animation.md and NOTICE.
 #include "EAGLAnim/FnPoseBlender.h"
 #include "EAGLAnim/RawPoseMath.h"
 
 namespace EAGLAnim {
+// Stand-ins for six functions that the original linker dropped, two here and four before EvalSQT. Each has left a 0.0f
+// and a 1.0f, the constants of FastQuatBlendF4. They were probably steps of the blends below, small enough for -O3 to
+// inline every call (see BoneMask.cpp). What else they did is unknown.
+void FnPoseBlender::UnknownBlend1(float w, const float *a, const float *b, float *out) { FastQuatBlendF4(w, a, b, out); }
+void FnPoseBlender::UnknownBlend2(float w, const float *a, const float *b, float *out) { FastQuatBlendF4(w, a, b, out); }
+
+void FnPoseBlender::Blend(int numBones, float w, const float *pose0, const float *pose1, float *result,
+                          const BoneMask *mask) {
+    int i;
+    if (!mask) {
+        int j = 0;
+        for (i = 0; i < numBones; i++) {
+            j += 4;
+            FastQuatBlendF4(w, pose0 + j, pose1 + j, result + j);
+            j += 4;
+            LinearBlendF3(w, pose0 + j, pose1 + j, result + j);
+            j += 4;
+        }
+    } else {
+        int j = 0;
+        for (i = 0; i < numBones; i++) {
+            j += 4;
+            if (mask->GetBone(i)) {
+                FastQuatBlendF4(w, pose0 + j, pose1 + j, result + j);
+                j += 4;
+                LinearBlendF3(w, pose0 + j, pose1 + j, result + j);
+                j += 4;
+            } else
+                j += 8;
+        }
+    }
+}
+
 inline void FnPoseBlender::AlignRoot(float *p) {
     EAGL::Transform mat;
     COORD4 q, t;
@@ -30,6 +63,11 @@ inline void FnPoseBlender::BlendRotation(int i, float w, float *output) {
     int quatOffset = i * 12 + 4;
     FastQuatBlendF4(w, mPose[0] + quatOffset, mPose[1] + quatOffset, output + quatOffset);
 }
+
+void FnPoseBlender::UnknownBlend3(float w, const float *a, const float *b, float *out) { FastQuatBlendF4(w, a, b, out); }
+void FnPoseBlender::UnknownBlend4(float w, const float *a, const float *b, float *out) { FastQuatBlendF4(w, a, b, out); }
+void FnPoseBlender::UnknownBlend5(float w, const float *a, const float *b, float *out) { FastQuatBlendF4(w, a, b, out); }
+void FnPoseBlender::UnknownBlend6(float w, const float *a, const float *b, float *out) { FastQuatBlendF4(w, a, b, out); }
 
 bool FnPoseBlender::EvalSQT(float currentTime, float *output, const BoneMask *mask) {
     int i;

@@ -494,20 +494,6 @@ begin_table _vt.Q44EALA9Character9Operation8Operator
     method IsAuthoredTransition__Q44EALA9Character9Operation8OperatorUiUi
 end_table _vt.Q44EALA9Character9Operation8Operator
 
-begin_table _vt.Q34EALA9Character4Task.8ISubject, -8
-    method MarkForDestruction__8ISubjecti
-    method _._Q34EALA9Character4Task, -8
-    method Destroy__13IDestructible
-end_table _vt.Q34EALA9Character4Task.8ISubject
-
-begin_table _vt.Q34EALA9Character4Task
-    task_evaluate type=4Task, pose=4Task
-    task_motion
-    method __pure_virtual
-    task_messages
-    task_types
-end_table _vt.Q34EALA9Character4Task
-
 # Game objects and their secondary interfaces
 
 begin_table _vt.11CAnimObject.Q34EALA9Character19ChoreographerClient, -56

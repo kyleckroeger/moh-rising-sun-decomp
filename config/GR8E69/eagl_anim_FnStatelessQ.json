@@ -1,6 +1,6 @@
 {
-  "id": "eagl_anim_fn_stateless_f3_control",
-  "source": "src/eagl_anim/FnStatelessF3Control.cpp",
+  "id": "eagl_anim_FnStatelessQ",
+  "source": "src/eagl_anim/FnStatelessQ.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -18,86 +18,98 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8020579c",
-      "size": 852
+      "address": "0x80203d8c",
+      "size": 3276
     },
     {
       "name": ".rodata",
-      "address": "0x802bf270",
-      "size": 8
+      "address": "0x802bf228",
+      "size": 32
     },
     {
-      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim13FnStatelessF3",
-      "address": "0x802ed5e8",
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim12FnStatelessQ",
+      "address": "0x802ed530",
       "size": 184,
       "target_name": ".data"
     }
   ],
   "functions": [
     {
-      "name": "GetTargetCheckSum__CQ28EAGLAnim13FnStatelessF3",
-      "address": "0x8020579c",
+      "name": "EvalSQT__Q28EAGLAnim12FnStatelessQfPfPCQ28EAGLAnim8BoneMask",
+      "address": "0x80203d8c",
+      "size": 1480,
+      "binding": 1
+    },
+    {
+      "name": "EvalSQTMask__Q28EAGLAnim12FnStatelessQfPfPCQ28EAGLAnim8BoneMaskbif",
+      "address": "0x80204354",
+      "size": 900,
+      "binding": 1
+    },
+    {
+      "name": "GetTargetCheckSum__CQ28EAGLAnim12FnStatelessQ",
+      "address": "0x802046d8",
       "size": 12,
       "binding": 1
     },
     {
-      "name": "__Q28EAGLAnim13FnStatelessF3",
-      "address": "0x802057a8",
-      "size": 68,
+      "name": "__Q28EAGLAnim12FnStatelessQ",
+      "address": "0x802046e4",
+      "size": 76,
       "binding": 1
     },
     {
-      "name": "_._Q28EAGLAnim13FnStatelessF3",
-      "address": "0x802057ec",
+      "name": "_._Q28EAGLAnim12FnStatelessQ",
+      "address": "0x80204730",
       "size": 96,
       "binding": 1
     },
     {
-      "name": "SetAnimMemoryMap__Q28EAGLAnim13FnStatelessF3PQ28EAGLAnim13AnimMemoryMap",
-      "address": "0x8020584c",
+      "name": "SetAnimMemoryMap__Q28EAGLAnim12FnStatelessQPQ28EAGLAnim13AnimMemoryMap",
+      "address": "0x80204790",
       "size": 8,
       "binding": 1
     },
     {
-      "name": "GetLength__CQ28EAGLAnim13FnStatelessF3Rf",
-      "address": "0x80205854",
+      "name": "GetLength__CQ28EAGLAnim12FnStatelessQRf",
+      "address": "0x80204798",
       "size": 100,
       "binding": 1
     },
     {
-      "name": "GetAttributes__CQ28EAGLAnim13FnStatelessF3",
-      "address": "0x802058b8",
+      "name": "GetAttributes__CQ28EAGLAnim12FnStatelessQ",
+      "address": "0x802047fc",
       "size": 12,
       "binding": 1
     },
     {
-      "name": "Eval__Q28EAGLAnim13FnStatelessF3ffPf",
-      "address": "0x802058c4",
+      "name": "Eval__Q28EAGLAnim12FnStatelessQffPf",
+      "address": "0x80204808",
       "size": 60,
       "binding": 1
     },
     {
-      "name": "UseFPS__Q28EAGLAnim13FnStatelessF3b",
-      "address": "0x80205900",
+      "name": "UseFPS__Q28EAGLAnim12FnStatelessQb",
+      "address": "0x80204844",
       "size": 152,
       "binding": 1
     },
     {
-      "name": "GetAnimatedBones__Q28EAGLAnim13FnStatelessF3PQ28EAGLAnim8BoneMaskRiN22",
-      "address": "0x80205998",
+      "name": "GetAnimatedBones__Q28EAGLAnim12FnStatelessQPQ28EAGLAnim8BoneMaskRiN22",
+      "address": "0x802048dc",
       "size": 116,
       "binding": 1
     },
     {
-      "name": "GetAnimatedBonesAux__Q28EAGLAnim13FnStatelessF3PQ28EAGLAnim8BoneMaskRiN22",
-      "address": "0x80205a0c",
-      "size": 228,
+      "name": "GetAnimatedBonesAux__Q28EAGLAnim12FnStatelessQPQ28EAGLAnim8BoneMaskRiN22",
+      "address": "0x80204950",
+      "size": 264,
       "binding": 1
     }
   ],
   "externals": {
+    "EvalSQTfast__Q28EAGLAnim13FnStatelessF3fPfPCQ28EAGLAnim8BoneMaskbif": "0x80205438",
     "FindMatchTime__CQ28EAGLAnim6FnAnimRCQ28EAGLAnim15MatchPhaseInputRf": "0x801ee158",
-    "EvalSQT__Q28EAGLAnim13FnStatelessF3fPfPCQ28EAGLAnim8BoneMask": "0x80204a58",
     "EvalPhase__Q28EAGLAnim6FnAnimfRQ28EAGLAnim10PhaseValue": "0x801ee168",
     "EvalVel2D__Q28EAGLAnim6FnAnimfPf": "0x801ee170",
     "EvalEvent__Q28EAGLAnim6FnAnimffPPQ28EAGLAnim12EventHandlerPv": "0x801ee178",
@@ -117,6 +129,6 @@
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "original_file": "FnStatelessF3.cpp",
-  "original_file_index": 2765
+  "original_file": "FnStatelessQ.cpp",
+  "original_file_index": 2763
 }

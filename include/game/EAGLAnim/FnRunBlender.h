@@ -32,6 +32,12 @@ class FnRunBlender : public FnAnim {
     void AlignVel(float *) const;
     bool BlendVel(float, float, float *) const;
     bool BlendFacing(float, float, float *) const;
+    // Stand-ins; see FnRunBlender.cpp.
+    float UnknownZero() const;
+    bool BlendBeginFacing(float *) const;
+    bool BlendEndFacing(float *) const;
+    void ComputeAlignQ(const float *, const float *, COORD4 &) const;
+    void UnknownRange(const float *values, float &least, float &greatest) const;
     const AnimMemoryMap **mAnims;
     const PhaseChan **mPhases;
     const AnimMemoryMap **mVels;

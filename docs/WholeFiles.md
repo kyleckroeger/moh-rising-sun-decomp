@@ -82,6 +82,11 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `EAGL::UnknownBeforeInitialize` in `dlopen.cpp` | The string `"Model"` between the strings of `Resolve` and `Initialize`; `ModelType` has its own copy. |
 | `EAGL::DynamicLoader::AddPatchAddress` in `dlopen.cpp` | Its label, `"DynamicLoader::AddPatchAddress"`, after `dlsym`'s constants. |
 | `Unknown1` to `Unknown5` in `dlopen.cpp` | The bytes `""`, `"R"`, `"h"`, `""` and `"Id"` between and behind the type names. |
+| `ScratchBuffer::AllocateBuffer` in `ScratchBuffer.cpp` (EAGLAnim) | The allocation label `ScratchBuffer::mBuffer`. The other two functions are in the original. |
+| `FnTurnBlender::ComputeAlignQ` | `1.0, 0.5, 0.0` between the constructor's constants and `CycleTime`'s, as in `AlignCycleBeginEnd`. |
+| `FnRunBlender::BlendBeginFacing`, `BlendEndFacing` | A `0.0f` and the integer conversion's double after `BlendFacing`'s constants. `FnTurnBlender` has functions of these names. |
+| `FnRunBlender::ComputeAlignQ`, `UnknownRange`, `UnknownZero` | `1.0, 0.5, 0.0`; `9999999.0, -9999999.0`; and a `0.0f` before `EvalVel2D`'s constants. |
+| `FnPoseBlender::UnknownBlend1` to `UnknownBlend6` | Six pairs of `0.0, 1.0`, the constants of `FastQuatBlendF4`: two before `Blend`'s and four before `EvalSQT`'s. |
 | `CParticleSystem::RemovedFunction` in `particlesystem.cpp` | A `1.0f` and a `0.0f` between the constants of `GetParticleAcceleration` and `SetSystemInitialVelocity`. |
 | `CParticleSystem::SetSystemAcceleration` in `particlesystem.cpp` | A second copy of `SetSystemInitialVelocity`'s two constants. Frontline has the function. |
 | `freopen` in `MallocInit.cpp` | The same: the startup function is `_GLOBAL_.I.freopen`. Nothing else in the game defines it. |

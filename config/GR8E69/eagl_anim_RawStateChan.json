@@ -18,8 +18,8 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x801ed9f4",
-      "size": 932
+      "address": "0x801ed898",
+      "size": 1280
     },
     {
       "name": ".rodata",
@@ -34,6 +34,12 @@
     }
   ],
   "functions": [
+    {
+      "name": "Decode__CQ28EAGLAnim14FnRawStateChanPUcT1",
+      "address": "0x801ed898",
+      "size": 348,
+      "binding": 1
+    },
     {
       "name": "EvalState__Q28EAGLAnim14FnRawStateChanfPQ28EAGLAnim5State",
       "address": "0x801ed9f4",
@@ -66,7 +72,6 @@
     }
   ],
   "externals": {
-    "Decode__CQ28EAGLAnim14FnRawStateChanPUcT1": "0x801ed898",
     "_._Q28EAGLAnim15FnAnimMemoryMap": "0x801ee1e0",
     "_12EAGLInternal.EAGLFree": "0x802d2e0c",
     "GetTargetCheckSum__CQ28EAGLAnim15FnAnimMemoryMap": "0x801ee22c",

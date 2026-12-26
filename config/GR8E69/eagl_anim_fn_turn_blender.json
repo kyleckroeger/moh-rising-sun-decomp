@@ -19,12 +19,12 @@
     {
       "name": ".text",
       "address": "0x80202a48",
-      "size": 4612
+      "size": 4796
     },
     {
       "name": ".rodata",
       "address": "0x802bf0f8",
-      "size": 288
+      "size": 296
     },
     {
       "name": ".data",
@@ -52,24 +52,6 @@
       "binding": 1
     },
     {
-      "name": "ComputeCycleIdx__CQ28EAGLAnim13FnTurnBlenderfff",
-      "address": "0x80203af4",
-      "size": 92,
-      "binding": 1
-    },
-    {
-      "name": "AlignCycleBeginEnd__Q28EAGLAnim13FnTurnBlenderi",
-      "address": "0x80203100",
-      "size": 668,
-      "binding": 1
-    },
-    {
-      "name": "AlignRootQ__CQ28EAGLAnim13FnTurnBlenderPf",
-      "address": "0x80203b50",
-      "size": 252,
-      "binding": 1
-    },
-    {
       "name": "EvalVel2D__Q28EAGLAnim13FnTurnBlenderfPf",
       "address": "0x80202de4",
       "size": 404,
@@ -79,6 +61,12 @@
       "name": "BlendVel__CQ28EAGLAnim13FnTurnBlenderffPf",
       "address": "0x80202f78",
       "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "AlignCycleBeginEnd__Q28EAGLAnim13FnTurnBlenderi",
+      "address": "0x80203100",
+      "size": 668,
       "binding": 1
     },
     {
@@ -122,10 +110,27 @@
       "address": "0x80203aec",
       "size": 8,
       "binding": 1
+    },
+    {
+      "name": "ComputeCycleIdx__CQ28EAGLAnim13FnTurnBlenderfff",
+      "address": "0x80203af4",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "AlignRootQ__CQ28EAGLAnim13FnTurnBlenderPf",
+      "address": "0x80203b50",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "CycleTime__CQ28EAGLAnim13FnTurnBlenderfff",
+      "address": "0x80203c4c",
+      "size": 184,
+      "binding": 1
     }
   ],
   "externals": {
-    "CycleTime__CQ28EAGLAnim13FnTurnBlenderfff": "0x80203c4c",
     "GetStillPose__CQ28EAGLAnim8SkeletonPfPCQ28EAGLAnim8BoneMask": "0x801ec810",
     "GetScratchBuffer__Q28EAGLAnim13ScratchBufferi": "0x801ed018",
     "Blend__Q28EAGLAnim13FnPoseBlenderifPCfT3PfPCQ28EAGLAnim8BoneMask": "0x801fec94",
@@ -153,8 +158,9 @@
     "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0"
   },
   "discarded_functions": [
-    "ComputeAlignQ__CQ28EAGLAnim13FnTurnBlenderPfT1R6COORD4"
+    "ComputeAlignQ__CQ28EAGLAnim13FnTurnBlenderPCfT1R6COORD4"
   ],
   "undefined_in_discarded_code": [],
-  "original_file": "FnTurnBlender.cpp"
+  "original_file": "FnTurnBlender.cpp",
+  "original_file_index": 2759
 }

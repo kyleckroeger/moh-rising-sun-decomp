@@ -1,0 +1,185 @@
+{
+  "id": "eagl_anim_fn_run_blender",
+  "source": "src/eagl_anim/FnRunBlender.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80200c3c",
+      "size": 7692
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf020",
+      "size": 216
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q28EAGLAnim12FnRunBlender",
+      "address": "0x802ed3f0",
+      "size": 160,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "_._Q28EAGLAnim12FnRunBlender",
+      "address": "0x80200c3c",
+      "size": 480,
+      "binding": 1
+    },
+    {
+      "name": "EvalSQT__Q28EAGLAnim12FnRunBlenderfPfPCQ28EAGLAnim8BoneMask",
+      "address": "0x80200e1c",
+      "size": 592,
+      "binding": 1
+    },
+    {
+      "name": "SetWeight__Q28EAGLAnim12FnRunBlenderf",
+      "address": "0x8020106c",
+      "size": 1360,
+      "binding": 1
+    },
+    {
+      "name": "EvalVel2D__Q28EAGLAnim12FnRunBlenderfPf",
+      "address": "0x802015bc",
+      "size": 792,
+      "binding": 1
+    },
+    {
+      "name": "FindMatchTime__CQ28EAGLAnim12FnRunBlenderRCQ28EAGLAnim15MatchPhaseInputRf",
+      "address": "0x802018d4",
+      "size": 712,
+      "binding": 1
+    },
+    {
+      "name": "AlignCycleBeginEnd__Q28EAGLAnim12FnRunBlenderi",
+      "address": "0x80201b9c",
+      "size": 728,
+      "binding": 1
+    },
+    {
+      "name": "AlignVel__CQ28EAGLAnim12FnRunBlenderPf",
+      "address": "0x80201e74",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "BlendVel__CQ28EAGLAnim12FnRunBlenderffPf",
+      "address": "0x80201f8c",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "BlendFacing__CQ28EAGLAnim12FnRunBlenderffPf",
+      "address": "0x80202114",
+      "size": 868,
+      "binding": 1
+    },
+    {
+      "name": "ComputeRootQ__CQ28EAGLAnim12FnRunBlenderffR6COORD4",
+      "address": "0x80202478",
+      "size": 584,
+      "binding": 1
+    },
+    {
+      "name": "__Q28EAGLAnim12FnRunBlender",
+      "address": "0x802026c0",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "Eval__Q28EAGLAnim12FnRunBlenderffPf",
+      "address": "0x80202738",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "CycleTime__CQ28EAGLAnim12FnRunBlenderfff",
+      "address": "0x80202774",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "ComputeCycleIdx__CQ28EAGLAnim12FnRunBlenderfff",
+      "address": "0x8020282c",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "EvalPhase__Q28EAGLAnim12FnRunBlenderfRQ28EAGLAnim10PhaseValue",
+      "address": "0x80202888",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AlignRootQ__CQ28EAGLAnim12FnRunBlenderPf",
+      "address": "0x80202890",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "GetFrequency__CQ28EAGLAnim12FnRunBlender",
+      "address": "0x8020298c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "ComputeBeginRootQ__CQ28EAGLAnim12FnRunBlenderR6COORD4",
+      "address": "0x80202994",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "ComputeEndRootQ__CQ28EAGLAnim12FnRunBlenderR6COORD4",
+      "address": "0x802029c0",
+      "size": 136,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_Q28EAGLAnim17MemoryPoolManager.gMemoryManager": "0x802d2e5c",
+    "GetScratchBuffer__Q28EAGLAnim13ScratchBufferi": "0x801ed018",
+    "FreeBuffer__Q28EAGLAnim13ScratchBuffer": "0x801ecfb4",
+    "_vt.Q28EAGLAnim11FnAnimSuper": "0x802ec708",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "GetStillPose__CQ28EAGLAnim8SkeletonPfPCQ28EAGLAnim8BoneMask": "0x801ec810",
+    "Blend__Q28EAGLAnim13FnPoseBlenderifPCfT3PfPCQ28EAGLAnim8BoneMask": "0x801fec94",
+    "sqrtf": "0x80270538",
+    "GetTargetCheckSum__CQ28EAGLAnim6FnAnim": "0x801ee140",
+    "UseFPS__Q28EAGLAnim6FnAnimb": "0x801ee148",
+    "GetLength__CQ28EAGLAnim6FnAnimRf": "0x801ee150",
+    "EvalEvent__Q28EAGLAnim6FnAnimffPPQ28EAGLAnim12EventHandlerPv": "0x801ee178",
+    "EvalWeights__Q28EAGLAnim6FnAnimfPf": "0x801ee180",
+    "EvalState__Q28EAGLAnim6FnAnimfPQ28EAGLAnim5State": "0x801ee188",
+    "EvalPose__Q28EAGLAnim6FnAnimfPCQ28EAGLAnim15PosePaletteBankPf": "0x801ee190",
+    "FindTime__Q28EAGLAnim6FnAnimRCQ28EAGLAnim9StateTestfRf": "0x801ee198",
+    "GetPhaseChan__Q28EAGLAnim6FnAnim": "0x801ee1a0",
+    "GetAttributes__CQ28EAGLAnim6FnAnim": "0x801ee1b8",
+    "GetAnimatedBones__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1a8",
+    "GetAnimatedBonesAux__Q28EAGLAnim6FnAnimPQ28EAGLAnim8BoneMaskRiN22": "0x801ee1b0"
+  },
+  "discarded_functions": [
+    "BlendBeginFacing__CQ28EAGLAnim12FnRunBlenderPf",
+    "BlendEndFacing__CQ28EAGLAnim12FnRunBlenderPf",
+    "ComputeAlignQ__CQ28EAGLAnim12FnRunBlenderPCfT1R6COORD4",
+    "GetOffset__CQ28EAGLAnim12FnRunBlender",
+    "UnknownRange__CQ28EAGLAnim12FnRunBlenderPCfRfT2",
+    "UnknownZero__CQ28EAGLAnim12FnRunBlender"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "FnRunBlender.cpp",
+  "original_file_index": 2757
+}

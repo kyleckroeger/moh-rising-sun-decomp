@@ -190,7 +190,7 @@ the list. Its base destructor also matches. Those four functions account for 456
 The mesh constructor, destructor, placement operators and `AddParticles` match together, including
 their shared literals. The constructor initializes the STLport allocator proxy and a circular list
 sentinel after the two matrix checks. See [STLport](STLport.md) for the container source and license.
-The [base constructor](../src/particles/iparticle_ctor.cpp) also matches all
+The [base constructor](../src/particles/particlesystemmanager.cpp) also matches all
 92 bytes at `0x80066438`.
 
 [ReleaseParticles](../src/particles/meshparticlesystem.cpp) matches all

@@ -1,6 +1,61 @@
-// AI-assisted reconstruction from GR8E69. See docs/LightVolumes.md.
+// AI-assisted reconstruction of the whole of lightvolman.cpp; see docs/LightVolumes.md. The volumes a scene node is in, sorted
+// by priority, with the blend from the previous one to the current one.
+#include "profile.h"
+#include <algorithm>
 #include "LightVolumeManager.h"
 #include "Light.h"
+
+
+CLightVolumeManager::CLightVolumeManager() { Reset(); }
+CLightVolumeManager::~CLightVolumeManager() { Reset(); }
+void CLightVolumeManager::Reset() {
+    for (int i = 3; i >= 0; i--)
+        volumes[i] = 0;
+    previous = 0;
+    transitionRemaining = 0.0f;
+    transitionDuration = 10.0f;
+}
+void CLightVolumeManager::Update(float elapsed) {
+    if (previous) {
+        transitionRemaining -= elapsed;
+        if (!(transitionRemaining > 0.0f))
+            previous = 0;
+    }
+}
+void CLightVolumeManager::AddVolume(BPDLightVolume *volume) {
+    if (volumes[3] == 0) {
+        BPDLightVolume *top = volumes[0];
+        for (int i = 0; i < 4; i++) {
+            if (volumes[i] == 0) {
+                volumes[i] = volume;
+                break;
+            }
+            if (volumes[i]->priority < volume->priority) {
+                _STL::copy_backward(volumes + i, volumes + 3, volumes + 4);
+                volumes[i] = volume;
+                break;
+            }
+        }
+        if (top != volumes[0])
+            UpdateTransition(top);
+    }
+}
+void CLightVolumeManager::RemoveVolume(BPDLightVolume *volume) {
+    BPDLightVolume *top = volumes[0];
+    for (int i = 0; i < 4; i++) {
+        if (volumes[i] == volume) {
+            volumes[i] = 0;
+            for (int j = i + 1; j < 4 && volumes[j]; j++) {
+                volumes[j - 1] = volumes[j];
+                volumes[j] = 0;
+            }
+            if (top != volumes[0])
+                UpdateTransition(top);
+            return;
+        }
+    }
+}
+
 extern "C" float sqrtf(float);
 
 static BPDLight g_BlendLights[4] = {
@@ -98,4 +153,20 @@ BPDLightVolume *CLightVolumeManager::GetVolume() const {
         }
     }
     return &g_BlendLightVolume;
+}
+
+
+void DebugMsg(const char *, ...);
+void CLightVolumeManager::UpdateTransition(BPDLightVolume *outgoing) {
+    if (previous) {
+        DebugMsg("CLightVolumeManager::UpdateTransition():  Still transitioning!!!\n");
+        if (previous == volumes[0])
+            transitionRemaining = transitionDuration - transitionRemaining;
+    } else {
+        transitionRemaining = transitionDuration;
+    }
+    if (outgoing == 0)
+        previous = CLight::GetDefaultLightVolume();
+    else
+        previous = outgoing;
 }

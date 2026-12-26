@@ -1,33 +1,42 @@
 {
-  "id": "light_volume_manager",
-  "source": "src/lighting/LightVolumeManager.cpp",
+  "id": "lightvolman",
+  "source": "src/lighting/lightvolman.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
-    "include/game-containers",
-    "include/stlport-runtime",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/stlport-containers"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x80131758",
-      "size": 616
+      "size": 1772
     },
     {
       "name": ".rodata",
-      "address": "0x802a7a64",
-      "size": 12
+      "address": "0x802a7a58",
+      "size": 100
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4c48",
+      "size": 240
     }
   ],
   "functions": [
@@ -66,12 +75,26 @@
       "address": "0x80131908",
       "size": 184,
       "binding": 1
+    },
+    {
+      "name": "GetVolume__C19CLightVolumeManager",
+      "address": "0x801319c0",
+      "size": 1020,
+      "binding": 1
+    },
+    {
+      "name": "UpdateTransition__19CLightVolumeManagerP14BPDLightVolume",
+      "address": "0x80131dbc",
+      "size": 136,
+      "binding": 1
     }
   ],
   "externals": {
     "__builtin_delete": "0x801a8990",
     "memmove": "0x8026668c",
-    "UpdateTransition__19CLightVolumeManagerP14BPDLightVolume": "0x80131dbc"
+    "GetDefaultLightVolume__6CLight": "0x80130130",
+    "sqrtf": "0x80270538",
+    "DebugMsg__FPCce": "0x80279094"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

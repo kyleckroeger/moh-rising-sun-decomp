@@ -222,7 +222,7 @@ class CharacterAndRender(unittest.TestCase):
             return r.trace, r.rd(OTHER), r.rd(OTHER + 16)
 
         for unit, name, first in (
-            ("character_task_dtor", "_._Q34EALA9Character4Task", 16),
+            ("ai_Task", "_._Q34EALA9Character4Task", 16),
             ("character_partition_dtor", "_._Q44EALA9Character8Skeleton9Partition", 0),
             ("scene_AnimObjFactory", "_._11CAnimObjDef", 72),
         ):

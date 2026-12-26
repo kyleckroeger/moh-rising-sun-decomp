@@ -1,5 +1,7 @@
-// AI-assisted partial reconstruction from GR8E69; see docs/Animation.md and src/eagl_anim/NOTICE.
+// AI-assisted reconstruction from GR8E69. The whole file; see docs/Animation.md and NOTICE.
+#pragma implementation "FnStatelessQ.h"
 #include "EAGLAnim/FnStatelessQ.h"
+
 namespace EAGLAnim {
 union QuaternionBits {
     COORD4 q;

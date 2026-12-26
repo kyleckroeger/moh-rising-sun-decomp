@@ -1,6 +1,6 @@
 {
-  "id": "eagl_loading_symbol_pool_insert_remove",
-  "source": "src/eagl_loading/SymbolPoolInsertRemove.cpp",
+  "id": "eagl_sympool",
+  "source": "src/eagl_loading/sympool.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -19,12 +19,12 @@
     {
       "name": ".text",
       "address": "0x801eb0e8",
-      "size": 816
+      "size": 1700
     },
     {
       "name": ".rodata",
       "address": "0x802be9b8",
-      "size": 32
+      "size": 52
     }
   ],
   "functions": [
@@ -39,6 +39,42 @@
       "address": "0x801eb2f8",
       "size": 288,
       "binding": 1
+    },
+    {
+      "name": "Search__Q24EAGL10SymbolPoolPCcRb",
+      "address": "0x801eb418",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "__Q24EAGL10SymbolPool",
+      "address": "0x801eb530",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "FreeMemory__Q24EAGL10SymbolPool",
+      "address": "0x801eb554",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL10SymbolPool",
+      "address": "0x801eb5ac",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "AddSymbol__Q24EAGL10SymbolPoolPCcPv",
+      "address": "0x801eb628",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "Empty__Q24EAGL10SymbolPool",
+      "address": "0x801eb6a8",
+      "size": 228,
+      "binding": 1
     }
   ],
   "externals": {
@@ -46,7 +82,8 @@
     "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
     "_12EAGLInternal.EAGLFree": "0x802d2e0c",
     "strcmp": "0x802669b4",
-    "strlen": "0x80266b70"
+    "strlen": "0x80266b70",
+    "strcpy": "0x80266a7c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

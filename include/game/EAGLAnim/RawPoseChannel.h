@@ -4,12 +4,6 @@
 #pragma interface
 #include "AnimCore.h"
 namespace EAGLAnim {
-void EulF3(float *&, float *);
-void QuatF4(float *&, float *);
-void TranF3(float *&, float *);
-void EulF3Interp(float, float *&, float *&, float *);
-void QuatF4Interp(float, float *&, float *&, float *);
-void TranF3Interp(float, float *&, float *&, float *);
 class RawPoseChannel : public AnimMemoryMap {
   public:
     enum ChannelType { QUAT = 0, EUL = 1, TRAN = 2 };

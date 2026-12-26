@@ -72,9 +72,9 @@ class RunMotion(unittest.TestCase):
         except (FileNotFoundError, ValueError):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
-        cls.path = native('eagl_anim_fn_run_motion')
+        cls.path = native('eagl_anim_fn_run_blender')
         if not (cls.path / 'compiled.elf').exists():
-            raise unittest.SkipTest('Build eagl_anim_fn_run_motion first')
+            raise unittest.SkipTest('Build eagl_anim_fn_run_blender first')
 
     def compare(self, fn, *args):
         r = Run(self.path)

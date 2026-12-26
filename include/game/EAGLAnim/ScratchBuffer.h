@@ -6,6 +6,8 @@
 namespace EAGLAnim {
 class ScratchBuffer {
   public:
+    ScratchBuffer() : mBuffer(0), mSize(0), mRefCount(0) {}
+    void AllocateBuffer(unsigned int size); // Stand-in; see ScratchBuffer.cpp.
     void FreeBuffer();
     void *GetBuffer() { return mBuffer; }
     static ScratchBuffer &GetScratchBuffer(int);

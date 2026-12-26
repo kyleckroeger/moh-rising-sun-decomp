@@ -1,5 +1,7 @@
-// AI-assisted reconstruction of the character task base; see docs/Animation.md. The source file name is unknown.
+#pragma implementation "CharacterTaskBase.h"
+// AI-assisted reconstruction of the character task base; see docs/Animation.md. The whole of source/Character/Task.cpp.
 #include "profile.h"
+#include <map>
 #include "CharacterTask.h"
 namespace EALA {
 namespace Character {

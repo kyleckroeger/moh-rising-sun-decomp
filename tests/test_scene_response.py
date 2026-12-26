@@ -58,7 +58,7 @@ class SceneResponse(unittest.TestCase):
             self.assertEqual(r.rf(lights + 96 + 28, 4), (0, 0, 0, 0))
             return memory(r, lights, 240)
 
-        self.check('lighting_LightVolumeBlend', execute)
+        self.check('lightvolman', execute)
 
     def test_fill_clamp_attenuation_and_empty_slots(self):
         def execute(r):

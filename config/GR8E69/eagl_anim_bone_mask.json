@@ -7,7 +7,8 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-finline-functions"
   ],
   "include_dirs": [
     "include/game",
@@ -18,11 +19,23 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x801ede24",
-      "size": 384
+      "address": "0x801edd98",
+      "size": 524
     }
   ],
   "functions": [
+    {
+      "name": "__Q28EAGLAnim8BoneMaskb",
+      "address": "0x801edd98",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "__Q28EAGLAnim8BoneMaskRCQ28EAGLAnim8BoneMask",
+      "address": "0x801eddc8",
+      "size": 92,
+      "binding": 1
+    },
     {
       "name": "SetAll__Q28EAGLAnim8BoneMaskb",
       "address": "0x801ede24",

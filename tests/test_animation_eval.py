@@ -43,9 +43,9 @@ class RawPoseEvaluation(unittest.TestCase):
         except (FileNotFoundError, ValueError):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
-        cls.path = native('eagl_anim_raw_pose_eval')
+        cls.path = native('eagl_anim_RawPoseChannel')
         if not (cls.path / 'compiled.elf').exists():
-            raise unittest.SkipTest('Build eagl_anim_raw_pose_eval first')
+            raise unittest.SkipTest('Build eagl_anim_RawPoseChannel first')
 
     def check_case(self, time, interp, mask, expected):
         self.assertEqual(exercise(Run(), time, interp, mask), expected)

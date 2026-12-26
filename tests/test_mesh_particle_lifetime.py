@@ -89,7 +89,7 @@ class MeshParticleLifetime(unittest.TestCase):
             r.call("__" + BASE, OBJECT)
             return memory(r, OBJECT, 64)
 
-        header = self.compare("iparticle_ctor", base)
+        header = self.compare("particlesystemmanager", base)
         self.assertEqual(header[16:20], OBJECT.to_bytes(4, "big"))
         self.assertEqual(header[20:], bytes(36) + b"\xa5" * 8)
 
@@ -126,7 +126,7 @@ class MeshParticleLifetime(unittest.TestCase):
             r.call("_._" + BASE, OBJECT, 1)
             return r.trace, r.rd(OBJECT)
 
-        calls, table = self.compare("iparticle_dtor", base)
+        calls, table = self.compare("particlesystemmanager", base)
         self.assertEqual((calls, table), ([("_._9IObserver", OBJECT, 1)], addr("_vt.10ISceneNode")))
 
         def mesh(r):

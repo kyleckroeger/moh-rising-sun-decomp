@@ -35,5 +35,50 @@ inline void FastQuatBlendF4(float w, const float *d0, const float *d1, float *ou
     out[3] *= s;
 }
 
+inline float DegreesToRadians(float degrees) { return degrees * 0.017453292f; }
+// One channel of a raw pose: copied from the frame to the bone, or blended between two frames. A pose's signature
+// holds their addresses.
+inline void EulF3(float *&data, float *output) {
+    float e[3];
+    e[0] = DegreesToRadians(*data++);
+    e[1] = DegreesToRadians(*data++);
+    e[2] = DegreesToRadians(*data++);
+    EulerToQuaternion(e, output);
+}
+
+inline void QuatF4(float *&data, float *output) {
+    output[0] = *data++;
+    output[1] = *data++;
+    output[2] = *data++;
+    output[3] = *data++;
+}
+
+inline void TranF3(float *&data, float *output) {
+    output[4] = *data++;
+    output[5] = *data++;
+    output[6] = *data++;
+}
+
+inline void EulF3Interp(float w, float *&data0, float *&data1, float *output) {
+    EulF3(data0, qt0);
+    EulF3(data1, output);
+    FastQuatBlendF4(w, qt0, output, output);
+}
+
+inline void QuatF4Interp(float w, float *&data0, float *&data1, float *output) {
+    QuatF4(data0, qt0);
+    QuatF4(data1, output);
+    FastQuatBlendF4(w, qt0, output, output);
+}
+
+inline void TranF3Interp(float w, float *&data0, float *&data1, float *output) {
+    TranF3(data0, qt0);
+    TranF3(data1, output);
+    float *d0 = qt0 + 4, *d1 = output + 4;
+    d1[0] = w * (d1[0] - d0[0]) + d0[0];
+    d1[1] = w * (d1[1] - d0[1]) + d0[1];
+    d1[2] = w * (d1[2] - d0[2]) + d0[2];
+}
+
 } // namespace EAGLAnim
 #endif

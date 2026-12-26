@@ -14,20 +14,26 @@
     "include/newlib-compiler",
     "include/newlib"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
-      "address": "0x801ff0ac",
-      "size": 4772
+      "address": "0x801fec94",
+      "size": 5820
     },
     {
       "name": ".rodata",
-      "address": "0x802befa0",
-      "size": 16
+      "address": "0x802bef68",
+      "size": 72
     }
   ],
   "functions": [
+    {
+      "name": "Blend__Q28EAGLAnim13FnPoseBlenderifPCfT3PfPCQ28EAGLAnim8BoneMask",
+      "address": "0x801fec94",
+      "size": 1048,
+      "binding": 1
+    },
     {
       "name": "EvalSQT__Q28EAGLAnim13FnPoseBlenderfPfPCQ28EAGLAnim8BoneMask",
       "address": "0x801ff0ac",
@@ -54,15 +60,22 @@
     }
   ],
   "externals": {
+    "sqrtf": "0x80270538",
     "BuildSQT__Q24EAGL9Transformffffffffff": "0x801e265c",
     "PostMult__Q24EAGL9TransformRCQ24EAGL9Transform": "0x801e20fc",
     "ExtractQuatTrans__CQ24EAGL9TransformP6COORD4T1": "0x801e181c",
     "GetStillPose__CQ28EAGLAnim8SkeletonPfPCQ28EAGLAnim8BoneMask": "0x801ec810",
-    "sqrtf": "0x80270538",
     "_vt.Q28EAGLAnim11FnAnimSuper": "0x802ec708",
     "_12EAGLInternal.EAGLFree": "0x802d2e0c"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "UnknownBlend1__Q28EAGLAnim13FnPoseBlenderfPCfT2Pf",
+    "UnknownBlend2__Q28EAGLAnim13FnPoseBlenderfPCfT2Pf",
+    "UnknownBlend3__Q28EAGLAnim13FnPoseBlenderfPCfT2Pf",
+    "UnknownBlend4__Q28EAGLAnim13FnPoseBlenderfPCfT2Pf",
+    "UnknownBlend5__Q28EAGLAnim13FnPoseBlenderfPCfT2Pf",
+    "UnknownBlend6__Q28EAGLAnim13FnPoseBlenderfPCfT2Pf"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "FnPoseBlender.cpp",
   "original_file_index": 2751

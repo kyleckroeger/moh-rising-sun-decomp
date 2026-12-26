@@ -220,7 +220,7 @@ All formats remain runtime untested.
 
 ### Stateless quaternion evaluators
 
-`src/eagl_anim/FnStatelessQEval.cpp` matches `EvalSQT` (1,480 bytes) and
+`src/eagl_anim/FnStatelessQ.cpp` matches `EvalSQT` (1,480 bytes) and
 `EvalSQTMask` (900 bytes) with the Q control profile, along with the 24-byte
 constant pool at `0x802bf228`.
 
@@ -1004,7 +1004,7 @@ triples start at the next word boundary after those samples. Output halfwords
 are float-slot indices into the SQT buffer. Interpolation takes place after
 each triple has been scaled.
 
-`FnStatelessF3Eval.cpp` matches time selection (1,476 bytes) and masked sampling
+`FnStatelessF3.cpp` matches time selection (1,476 bytes) and masked sampling
 (1,052 bytes), with the complete 32-byte constant pool at `0x802bf248`. The sparse path uses a previous
 key hint and stored timestamps. A masked-out vector consumes no packed input.
 The constant pass tests the mask indices derived from the animated slots.
