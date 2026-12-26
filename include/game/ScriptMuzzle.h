@@ -54,20 +54,15 @@ static inline void ShowGunFlash(const CMatrix &world) {
 
     const float size = 4.0f;
     float angle = MathFunRandomReal(0.0f, 6.28f);
-    CMatrix scaleStorage;
-    CMatrix::CheckClass();
+    CMatrix scaleStorage(CMatrix::Unset);
     CMatrix &scale = scaleStorage;
     scale.BuildScale(size);
-    CMatrix local;
-    CMatrix::CheckClass();
-    local.GetSlot(0);
-
+    CMatrix local(1);
     RotateRoll(local, angle);
     CMatrix::s_TempMat = local;
     local.Multiply(scale, CMatrix::s_TempMat);
 
     CMatrix transform;
-    CMatrix::CheckClass();
     MultiplyRows(transform.row, local, world);
     ((IMovingSceneNode *)flash)->SetTMLocalToWorld(transform);
     flash->collisionId = (EClsnId)-1;

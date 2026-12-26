@@ -77,20 +77,33 @@ class NativeComparisons(unittest.TestCase):
         cls.accepted = [json.loads((config/n).read_text())
                         for n in json.loads((config/'project.json').read_text())['units']]
 
-        # Recreate the former dispatch comparison in memory, with the three
-        # original dispatchers as context and only the script wrapper measured.
-        dispatch = next(u for u in cls.accepted if u['id'] == 'script_sound_dispatch')
+        # Recreate the former dispatch comparison in memory, with only the
+        # script wrapper measured and the rest of its file as context.
+        dispatch = next(u for u in cls.accepted if u['id'] == 'script_bsbifunc')
         work = ROOT / 'build/reconstruction/units' / dispatch['id']
         cls.obj = Elf32((work / 'compiled.o').read_bytes())
         cls.linked_data = (work / 'compiled.elf').read_bytes()
         cls.unit = dict(dispatch, id='compare_script_sound_dispatch',
                         comparison_functions=['BIFunc_AEMSEvent__FPPiPv'],
-                        context_units=[dispatch['id']])
-        context = copy.deepcopy(dispatch)
-        wrapper = context['functions'].pop()
-        cls.wrapper_size = wrapper['size']
-        context['sections'][0]['size'] -= cls.wrapper_size
-        cls.context = [context]
+                        context_units=['context_before', 'context_after'])
+        # The wrapper is in the middle of the file, so the context is the code on each side of it.
+        functions = dispatch['functions']
+        cls.wrapper = next(i for i, f in enumerate(functions) if f['name'] == 'BIFunc_AEMSEvent__FPPiPv')
+        text, *data = dispatch['sections']
+        assert text['name'] == '.text'
+        start = int(text['address'], 16)
+        cls.wrapper_offset = int(functions[cls.wrapper]['address'], 16) - start
+        after = cls.wrapper_offset + functions[cls.wrapper]['size']
+        cls.context = [
+            dict(dispatch, id='context_before', functions=functions[:cls.wrapper],
+                 sections=[dict(text, size=cls.wrapper_offset), *data]),
+            dict(dispatch, id='context_after', functions=functions[cls.wrapper + 1:],
+                 sections=[dict(text, address=hex(start + after), size=text['size'] - after)])]
+
+    def statuses(self, wrapper):
+        expected = ['linked_context'] * len(self.unit['functions'])
+        expected[self.wrapper] = wrapper
+        return expected
 
     def test_registered_full_outputs_and_exact_context(self):
         units = load_comparisons(ROOT)
@@ -108,8 +121,8 @@ class NativeComparisons(unittest.TestCase):
 
         validate_inventory([self.unit], self.context)
         rows = inspect_comparison(self.original, self.obj, Elf32(self.linked_data), self.unit)
-        self.assertEqual([r['status'] for r in rows], ['linked_context'] * 3 + ['exact_unlinked'])
-        self.assertEqual((rows[-1]['size'], rows[-1]['differing_bytes']), (540, 0))
+        self.assertEqual([r['status'] for r in rows], self.statuses('exact_unlinked'))
+        self.assertEqual((rows[self.wrapper]['size'], rows[self.wrapper]['differing_bytes']), (540, 0))
 
     def test_hit_indicator_setup_order_is_part_of_the_match(self):
         unit = next(u for u in self.accepted if u['id'] == 'hud_draw_hit')
@@ -133,11 +146,11 @@ class NativeComparisons(unittest.TestCase):
     def test_partial_unit_still_fails_exact_build_verification(self):
         data = bytearray(self.linked_data)
         text = next(s for s in Elf32(data).sections if s['name'] == '.text')
-        data[text['offset'] + text['size'] - self.wrapper_size] ^= 1
+        data[text['offset'] + self.wrapper_offset] ^= 1
         damaged = Elf32(data)
         rows = inspect_comparison(self.original, self.obj, damaged, self.unit)
-        self.assertEqual([r['status'] for r in rows], ['linked_context'] * 3 + ['partial'])
-        self.assertEqual(rows[-1]['differing_bytes'], 1)
+        self.assertEqual([r['status'] for r in rows], self.statuses('partial'))
+        self.assertEqual(rows[self.wrapper]['differing_bytes'], 1)
         with self.assertRaisesRegex(ValueError, 'Compiled source bytes differ'):
             verify_unit(self.original, damaged, self.unit)
 

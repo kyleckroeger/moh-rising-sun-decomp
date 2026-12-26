@@ -11,8 +11,6 @@ from test_shortlist_partials import Run
 
 def native(name):
     directory = ppc.ROOT / "build/reconstruction/units" / name
-    if name == "script_add_player_ammo":
-        directory = ppc.built_unit(name)
     if not (directory / "compiled.elf").is_file():
         raise unittest.SkipTest("Run reconstruct.py and comparisons.py first")
     return directory
@@ -90,7 +88,7 @@ class FrontlineScripts(unittest.TestCase):
                 source=source, message=message, notify=notify, current=current
             ):
                 popped, state, flags, calls = self.compare(
-                    "script_add_player_ammo", execute
+                    "script_bsbifunc", execute
                 )
                 self.assertEqual(popped, 0)
                 self.assertEqual(
@@ -118,7 +116,7 @@ class FrontlineScripts(unittest.TestCase):
 
         for state in range(-1, 10):
             with self.subTest(state=state):
-                popped, timing = self.compare("script_set_blink_state", execute)
+                popped, timing = self.compare("script_bsbifunc", execute)
                 self.assertEqual((popped, timing[0]), (0, 0.0))
                 if state in (0, 8):
                     self.assertEqual(timing[1:], (0.0, 0.0, 0.0, 86400.0, 0.0))

@@ -50,7 +50,7 @@ handler at word 194 calling the helper at word 9. The helper requests 6.0 units 
 option zero through built-in 110.
 
 The test invokes [the movement
-request](../../src/script/ai_set_run_away_movepoint.cpp#L9-L21) and then independently
+request](../../src/script/bsbifunc.cpp) and then independently
 calls the A* start routine using the point it wrote. The [vertex
 search](../../src/ai/AreaPathGeometryB.cpp#L35-L52) sets candidate Z to zero and uses
 **3D distance**. At high or low elevations the vertical difference alone can satisfy the

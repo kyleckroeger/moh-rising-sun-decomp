@@ -64,8 +64,8 @@ display functions, `PlayVibrationEvent`, `Soldier_GetObjInfo`,
 - **Real classes.** The player and screen constructors use classes with bases and
   members in place of storage and helper calls. `ISceneNode` declares its own
   members, shared by every derived class.
-- **Joined source.** [`display_prompts.cpp`](../../src/script/display_prompts.cpp) holds
-  four neighboring functions that share one constant pool.
+- **Joined source.** The four neighboring prompt functions share one constant pool, now part of
+  [`bsbifunc.cpp`](../../src/script/bsbifunc.cpp).
 - **Named flag.** The three prompt functions name `g_bCoopMultiplayer` through a
   reference before the text is placed. The original forms its address that early, but
   how the source did so is unknown.

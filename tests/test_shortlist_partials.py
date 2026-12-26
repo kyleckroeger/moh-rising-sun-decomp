@@ -15,8 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "build/comparisons"
 PROMOTED = {
     "loading_SymbolPoolSearch": "loading_SymbolPoolSearch",
-    "script_set_expression": "script_set_expression",
-    "script_alias_looping": "script_alias_playback",
+    "script_bsbifunc": "script_bsbifunc",
     "scene_static_init": "scene_StaticObjectInit",
     "scene_static_anim_attempt": "scene_StaticObjectMotionAttempt",
     "scene_tank_add_weapon": "scene_TankObjectAddWeapon",
@@ -566,7 +565,6 @@ class ShortlistComparisons(unittest.TestCase):
             raise unittest.SkipTest("Install optional unicorn for isolated PPC checks")
         if (
             not (ROOT / "orig/GR8E69/MOH3RDVD.ELF").exists()
-            or not (native_directory("script_vibration") / "compiled.elf").exists()
             or any(
                 not (native_directory(u) / "compiled.elf").exists() for u in PROMOTED
             )
@@ -658,24 +656,24 @@ class ShortlistComparisons(unittest.TestCase):
 
     def test_expression(self):
         self.cases(
-            "script_set_expression",
+            "script_bsbifunc",
             itertools.product([-1, 0, 1], [-1, 0], [0, 1], [0.0, 2.0]),
             expression,
         )
 
     def test_alias_looping(self):
         self.cases(
-            "script_alias_looping",
+            "script_bsbifunc",
             itertools.product([0, 7, 123], [0, 1]),
             alias_looping,
         )
 
     def test_soldier_query(self):
-        self.cases("script_soldier_obj_info", [False, True], soldier_info)
+        self.cases("script_bsbifunc", [False, True], soldier_info)
 
     def test_vibration(self):
         self.cases(
-            "script_vibration",
+            "script_bsbifunc",
             itertools.product([False, True], [False, True]),
             vibration,
         )

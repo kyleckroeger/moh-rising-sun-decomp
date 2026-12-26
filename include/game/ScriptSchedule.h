@@ -29,19 +29,6 @@ class BSSchedule {
 };
 typedef char BSScheduleSizeCheck[sizeof(BSSchedule) == 28 ? 1 : -1];
 
-// Original schedulers; these declarations do not allocate them.
-extern BSSchedule g_TargetSearchSchedule;
-extern BSSchedule g_TargetCheckSchedule;
-extern BSSchedule g_DistanceToTargetSchedule;
-extern BSSchedule g_CorpseSearchSchedule;
-extern BSSchedule g_CheckObjectsInsideRangeSchedule;
-extern BSSchedule g_CheckObjectsOutsideRangeSchedule;
-extern BSSchedule g_CheckObjectsInsideAngularRangeSchedule;
-extern BSSchedule g_CheckObjectsOutsideAngularRangeSchedule;
-extern BSSchedule g_CheckObjectsInsideRangeSchedule_Secondary;
-extern BSSchedule g_CheckObjectsOutsideRangeSchedule_Secondary;
-extern BSSchedule g_PositionSchedule;
-
 // Callback types follow the Init and Reset symbols.
 bool DoDistanceToTarget(BSObject *, int, int, int, int, int, int *, int *);
 bool DoTargetSearch(BSObject *, int, int, int, int, int, int *, int *);

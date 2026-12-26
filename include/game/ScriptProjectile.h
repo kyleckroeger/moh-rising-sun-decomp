@@ -7,7 +7,6 @@
 #include "WeaponFactory.h"
 #include "BulletFactory.h"
 
-void AdjustAim(CVector3 &, float);
 typedef CAttachableObject::AttachMesh AttachMesh;
 
 // GR8E69 assumes a requested attachment exists. On a miss this returns

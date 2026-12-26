@@ -93,7 +93,7 @@ services and proposed Enhanced tests. Live replays remain open.
 reach one listener each. Their stored threat positions are 2 and 32.
 Both delayed event 49 calls carry 32. Reversing the input order makes both
 carry 2. [Sound propagation](../../src/ai/AIThreatsSound.cpp#L52-L55) writes
-a static threat, then [timer registration](../../src/script/timer_register.cpp)
+a static threat, then [timer registration](../../src/script/bstimer.cpp)
 retains its address. The test exercises the timer through dispatch and stops
 at the script event boundary.
 
@@ -103,7 +103,7 @@ timer its own snapshot with a validated source handle. Preserve the earlier
 timer when duplicates compete. In either order require A=2 and B=32 at
 dispatch. Cancel one event, destroy its source and reload a checkpoint in
 separate trials. No stale reference, second delivery or leaked payload should
-survive [removal](../../src/script/timer_remove.cpp).
+survive [removal](../../src/script/bstimer.cpp).
 
 ### An unwritten word can skip a listener · `test_noise`
 
@@ -291,7 +291,7 @@ a connection to the two-human co-op tether from this AI helper.
 | --- | --- | --- |
 | `test_rear_hit` | Calling [HitFromBehind](../../src/ai/MMGBehaviorFlags.cpp) at time 10 sets the flag, retry time 15 and event 268. A claimable gun then returns leave. | Trace whether damage actually delivers the notification. Compare [retry and forced assignment](../../src/ai/MMGBehaviorScore.cpp) before changing distance logic. |
 | `test_buddy_contact` | On an enabled buddy, [bumps](../../src/ai/BuddyFollowBehavior.cpp#L147-L160) at 10 and 11 extend the deadline to 16 and 17 with one event 268. Finishing clears the move and signals again. Another bump signals again. | Record physical contact, requested side step and actual motion separately from a blocked shot at a distance. |
-| `test_disguise_noise` | With both player data words at +0x10 and +0x14 set, [IsPlayerDisguised](../../src/script/is_player_disguised.cpp) returns false when armed. [MakeNoise](../../src/ai/AIThreatsMakeNoise.cpp#L26-L44) still suppresses type 48. Type 49 passes. Clearing either word lets both pass. | The weapon query and propagation sink are stubbed. Trace real [trigger noise types](../../src/script/make_noise_from_input_trigger.cpp). Only align the two policies if designers want drawing a weapon to expose this noise. Check all flag pairs and both weapon states. |
+| `test_disguise_noise` | With both player data words at +0x10 and +0x14 set, [IsPlayerDisguised](../../src/script/bsbifunc.cpp) returns false when armed. [MakeNoise](../../src/ai/AIThreatsMakeNoise.cpp#L26-L44) still suppresses type 48. Type 49 passes. Clearing either word lets both pass. | The weapon query and propagation sink are stubbed. Trace real [trigger noise types](../../src/script/bsbifunc.cpp). Only align the two policies if designers want drawing a weapon to expose this noise. Check all flag pairs and both weapon states. |
 | `test_threat_events` | Type 48 [maps to threat kind 2](../../src/ai/AIThreatsSound.cpp). Given kind 2, [ReactToThreat](../../src/ai/AIThreatsReaction.cpp) sends 457 in state 2 and 456 in state 3. States 1 and 4 send neither and leave the reacted flag clear. | Trace numeric state, handler, timer and actual alarm separately. Keep the state distinction until the script's response is known. |
 
 ### Checkpoint and impact controls

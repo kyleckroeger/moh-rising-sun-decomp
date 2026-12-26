@@ -48,7 +48,7 @@ and a [GameCube co-op playthrough description](https://www.youtube.com/watch?v=a
 report the missing final mission. Identify the live co-op code and inventory
 the relevant discs before planning *Supercarrier Sabotage*. The
 [current target](../initial-audit.md) covers one executable and several
-[co-op calls](../../src/script/coop_triggers.cpp) are stubs there.
+[co-op calls](../../src/script/bsbifunc.cpp) are stubs there.
 First test [safe separation and regrouping](mac-port-player-reports.md#human-co-op-and-multiplayer-bots).
 Then try one compartment with interchangeable objective and covering roles.
 For the escape, test limited pilot steering and a rear gunner. Swap roles,

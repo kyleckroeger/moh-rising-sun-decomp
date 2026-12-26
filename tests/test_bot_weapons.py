@@ -61,7 +61,7 @@ class BotWeapons(unittest.TestCase):
                     expected.extend([("add", BOT, 3, 115, 999), ("set", BOT, 3, alternate, 0)])
                     self.assertEqual(r.trace, expected)
 
-        self.check("script_enemy_grenade_weapon", [(0,), (1,)], run)
+        self.check("script_bsbifunc", [(0,), (1,)], run)
 
     def test_weapon_set(self):
         def run(r, one_weapon, grenade_crc):

@@ -347,7 +347,7 @@ class TestOriginalAI(unittest.TestCase):
 
     def test_disguise_noise(self):
         """Compare the script query with the type 48 gate using identical flags."""
-        r = self.fixture("script_is_player_disguised")
+        r = self.fixture("script_bsbifunc")
         r.at("GetPlayer__C6CScenei", lambda: PLAYER)
         r.wr(PLAYER, VT)
         r.slot(VT, 248, lambda: SCRIPT)

@@ -119,7 +119,7 @@ class ScriptLoadSoundTests(unittest.TestCase):
             (True, True, False, 72),
             (True, True, True, 73),
         ]:
-            for r in self.machines("script_sound_from_trigger"):
+            for r in self.machines("script_bsbifunc"):
                 node = NAME if attached else 0
                 r.wr(NAME, BASE)
                 r.slot(BASE, 352, lambda: NAME if soldier else 0)
@@ -151,7 +151,7 @@ class ScriptLoadSoundTests(unittest.TestCase):
                 self.assertEqual(r.trace, [first, ("emitter", table)])
 
     def test_weapon_bring_in(self):
-        for r in self.machines("script_weapon_bring_in"):
+        for r in self.machines("script_bsbifunc"):
             stack, slots = r.script([NAME])
             r.wr(NAME + 0x2EC, INFO)
 

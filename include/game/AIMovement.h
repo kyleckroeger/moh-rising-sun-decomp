@@ -8,8 +8,11 @@
 struct AIScriptDataView {
     unsigned char unknown00[0x5c];
     float visionRange; // +0x5c; used as the line-of-sight distance.
-    unsigned char unknown60[0xa4 - 0x60];
+    unsigned char unknown60[0x84 - 0x60];
+    int grenadeSlot;   // +0x84; the weapon slot holding grenades, or -1.
+    unsigned char unknown88[0xa4 - 0x88];
     BS_STRUCT_Vector_struct movePoint;
+    float grenadeShot; // +0xb0; CAITargeting::TestGrenadeShot's result.
 };
 
 #endif

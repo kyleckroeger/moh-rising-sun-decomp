@@ -214,7 +214,6 @@ pool 8029e6b8, BadAlloc, Buffer, MorphOps, Memory, CrcHeader, Volume, AnimationB
 pool 80299ea0, BadAlloc, Buffer, MorphOps, CrcHeader, Memory
 pool 802b5c58, BadAlloc, Buffer, MorphOps, CrcHeader, Camera, LightBlock
 pool 8029a290, BadAlloc, Buffer, Memory, CrcHeader
-pool 802a54e0, BadAlloc, Memory, Buffer, MorphOps
 pool 802a1d28, BadAlloc, Memory, Buffer, MorphOps, Volume, Memory, BadAlloc, Buffer, MorphOps, Volume
 pool 802adc78, BadAlloc, Memory, Buffer, MorphOps, Volume, FrontEnd, FESimpleImage, FEImage, FEGroup
 pool 802a40a0, BadAlloc, Memory, Buffer, MorphOps, CrcHeader
@@ -338,7 +337,6 @@ pool 802b43d8, FrontEnd, BadAlloc
 pool 802b4638, FrontEnd, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand, FESimpleImage, FEImage
 pool 802b32e0, FrontEnd, BadAlloc, FrontEnd, FESimpleImage, BadAlloc
 pool 802b5448, FrontEnd, BadAlloc, FESimpleImage, FEImage, FrontEnd, BadAlloc, FESimpleImage
-pool 802a5604, FrontEnd, FESimpleImage
 pool 802b5aa0, FrontEnd, FESimpleImage, BadAlloc, Memory, Buffer, MorphOps, Volume, CrcHeader
 pool 802b6208, FrontEnd, FESimpleImage, BadAlloc, FEImage, Memory, Buffer, MorphOps, Volume
 pool 802ad9c0, FrontEnd, FESimpleImage, BadAlloc, FEImage, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand
@@ -354,7 +352,6 @@ pool 80297614, FEStandard, FEListBox
 pool 80297190, FEStandard, FEListBox, FEString
 pool 80297b50, FEStandard, FEListBox, FEGroup
 pool 802b66a0, CRC250, CRC259, CRC268
-pool 802a557c, CRC250, CRC259, CRC268, Sphere, Frustum
 pool 802abfac, CRC250, CRC259, CRC268, FrontEnd, FESimpleImage, FEImage
 
 .irp addr, 8029edfc, 8029f744, 802a7c10, 802adb0c, 802adde0

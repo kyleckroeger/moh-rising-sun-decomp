@@ -112,10 +112,10 @@ coverage credit outside the shared DVD executable.
 ## Script, input and rendering
 
 The [script registrations](Script.md#scheduled-checks-and-gameplay-messages)
-use 583 function names and calculate their uppercase identifiers at
-assembly time. The [controller defaults](research/gameplay-linking.md)
+are 583 rows of `bsbifunc.cpp`, each with the CRC-32 of the uppercase
+function name. The [controller defaults](research/gameplay-linking.md)
 cover all 181 records. Independent [checks](../tests/test_script_tables.py)
-also relink the callbacks at the companion executable's addresses.
+also resolve the callbacks at the companion executable's addresses.
 
 The [EAGL records](../src/data/eagl.s) include the 128-entry graphics
 break queue, free lists, profiler regions, material field sizes and

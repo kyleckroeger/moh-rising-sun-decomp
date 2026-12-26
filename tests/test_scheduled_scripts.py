@@ -66,12 +66,12 @@ class ScheduledScripts(unittest.TestCase):
             raise unittest.SkipTest(str(exc))
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
-    def check(self, unit, case, expected):
-        directory = native('script_' + unit)
+    def check(self, case, expected):
+        directory = native('script_bsbifunc')
         if not (directory / 'compiled.elf').exists():
-            self.skipTest('Build the script units and comparisons first')
+            self.skipTest('Build script_bsbifunc first')
         for version in (None, directory):
-            with self.subTest(unit=unit, candidate=version is not None):
+            with self.subTest(candidate=version is not None):
                 self.assertEqual(expected, case(Run(version)))
 
     def test_distance_to_target(self):
@@ -85,9 +85,9 @@ class ScheduledScripts(unittest.TestCase):
             return result, r.rd(OUT), r.rd(OUT + 4), r.trace
 
         for squared, expected in [(9, (1, 3, 0)), (12, (0, 71, 72)), (25, (1, 5, 0)), (35, (1, 5, 0))]:
-            self.check('target_checks', case, (*expected, []))
+            self.check(case, (*expected, []))
         squared = None
-        self.check('target_checks', case, (0, 71, 72, [
+        self.check(case, (0, 71, 72, [
             ('Unregister__10BSScheduleP8BSObject', addr('g_DistanceToTargetSchedule'), LEFT),
             ('BSObjectTriggerEvent__FP8BSObjectUsPvT0b', LEFT, 67, 0, LEFT, 1)]))
 
@@ -101,7 +101,7 @@ class ScheduledScripts(unittest.TestCase):
         for side, hits in [('Inside', (4,)), ('Outside', (2, 6))]:
             for distance in range(2, 7):
                 expected = (1, distance, 0) if distance in hits else (0, 71, 72)
-                self.check('range_checks', case, expected)
+                self.check(case, expected)
 
     def test_angles(self):
         def case(r):
@@ -113,7 +113,7 @@ class ScheduledScripts(unittest.TestCase):
         # The inside callback normalizes before dropping Z. The outside
         # callback drops Z first, so a 45 degree test can reject both.
         for degrees, use_z, expected in [(45, 0, (0, 0)), (45, 1, (0, 1)), (60, 1, (1, 0))]:
-            self.check('range_checks', case, expected)
+            self.check(case, expected)
 
     def test_message_rollover(self):
         def case(r):
@@ -128,7 +128,7 @@ class ScheduledScripts(unittest.TestCase):
             return (tuple(t[-1] for t in r.trace), struct.unpack('>3H', r.u.mem_read(OUT + 0x658, 6)),
                     r.rd(addr('g_prompt')), r.rd(addr('g_promptCursor')))
 
-        self.check('prompt_queue', case, ((0, 255, 2, 0), (255, 0, 0), 0, addr('g_promptBuffer')))
+        self.check(case, ((0, 255, 2, 0), (255, 0, 0), 0, addr('g_promptBuffer')))
 
     def test_prompt_wrap(self):
         def case(r):
@@ -139,7 +139,7 @@ class ScheduledScripts(unittest.TestCase):
             return (r.text(buffer + 19 * 80), r.text(buffer), r.rd(addr('g_promptColumn')),
                     r.rd(addr('g_promptCursor')) - buffer)
 
-        self.check('append_prompt', case, ('one two ', 'three', 5, 5))
+        self.check(case, ('one two ', 'three', 5, 5))
 
     def test_display(self):
         def case(r):
@@ -170,9 +170,8 @@ class ScheduledScripts(unittest.TestCase):
             return r.trace
 
         for unit in ('display_prompt_buffer', 'display_prompt', 'display_hint_text'):
-            built = 'display_hint_text' if unit == 'display_prompt' else unit  # One joined source.
-            self.check(built, case, [('xy', 320, 6), ('duration', 5), ('text', 'three'),
-                                    ('xy', 320, 6), ('duration', 5), ('text', 'one two ')])
+            self.check(case, [('xy', 320, 6), ('duration', 5), ('text', 'three'),
+                              ('xy', 320, 6), ('duration', 5), ('text', 'one two ')])
 
     def test_aems_actions(self):
         def case(r):
@@ -191,7 +190,7 @@ class ScheduledScripts(unittest.TestCase):
                                                 (2, 7, 0, [('UpdateSoundEvent__FPvi', DATA, 7)]),
                                                 (3, 7, 0, [('EndSoundEvent__FPvi', DATA, 7)]),
                                                 (4, 7, -12, [])]:
-            self.check('sound_dispatch', case, (result & 0xffffffff, 88 if action == 4 else 44, events))
+            self.check(case, (result & 0xffffffff, 88 if action == 4 else 44, events))
 
     def test_aems_sender_survives_soldier_query(self):
         def case(r):
@@ -209,4 +208,4 @@ class ScheduledScripts(unittest.TestCase):
 
         for soldier in (0, NODE, RIGHT):
             with self.subTest(soldier=soldier):
-                self.check('sound_dispatch', case, (7, [('soldier', NODE), ('send', DATA, NODE)]))
+                self.check(case, (7, [('soldier', NODE), ('send', DATA, NODE)]))

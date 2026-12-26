@@ -14,7 +14,13 @@ struct BuiltInFunctionStruct_ {
 
 typedef BuiltInFunctionStruct_ BSBuiltinView;
 
+class PopUpMessageHandler;
+
+// Defined by bsbifunc.cpp, which stores them in this order.
 extern BSBuiltinView *g_pBuiltInFunctions;
+extern PopUpMessageHandler *g_pPopUpMessageHandler;
+extern int g_CurrentHintPrompts[20];
 extern int g_iCurrentBIFIndex;
+extern int g_pNumBuiltInFunctions;
 
 #endif

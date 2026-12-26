@@ -25,7 +25,5 @@ struct MPWeaponSetResource {
     unsigned char unknown_0[8];
     MPWeaponSetData *data; // +0x8
 };
-// Level resource found by BSInitBIFuncs (TLT resource type 13).
-extern MPWeaponSetResource *g_pMPWeaponSet;
 
 #endif

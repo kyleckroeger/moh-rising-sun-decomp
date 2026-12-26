@@ -200,7 +200,7 @@ class GameplaySetup(unittest.TestCase):
     def test_signed_xy_movement_and_stack(self):
         for point, rate, delta in [((3, 5, 20), (-0.1, 0.1, 0), (-1, 0, 0)),
                                    ((6, 2, -1), (0.1, -0.1, 0), (2, -3, 0))]:
-            offset, calls = self.check('script_move_from_obj_to_obj', move, point)
+            offset, calls = self.check('script_bsbifunc', move, point)
             self.assertEqual(offset, 0)
             self.assertEqual(calls, (('distance', point, (4, 5, 6)), ('translate', rate, delta, 55)))
 
@@ -215,8 +215,8 @@ class GameplaySetup(unittest.TestCase):
 
     def test_sound_stub(self):
         name = 'PlaySoundFromTriggerOrObject__FP13TriggerObjectP8BSObjectPviiR8CVector3'
-        self.assertEqual(self.check('script_sound_from_trigger_stub',
-                                   lambda r: r.call(name, TRIGGER, SCRIPT, STATE, 5, 6, OBJ)), 0xffffffff)
+        self.assertEqual(self.check('script_bsbifunc',
+                                    lambda r: r.call(name, TRIGGER, SCRIPT, STATE, 5, 6, OBJ)), 0xffffffff)
 
     def test_tracer_lifetime(self):
         calls = self.check('projectile_tracer', tracer)

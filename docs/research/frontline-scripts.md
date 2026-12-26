@@ -41,15 +41,11 @@ The table omits the `BIFunc_` prefix on built-ins.
   The prompt paths distinguish team kills, ordinary kills and self kills.
   The attacker can be a tank. The victim prompt can include a weapon name.
   The append call uses the word at player offset 4312 and the display call
-  uses the halfword at 4314. Extending `script_position_and_prompts` after
-  `GetMPWeaponPrompt` lets the compiler place the empty name initializer at
-  `0x802a606c` inside one contiguous 64-byte pool. A separate object would
-  overlap four bytes of the previous unit's alignment padding.
+  uses the halfword at 4314. The empty name initializer at `0x802a606c` is in
+  the pool of `bsbifunc.cpp`.
 - `GetPropById` skips the caller and scans boxes before falling back to
   tanks. The initial distance limit is 1,000. The original repeats the
-  square root for a winning candidate. The four-byte `.rodata.id_field`
-  pool is identical to the one owned by `script_soldier_attach`. The
-  manifest uses `shared_from` for that whole pool.
+  square root for a winning candidate.
 - `SetMood` selects the facial expression, jaw motion and blink state,
   preserving the number and order of random draws. Mood 2 reads an
   expression word at soldier offset `+0x10e8`. `SetBlinkState` inlines

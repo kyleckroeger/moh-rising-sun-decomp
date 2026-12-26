@@ -307,9 +307,7 @@ class SourceVerification(unittest.TestCase):
                                      (0x802AA878, 'moh_init_script', 28),
                                      (0x802AB3DC, 'moh_gunshot_send', 8),
                                      (0x802AB4A0, 'moh_vehicle_oneshot', 8),
-                                     (0x802A5D18, 'script_soldier_attach', 8),
-                                     (0x802A55FC, 'script_soldier_attach', 8),
-                                     (0x802A5C78, 'script_set_prop_draw', 8),
+                                     (0x802A54E0, 'script_bsbifunc', 3016),
                                      (0x802A705C, 'scene_ObjCreateGerman', 12),
                                      (0x802A701C, 'scene_ObjCreateGerman', 36),
                                      (0x802A722C, 'scene_ObjCreateCollisionVolume', 180),
@@ -530,9 +528,16 @@ class SharedPoolPolicy(unittest.TestCase):
                 validate_shared_rodata(self.unit, dict(pool, **change), self.units)
 
     def test_named_owner_requires_the_same_independent_section(self):
-        config = ROOT / 'config/GR8E69'
-        units = {name: json.loads((config / (name + '.json')).read_text())
-                 for name in ('script_soldier_attach', 'script_mmg_props')}
+        # Two former fragments of bsbifunc.cpp, before it became one unit.
+        def pools(**shared):
+            return [dict(name='.rodata.' + name, address=address, size=8, target_name='.rodata', **shared)
+                    for name, address in (('left_hand', '0x802a5d18'), ('right_hand', '0x802a55fc'))]
+
+        scope = dict(category='reconstructed_game', compiler_version='3.8.1', original_file='bsbifunc.cpp',
+                     original_file_index=1146, include_dirs=['include/game'], compiler_flags=['-O2', '-G0'])
+        units = {'script_soldier_attach': dict(scope, id='script_soldier_attach', sections=pools()),
+                 'script_mmg_props': dict(scope, id='script_mmg_props',
+                                          sections=pools(shared_from='script_soldier_attach'))}
         unit = units['script_mmg_props']
         pool = next(s for s in unit['sections'] if s['name'] == '.rodata.left_hand')
         owner = units[pool['shared_from']]

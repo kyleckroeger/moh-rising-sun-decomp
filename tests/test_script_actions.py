@@ -31,10 +31,10 @@ class ScriptActions(unittest.TestCase):
             raise unittest.SkipTest('Pinned executable unavailable')
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
-    def check(self, unit, case):
-        path = native('script_' + unit)
+    def check(self, case):
+        path = native('script_bsbifunc')
         if not (path / 'compiled.elf').exists():
-            self.skipTest('Build ' + unit + ' first')
+            self.skipTest('Build script_bsbifunc first')
         self.assertEqual(case(Run()), case(Run(path)))
 
     def test_projectile_pitch_and_overrides(self):
@@ -86,7 +86,7 @@ class ScriptActions(unittest.TestCase):
             return r.trace
 
         for projectile in (0, 1):
-            self.check('fire_projectile', run)
+            self.check(run)
 
     def test_shot_at_path_from_attachment(self):
         def run(r):
@@ -119,7 +119,7 @@ class ScriptActions(unittest.TestCase):
                                        ('shot', (3, 5, 7), 0, 1, 5, 1)])
             return r.trace
 
-        self.check('fire_projectile_at_path', run)
+        self.check(run)
 
     def test_explosion_at_attach_point(self):
         def run(r):
@@ -155,7 +155,7 @@ class ScriptActions(unittest.TestCase):
         # A miss passes the address just beyond the array to Multiply.
         for attachment, offset in [(6, 80), (77, 160), (90, 240)]:
             with self.subTest(attachment=attachment):
-                self.check('explosion_at_attach_point', run)
+                self.check(run)
 
     def test_impact_visitor(self):
         def run(r):
@@ -186,7 +186,7 @@ class ScriptActions(unittest.TestCase):
 
         for explicit in (False, True):
             for multiplayer, closest in [(1, 0), (0, PROP), (1, PROP)]:
-                self.check('soldier_create_impact' if explicit else 'create_impact', run)
+                self.check(run)
 
     def test_teleport_search_order(self):
         def run(r):
@@ -214,7 +214,7 @@ class ScriptActions(unittest.TestCase):
             return r.trace
 
         for match in (0, 1, 2, 3, 4):
-            self.check('emergency_teleport', run)
+            self.check(run)
 
     def test_ground_probe(self):
         def run(r):
@@ -230,7 +230,7 @@ class ScriptActions(unittest.TestCase):
             return r.rf(DATA)
 
         for distance, expected in [(-1, 5), (4, 1.5)]:
-            self.check('fix_teleport_location', run)
+            self.check(run)
 
     def test_force_and_ejection(self):
         def run(r):
@@ -255,7 +255,7 @@ class ScriptActions(unittest.TestCase):
             self.assertEqual(r.trace[1:], [('push', (0, 1, 0.625), 7), ('push', (0, 1, 0), 3)])
             return r.trace
 
-        self.check('apply_force', run)
+        self.check(run)
 
     def test_relative_bearings(self):
         def run(r):
@@ -282,7 +282,7 @@ class ScriptActions(unittest.TestCase):
             return r.trace
 
         for between in (False, True):
-            self.check('relative_bearing_between' if between else 'target_relative_bearing', run)
+            self.check(run)
 
     def test_relative_speed(self):
         def run(r):
@@ -301,7 +301,7 @@ class ScriptActions(unittest.TestCase):
             return r.trace
 
         for valid in (False, True):
-            self.check('speed_relative_to_player', run)
+            self.check(run)
 
     def test_move_point(self):
         def run(r):
@@ -325,9 +325,9 @@ class ScriptActions(unittest.TestCase):
         for explicit in (False, True):
             for kind, target, expected in [(6, TARGET, (-1, -3, -4)), (10, TARGET, (0.5, 3, 4)),
                                            (11, DATA, (7, 8, 9)), (7, NODE, (10, 20, 30))]:
-                self.check('ai_set_move_point', run)
+                self.check(run)
         explicit, kind, target, expected = False, 4, 0, (10, 20, 30)
-        self.check('ai_set_move_point', run)
+        self.check(run)
 
     def test_grenade_priority(self):
         def run(r):
@@ -355,7 +355,7 @@ class ScriptActions(unittest.TestCase):
         for valid, mask, success, angles, expected in [
                 (1, 7, 1, [20], 1), (1, 7, 2, [20, 45], 2), (1, 5, 2, [20, 5], 4),
                 (1, 7, 0, [20, 45, 5], 0), (0, 7, 0, [], 0), (1, 0, 0, [], 0)]:
-            self.check('setup_grenade_shot', run)
+            self.check(run)
 
     def test_path_selection(self):
         def run(r):
@@ -370,7 +370,7 @@ class ScriptActions(unittest.TestCase):
             return r.trace
 
         for fraction, index, local in [(0, 0, 0), (0.625, 2, 0.5), (1, 4, 0)]:
-            self.check('evaluate_point_on_path', run)
+            self.check(run)
 
     def test_machine_gun_props(self):
         def run(r):
@@ -389,7 +389,7 @@ class ScriptActions(unittest.TestCase):
             return r.trace
 
         for hand, name in enumerate(('lt_hand', 'rt_hand')):
-            self.check('mmg_props', run)
+            self.check(run)
 
     def test_drop_or_destroy(self):
         def run(r):
@@ -414,7 +414,7 @@ class ScriptActions(unittest.TestCase):
 
         for slot, name in enumerate(('lt_hand', 'rt_hand', 'JO_gun', 'JO_prop')):
             for drop in (0, 1):
-                self.check('detach_soldier_item', run)
+                self.check(run)
 
     def test_fog_params(self):
         def run(r):
@@ -451,4 +451,4 @@ class ScriptActions(unittest.TestCase):
         for default, resource, red, colour in [(0, 0, 50, 0x320F11FF), (0, 0, -1, 0xFF00FFFF),
                                                 (0, 1, -1, 0x3C65E0FF), (1, 1, 0, 0x3C65E0FF),
                                                 (1, 0, 0, None)]:
-            self.check('set_default_fog_params' if default else 'set_fog_params', run)
+            self.check(run)

@@ -44,7 +44,9 @@ Their exact symbols, ranges and dependencies are in
 `config/GR8E69/script_*.json` and `config/GR8E69/bsgo_*.json`. Original file markers
 support the `bsmachin.cpp`,
 `bsmessage.cpp`, `bsfile.cpp`, `bsbifunc.cpp`, `bstimer.cpp` and `objcreate.cpp`
-groupings; these fragments are not complete original translation units. The
+groupings. All 622 functions of `bsbifunc.cpp`, its table, pool, variables and startup
+code are one unit, [`bsbifunc.cpp`](../src/script/bsbifunc.cpp); the sections below that
+describe its functions in groups follow the order of the work, not separate files. The
 BSGO base defaults have no established original file owner. Private globals retain
 their original file-record scope in the manifests and remain original storage, with no source/data
 credit.
@@ -428,13 +430,13 @@ using ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates`.
 They were reconstructed independently from GR8E69 with Codex assistance and reuse
 the established objective, sound, script-object and vector interfaces.
 
-| Manifest | Functions (`BIFunc_` prefix omitted) | Code bytes |
-| --- | --- | ---: |
-| `script_objective_show` | `ShowObjective` | 132 |
-| `script_objective_queries` | `GetObjective`, `CheckMainObjectiveStatus` | 236 |
-| `script_ambience` | `AmbientTrack_Select`, `AmbientTrack_Volume` | 344 |
-| `script_ambience_location` | `AmbientTrack_Azimuth` | 192 |
-| `script_music_values_rotation` (value functions) | `FloatToInt`, `InitToInvalid` | 144 |
+| Functions (`BIFunc_` prefix omitted) | Code bytes |
+| --- | ---: |
+| `ShowObjective` | 132 |
+| `GetObjective`, `CheckMainObjectiveStatus` | 236 |
+| `AmbientTrack_Select`, `AmbientTrack_Volume` | 344 |
+| `AmbientTrack_Azimuth` | 192 |
+| `FloatToInt`, `InitToInvalid` | 144 |
 
 The wrappers locate the first argument one four-byte slot above the argument base
 calculated from the table's signed `argumentCount`. After an external call they
@@ -493,7 +495,7 @@ Three additional fragments use ProDG 3.8.1 with
 
 | Unit | Functions | Original start | Code bytes |
 | --- | --- | --- | ---: |
-| `script_position` | `GetScriptPosition` | `0x8010389c` | 196 |
+| `script_bsbifunc` | `GetScriptPosition` | `0x8010389c` | 196 |
 | `bsgo_basic_defaults` | `BSGO_Basic::Destroy`, `GetScriptData`, `GetSceneNode`, `GetProximityData` | `0x80283530` | 28 |
 | `bsgo_object_list` | `AddObjectToList`, `RemoveObjectFromList` | `0x8012b380` | 104 |
 
@@ -561,11 +563,11 @@ interval. The local `AdjustAim` symbol also belongs to its original file record;
 it retains internal linkage. These are independent reconstruction fragments,
 not recovered original source-file boundaries.
 
-| Manifest | Original function | Address | Code bytes |
-| --- | --- | --- | ---: |
-| `script_adjust_aim` | `AdjustAim__FR8CVector3f` | `0x8010cf24` | 664 |
-| `script_grenade_timer_get` | `BIFunc_GetGrenadeTimer__FPPiPv` | `0x8010bdcc` | 92 |
-| `script_fake_bullets` | `BIFunc_AllowFakeBullets__FPPiPv` | `0x8010da60` | 76 |
+| Original function | Address | Code bytes |
+| --- | --- | ---: |
+| `AdjustAim__FR8CVector3f` | `0x8010cf24` | 664 |
+| `BIFunc_GetGrenadeTimer__FPPiPv` | `0x8010bdcc` | 92 |
+| `BIFunc_AllowFakeBullets__FPPiPv` | `0x8010da60` | 76 |
 
 `AdjustAim` starts with a +Z reference axis, crosses the input direction with
 that axis and normalizes the result, then crosses that result with the input
@@ -604,8 +606,8 @@ preconditions; no null check or saturation is added.
 `AllowFakeBullets` copies the first integer slot directly into the original
 four-byte `g_bFakeBulletsEnabled` at `0x802c47a4`, then adjusts the stack.
 It does not normalize the value to zero or one. That global remains original
-storage and earns no data credit. The timer setter is separate source in
-[set_grenade_timer.cpp](../src/script/set_grenade_timer.cpp).
+storage and earns no data credit. The timer setter is also in
+[bsbifunc.cpp](../src/script/bsbifunc.cpp).
 
 These functions were reconstructed from the pinned GameCube executable with
 Codex assistance. A local Ghidra trial helped identify the projectile helper and
@@ -617,18 +619,18 @@ profile, not proof of the historical release.
 
 ## Fog queries and rendering controls
 
-Six fragments reconstruct seven complete built-ins, adding **656 code bytes**.
+Seven complete built-ins are reconstructed here, adding **656 code bytes**.
 They were independently reconstructed from GR8E69 with Codex assistance; the
 fog setup routines were inspected as layout evidence and remain original code.
 
-| Manifest | Functions (`BIFunc_` prefix omitted) | Original start | Code bytes |
-| --- | --- | --- | ---: |
-| `script_fog_distances` | `GetFogStart`, `GetFogEnd` | `0x8011509c` | 152 |
-| `script_fog_red` | `GetFogRed` | `0x80115134` | 108 |
-| `script_fog_green` | `GetFogGreen` | `0x801151a0` | 112 |
-| `script_fog_blue` | `GetFogBlue` | `0x80115210` | 108 |
-| `script_particle_sorting` | `ReverseParticleVsTranslucentSorting` | `0x80115664` | 76 |
-| `script_far_clip` | `SetFarClipPlane` | `0x80115820` | 100 |
+| Functions (`BIFunc_` prefix omitted) | Original start | Code bytes |
+| --- | --- | ---: |
+| `GetFogStart`, `GetFogEnd` | `0x8011509c` | 152 |
+| `GetFogRed` | `0x80115134` | 108 |
+| `GetFogGreen` | `0x801151a0` | 112 |
+| `GetFogBlue` | `0x80115210` | 108 |
+| `ReverseParticleVsTranslucentSorting` | `0x80115664` | 76 |
+| `SetFarClipPlane` | `0x80115820` | 100 |
 
 The queries adjust the stack first, then read the fog state and write float bits
 into the adjusted integer slot. Start and end are copied as floats, without
@@ -760,323 +762,323 @@ through a pointer. `LoadCompartment`'s `memset` call sets CR1 as for a variadic
 callee, so its declaration is variadic. Switches whose return blocks appear in
 result order are written with their case groups in that order.
 
-| Manifest | Built-ins | Address | Code bytes |
-| --- | --- | --- | ---: |
-| `script_asset_crc` | `AssetCRC` | `0x800f8d80` | 44 |
-| `script_enable_partition` | `EnablePartition` | `0x800f968c` | 252 |
-| `script_mp_set_aiming` | `MPSetAiming` | `0x800f9788` | 180 |
-| `script_enable_partition_on_other` | `EnablePartitionOnOther`, `SetAnimationStatePartitionOnOther` | `0x800f983c` | 448 |
-| `script_set_animation_state_on_other` | `SetAnimationStateOnOther` | `0x800f99fc` | 160 |
-| `script_set_animation_on_hier_object` | `SetAnimationOnHierObject` | `0x800f9a9c` | 236 |
-| `script_set_animation_state` | `SetAnimationState` | `0x800f9b88` | 184 |
-| `script_set_animation_state_on_partition` | `SetAnimationStateOnPartition` | `0x800f9c40` | 244 |
-| `script_play_weapon_animation` | `PlayWeaponAnimation` | `0x800f9d34` | 204 |
-| `script_play_turn_animation` | `PlayTurnAnimation` | `0x800f9f2c` | 236 |
-| `script_set_anim_callback` | `SetAnimCallback`, `SetAnimCallbackOnOther` | `0x800fa018` | 328 |
-| `script_set_anim_adjust` | `SetAnimAdjust` | `0x800fa160` | 288 |
-| `script_set_allow_animation_translation` | `SetAllowAnimationTranslation` | `0x800fa280` | 340 |
-| `script_set_japanese` | `SetJapanese` | `0x800fa3d4` | 72 |
-| `script_do_something_interesting` | `DoSomethingInteresting` | `0x800fa41c` | 148 |
-| `script_ai_setup_target_match_list` | `AISetupTargetMatchList`, `AIChooseTarget` | `0x800fa4b0` | 364 |
-| `script_choose_target_by_id` | `ChooseTargetByID` | `0x800fa61c` | 296 |
-| `script_ai_choose_target_by_id` | `AIChooseTargetByID`, `Soldier_AIChooseTargetByID` | `0x800fa744` | 348 |
-| `script_register_location_target` | `RegisterLocationTarget`, `DeRegisterLocationTarget` | `0x800fa8a0` | 288 |
-| `script_set_location_target` | `SetLocationTarget` | `0x800fa9c0` | 200 |
-| `script_ai_set_hearing_radius` | `AISetHearingRadius`, `AIGetSoldierMatchListStruct` | `0x800faa88` | 248 |
-| `script_ai_start_spline_path_walk` | `AIStartSplinePathWalk` | `0x800fab80` | 192 |
-| `script_is_on_astar_mesh` | `IsOnAStarMesh` | `0x800fac40` | 204 |
-| `script_is_nearby_position_on_astar_mesh` | `IsNearbyPositionOnAStarMesh` | `0x800fad0c` | 212 |
-| `script_soldier_ai_start_spline_path_walk` | `Soldier_AIStartSplinePathWalk` | `0x800fade0` | 228 |
-| `script_ai_stop_spline_path_walk` | `AIStopSplinePathWalk` | `0x800faec4` | 116 |
-| `script_soldier_ai_stop_spline_path_walk` | `Soldier_AIStopSplinePathWalk` | `0x800faf38` | 180 |
-| `script_ai_continue_spline_path_walk` | `AIContinueSplinePathWalk` | `0x800fafec` | 116 |
-| `script_soldier_ai_continue_spline_path_walk` | `Soldier_AIContinueSplinePathWalk` | `0x800fb060` | 180 |
-| `script_ai_loop_spline_path_walk` | `AILoopSplinePathWalk` | `0x800fb114` | 116 |
-| `script_ai_get_distance_to_target_xyz` | `AIGetDistanceToTargetXYZ` | `0x800fb240` | 128 |
-| `script_ai_start_astar_path_walk` | `AIStartAStarPathWalk` | `0x800fb2c0` | 172 |
-| `script_ai_start_astar_path_walk_to_last_position_on_network` | `AIStartAStarPathWalkToLastPositionOnNetwork`, `AtClosestPointToPlayerOffNetwork` | `0x800fb36c` | 620 |
-| `script_ai_start_astar_path_walk_to_move_point` | `AIStartAStarPathWalkToMovePoint`, `AIStopAStarPathWalk`, `AIStartCoverPointWalk`, `AIStopCoverPointWalk` | `0x800fb5d8` | 520 |
-| `script_ai_invalidate_cover_point_by_id` | `AIInvalidateCoverPointByID` | `0x800fb7e0` | 132 |
-| `script_ai_invalidate_cover_point` | `AIInvalidateCoverPoint` | `0x800fb864` | 136 |
-| `script_ai_match_object_id` | `AIMatchObjectID` | `0x800fb8ec` | 204 |
-| `script_ai_find_tactical_position` | `AIFindTacticalPosition` | `0x800fb9b8` | 288 |
-| `script_arrived_at_coverpoint` | `ArrivedAtCoverpoint`, `EndCoverpoint` | `0x800fbad8` | 368 |
-| `script_ai_set_run_away_movepoint` | `AISetRunAwayMovepoint` | `0x800fbc48` | 308 |
-| `script_register_nav_point` | `RegisterNavPoint` | `0x800fbd7c` | 132 |
-| `script_get_nav_point` | `GetNavPoint` | `0x800fbe00` | 128 |
-| `script_ai_fire_at_current_target` | `AIFireAtCurrentTarget` | `0x800fbe80` | 172 |
-| `script_soldier_ai_fire_at_current_target` | `Soldier_AIFireAtCurrentTarget` | `0x800fbf2c` | 208 |
-| `script_ai_fire_mmg_at_current_target` | `AIFireMMGAtCurrentTarget` | `0x800fbffc` | 248 |
-| `script_ai_collision_test` | `AICollisionTest`, `Soldier_AICollisionTest` | `0x800fc0f4` | 412 |
-| `script_set_move_point` | `SetMovePoint` | `0x800fc290` | 184 |
-| `script_ai_set_move_point_on_other` | `AISetMovePointOnOther`, `AIStartMovePointWalk` | `0x800fcc64` | 404 |
-| `script_ai_stop_move_point_walk` | `AIStopMovePointWalk`, `AIContinueMovePointWalk` | `0x800fcdf8` | 232 |
-| `script_ai_snap_to_move_point` | `AISnapToMovePoint`, `AISnapToMovePointAndAngle` | `0x800fcee0` | 436 |
-| `script_ai_get_distance_to_move_point` | `AIGetDistanceToMovePoint` | `0x800fd094` | 128 |
-| `script_ai_get_pan_angle_to_move_point` | `AIGetPanAngleToMovePoint` | `0x800fd114` | 288 |
-| `script_soldier_ai_get_distance_to_move_point` | `Soldier_AIGetDistanceToMovePoint` | `0x800fd234` | 200 |
-| `script_ai_send_flag` | `AISendFlag` | `0x800fd2fc` | 320 |
-| `script_ai_set_status_var` | `AISetStatusVar` | `0x800fd43c` | 396 |
-| `script_soldier_setup_grenade_shot` | `Soldier_SetupGrenadeShot` | `0x800fd708` | 172 |
-| `script_set_gravity` | `SetGravity`, `SetGroundCheck`, `InduceGroundCheck` | `0x800fd7b4` | 452 |
-| `script_set_hd_collision` | `SetHDCollision` | `0x800fd978` | 288 |
-| `script_set_collision_to_player` | `SetCollisionToPlayer` | `0x800fda98` | 224 |
-| `script_set_can_be_pushed` | `SetCanBePushed` | `0x800fdb78` | 200 |
-| `script_set_in_shadow` | `SetInShadow` | `0x800fdc40` | 224 |
-| `script_enter_astar_volume` | `EnterAStarVolume`, `ExitAStarVolume` | `0x800fdd20` | 320 |
-| `script_register_astar_link_point` | `RegisterAStarLinkPoint`, `RegisterAStarVolume` | `0x800fde60` | 192 |
-| `script_disable_collision` | `DisableCollision` | `0x800fdf20` | 136 |
-| `script_set_collision` | `SetCollision` | `0x800fdfa8` | 480 |
-| `script_path_mech_allow_collision_damage` | `PathMechAllowCollisionDamage`, `SetHeadAsRoot`, `SetPlayerCollision` | `0x800fe188` | 472 |
-| `script_send_event_self` | `SendEventSelf` | `0x800fe360` | 116 |
-| `script_send_event_weapon_immediate` | `SendEventWeaponImmediate` | `0x800fe3d4` | 576 |
-| `script_send_event_parent` | `SendEventParent` | `0x800fe614` | 120 |
-| `script_send_event_parent_immediate` | `SendEventParentImmediate` | `0x800fe68c` | 120 |
-| `script_send_event` | `SendEvent`, `SendEventImmediate`, `SendEventDelayed`, `SendMessage` | `0x800fe704` | 660 |
-| `script_send_message_via_proxy` | `SendMessageViaProxy` | `0x800fe998` | 148 |
-| `script_send_messages` | `SendMessages` | `0x800fea2c` | 224 |
-| `script_match_group` | `MatchGroup` | `0x800feb0c` | 136 |
-| `script_get_cookie` | `GetCookie`, `SetCookie` | `0x800feb94` | 364 |
-| `script_get_current_frame_number` | `GetCurrentFrameNumber` | `0x800fed00` | 60 |
-| `script_player_is_my_weapon_a_projectile` | `PlayerIsMyWeaponAProjectile`, `SetPlayerWielding`, `PlayerFireMyWeapon` | `0x800fed3c` | 352 |
-| `script_player_reload` | `PlayerStartReloading`, `PlayerReloadSingle`, `PlayerClearReloading`, `PlayerFinishedReloading` | `0x800fee9c` | 472 |
-| `script_player_set_camera_shake` | `PlayerSetCameraShake`, `PlayerStartCameraShake`, `PlayerStopCameraShake` and 2 more | `0x800ff074` | 2060 |
-| `script_player_can_crouch` | `PlayerCanCrouch` | `0x800ff880` | 156 |
-| `script_player_motion_shake` | `PlayerMotionShake` | `0x800ff91c` | 180 |
-| `script_player_screen_flash` | `PlayerScreenFlash`, `PlayerScreenFadeIn`, `PlayerScreenFadeOut` | `0x800ff9d0` | 540 |
-| `script_texture_fade` | `PlayerTextureFadeIn`, `PlayerTextureFadeOut` | `0x800ffbec` | 96 |
-| `script_player_start_path` | `PlayerStartPath` | `0x800ffc4c` | 380 |
-| `script_player_stop_path` | `PlayerStopPath` | `0x800ffdc8` | 104 |
-| `script_player_death` | `PlayerDeath` | `0x800ffe30` | 164 |
-| `script_player_get_weapon_refire_rate` | `PlayerGetWeaponRefireRate` | `0x800ffed4` | 136 |
-| `script_player_add_hit_direction` | `PlayerAddHitDirection` | `0x800fff5c` | 244 |
-| `script_is_player_holding_weapon` | `IsPlayerHoldingWeapon` | `0x80100050` | 92 |
-| `script_is_player_aiming` | `IsPlayerAiming` | `0x801000ac` | 120 |
-| `script_is_player_disguised` | `IsPlayerDisguised` | `0x80100124` | 196 |
-| `script_is_player_crouching` | `IsPlayerCrouching`, `SetPlayerFallingDamage` | `0x801001e8` | 332 |
-| `script_make_player_invincible` | `MakePlayerInvincible` | `0x80100334` | 148 |
-| `script_player_respawn` | `PlayerRespawn` | `0x801003c8` | 112 |
-| `script_player_get_weapon_class` | `PlayerGetWeaponClass` | `0x80100438` | 144 |
-| `script_player_action_stubs` | `PlayerGeneratedTrigger`, `SetFullscreenMode`, `PlayerToggleDuckForShoulderClimb` and 4 more | `0x801004c8` | 344 |
-| `script_play_facial_animation` | `PlayFacialAnimation` | `0x80100620` | 132 |
-| `script_register_timer_event` | `RegisterTimerEvent` | `0x801006a4` | 152 |
-| `script_register_multiple_timer_event` | `RegisterMultipleTimerEvent` | `0x8010073c` | 152 |
-| `script_cancel_timer_event` | `CancelTimerEvent` | `0x801007d4` | 132 |
-| `script_enable_non_vis_destruct` | `EnableNonVisDestruct` | `0x80100858` | 188 |
-| `script_player_has_melee_weapon` | `PlayerHasMeleeWeapon`, `PlayerCanSwitchWeapon` | `0x80100914` | 260 |
-| `script_player_switch_weapons` | `PlayerSwitchWeapons` | `0x80100a18` | 160 |
-| `script_player_has_grenade` | `PlayerHasGrenade` | `0x80100ab8` | 112 |
-| `script_player_throw_grenade` | `PlayerThrowGrenade` | `0x80100b28` | 128 |
-| `script_player_reset_grenade_count` | `PlayerResetGrenadeCount` | `0x80100ba8` | 128 |
-| `script_get_random_integer` | `GetRandomInteger` | `0x80100c28` | 176 |
-| `script_get_random_float` | `GetRandomFloat` | `0x80100cd8` | 160 |
-| `script_get_my_instance_data` | `GetMyInstanceData` | `0x80100d78` | 128 |
-| `script_get_instance_data_for` | `GetInstanceDataFor` | `0x80100df8` | 136 |
-| `script_bs_object_as_scene_node` | `BSObject_AsSceneNode` | `0x80100e80` | 180 |
-| `script_create_child_root_hier_object` | `CreateChildRootHierObject`, `CreateChildSubHierObject`, `CreateChildSubHierAnimObject` | `0x80100f34` | 636 |
-| `script_swap_hier_object` | `SwapHierObject` | `0x801011b0` | 164 |
-| `script_destroy_sub_hier_object` | `DestroySubHierObject` | `0x80101254` | 188 |
-| `script_create_child` | `CreateChild` | `0x80101310` | 316 |
-| `script_destroy_child` | `DestroyChild` | `0x8010144c` | 232 |
-| `script_destroy_object` | `DestroyObject` | `0x80101534` | 268 |
-| `script_destroy_script` | `DestroyScript` | `0x80101640` | 96 |
-| `script_destroy_dump_object` | `DestroyDumpObject` | `0x801016a0` | 124 |
-| `script_can_i_create_child` | `CanICreateChild` | `0x8010171c` | 108 |
-| `script_attach` | `Attach`, `AttachChild`, `AttachParent` | `0x80101788` | 572 |
-| `script_register_distance_to_target` | `RegisterDistanceToTarget`, `RegisterCheckObjectsInsideAngularRange`, `RegisterCheckObjectsOutsideAngularRange` and 4 more | `0x801019c4` | 1616 |
-| `script_stop_check_objects_inside_range_secondary` | `StopCheckObjectsInsideRange_Secondary`, `StopCheckObjectsOutsideRange_Secondary` | `0x80102014` | 344 |
-| `script_set_game_fov` | `SetGameFOV` | `0x8010216c` | 160 |
-| `script_change_clip_plane` | `ChangeClipPlane` | `0x8010220c` | 172 |
-| `script_change_letterbox_width` | `ChangeLetterboxWidth` | `0x801022b8` | 124 |
-| `script_register_target_search` | `RegisterTargetSearch` | `0x80102334` | 296 |
-| `script_register_corpse_search` | `RegisterCorpseSearch` | `0x8010245c` | 220 |
-| `script_register_target_check` | `RegisterTargetCheck` | `0x80102538` | 748 |
-| `script_register_position_check` | `RegisterPositionCheck` | `0x80102824` | 192 |
-| `script_register_for_property_message` | `RegisterForPropertyMessage`, `StopPropertyMessage` | `0x801028e4` | 280 |
-| `script_stop_target_search` | `StopTargetSearch`, `StopTargetCheck`, `StopDistanceToTarget` | `0x801029fc` | 588 |
-| `script_stop_check_objects_inside_range` | `StopCheckObjectsInsideRange`, `StopCheckObjectsOutsideRange`, `StopCheckObjectsInsideAngularRange` and 2 more | `0x80102c48` | 860 |
-| `script_set_weapon_enable` | `SetWeaponEnable` | `0x80102fa4` | 168 |
-| `script_break_point` | `BreakPoint` | `0x8010304c` | 100 |
-| `script_debug_print` | `DebugTTYPrint`, `AILog`, `ScriptError` | `0x801030b0` | 144 |
-| `script_get_target_for` | `GetTargetFor` | `0x80103140` | 184 |
-| `script_get_target_range_for` | `GetTargetRangeFor` | `0x801031f8` | 572 |
-| `script_set_obj_info` | `SetObjInfo`, `Soldier_SetObjInfo` | `0x8010567c` | 344 |
-| `script_get_distance_to_object_from_trigger` | `GetDistanceToObjectFromTrigger` | `0x801057d4` | 252 |
-| `script_make_noise` | `MakeNoise` | `0x801059b0` | 408 |
-| `script_get_voice_handle` | `GetVoiceHandle` | `0x80105b48` | 128 |
-| `script_stop_current_voice` | `StopCurrentVoice` | `0x80105bc8` | 164 |
-| `script_register_coverpoint` | `RegisterCoverpoint` | `0x80105c6c` | 100 |
-| `script_ai_force_to_closest_cover_point` | `AIForceToClosestCoverPoint`, `AIForceToClosestMMG`, `AIForceToMMGFeeder` | `0x80105cd0` | 696 |
-| `script_display_letterbox` | `DisplayLetterbox` | `0x80105f88` | 140 |
-| `script_letterbox_transition` | `LetterboxTransition` | `0x80106014` | 152 |
-| `script_load_one_shot_sound_bank` | `LoadOneShotSoundBank` | `0x801060ac` | 172 |
-| `script_set_sound_zone` | `SetSoundZone` | `0x80106158` | 84 |
-| `script_debug_init_from_trigger` | `DebugInitFromTrigger` | `0x801061ac` | 48 |
-| `script_display_hint_text` | `DisplayHintText`, `DisplayPrompt`, `DisplayPromptText`, `DisplayPromptInteger` | `0x80106644` | 2,396 |
-| `script_tutorial_text` | `DisplayBIGPromptText`, `DisplayTutorialText`, `KillTutorialText` and 2 more | `0x80106fa0` | 240 |
-| `script_play_sound_from_input_trigger` | `PlaySoundFromInputTrigger`, `PlaySoundAtOffset`, `PlaySound` | `0x80107098` | 604 |
-| `script_play_sound_from_input_trigger2` | `PlaySoundFromInputTrigger2`, `PlaySoundAtOffset2` | `0x80107500` | 412 |
-| `script_remove_vocal` | `RemoveVocal`, `Soldier_RemoveVocal` | `0x80107aa8` | 416 |
-| `script_activate_sound_buss` | `ActivateSoundBuss` | `0x80107c48` | 92 |
-| `script_end_sound` | `EndSound` | `0x80107ca4` | 148 |
-| `script_music_values_rotation` (sound memory) | `GetGenericSoundStructureMemory` | `0x801086b4` | 60 |
-| `script_music_values_rotation` (rotation) | `ResetParticleSystemRotation` | `0x80108780` | 280 |
-| `script_create_particle_system_by_type` | `CreateParticleSystemByType`, `CreateParticleSystemByName`, `CreateParticleSystemByNameAtAttachPoint`, `CreateParticleSystemByNameAtWeaponsAttachPoint` | `0x80108898` | 1396 |
-| `script_set_particle_system_velocity` | `SetParticleSystemVelocity` | `0x80108e0c` | 252 |
-| `script_destroy_particle_system` | `DestroyParticleSystem` | `0x80108f08` | 152 |
-| `script_clear_decals` | `ClearDecals` | `0x80108fa0` | 88 |
-| `script_projector_create_by_type` | `ProjectorCreateByType`, `ProjectorCreateByName` | `0x80108ff8` | 1156 |
-| `script_projector_destroy` | `ProjectorDestroy` | `0x8010947c` | 48 |
-| `script_glare_create_by_type` | `GlareCreateByType`, `GlareCreateByName` | `0x801094ac` | 1228 |
-| `script_glare_destroy` | `GlareDestroy` | `0x80109978` | 48 |
-| `script_create_light_by_type` | `CreateLightByType` | `0x801099a8` | 340 |
-| `script_destroy_light` | `DestroyLight` | `0x80109afc` | 156 |
-| `script_set_max_light_priority` | `SetMaxLightPriority` | `0x80109c90` | 156 |
-| `script_activate_animated_light_by_id` | `ActivateAnimatedLightByID` | `0x80109d2c` | 220 |
-| `script_deactivate_animated_light_by_id` | `DeactivateAnimatedLightByID` | `0x80109e08` | 124 |
-| `script_event_memory_block` | `GetEventSystemMemBlock` | `0x80109e84` | 96 |
-| `script_add_objective` | `AddObjective`, `ChangeObjectivePrompt` | `0x80109ee4` | 340 |
-| `script_static_object_play_animation` | `StaticObjectPlayAnimation` | `0x8010a038` | 224 |
-| `script_hier_object_play_animation` | `HierObjectPlayAnimation`, `StartMotionPlayback` | `0x8010a118` | 608 |
-| `script_stop_motion_playback` | `StopMotionPlayback` | `0x8010a378` | 276 |
-| `script_resume_motion_playback` | `ResumeMotionPlayback` | `0x8010a48c` | 192 |
-| `script_modify_motion_data` | `ModifyMotionData` | `0x8010a54c` | 352 |
-| `script_translate_rel` | `TranslateRel`, `RotateRel` | `0x8010a6ac` | 888 |
-| `script_get_rotate_rel` | `GetRotateRel`, `GetTranslateRel` | `0x8010aa24` | 152 |
-| `script_set_objective` | `SetObjective` | `0x8010ab40` | 156 |
-| `script_get_soldier_weapon_in_slot` | `GetSoldierWeaponInSlot` | `0x8010b908` | 112 |
-| `script_get_current_weapon_class` | `GetCurrentWeaponClass` | `0x8010b978` | 148 |
-| `script_get_current_npc_weapon_class` | `GetCurrentNPCWeaponClass` | `0x8010ba0c` | 300 |
-| `script_get_weapon_info` | `GetWeaponInfo` | `0x8010bb38` | 228 |
-| `script_catch_grenade` | `CatchGrenade` | `0x8010bce4` | 232 |
-| `script_set_grenade_timer` | `SetGrenadeTimer` | `0x8010be28` | 124 |
-| `script_player_weapon_info` | `PlayerWeaponInfo` | `0x8010bea4` | 444 |
-| `script_player_super_aim_mode` | `PlayerSuperAimMode` | `0x8010c200` | 148 |
-| `script_is_player_invincible` | `IsPlayerInvincible` | `0x8010c294` | 108 |
-| `script_player_eject_shell` | `PlayerEjectShell` | `0x8010c300` | 280 |
-| `script_disable_player_shoot` | `DisablePlayerShoot` | `0x8010c418` | 156 |
-| `script_use_binoculars` | `UseBinoculars` | `0x8010c4b4` | 360 |
-| `script_set_weapon_draw` | `SetWeaponDraw` | `0x8010c61c` | 196 |
-| `script_set_prop_draw` | `SetPropDraw`, `SetDrawEnabled` | `0x8010c6e0` | 392 |
-| `script_is_draw_enabled` | `IsDrawEnabled` | `0x8010c868` | 124 |
-| `script_player_activate_lookat_trigger` | `PlayerActivateLookatTrigger`, `PlayerDeactivateLookatTrigger`, `PlayerStartLookAt` | `0x8010c8e4` | 696 |
-| `script_player_stop_look_at` | `PlayerStopLookAt` | `0x8010cb9c` | 108 |
-| `script_create_mp_dump_object` | `CreateMPDumpObject`, `CreateDumpObject` | `0x8010cc08` | 796 |
-| `script_attach_to_prop` | `AttachToProp`, `AttachAndAlignToProp` | `0x8010f188` | 764 |
-| `script_detach_from_waypoint` | `DetachFromWaypoint` | `0x8010f768` | 204 |
-| `script_attach_player_to_prop` | `AttachPlayerToProp`, `DetachFromProp` | `0x8010f834` | 448 |
-| `script_detach_all_from_prop` | `DetachAllFromProp` | `0x8010f9f4` | 168 |
-| `script_detach_player_from_prop` | `DetachPlayerFromProp` | `0x8010fa9c` | 244 |
-| `script_detach_from_soldier` | `DetachFromSoldier` | `0x8010ffdc` | 136 |
-| `script_soldier_detach_from_soldier` | `Soldier_DetachFromSoldier` | `0x80110064` | 180 |
-| `script_attach_to_anim_object` | `AttachToAnimObject` | `0x80110118` | 236 |
-| `script_attach_to_hier_object` | `AttachToHierObject` | `0x80110204` | 636 |
-| `script_send_event_to_all_attached` | `SendEventToAllAttached` | `0x80110480` | 324 |
-| `script_set_jaw_motion` | `SetJawMotion` | `0x801111d4` | 156 |
-| `script_set_muzzle_fire_for_player` | `SetMuzzleFireForPlayer` | `0x801113c8` | 200 |
-| `script_create_explosion` | `CreateExplosion` | `0x80111550` | 400 |
-| `script_update_player_stats` | `UpdatePlayerStats` | `0x80112290` | 616 |
-| `script_change_players_team` | `ChangePlayersTeam` | `0x801125cc` | 200 |
-| `script_change_npc_team` | `ChangeNPCTeam` | `0x80112694` | 236 |
-| `script_ai_set_team` | `AISetTeam` | `0x80112780` | 184 |
-| `script_unhinge_camera_pitch` | `UnhingeCameraPitch` | `0x80112838` | 156 |
-| `script_toggle_player_vs_trigger_checks` | `TogglePlayerVsTriggerChecks` | `0x801128d4` | 96 |
-| `script_add_hint` | `AddHint` | `0x80112934` | 48 |
-| `script_end_level` | `EndLevel` | `0x80112964` | 104 |
-| `script_scale_rel` | `ScaleRel` | `0x801129cc` | 212 |
-| `script_attach_player_to_mounted_machine_gun` | `AttachPlayerToMountedMachineGun` | `0x80112c78` | 328 |
-| `script_attach_triggering_player_mmg` | `AttachTriggeringPlayerToMMG` | `0x80112dc0` | 48 |
-| `script_register_mounted_machine_gun` | `RegisterMountedMachineGun` | `0x80112df0` | 156 |
-| `script_deregister_mounted_machine_gun` | `DeregisterMountedMachineGun` | `0x80112e8c` | 124 |
-| `script_get_mounted_machine_gun_by_link_code` | `GetMountedMachineGunByLinkCode` | `0x80112f08` | 164 |
-| `script_arrived_at_mmg` | `ArrivedAtMMG`, `CantReachMMG`, `HitFromBehindMMG` | `0x80112fac` | 552 |
-| `script_register_mmg_feeder` | `RegisterMMGFeeder` | `0x801131d4` | 132 |
-| `script_get_mmg_feeder_by_link_code` | `GetMMGFeederByLinkCode`, `RegisterBuddyFollowObject` | `0x80113258` | 284 |
-| `script_buddy_cant_reach_target` | `BuddyCantReachTarget`, `BuddyFinishedMovingAway`, `SetDistances` | `0x80113374` | 632 |
-| `script_register_gag_action` | `RegisterGagAction`, `StartGag`, `StartGagCRC` | `0x801135ec` | 420 |
-| `script_get_bs_object` | `GetBSObject` | `0x80113790` | 164 |
-| `script_set_mg_waypoint_flag` | `SetMGWaypointFlag` | `0x80113834` | 144 |
-| `script_player_force_to_weapon` | `PlayerForceToWeapon` | `0x801138c4` | 156 |
-| `script_register_save_point` | `RegisterSavePoint`, `PerformSavePointResponse` | `0x80113e8c` | 280 |
-| `script_serialize_value` | `SerializeValue` | `0x80113fa4` | 156 |
-| `script_serializing_in` | `SerializingIn`, `SerializingOut` | `0x80114040` | 208 |
-| `script_serializable` | `Serializable`, `SerializeData`, `SaveGagState` | `0x80114110` | 632 |
-| `script_moving_mech_force_update_trigger` | `MovingMechForceUpdateTrigger`, `MechSetFlag` | `0x8011461c` | 328 |
-| `script_block_new_vibrations` | `BlockNewVibrations` | `0x80114978` | 272 |
-| `script_fade_out` | `FadeOut`, `FadeIn` | `0x80114a88` | 384 |
-| `script_attach_hier_base_to_mmg` | `AttachHierBaseToMMG` | `0x80114e60` | 220 |
-| `script_set_detonation_time` | `SetDetonationTime` | `0x80114f3c` | 144 |
-| `script_set_detonation_time_for_player_turret` | `SetDetonationTimeForPlayerTurret` | `0x80114fcc` | 160 |
-| `script_single_anim_ends_event` | `SetSingleAnimEndsEventDelivery` | `0x8011506c` | 48 |
-| `script_set_motion_blur` | `SetMotionBlur` | `0x80115498` | 208 |
-| `script_set_motion_blur_duration` | `SetMotionBlurDuration` | `0x80115568` | 252 |
-| `script_stop_corpse_search` | `StopCorpseSearch` | `0x80115884` | 196 |
-| `script_hier_object_set_look_object` | `HierObjectSetLookObject` | `0x80115948` | 172 |
-| `script_hier_object_map_weapon` | `HierObjectMapWeapon` | `0x801159f4` | 188 |
-| `script_hier_object_fire` | `HierObjectFire` | `0x80115ca8` | 184 |
-| `script_hier_object_register_bullet_damage` | `HierObjectRegisterBulletDamage` | `0x80115d60` | 232 |
-| `script_ai_find_tank` | `AIFindTank` | `0x80115e48` | 108 |
-| `script_get_constrained_rotate_angle` | `GetConstrainedRotateAngle` | `0x801160b8` | 176 |
-| `script_bullet_type_class` | `GetClassFromBulletType` | `0x80116168` | 240 |
-| `script_activate_aiming` | `ActivateAiming` | `0x80116370` | 172 |
-| `script_suspend_aiming` | `SuspendAiming`, `ResumeAiming` | `0x8011641c` | 228 |
-| `script_soldier_activate_aiming` | `Soldier_ActivateAiming` | `0x80116500` | 208 |
-| `script_soldier_suspend_aiming` | `Soldier_SuspendAiming`, `Soldier_ResumeAiming`, `ActivatePropAiming` and 5 more | `0x801165d0` | 1280 |
-| `script_set_head_track_player` | `SetHeadTrackPlayer` | `0x80116ad0` | 152 |
-| `script_reset_mmg` | `ResetMMG` | `0x80116c28` | 216 |
-| `script_get_flex_property` | `GetFlexProperty` | `0x80116d00` | 388 |
-| `script_load_compartment` | `LoadCompartment` | `0x80116e84` | 256 |
-| `script_is_in_any_other_compartment` | `IsInAnyOtherCompartment` | `0x80116f84` | 156 |
-| `script_ai_set_high_level_state` | `AISetHighLevelState`, `SoldierSetScriptHighLevelState`, `AIChooseBehavior` and 9 more | `0x80117020` | 1756 |
-| `script_ai_finished_behavior` | `AIFinishedBehavior` | `0x801176fc` | 48 |
-| `script_ai_is_behavior_enabled` | `AIIsBehaviorEnabled` | `0x8011772c` | 156 |
-| `script_enter_buddy_teleport_area` | `EnterBuddyTeleportArea`, `ExitBuddyTeleportArea`, `IsBuddyInArea` and 3 more | `0x80117ca0` | 1448 |
-| `script_get_scripted_behavior_type` | `GetScriptedBehaviorType`, `SetScriptedBehaviorType` | `0x80118248` | 400 |
-| `script_create_mp_health` | `CreateMPHealth`, `CreateMPRankedAmmoWeapon` | `0x801183d8` | 576 |
-| `script_mp_get_player_body` | `MPGetPlayerBody` | `0x80118618` | 152 |
-| `script_mp_get_player_velocity` | `MPGetPlayerVelocity` | `0x801186b0` | 176 |
-| `script_set_mmg_location` | `SetMMGLocation` | `0x80118760` | 244 |
-| `script_ai_get_previous_behavior_type` | `AIGetPreviousBehaviorType` | `0x80118854` | 192 |
-| `script_ai_get_previous_behavior_script` | `AIGetPreviousBehaviorScript`, `AISetPreviousBehaviorScript` | `0x80118914` | 384 |
-| `script_ai_get_next_behavior_type` | `AIGetNextBehaviorType`, `AIGetNextBehaviorScript` | `0x80118a94` | 384 |
-| `script_soldier_set_current_weapon` | `Soldier_SetCurrentWeapon` | `0x80118c14` | 204 |
-| `script_soldier_get_current_weapon` | `Soldier_GetCurrentWeapon` | `0x80118ce0` | 228 |
-| `script_soldier_get_weapon_type` | `Soldier_GetWeaponType` | `0x80118ed4` | 216 |
-| `script_soldier_get_locomotion_info` | `Soldier_GetLocomotionInfo`, `Soldier_EnableSkeletalPartition` | `0x80118fac` | 360 |
-| `script_soldier_disable_skeletal_partition` | `Soldier_DisableSkeletalPartition` | `0x80119114` | 180 |
-| `script_soldier_create_explosion` | `Soldier_CreateExplosion` | `0x80119424` | 440 |
-| `script_anim_object_set_anim_callback` | `AnimObject_SetAnimCallback` | `0x801195dc` | 208 |
-| `script_signal_buddy_lead_checkpoint_reached` | `SignalBuddyLeadCheckpointReached` | `0x801196ac` | 260 |
-| `script_signal_buddy_lead_checkpoint_reached_by_player` | `SignalBuddyLeadCheckpointReachedByPlayer` | `0x801197b0` | 124 |
-| `script_get_buddy_lead_checkpoint_from_id` | `GetBuddyLeadCheckpointFromID` | `0x8011982c` | 184 |
-| `script_get_distance_to_player` | `GetDistanceToPlayer` | `0x801198e4` | 196 |
-| `script_validation_build` | `ValidationBuild` | `0x801199a8` | 304 |
-| `script_start_slow_moh` | `StartSlowMOH` | `0x80119ad8` | 248 |
-| `script_stop_slow_moh` | `StopSlowMOH` | `0x80119bd0` | 88 |
-| `script_initialize_animated_texture` | `InitializeAnimatedTexture`, `SetAnimatedTextureState` | `0x80119d6c` | 536 |
-| `script_set_animated_texture_frame` | `SetAnimatedTextureFrame`, `SetAnimatedTextureFrameRate` | `0x80119f84` | 280 |
-| `script_reset_animated_texture` | `ResetAnimatedTexture`, `AdvanceAnimatedTexture` | `0x8011a09c` | 264 |
-| `script_add_replay_item` | `AddReplayItem` | `0x8011a1a4` | 128 |
-| `script_has_replay_item` | `HasReplayItem` | `0x8011a224` | 276 |
-| `script_add_film_canister` | `AddFilmCanister` | `0x8011a338` | 232 |
-| `script_has_any_film_canister` | `HasAnyFilmCanister` | `0x8011a420` | 164 |
-| `script_has_film_canister` | `HasFilmCanister` | `0x8011a4c4` | 212 |
-| `script_give_cheat_number` | `GiveCheatNumber` | `0x8011a598` | 132 |
-| `script_grenade_response_finished` | `GrenadeResponseFinished` | `0x8011a61c` | 196 |
-| `script_finished_investigation` | `FinishedInvestigation` | `0x8011a6e0` | 140 |
-| `script_sword_drawn` | `SwordDrawn` | `0x8011a76c` | 188 |
-| `script_has_pistol` | `HasPistol` | `0x8011a828` | 248 |
-| `script_ai_add_corpse_threat` | `AIAddCorpseThreat` | `0x8011a920` | 180 |
-| `script_position_and_prompts` | `GetWeaponInfoHelper` | `0x8011b95c` | 48 |
-| `script_position_and_prompts` | `GetCollisionIDFromScriptCollisionType` | `0x8011bbf8` | 60 |
-| `script_position_and_prompts` | `AddTriggeredHint` | `0x8011bc34` | 168 |
-| `script_position_and_prompts` | `RemoveTriggeredHint` | `0x8011bcdc` | 244 |
-| `script_coop_attach` | `AttachPlayerToPropCoop2`, `AttachPlayerToPropCoop`, `AttachPlayerIDToPropCoop` and 5 more | `0x8011c678` | 408 |
-| `script_get_distance_between_players` | `GetDistanceBetweenPlayers` | `0x8011c810` | 76 |
-| `script_coop_players` | `SetParanoiaParameters`, `MPAddBotHealth`, `ForcePlayersApart` and 11 more | `0x8011c85c` | 712 |
-| `script_update_fire_position` | `UpdateFirePosition` | `0x8011cb24` | 76 |
-| `script_coop_triggers` | `SetSplitScreen`, `AssignCptDistances`, `ForcePlayerWarp` and 31 more | `0x8011cb70` | 1856 |
-| `script_bot_done_reloading` | `BotDoneReloading` | `0x8011d2b0` | 144 |
+| Built-ins | Address | Code bytes |
+| --- | --- | ---: |
+| `AssetCRC` | `0x800f8d80` | 44 |
+| `EnablePartition` | `0x800f968c` | 252 |
+| `MPSetAiming` | `0x800f9788` | 180 |
+| `EnablePartitionOnOther`, `SetAnimationStatePartitionOnOther` | `0x800f983c` | 448 |
+| `SetAnimationStateOnOther` | `0x800f99fc` | 160 |
+| `SetAnimationOnHierObject` | `0x800f9a9c` | 236 |
+| `SetAnimationState` | `0x800f9b88` | 184 |
+| `SetAnimationStateOnPartition` | `0x800f9c40` | 244 |
+| `PlayWeaponAnimation` | `0x800f9d34` | 204 |
+| `PlayTurnAnimation` | `0x800f9f2c` | 236 |
+| `SetAnimCallback`, `SetAnimCallbackOnOther` | `0x800fa018` | 328 |
+| `SetAnimAdjust` | `0x800fa160` | 288 |
+| `SetAllowAnimationTranslation` | `0x800fa280` | 340 |
+| `SetJapanese` | `0x800fa3d4` | 72 |
+| `DoSomethingInteresting` | `0x800fa41c` | 148 |
+| `AISetupTargetMatchList`, `AIChooseTarget` | `0x800fa4b0` | 364 |
+| `ChooseTargetByID` | `0x800fa61c` | 296 |
+| `AIChooseTargetByID`, `Soldier_AIChooseTargetByID` | `0x800fa744` | 348 |
+| `RegisterLocationTarget`, `DeRegisterLocationTarget` | `0x800fa8a0` | 288 |
+| `SetLocationTarget` | `0x800fa9c0` | 200 |
+| `AISetHearingRadius`, `AIGetSoldierMatchListStruct` | `0x800faa88` | 248 |
+| `AIStartSplinePathWalk` | `0x800fab80` | 192 |
+| `IsOnAStarMesh` | `0x800fac40` | 204 |
+| `IsNearbyPositionOnAStarMesh` | `0x800fad0c` | 212 |
+| `Soldier_AIStartSplinePathWalk` | `0x800fade0` | 228 |
+| `AIStopSplinePathWalk` | `0x800faec4` | 116 |
+| `Soldier_AIStopSplinePathWalk` | `0x800faf38` | 180 |
+| `AIContinueSplinePathWalk` | `0x800fafec` | 116 |
+| `Soldier_AIContinueSplinePathWalk` | `0x800fb060` | 180 |
+| `AILoopSplinePathWalk` | `0x800fb114` | 116 |
+| `AIGetDistanceToTargetXYZ` | `0x800fb240` | 128 |
+| `AIStartAStarPathWalk` | `0x800fb2c0` | 172 |
+| `AIStartAStarPathWalkToLastPositionOnNetwork`, `AtClosestPointToPlayerOffNetwork` | `0x800fb36c` | 620 |
+| `AIStartAStarPathWalkToMovePoint`, `AIStopAStarPathWalk`, `AIStartCoverPointWalk`, `AIStopCoverPointWalk` | `0x800fb5d8` | 520 |
+| `AIInvalidateCoverPointByID` | `0x800fb7e0` | 132 |
+| `AIInvalidateCoverPoint` | `0x800fb864` | 136 |
+| `AIMatchObjectID` | `0x800fb8ec` | 204 |
+| `AIFindTacticalPosition` | `0x800fb9b8` | 288 |
+| `ArrivedAtCoverpoint`, `EndCoverpoint` | `0x800fbad8` | 368 |
+| `AISetRunAwayMovepoint` | `0x800fbc48` | 308 |
+| `RegisterNavPoint` | `0x800fbd7c` | 132 |
+| `GetNavPoint` | `0x800fbe00` | 128 |
+| `AIFireAtCurrentTarget` | `0x800fbe80` | 172 |
+| `Soldier_AIFireAtCurrentTarget` | `0x800fbf2c` | 208 |
+| `AIFireMMGAtCurrentTarget` | `0x800fbffc` | 248 |
+| `AICollisionTest`, `Soldier_AICollisionTest` | `0x800fc0f4` | 412 |
+| `SetMovePoint` | `0x800fc290` | 184 |
+| `AISetMovePointOnOther`, `AIStartMovePointWalk` | `0x800fcc64` | 404 |
+| `AIStopMovePointWalk`, `AIContinueMovePointWalk` | `0x800fcdf8` | 232 |
+| `AISnapToMovePoint`, `AISnapToMovePointAndAngle` | `0x800fcee0` | 436 |
+| `AIGetDistanceToMovePoint` | `0x800fd094` | 128 |
+| `AIGetPanAngleToMovePoint` | `0x800fd114` | 288 |
+| `Soldier_AIGetDistanceToMovePoint` | `0x800fd234` | 200 |
+| `AISendFlag` | `0x800fd2fc` | 320 |
+| `AISetStatusVar` | `0x800fd43c` | 396 |
+| `Soldier_SetupGrenadeShot` | `0x800fd708` | 172 |
+| `SetGravity`, `SetGroundCheck`, `InduceGroundCheck` | `0x800fd7b4` | 452 |
+| `SetHDCollision` | `0x800fd978` | 288 |
+| `SetCollisionToPlayer` | `0x800fda98` | 224 |
+| `SetCanBePushed` | `0x800fdb78` | 200 |
+| `SetInShadow` | `0x800fdc40` | 224 |
+| `EnterAStarVolume`, `ExitAStarVolume` | `0x800fdd20` | 320 |
+| `RegisterAStarLinkPoint`, `RegisterAStarVolume` | `0x800fde60` | 192 |
+| `DisableCollision` | `0x800fdf20` | 136 |
+| `SetCollision` | `0x800fdfa8` | 480 |
+| `PathMechAllowCollisionDamage`, `SetHeadAsRoot`, `SetPlayerCollision` | `0x800fe188` | 472 |
+| `SendEventSelf` | `0x800fe360` | 116 |
+| `SendEventWeaponImmediate` | `0x800fe3d4` | 576 |
+| `SendEventParent` | `0x800fe614` | 120 |
+| `SendEventParentImmediate` | `0x800fe68c` | 120 |
+| `SendEvent`, `SendEventImmediate`, `SendEventDelayed`, `SendMessage` | `0x800fe704` | 660 |
+| `SendMessageViaProxy` | `0x800fe998` | 148 |
+| `SendMessages` | `0x800fea2c` | 224 |
+| `MatchGroup` | `0x800feb0c` | 136 |
+| `GetCookie`, `SetCookie` | `0x800feb94` | 364 |
+| `GetCurrentFrameNumber` | `0x800fed00` | 60 |
+| `PlayerIsMyWeaponAProjectile`, `SetPlayerWielding`, `PlayerFireMyWeapon` | `0x800fed3c` | 352 |
+| `PlayerStartReloading`, `PlayerReloadSingle`, `PlayerClearReloading`, `PlayerFinishedReloading` | `0x800fee9c` | 472 |
+| `PlayerSetCameraShake`, `PlayerStartCameraShake`, `PlayerStopCameraShake` and 2 more | `0x800ff074` | 2060 |
+| `PlayerCanCrouch` | `0x800ff880` | 156 |
+| `PlayerMotionShake` | `0x800ff91c` | 180 |
+| `PlayerScreenFlash`, `PlayerScreenFadeIn`, `PlayerScreenFadeOut` | `0x800ff9d0` | 540 |
+| `PlayerTextureFadeIn`, `PlayerTextureFadeOut` | `0x800ffbec` | 96 |
+| `PlayerStartPath` | `0x800ffc4c` | 380 |
+| `PlayerStopPath` | `0x800ffdc8` | 104 |
+| `PlayerDeath` | `0x800ffe30` | 164 |
+| `PlayerGetWeaponRefireRate` | `0x800ffed4` | 136 |
+| `PlayerAddHitDirection` | `0x800fff5c` | 244 |
+| `IsPlayerHoldingWeapon` | `0x80100050` | 92 |
+| `IsPlayerAiming` | `0x801000ac` | 120 |
+| `IsPlayerDisguised` | `0x80100124` | 196 |
+| `IsPlayerCrouching`, `SetPlayerFallingDamage` | `0x801001e8` | 332 |
+| `MakePlayerInvincible` | `0x80100334` | 148 |
+| `PlayerRespawn` | `0x801003c8` | 112 |
+| `PlayerGetWeaponClass` | `0x80100438` | 144 |
+| `PlayerGeneratedTrigger`, `SetFullscreenMode`, `PlayerToggleDuckForShoulderClimb` and 4 more | `0x801004c8` | 344 |
+| `PlayFacialAnimation` | `0x80100620` | 132 |
+| `RegisterTimerEvent` | `0x801006a4` | 152 |
+| `RegisterMultipleTimerEvent` | `0x8010073c` | 152 |
+| `CancelTimerEvent` | `0x801007d4` | 132 |
+| `EnableNonVisDestruct` | `0x80100858` | 188 |
+| `PlayerHasMeleeWeapon`, `PlayerCanSwitchWeapon` | `0x80100914` | 260 |
+| `PlayerSwitchWeapons` | `0x80100a18` | 160 |
+| `PlayerHasGrenade` | `0x80100ab8` | 112 |
+| `PlayerThrowGrenade` | `0x80100b28` | 128 |
+| `PlayerResetGrenadeCount` | `0x80100ba8` | 128 |
+| `GetRandomInteger` | `0x80100c28` | 176 |
+| `GetRandomFloat` | `0x80100cd8` | 160 |
+| `GetMyInstanceData` | `0x80100d78` | 128 |
+| `GetInstanceDataFor` | `0x80100df8` | 136 |
+| `BSObject_AsSceneNode` | `0x80100e80` | 180 |
+| `CreateChildRootHierObject`, `CreateChildSubHierObject`, `CreateChildSubHierAnimObject` | `0x80100f34` | 636 |
+| `SwapHierObject` | `0x801011b0` | 164 |
+| `DestroySubHierObject` | `0x80101254` | 188 |
+| `CreateChild` | `0x80101310` | 316 |
+| `DestroyChild` | `0x8010144c` | 232 |
+| `DestroyObject` | `0x80101534` | 268 |
+| `DestroyScript` | `0x80101640` | 96 |
+| `DestroyDumpObject` | `0x801016a0` | 124 |
+| `CanICreateChild` | `0x8010171c` | 108 |
+| `Attach`, `AttachChild`, `AttachParent` | `0x80101788` | 572 |
+| `RegisterDistanceToTarget`, `RegisterCheckObjectsInsideAngularRange`, `RegisterCheckObjectsOutsideAngularRange` and 4 more | `0x801019c4` | 1616 |
+| `StopCheckObjectsInsideRange_Secondary`, `StopCheckObjectsOutsideRange_Secondary` | `0x80102014` | 344 |
+| `SetGameFOV` | `0x8010216c` | 160 |
+| `ChangeClipPlane` | `0x8010220c` | 172 |
+| `ChangeLetterboxWidth` | `0x801022b8` | 124 |
+| `RegisterTargetSearch` | `0x80102334` | 296 |
+| `RegisterCorpseSearch` | `0x8010245c` | 220 |
+| `RegisterTargetCheck` | `0x80102538` | 748 |
+| `RegisterPositionCheck` | `0x80102824` | 192 |
+| `RegisterForPropertyMessage`, `StopPropertyMessage` | `0x801028e4` | 280 |
+| `StopTargetSearch`, `StopTargetCheck`, `StopDistanceToTarget` | `0x801029fc` | 588 |
+| `StopCheckObjectsInsideRange`, `StopCheckObjectsOutsideRange`, `StopCheckObjectsInsideAngularRange` and 2 more | `0x80102c48` | 860 |
+| `SetWeaponEnable` | `0x80102fa4` | 168 |
+| `BreakPoint` | `0x8010304c` | 100 |
+| `DebugTTYPrint`, `AILog`, `ScriptError` | `0x801030b0` | 144 |
+| `GetTargetFor` | `0x80103140` | 184 |
+| `GetTargetRangeFor` | `0x801031f8` | 572 |
+| `SetObjInfo`, `Soldier_SetObjInfo` | `0x8010567c` | 344 |
+| `GetDistanceToObjectFromTrigger` | `0x801057d4` | 252 |
+| `MakeNoise` | `0x801059b0` | 408 |
+| `GetVoiceHandle` | `0x80105b48` | 128 |
+| `StopCurrentVoice` | `0x80105bc8` | 164 |
+| `RegisterCoverpoint` | `0x80105c6c` | 100 |
+| `AIForceToClosestCoverPoint`, `AIForceToClosestMMG`, `AIForceToMMGFeeder` | `0x80105cd0` | 696 |
+| `DisplayLetterbox` | `0x80105f88` | 140 |
+| `LetterboxTransition` | `0x80106014` | 152 |
+| `LoadOneShotSoundBank` | `0x801060ac` | 172 |
+| `SetSoundZone` | `0x80106158` | 84 |
+| `DebugInitFromTrigger` | `0x801061ac` | 48 |
+| `DisplayHintText`, `DisplayPrompt`, `DisplayPromptText`, `DisplayPromptInteger` | `0x80106644` | 2,396 |
+| `DisplayBIGPromptText`, `DisplayTutorialText`, `KillTutorialText` and 2 more | `0x80106fa0` | 240 |
+| `PlaySoundFromInputTrigger`, `PlaySoundAtOffset`, `PlaySound` | `0x80107098` | 604 |
+| `PlaySoundFromInputTrigger2`, `PlaySoundAtOffset2` | `0x80107500` | 412 |
+| `RemoveVocal`, `Soldier_RemoveVocal` | `0x80107aa8` | 416 |
+| `ActivateSoundBuss` | `0x80107c48` | 92 |
+| `EndSound` | `0x80107ca4` | 148 |
+| `GetGenericSoundStructureMemory` | `0x801086b4` | 60 |
+| `ResetParticleSystemRotation` | `0x80108780` | 280 |
+| `CreateParticleSystemByType`, `CreateParticleSystemByName`, `CreateParticleSystemByNameAtAttachPoint`, `CreateParticleSystemByNameAtWeaponsAttachPoint` | `0x80108898` | 1396 |
+| `SetParticleSystemVelocity` | `0x80108e0c` | 252 |
+| `DestroyParticleSystem` | `0x80108f08` | 152 |
+| `ClearDecals` | `0x80108fa0` | 88 |
+| `ProjectorCreateByType`, `ProjectorCreateByName` | `0x80108ff8` | 1156 |
+| `ProjectorDestroy` | `0x8010947c` | 48 |
+| `GlareCreateByType`, `GlareCreateByName` | `0x801094ac` | 1228 |
+| `GlareDestroy` | `0x80109978` | 48 |
+| `CreateLightByType` | `0x801099a8` | 340 |
+| `DestroyLight` | `0x80109afc` | 156 |
+| `SetMaxLightPriority` | `0x80109c90` | 156 |
+| `ActivateAnimatedLightByID` | `0x80109d2c` | 220 |
+| `DeactivateAnimatedLightByID` | `0x80109e08` | 124 |
+| `GetEventSystemMemBlock` | `0x80109e84` | 96 |
+| `AddObjective`, `ChangeObjectivePrompt` | `0x80109ee4` | 340 |
+| `StaticObjectPlayAnimation` | `0x8010a038` | 224 |
+| `HierObjectPlayAnimation`, `StartMotionPlayback` | `0x8010a118` | 608 |
+| `StopMotionPlayback` | `0x8010a378` | 276 |
+| `ResumeMotionPlayback` | `0x8010a48c` | 192 |
+| `ModifyMotionData` | `0x8010a54c` | 352 |
+| `TranslateRel`, `RotateRel` | `0x8010a6ac` | 888 |
+| `GetRotateRel`, `GetTranslateRel` | `0x8010aa24` | 152 |
+| `SetObjective` | `0x8010ab40` | 156 |
+| `GetSoldierWeaponInSlot` | `0x8010b908` | 112 |
+| `GetCurrentWeaponClass` | `0x8010b978` | 148 |
+| `GetCurrentNPCWeaponClass` | `0x8010ba0c` | 300 |
+| `GetWeaponInfo` | `0x8010bb38` | 228 |
+| `CatchGrenade` | `0x8010bce4` | 232 |
+| `SetGrenadeTimer` | `0x8010be28` | 124 |
+| `PlayerWeaponInfo` | `0x8010bea4` | 444 |
+| `PlayerSuperAimMode` | `0x8010c200` | 148 |
+| `IsPlayerInvincible` | `0x8010c294` | 108 |
+| `PlayerEjectShell` | `0x8010c300` | 280 |
+| `DisablePlayerShoot` | `0x8010c418` | 156 |
+| `UseBinoculars` | `0x8010c4b4` | 360 |
+| `SetWeaponDraw` | `0x8010c61c` | 196 |
+| `SetPropDraw`, `SetDrawEnabled` | `0x8010c6e0` | 392 |
+| `IsDrawEnabled` | `0x8010c868` | 124 |
+| `PlayerActivateLookatTrigger`, `PlayerDeactivateLookatTrigger`, `PlayerStartLookAt` | `0x8010c8e4` | 696 |
+| `PlayerStopLookAt` | `0x8010cb9c` | 108 |
+| `CreateMPDumpObject`, `CreateDumpObject` | `0x8010cc08` | 796 |
+| `AttachToProp`, `AttachAndAlignToProp` | `0x8010f188` | 764 |
+| `DetachFromWaypoint` | `0x8010f768` | 204 |
+| `AttachPlayerToProp`, `DetachFromProp` | `0x8010f834` | 448 |
+| `DetachAllFromProp` | `0x8010f9f4` | 168 |
+| `DetachPlayerFromProp` | `0x8010fa9c` | 244 |
+| `DetachFromSoldier` | `0x8010ffdc` | 136 |
+| `Soldier_DetachFromSoldier` | `0x80110064` | 180 |
+| `AttachToAnimObject` | `0x80110118` | 236 |
+| `AttachToHierObject` | `0x80110204` | 636 |
+| `SendEventToAllAttached` | `0x80110480` | 324 |
+| `SetJawMotion` | `0x801111d4` | 156 |
+| `SetMuzzleFireForPlayer` | `0x801113c8` | 200 |
+| `CreateExplosion` | `0x80111550` | 400 |
+| `UpdatePlayerStats` | `0x80112290` | 616 |
+| `ChangePlayersTeam` | `0x801125cc` | 200 |
+| `ChangeNPCTeam` | `0x80112694` | 236 |
+| `AISetTeam` | `0x80112780` | 184 |
+| `UnhingeCameraPitch` | `0x80112838` | 156 |
+| `TogglePlayerVsTriggerChecks` | `0x801128d4` | 96 |
+| `AddHint` | `0x80112934` | 48 |
+| `EndLevel` | `0x80112964` | 104 |
+| `ScaleRel` | `0x801129cc` | 212 |
+| `AttachPlayerToMountedMachineGun` | `0x80112c78` | 328 |
+| `AttachTriggeringPlayerToMMG` | `0x80112dc0` | 48 |
+| `RegisterMountedMachineGun` | `0x80112df0` | 156 |
+| `DeregisterMountedMachineGun` | `0x80112e8c` | 124 |
+| `GetMountedMachineGunByLinkCode` | `0x80112f08` | 164 |
+| `ArrivedAtMMG`, `CantReachMMG`, `HitFromBehindMMG` | `0x80112fac` | 552 |
+| `RegisterMMGFeeder` | `0x801131d4` | 132 |
+| `GetMMGFeederByLinkCode`, `RegisterBuddyFollowObject` | `0x80113258` | 284 |
+| `BuddyCantReachTarget`, `BuddyFinishedMovingAway`, `SetDistances` | `0x80113374` | 632 |
+| `RegisterGagAction`, `StartGag`, `StartGagCRC` | `0x801135ec` | 420 |
+| `GetBSObject` | `0x80113790` | 164 |
+| `SetMGWaypointFlag` | `0x80113834` | 144 |
+| `PlayerForceToWeapon` | `0x801138c4` | 156 |
+| `RegisterSavePoint`, `PerformSavePointResponse` | `0x80113e8c` | 280 |
+| `SerializeValue` | `0x80113fa4` | 156 |
+| `SerializingIn`, `SerializingOut` | `0x80114040` | 208 |
+| `Serializable`, `SerializeData`, `SaveGagState` | `0x80114110` | 632 |
+| `MovingMechForceUpdateTrigger`, `MechSetFlag` | `0x8011461c` | 328 |
+| `BlockNewVibrations` | `0x80114978` | 272 |
+| `FadeOut`, `FadeIn` | `0x80114a88` | 384 |
+| `AttachHierBaseToMMG` | `0x80114e60` | 220 |
+| `SetDetonationTime` | `0x80114f3c` | 144 |
+| `SetDetonationTimeForPlayerTurret` | `0x80114fcc` | 160 |
+| `SetSingleAnimEndsEventDelivery` | `0x8011506c` | 48 |
+| `SetMotionBlur` | `0x80115498` | 208 |
+| `SetMotionBlurDuration` | `0x80115568` | 252 |
+| `StopCorpseSearch` | `0x80115884` | 196 |
+| `HierObjectSetLookObject` | `0x80115948` | 172 |
+| `HierObjectMapWeapon` | `0x801159f4` | 188 |
+| `HierObjectFire` | `0x80115ca8` | 184 |
+| `HierObjectRegisterBulletDamage` | `0x80115d60` | 232 |
+| `AIFindTank` | `0x80115e48` | 108 |
+| `GetConstrainedRotateAngle` | `0x801160b8` | 176 |
+| `GetClassFromBulletType` | `0x80116168` | 240 |
+| `ActivateAiming` | `0x80116370` | 172 |
+| `SuspendAiming`, `ResumeAiming` | `0x8011641c` | 228 |
+| `Soldier_ActivateAiming` | `0x80116500` | 208 |
+| `Soldier_SuspendAiming`, `Soldier_ResumeAiming`, `ActivatePropAiming` and 5 more | `0x801165d0` | 1280 |
+| `SetHeadTrackPlayer` | `0x80116ad0` | 152 |
+| `ResetMMG` | `0x80116c28` | 216 |
+| `GetFlexProperty` | `0x80116d00` | 388 |
+| `LoadCompartment` | `0x80116e84` | 256 |
+| `IsInAnyOtherCompartment` | `0x80116f84` | 156 |
+| `AISetHighLevelState`, `SoldierSetScriptHighLevelState`, `AIChooseBehavior` and 9 more | `0x80117020` | 1756 |
+| `AIFinishedBehavior` | `0x801176fc` | 48 |
+| `AIIsBehaviorEnabled` | `0x8011772c` | 156 |
+| `EnterBuddyTeleportArea`, `ExitBuddyTeleportArea`, `IsBuddyInArea` and 3 more | `0x80117ca0` | 1448 |
+| `GetScriptedBehaviorType`, `SetScriptedBehaviorType` | `0x80118248` | 400 |
+| `CreateMPHealth`, `CreateMPRankedAmmoWeapon` | `0x801183d8` | 576 |
+| `MPGetPlayerBody` | `0x80118618` | 152 |
+| `MPGetPlayerVelocity` | `0x801186b0` | 176 |
+| `SetMMGLocation` | `0x80118760` | 244 |
+| `AIGetPreviousBehaviorType` | `0x80118854` | 192 |
+| `AIGetPreviousBehaviorScript`, `AISetPreviousBehaviorScript` | `0x80118914` | 384 |
+| `AIGetNextBehaviorType`, `AIGetNextBehaviorScript` | `0x80118a94` | 384 |
+| `Soldier_SetCurrentWeapon` | `0x80118c14` | 204 |
+| `Soldier_GetCurrentWeapon` | `0x80118ce0` | 228 |
+| `Soldier_GetWeaponType` | `0x80118ed4` | 216 |
+| `Soldier_GetLocomotionInfo`, `Soldier_EnableSkeletalPartition` | `0x80118fac` | 360 |
+| `Soldier_DisableSkeletalPartition` | `0x80119114` | 180 |
+| `Soldier_CreateExplosion` | `0x80119424` | 440 |
+| `AnimObject_SetAnimCallback` | `0x801195dc` | 208 |
+| `SignalBuddyLeadCheckpointReached` | `0x801196ac` | 260 |
+| `SignalBuddyLeadCheckpointReachedByPlayer` | `0x801197b0` | 124 |
+| `GetBuddyLeadCheckpointFromID` | `0x8011982c` | 184 |
+| `GetDistanceToPlayer` | `0x801198e4` | 196 |
+| `ValidationBuild` | `0x801199a8` | 304 |
+| `StartSlowMOH` | `0x80119ad8` | 248 |
+| `StopSlowMOH` | `0x80119bd0` | 88 |
+| `InitializeAnimatedTexture`, `SetAnimatedTextureState` | `0x80119d6c` | 536 |
+| `SetAnimatedTextureFrame`, `SetAnimatedTextureFrameRate` | `0x80119f84` | 280 |
+| `ResetAnimatedTexture`, `AdvanceAnimatedTexture` | `0x8011a09c` | 264 |
+| `AddReplayItem` | `0x8011a1a4` | 128 |
+| `HasReplayItem` | `0x8011a224` | 276 |
+| `AddFilmCanister` | `0x8011a338` | 232 |
+| `HasAnyFilmCanister` | `0x8011a420` | 164 |
+| `HasFilmCanister` | `0x8011a4c4` | 212 |
+| `GiveCheatNumber` | `0x8011a598` | 132 |
+| `GrenadeResponseFinished` | `0x8011a61c` | 196 |
+| `FinishedInvestigation` | `0x8011a6e0` | 140 |
+| `SwordDrawn` | `0x8011a76c` | 188 |
+| `HasPistol` | `0x8011a828` | 248 |
+| `AIAddCorpseThreat` | `0x8011a920` | 180 |
+| `GetWeaponInfoHelper` | `0x8011b95c` | 48 |
+| `GetCollisionIDFromScriptCollisionType` | `0x8011bbf8` | 60 |
+| `AddTriggeredHint` | `0x8011bc34` | 168 |
+| `RemoveTriggeredHint` | `0x8011bcdc` | 244 |
+| `AttachPlayerToPropCoop2`, `AttachPlayerToPropCoop`, `AttachPlayerIDToPropCoop` and 5 more | `0x8011c678` | 408 |
+| `GetDistanceBetweenPlayers` | `0x8011c810` | 76 |
+| `SetParanoiaParameters`, `MPAddBotHealth`, `ForcePlayersApart` and 11 more | `0x8011c85c` | 712 |
+| `UpdateFirePosition` | `0x8011cb24` | 76 |
+| `SetSplitScreen`, `AssignCptDistances`, `ForcePlayerWarp` and 31 more | `0x8011cb70` | 1856 |
+| `BotDoneReloading` | `0x8011d2b0` | 144 |
 
 **Further code-generation idioms.** A float result is computed into a plain
 local, the stack is popped, and the value is then copied through
@@ -1087,7 +1089,7 @@ before the pop, and a result that follows by-reference outputs reads it back wit
 local in argument order before the call, square distances in place and type the
 event as `unsigned short`. Floating tests compiled as `cror so,eq,gt` come from
 `!(x >= c)`. A `CMatrix` local repeats the original inline class-initialization
-check (`if (!CMatrix::s_ClassInit) CMatrix::InitClass();`); a `CMatrix *` local
+check through its constructor; a `CMatrix *` local
 keeps the matrix address in a saved register where the original does. Switch
 decision trees depend on the case set: separate case bodies with the same value
 give separate equality tests, and an explicit empty case below the smallest real
@@ -1126,13 +1128,6 @@ two argument loads and their address calculation. The isolated PowerPC cases in
 `tests/test_alarms_and_messages.py` check claim, release, missing alarm,
 occupied and tied selections, the cutoff and the removal notification.
 
-**Remaining blockers.** Some built-ins still need storage or scope work before
-acceptance:
-- `AttachMMGProp` and `DetachMMGProp` read the hand-name strings now owned by
-  `script_soldier_attach`. They still need a verified shared-storage scope rather
-  than duplicate ownership of those literals.
-- The bearing built-ins use function-local statics with dynamic initialization in `.bss`.
-
 [The two enemy-grenade built-ins](research/bot-weapons.md) use their original
 file-local CRC caches and initialization guards. The melee-target and waypoint
 orientation handlers are also reconstructed.
@@ -1143,19 +1138,17 @@ complete generated-data verification through the literal placement described
 
 The [Frontline script adaptations](research/frontline-scripts.md) add exact
 `SetBlinkState`, `MechFollowPath` and `AddPlayerAmmo` source.
-The [dispatch table](../src/data/script.s) also references matching source for
-[`CanMeleeTarget`](../src/script/melee_target.cpp),
-[`SetDefaultFogParams`](../src/script/set_default_fog_params.cpp),
-[`GetSpeedRelativeToPlayer`](../src/script/speed_relative_to_player.cpp)
-and [`MoveFromObjToObj`](../src/script/move_from_obj_to_obj.cpp).
+The dispatch table also references matching source for
+[`CanMeleeTarget`](../src/script/bsbifunc.cpp),
+[`SetDefaultFogParams`](../src/script/bsbifunc.cpp),
+[`GetSpeedRelativeToPlayer`](../src/script/bsbifunc.cpp)
+and [`MoveFromObjToObj`](../src/script/bsbifunc.cpp).
 
 ## Scheduled checks and gameplay messages
 
-Seven fragments under the `bsbifunc.cpp` marker add 24 exact functions.
-The groups below reflect the generated data layout and dependencies. Their
-boundaries are reconstruction choices. All use the shared ProDG 3.8.1 profile.
+These 24 functions of `bsbifunc.cpp` were matched in seven groups.
 
-| Unit (omit `script_`) | New functions | New code bytes |
+| Group | New functions | New code bytes |
 | --- | ---: | ---: |
 | `builtin_lifecycle` | 5 | 2,272 |
 | `target_checks` | 4 | 1,344 |
@@ -1184,20 +1177,19 @@ Reset deletes an existing handler and uses ordinary new. Cleanup deletes
 without clearing the global. The scheduler objects retain their original
 storage.
 
-**Built-in dispatch data.** The [registration list](../src/data/script.s)
+**Built-in dispatch data.** The table in [`bsbifunc.cpp`](../src/script/bsbifunc.cpp)
 reproduces the complete 4,664-byte `g_BIFCRCArray` at `0x802c3528`.
-Each registration takes the stem of a `BIFunc_<name>__FPPiPv` symbol,
-converts its ASCII letters to upper case, computes CRC-32 at assembly
-time and emits a relocation to the callback. The order comes from the
+Each row holds the CRC-32 of the upper-case stem of a
+`BIFunc_<name>__FPPiPv` symbol and the callback. The order comes from the
 pinned GameCube table. All 583 names and CRCs are distinct. This confirms
 [kyleckroeger's PS2 research](research/ps2/script-opcodes.md) against the
 GameCube target. It does not establish where the original toolchain
 converted names to upper case.
 
-[Independent checks](../tests/test_script_tables.py) use zlib for the CRCs
+[Independent checks](../tests/test_script_tables.py) compute the CRCs from the names with zlib
 and check the callback list against the accepted functions. The same
 object also reproduces this table at `0x802bbc10` in `MOH3RDC.ELF`
-after relinking with that image's symbols. All 583 callback addresses
+after resolving its relocations with that image's symbols. All 583 callback addresses
 change. Only the DVD layout enters the verified image.
 
 **Boundaries.** A lost target unregisters the distance callback and triggers
@@ -1235,9 +1227,8 @@ when needed. Actions 0 and 1 send and convert a zero result to -1. Actions
 2 and 3 require a positive handle. Action 4 skips scaling and returns -12.
 
 `displayPromptBuffer`, `DisplayHintText` and `BIFunc_DisplayPrompt` [match](research/game-partials.md#second-batch).
-[`BIFunc_AEMSEvent`](../src/script/sound_dispatch.cpp) matches all 540
-bytes at `0x80108270`. The complete 1,876-byte unit includes the three
-dispatchers and verifies a separate 16-byte constant pool. The wrapper
+[`BIFunc_AEMSEvent`](../src/script/bsbifunc.cpp) matches all 540
+bytes at `0x80108270`. The wrapper
 saves the original scene node before constructing the sound entry bank.
 It still queries a non-null node for its soldier object. Even if the
 query returns another object, the emitter remains the original node.
@@ -1335,13 +1326,13 @@ checked against GR8E69 with Codex assistance and the same ProDG 3.8.1 profile.
 Three new manifests add **1,340 executable bytes** and **56 generated read-only
 bytes**, with no changes to shared headers or prior accepted fragments.
 
-| Manifest | Function (`BIFunc_` prefix omitted) | Address | Code bytes |
-| --- | --- | --- | ---: |
-| `script_alias_playback` | `PlayAliasSound` | `0x80107788` | 244 |
-| `script_alias_playback` | `PlayAliasSoundOnOther` | `0x8010787c` | 312 |
-| `script_alias_playback` | `PlayVocal` | `0x801079b4` | 244 |
-| `script_mech_path_flag` | `MechSetPathFlag` | `0x80114518` | 260 |
-| `script_location_damage` | `DoDamageIfLocationMatches` | `0x80116258` | 280 |
+| Function (`BIFunc_` prefix omitted) | Address | Code bytes |
+| --- | --- | ---: |
+| `PlayAliasSound` | `0x80107788` | 244 |
+| `PlayAliasSoundOnOther` | `0x8010787c` | 312 |
+| `PlayVocal` | `0x801079b4` | 244 |
+| `MechSetPathFlag` | `0x80114518` | 260 |
+| `DoDamageIfLocationMatches` | `0x80116258` | 280 |
 
 **Sound playback.** `PlayAliasSound` and `PlayVocal` compare their unsigned sound
 ID with `GetStringCRC("none")`, returning -1 for that sentinel. Otherwise they
@@ -1419,10 +1410,10 @@ ProDG 3.8.1 with the usual script flags. No compiler output is stripped or patch
 
 | Manifest | Function | Address | Code bytes |
 | --- | --- | --- | ---: |
-| `script_soldier_attach` | `BIFunc_AttachToSoldier` | `0x8010fb90` | 300 |
-| `script_soldier_attach` | `BIFunc_AttachToSoldierEmptyHand` | `0x8010fcbc` | 376 |
-| `script_enemy_count` | `BIFunc_ModifyTotalKillableEnemyCount` | `0x801124f8` | 212 |
-| `script_animated_crc` | `BIFunc_GetAnimatedTextureCRC` | `0x80119c28` | 324 |
+| `script_bsbifunc` | `BIFunc_AttachToSoldier` | `0x8010fb90` | 300 |
+| `script_bsbifunc` | `BIFunc_AttachToSoldierEmptyHand` | `0x8010fcbc` | 376 |
+| `script_bsbifunc` | `BIFunc_ModifyTotalKillableEnemyCount` | `0x801124f8` | 212 |
+| `script_bsbifunc` | `BIFunc_GetAnimatedTextureCRC` | `0x80119c28` | 324 |
 | `crc` | `CCRC::Reset` | `0x802868f8` | 12 |
 | `crc` | `CCRC::operator+=(unsigned char)` | `0x80286904` | 176 |
 | `crc` | `CCRC::u4Reflect(unsigned int, unsigned int)` | `0x802869b4` | 84 |
@@ -2422,7 +2413,7 @@ stubbed scene, trigger, weapon and targeting calls.
 The 6,228-byte helper at `0x80103960` takes a numeric selector, a target
 slot, a float argument and a receiver. It writes the caller's output slots
 selectively. The two script wrappers provide the defaults. The matched
-[source](../src/script/object_query.cpp) follows the dispatch and calls in
+[source](../src/script/bsbifunc.cpp) follows the dispatch and calls in
 GR8E69, including the second scene-node resolution in selector 10.
 
 | Selectors | Observed operation |

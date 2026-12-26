@@ -133,14 +133,6 @@ storage g_iNumPathFindingAreas
 storage g_pPathFindingBSPs
 storage g_iNumPathFindingBSP
 storage g_CoverpointsOutOfAreaValid
-storage g_pTriggeringPlayer
-storage g_numHints
-storage g_lastHintDisplayed
-storage g_iHintBufferIndex
-storage g_pMPWeaponSet
-storage g_prompt
-storage g_promptColumn
-storage g_bFakeBulletsEnabled
 storage g_pRawPropertyData
 storage g_pBPDHeader
 storage g_pPBSPHeader
@@ -325,9 +317,6 @@ storage g_SkuType, 4, -1
 storage _11CLightCache.ms_iCurrFrame, 4, -1
 storage g_ForceBotRespawn, 4, -1
 storage s_nRepeatLastAStar, 4, -1
-storage g_CurrentMission, 4, -1
-storage g_CurrentLevel, 4, -1
-storage g_CurrentSoundBank, 4, -1
 storage g_OneShotBankID, 4, -1
 storage g_OneShotBankHandle, 4, -1
 storage g_OneShotBankPendingID, 4, -1

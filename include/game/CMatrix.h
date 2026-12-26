@@ -25,6 +25,13 @@ public:
         if (identity)
             GetSlot(0);
     }
+    // Inferred: a matrix that is filled next. The scale of a muzzle flash is set up without the argument above: there
+    // the original takes the matrix's address only after the class check. The names are project choices.
+    enum EUnset { Unset };
+    CMatrix(EUnset) {
+        if (!s_ClassInit)
+            InitClass();
+    }
     // Inferred: copies go through the out-of-line operator=.
     CMatrix(const CMatrix& other) { *this = other; }
     static void CheckClass() {}

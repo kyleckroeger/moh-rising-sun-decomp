@@ -108,12 +108,12 @@ class ScriptFiring(unittest.TestCase):
                              (int(not bits), bits, (0,) * 4, () if valid else (('update',),)))
 
     def test_guns(self):
-        result = self.check('script_fire_all_guns', lambda r: fire(r, False))
+        result = self.check('script_bsbifunc', lambda r: fire(r, False))
         self.assertEqual(result[:2], (0, (('shot', 5, 1, (1, 2, 3), (0, 1, 0), 25, 4, 512, NODE),
                                          ('exclude', NODE, SHOT, 0xffffffff), ('sound', (5,), 7, 6))))
 
     def test_flash_even_on_failed_shot(self):
-        _, calls, field, timer = self.check('script_fire_all_guns',
+        _, calls, field, timer = self.check('script_bsbifunc',
                                              lambda r: fire(r, False, flash=True, success=False))
         self.assertEqual(calls[1:3], (('transform', (1, 2, 3)), ('add', FLASH)))
         self.assertEqual((field, timer), (0xffffffff, (-1,)))
@@ -121,7 +121,7 @@ class ScriptFiring(unittest.TestCase):
     def test_turret(self):
         for aim, unrestricted, y, dy in [(False, False, 8, 1), (True, False, 8, 1),
                                         (True, False, -4, None), (True, True, -4, -6)]:
-            pop, calls, _, _ = self.check('script_fire_all_turret',
+            pop, calls, _, _ = self.check('script_bsbifunc',
                 lambda r: fire(r, True, aim=aim, unrestricted=unrestricted, y=y))
             self.assertEqual(pop, 0)
             if dy is None:
@@ -130,6 +130,6 @@ class ScriptFiring(unittest.TestCase):
                 self.assertEqual(calls[0], ('aim', (0, dy, 0), 0.25))
 
     def test_chance_rejection_leaves_stack_intact(self):
-        for turret, name in [(False, 'guns'), (True, 'turret')]:
-            result = self.check('script_fire_all_' + name, lambda r: fire(r, turret, chance=49))
+        for turret in (False, True):
+            result = self.check('script_bsbifunc', lambda r: fire(r, turret, chance=49))
             self.assertEqual(result[:2], (32 if turret else 20, ()))

@@ -29,7 +29,11 @@ class SoundAliasEvent : public SoundEvent {
   public:
     unsigned int alias; // +0x24; passed to cSoundMan::GetSoundEntries.
     SoundAliasEvent();
+#ifdef GAME_WHOLE_FILE
+    virtual ~SoundAliasEvent() {}
+#else
     virtual ~SoundAliasEvent();
+#endif
     virtual int SendEvent();
 };
 

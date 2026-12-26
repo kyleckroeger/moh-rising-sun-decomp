@@ -16,9 +16,9 @@ class SetObjInfo(unittest.TestCase):
         except (FileNotFoundError, ValueError) as exc:
             raise unittest.SkipTest(str(exc))
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
-        cls.unit = native("script_object_set")
+        cls.unit = native("script_bsbifunc")
         if not (cls.unit / "compiled.elf").exists():
-            raise unittest.SkipTest("Build script_object_set first")
+            raise unittest.SkipTest("Build script_bsbifunc first")
 
     def check(self, which, number, has_node=True):
         def path(r):

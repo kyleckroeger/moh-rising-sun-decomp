@@ -111,9 +111,9 @@ class ObjectQuery(unittest.TestCase):
         except (FileNotFoundError, ValueError) as exc:
             raise unittest.SkipTest(str(exc))
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
-        cls.unit = native('script_object_query')
+        cls.unit = native('script_bsbifunc')
         if not (cls.unit / 'compiled.elf').is_file():
-            raise unittest.SkipTest('Build script_object_query first')
+            raise unittest.SkipTest('Build script_bsbifunc first')
 
     def check(self, kind, **kwargs):
         expected = query(Run(), kind, **kwargs)
