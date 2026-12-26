@@ -55,7 +55,7 @@ and the order in which the player enters and leaves the two triggers.
 late. Block the lane briefly, leave it free, then reload before the gate. In
 co-op, put one player on each side. Log the last move order, door animation,
 collision state, next script event and the tank's actual movement mode.
-[Tank update](../../src/ai/AITankUpdate.cpp) distinguishes idle (0), spline
+[Tank update](../../src/ai/AITankObject.cpp) distinguishes idle (0), spline
 (1), A* (2) and arbitrary point (3). Only investigate `test_stall` on an
 active A* walk and `test_network` at a network crossing.
 

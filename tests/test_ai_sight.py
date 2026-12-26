@@ -65,7 +65,7 @@ class AISight(unittest.TestCase):
             r.call("UpdateStatus__13CAITankObject", AI)
             self.assertEqual(r.trace, [(0, expected), (2, 4), (3, 1)])
 
-        self.check("ai_AITankStatus", [(0, 0), (50, 8), (100, 15)], run)
+        self.check("ai_AITankObject", [(0, 0), (50, 8), (100, 15)], run)
 
     def test_aim_modes(self):
         def run(r, mode, crouched, offset):

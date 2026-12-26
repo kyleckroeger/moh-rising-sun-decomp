@@ -209,7 +209,7 @@ unknown.
 
 In the [escort replay](mac-port-player-reports.md#escort-tank), trace both tank
 identities, player crossing and reversal, spawn and removal, gate flags and [spline
-versus A* mode](../../src/ai/AITankUpdate.cpp#L26-L36) before proposing a fix. Compare
+versus A* mode](../../src/ai/AITankObject.cpp#L26-L36) before proposing a fix. Compare
 normal traversal, stopping in the first volume, reloading there and advancing with a
 partner behind. Do not auto-open gates or teleport the tank.
 

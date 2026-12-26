@@ -1,0 +1,172 @@
+{
+  "id": "ai_AITankObject",
+  "source": "src/ai/AITankObject.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800de340",
+      "size": 1640
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a2af0",
+      "size": 240
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.13CAITankObject",
+      "address": "0x802e7ad0",
+      "size": 152,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "__13CAITankObjectPv",
+      "address": "0x800de340",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "_._13CAITankObject",
+      "address": "0x800de3b0",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "__nw__13CAITankObjectUiPv",
+      "address": "0x800de400",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "__dl__13CAITankObjectPv",
+      "address": "0x800de408",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "UpdateFromGameObject__13CAITankObjectP16IMovingSceneNode",
+      "address": "0x800de40c",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "PreUpdate__13CAITankObject",
+      "address": "0x800de448",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "Update__13CAITankObjectf",
+      "address": "0x800de4b0",
+      "size": 336,
+      "binding": 1
+    },
+    {
+      "name": "Init__13CAITankObject",
+      "address": "0x800de600",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "SetInitialStatus__13CAITankObject",
+      "address": "0x800de63c",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "UpdateStatus__13CAITankObject",
+      "address": "0x800de6ec",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "SetupTargetMatchList__13CAITankObjectP14aistatus_matchi",
+      "address": "0x800de76c",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "ChooseTarget__13CAITankObjectf",
+      "address": "0x800de7a4",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "GetSceneNode__13CAITankObject",
+      "address": "0x800de84c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetLookDirection__13CAITankObjectR8CVector3T1",
+      "address": "0x800de854",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "FindTank__13CAITankObject",
+      "address": "0x800de928",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "AsAITankObject__13CAITankObject",
+      "address": "0x800de9a4",
+      "size": 4,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__9CAIObjectP8BSObject": "0x800d99c8",
+    "_._9CAIObject": "0x800d9bc0",
+    "UpdateFromGameObject__9CAIObjectP16IMovingSceneNode": "0x800d9ec0",
+    "PreUpdate__9CAIObject": "0x800d9e6c",
+    "Update__9CAIObjectf": "0x800d9e70",
+    "Update__12CAITargeting": "0x800ecf6c",
+    "WalkNextSplinePathPoint__19CAISplinePathModule": "0x800e0aec",
+    "WalkAStarPath__18CAIAreaPathFinding": "0x800eaee4",
+    "WalkToArbitraryPoint__13CAILocomotion": "0x800ef180",
+    "CheckIncomingFlagAll__C9CAIObjectUi": "0x800dcc50",
+    "Init__9CAIObject": "0x800d9fc4",
+    "SetAIStatusVar__9CAIObject12aistatus_vari": "0x800dcc8c",
+    "GetGlobalListStart__9CAIObject": "0x800d9e48",
+    "SetTarget__12CAITargetingP9CAIObject": "0x800ed9bc",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetLookMatrix__11CTankObjectR7CMatrix": "0x800c3990",
+    "AsAISoldierObject__9CAIObject": "0x800dcc1c",
+    "AsAIPlayerObject__9CAIObject": "0x800dcc24",
+    "OnStateChange__9CAIObject17EAIHighLevelStateT1": "0x800dcc34",
+    "OnDeath__9CAIObject": "0x800dcc38",
+    "IsCrouching__C9CAIObject": "0x800dcc40",
+    "IsPlayer__C9CAIObject": "0x800dcc48",
+    "GetAIValueByName__9CAIObjectPCc": "0x800dc36c",
+    "IsObjectInLineOfSight__9CAIObjectRC8CVector3fbPC9CAITarget": "0x800dbf84"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "AITankObject.cpp",
+  "original_file_index": 984
+}

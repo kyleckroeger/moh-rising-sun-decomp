@@ -1219,26 +1219,6 @@ begin_table _vt.16CAISoldierObject
     method GetSceneNode__16CAISoldierObject
 end_table _vt.16CAISoldierObject
 
-begin_table _vt.13CAITankObject
-    method _._13CAITankObject
-    method AsAISoldierObject__9CAIObject
-    method AsAIPlayerObject__9CAIObject
-    method AsAITankObject__13CAITankObject
-    method PreUpdate__13CAITankObject
-    method Update__13CAITankObjectf
-    method UpdateFromGameObject__13CAITankObjectP16IMovingSceneNode
-    method OnStateChange__9CAIObject17EAIHighLevelStateT1
-    method OnDeath__9CAIObject
-    method SetupTargetMatchList__13CAITankObjectP14aistatus_matchi
-    method ChooseTarget__13CAITankObjectf
-    method IsCrouching__C9CAIObject
-    method IsPlayer__C9CAIObject
-    method GetLookDirection__13CAITankObjectR8CVector3T1
-    method GetAIValueByName__9CAIObjectPCc
-    method IsObjectInLineOfSight__9CAIObjectRC8CVector3fbPC9CAITarget
-    method GetSceneNode__13CAITankObject
-end_table _vt.13CAITankObject
-
 begin_table _vt.7CCamera
     scene_lifetime type=7CCamera
     scene_begin begin=7CCamera
