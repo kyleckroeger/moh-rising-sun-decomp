@@ -61,24 +61,3 @@ sndcents:
     .endr
     .byte 255  # saturate the octave boundary
 .size sndcents,.-sndcents
-
-# Each row expands a signed four-bit value at a different shift.
-.macro as_float value
-    .float \value\().0
-.endm
-.section .data._3Snd.xatablef,"aw",@progbits
-.globl _3Snd.xatablef
-.type _3Snd.xatablef,@object
-_3Snd.xatablef:
-    .set .Lshift, 12
-    .rept 13
-        .set .Lcode, 0
-        .rept 16
-            .set .Lsigned, (.Lcode ^ 8) - 8
-            as_float %(.Lsigned * (1 << .Lshift))
-            .set .Lcode, .Lcode + 1
-        .endr
-        .set .Lshift, .Lshift - 1
-    .endr
-    .zero 3 * 16 * 4
-.size _3Snd.xatablef,.-_3Snd.xatablef

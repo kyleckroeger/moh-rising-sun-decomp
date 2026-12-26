@@ -176,7 +176,7 @@ class FrontlineAudio(unittest.TestCase):
             )
             return result, r.trace, bytes(r.u.mem_read(voice, 140))
 
-        result, trace, record = self.compare("sound_stagpat_playtimbre", execute)
+        result, trace, record = self.compare("sound_stagpat", execute)
         self.assertEqual(result, 77)
         self.assertEqual(trace, [("free", n) for n in range(5, 11)])
         self.assertEqual(record[16:20], struct.pack(">HH", 31, 9))

@@ -277,7 +277,6 @@ storage _Q28EAGLAnim13FnAnimFactory.mpFactory
 storage FONTcurrentdriverext, 28
 storage vbltmrsub, 32
 storage tmrsub, 32
-storage _3Snd.pheap
 storage SNDMIXfxv2inited
 storage _ctors, 8
 storage _dtors, 8

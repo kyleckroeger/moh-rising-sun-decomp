@@ -1,6 +1,6 @@
 {
-  "id": "sound_stagpat_playtimbre",
-  "source": "src/sound/ea/stagpat_playtimbre.cpp",
+  "id": "sound_stagpat",
+  "source": "src/sound/ea/stagpat.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -19,22 +19,39 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x802218d4",
-      "size": 1080
+      "address": "0x80221850",
+      "size": 1816
+    },
+    {
+      "name": ".data",
+      "address": "0x802d54bc",
+      "size": 4
     }
   ],
   "functions": [
+    {
+      "name": "SNDBANKI_findfreekey__Fv",
+      "address": "0x80221850",
+      "size": 132,
+      "binding": 1
+    },
     {
       "name": "SNDBANKI_playtimbre__FiiPvP11SNDPLAYOPTSP15SNDIPATCHHEADERiii",
       "address": "0x802218d4",
       "size": 1080,
       "binding": 1
+    },
+    {
+      "name": "SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS",
+      "address": "0x80221d0c",
+      "size": 604,
+      "binding": 1
     }
   ],
   "externals": {
+    "sndgs": "0x804108fc",
     "SNDPLATFORM_getvoicerange__FiPiT1": "0x8021c940",
     "SNDVOICEI_alloc__FiiPiii": "0x80218efc",
-    "sndgs": "0x804108fc",
     "randrange__Fi": "0x80226ca4",
     "SNDI_pantoazimuth__Fi": "0x80226b54",
     "iSNDrandom__Fv": "0x80226b9c",
@@ -43,7 +60,12 @@
     "iSNDcalcvol__Fi": "0x802251e4",
     "SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii": "0x8021c9bc",
     "SNDVOICEI_free__Fi": "0x802192bc",
-    "SNDI_validrendermode__FPiP15SNDIPATCHHEADER": "0x8021f4ec"
+    "SNDI_validrendermode__FPiP15SNDIPATCHHEADER": "0x8021f4ec",
+    "SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER": "0x80222044",
+    "SNDBANKI_userdatacallback__FP15SNDIPATCHHEADERi": "0x80219548",
+    "SNDover": "0x80226b30",
+    "SNDVOICEI_get__Fi": "0x8021945c",
+    "SNDstop": "0x80220a5c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

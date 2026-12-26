@@ -305,7 +305,7 @@ class AudioRuntime(unittest.TestCase):
             self.assertEqual(r.trace, [("tick", 55), ("tick", 66)] * 2)
 
     def test_patch_key_wrap(self):
-        for r in self.runs(EXACT / "sound_stagpat_key"):
+        for r in self.runs(EXACT / "sound_stagpat"):
             voices(r, [(1, 8, 1), (0, 8, 1)])
             put(r, VOICES + 38, "B", 1)
             put(r, VOICES + 140 + 38, "B", 2)
