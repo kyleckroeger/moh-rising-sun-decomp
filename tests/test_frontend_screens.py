@@ -364,12 +364,12 @@ class ScreenTests(unittest.TestCase):
     def test_coop_join_screen(self):
         cases = [('screen', active, 0, 0, other) for active in range(4)
                  for other in ('MPJoin.fng', 'MPWaitingJoin.fng')]
-        self.cases('frontend_shellManagerScreens', cases, coop_packages)
+        self.cases('frontend_shellManager', cases, coop_packages)
 
     def test_coop_unjoin(self):
         cases = itertools.product(['unjoin'], [-1, 0], [0, 1], [0, 1, 2],
                                   ['MPJoin.fng', 'MPWaitingJoin.fng', 'none'])
-        self.cases('frontend_shellManagerScreens', cases, coop_packages)
+        self.cases('frontend_shellManager', cases, coop_packages)
 
     def test_mp_team_balance(self):
         cases = [teams for n in range(5) for teams in itertools.product((0, 1), repeat=n)]
@@ -377,16 +377,16 @@ class ScreenTests(unittest.TestCase):
 
     def test_join_records(self):
         cases=itertools.product(['reset','set'],[(-1,-1),(0,2),(2,2)],[(0,0),(1,0),(1,1)],[0,2,255],[0,3,255])
-        self.cases('frontend_shellManagerScreens', cases, join_records)
+        self.cases('frontend_shellManager', cases, join_records)
 
     def test_join_update(self):
-        self.cases('frontend_shellManagerScreens', [('update',ports,(1,1),0,0) for ports in [(-1,-1),(0,-1),(-1,2),(0,2)]], join_records)
+        self.cases('frontend_shellManager', [('update',ports,(1,1),0,0) for ports in [(-1,-1),(0,-1),(-1,2),(0,2)]], join_records)
 
     def test_accept(self):
-        self.cases('frontend_shellManagerScreens',itertools.product([0,1],[0,3,127,128,255]),accept_pad)
+        self.cases('frontend_shellManager',itertools.product([0,1],[0,3,127,128,255]),accept_pad)
 
     def test_start(self):
-        self.cases('frontend_shellManagerScreens',itertools.product([0,3,255],[0,0xffffffff,0x12345678]),start_mp)
+        self.cases('frontend_shellManager',itertools.product([0,3,255],[0,0xffffffff,0x12345678]),start_mp)
 
     def test_special(self):
         self.cases('handler_special_features_events',[('other','Setup Menu','Play Credits Movie','Setup Menu')],special)
@@ -420,7 +420,7 @@ class ScreenTests(unittest.TestCase):
 
     def test_masks(self):
         lists=[[],['other'],['MPJoin.fng','MPWaitingJoin.fng','4WaySplit.fng','Coop4WaySplit.fng'],['MPWaitingJoin.fng','MPJoin.fng','MPJoin.fng','other']]
-        self.cases('frontend_shellManagerScreens',itertools.product([0,1],[0,1,2],['none','4WaySplit.fng','Coop4WaySplit.fng'],[(0,1,2,3),(-1,2,0,1)],lists),control_masks)
+        self.cases('frontend_shellManager',itertools.product([0,1],[0,1,2],['none','4WaySplit.fng','Coop4WaySplit.fng'],[(0,1,2,3),(-1,2,0,1)],lists),control_masks)
 
 
 if __name__=='__main__': unittest.main()

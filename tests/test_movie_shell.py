@@ -301,7 +301,7 @@ class MovieShellTests(unittest.TestCase):
             self.assertEqual(r.u.mem_read(CORE + 0x321E5, 1), b"\3")
 
     def test_shell_nested_label(self):
-        for r in self.machines("frontend_shellManagerScreens"):
+        for r in self.machines("frontend_shellManager"):
             r.wr(OBJ + 64, ENGINE)
             r.wr(OBJ + 76, TABLE)
             r.wr(DATA + 24, 5)

@@ -67,7 +67,7 @@ The complete generated string pools are placed at the original addresses:
 | `handler_special_features_events` | `0x802b35b4` | 32 |
 | `frontend_handlerCoopProfile` | `0x802b3af8` | 208 |
 | `frontend_handlerVirtualKeyboard` | `0x802b44dc` | 104 |
-| `frontend_shellManagerScreens` | `0x802ae3ec` | 88 |
+| `frontend_shellManager` | `0x802ae3ec` | 88 |
 | `frontend_slider` | `0x802ad934` | 8 |
 
 The control-mask unit now contains the neighboring `shellManager.cpp` functions
@@ -124,7 +124,7 @@ its initializer. The co-op outro shares the other pause outro's labels.
 The bonus handler compares with its constructor as exact context.
 
 `DoMPJoinScreenUpdate` at `0x80182060` builds exactly as part of
-`frontend_shellManagerScreens`. The [co-op disconnect paths](frontend-shell-state.md#co-op-disconnects)
+`frontend_shellManager`. The [co-op disconnect paths](frontend-shell-state.md#co-op-disconnects)
 follow it in the same source and are measured as a comparison.
 
 ## Validation
@@ -175,10 +175,10 @@ measurements.
 | `frontend_handlerOnlineOptions` | 1 | 140 | 32.14% | 128 |
 | `frontend_handlerCoopProfile` | 1 | 628 | 91.36% | 241 |
 | `frontend_handlerVirtualKeyboard` | 1 | 588 | 86.77% | 200 |
-| `frontend_shellManagerScreens` | 2 | 724 | 77.90% | 556 |
+| `frontend_shellManager` | 2 | 724 | 77.90% | 556 |
 | `shell_coop_join_records` | 2 | 340 | 57.08% | 299 |
 | `shell_coop_join_update` | 1 | 168 | 82.24% | 98 |
-| `frontend_shellManagerScreens` | 1 | 124 | 93.42% | 90 |
+| `frontend_shellManager` | 1 | 124 | 93.42% | 90 |
 | `frontend_slider` | 1 | 152 | 73.42% | 36 |
 
 ## Object list follow-up

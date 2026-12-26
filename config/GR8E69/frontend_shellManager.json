@@ -20,23 +20,23 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x8017ef3c",
-      "size": 9932
+      "size": 15904
     },
     {
       "name": ".rodata",
       "address": "0x802adc78",
-      "size": 1192
+      "size": 2312
     },
     {
-      "name": ".gnu.linkonce.d._vt.12ShellManager",
-      "address": "0x802eb008",
-      "size": 232,
-      "target_name": ".data"
+      "name": ".bss",
+      "address": "0x803e827c",
+      "size": 56,
+      "type": 8
     },
     {
       "name": ".gnu.linkonce.t._M_erase__Q24_STLt8_Rb_tree5ZP9FEPackageZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandlerZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandlerZQ24_STLt4less1ZP9FEPackageZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandlerPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandler",
@@ -55,6 +55,12 @@
       "address": "0x8028caf0",
       "size": 280,
       "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.12ShellManager",
+      "address": "0x802eb008",
+      "size": 232,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -293,6 +299,234 @@
       "binding": 1
     },
     {
+      "name": "LocalizeObjects__12ShellManagerP8FEObject",
+      "address": "0x80181608",
+      "size": 364,
+      "binding": 1
+    },
+    {
+      "name": "InitLocalizer__12ShellManagerPCcT1",
+      "address": "0x80181774",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "DebugMessageQueued__12ShellManagerUlP8FEObjectP9FEPackageT2Ul",
+      "address": "0x8018187c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "DebugMessageProcessed__12ShellManagerUlP8FEObjectT2P9FEPackageUl",
+      "address": "0x801818b0",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "Reset__12ShellManagerPCc",
+      "address": "0x801818ec",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "HasScreen__12ShellManagerPCc",
+      "address": "0x80181984",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "InitMovies__12ShellManager",
+      "address": "0x801819e8",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "PlayShellSound__12ShellManager15EShellSoundType",
+      "address": "0x80181a44",
+      "size": 584,
+      "binding": 1
+    },
+    {
+      "name": "Push__12ShellManagerPCc",
+      "address": "0x80181c8c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Swap__12ShellManagerPCcP9FEPackage",
+      "address": "0x80181cc0",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "DoPackageControlMaskUpdating__12ShellManager",
+      "address": "0x80181ce4",
+      "size": 460,
+      "binding": 1
+    },
+    {
+      "name": "DoCoopPackageControlMaskUpdating__12ShellManager",
+      "address": "0x80181eb0",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "DoCoopJoinInfoUpdating__12ShellManager",
+      "address": "0x80181fb8",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "DoMPJoinScreenUpdate__12ShellManager",
+      "address": "0x80182060",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "DoMPControllerChecks__12ShellManager",
+      "address": "0x80182178",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "RemoveMPViewPorts__12ShellManager",
+      "address": "0x8018217c",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "ResetActiveControllerIndicies__12ShellManager",
+      "address": "0x8018222c",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "SetActiveControllerIndicies__12ShellManager",
+      "address": "0x8018224c",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "DoCoopJoinScreenUpdate__12ShellManager",
+      "address": "0x801822dc",
+      "size": 352,
+      "binding": 1
+    },
+    {
+      "name": "DoCoopControllerChecks__12ShellManager",
+      "address": "0x8018243c",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "ResetCoopJoinInfo__12ShellManagerSc",
+      "address": "0x80182440",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "ResetCoopJoinInfoFromPortNum__12ShellManagerUc",
+      "address": "0x801824ac",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "SetCoopJoinInfo__12ShellManagerP9FEPackageUl",
+      "address": "0x80182524",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "IsCoopOnTop__12ShellManagerUc",
+      "address": "0x80182600",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "IsCoopOnTopFromPortNum__12ShellManagerUc",
+      "address": "0x80182644",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "DoCoopUnjoin__12ShellManagerP9FEPackageSc",
+      "address": "0x8018265c",
+      "size": 456,
+      "binding": 1
+    },
+    {
+      "name": "GetDeviceIndexFromControlMask__12ShellManagerUl",
+      "address": "0x80182824",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "GetPortNumFromControlMask__12ShellManagerUl",
+      "address": "0x8018283c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SetKeyboardString__12ShellManagerPCc",
+      "address": "0x80182870",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "SetStartMPDataFromShell__12ShellManager",
+      "address": "0x80182898",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "GetNumCoopPlayers__12ShellManager",
+      "address": "0x80182914",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "GetIndexPadLastPressedAccept__12ShellManager",
+      "address": "0x80182944",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "__19CShellMovieSettings",
+      "address": "0x80182964",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_._19CShellMovieSettings",
+      "address": "0x80182994",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "Reset__19CShellMovieSettings",
+      "address": "0x801829bc",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "Load__19CShellMovieSettingsR11CConfigFile",
+      "address": "0x80182a2c",
+      "size": 252,
+      "binding": 1
+    },
+    {
+      "name": "LoadSection__19CShellMovieSettingsR11CConfigFilei",
+      "address": "0x80182b28",
+      "size": 528,
+      "binding": 1
+    },
+    {
+      "name": "GetMoviePathsStruct__19CShellMovieSettings10EMovieTypei",
+      "address": "0x80182d38",
+      "size": 36,
+      "binding": 1
+    },
+    {
       "name": "_M_erase__Q24_STLt8_Rb_tree5ZP9FEPackageZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandlerZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandlerZQ24_STLt4less1ZP9FEPackageZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandlerPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP9FEPackageZP14PackageHandler",
       "address": "0x8028c974",
       "size": 88,
@@ -313,7 +547,6 @@
   ],
   "externals": {
     "__builtin_new": "0x801a8910",
-    "__19CShellMovieSettings": "0x80182964",
     "BuildIdentity__Q24EAGL9Transform": "0x801e2188",
     "g_ScreenWidth": "0x802c59f0",
     "g_ScreenHeight": "0x802c59f4",
@@ -321,7 +554,6 @@
     "g_fAuthoredHeight": "0x802c59fc",
     "BuildScale__Q24EAGL9Transformffff": "0x801e213c",
     "AppendTranslate__Q24EAGL9Transformfff": "0x801e23ac",
-    "_._19CShellMovieSettings": "0x80182994",
     "__builtin_delete": "0x801a8990",
     "_7CScreen.m_sWidth": "0x80452574",
     "_7CScreen.m_sHeight": "0x80452578",
@@ -335,12 +567,9 @@
     "__11FELocalizer": "0x8004aac8",
     "CurrentLevelIsShell__C13CGameSettings": "0x8016fcc0",
     "g_LanguageDir": "0x802c527c",
-    "InitLocalizer__12ShellManagerPCcT1": "0x80181774",
     "__10CUnplugged": "0x8017c5a0",
     "Init__10CUnplugged": "0x8017c5dc",
     "SetExecution__7FEngineb": "0x8004cdcc",
-    "ResetActiveControllerIndicies__12ShellManager": "0x8018222c",
-    "ResetCoopJoinInfo__12ShellManagerSc": "0x80182440",
     "g_bInMultiplayerMode": "0x802c1b30",
     "g_bCoopMultiplayer": "0x802c1b2c",
     "g_GameFlow": "0x802f9ce0",
@@ -358,16 +587,9 @@
     "_._11FELocalizer": "0x8004ab18",
     "_._11ShellLoader": "0x80182e08",
     "Update__7FEnginel": "0x8004d4ec",
-    "DoMPJoinScreenUpdate__12ShellManager": "0x80182060",
-    "DoCoopJoinScreenUpdate__12ShellManager": "0x801822dc",
-    "DoCoopPackageControlMaskUpdating__12ShellManager": "0x80181eb0",
-    "DoCoopJoinInfoUpdating__12ShellManager": "0x80181fb8",
-    "DoPackageControlMaskUpdating__12ShellManager": "0x80181ce4",
     "Process__12ShellFactory": "0x801839c4",
     "Process__11ShellLoader": "0x80183078",
     "GetValue__C13CInputManagerUcUs": "0x800d6f08",
-    "DoMPControllerChecks__12ShellManager": "0x80182178",
-    "DoCoopControllerChecks__12ShellManager": "0x8018243c",
     "GetNumDevices__C14CDeviceManager": "0x800d66b8",
     "SetBadControllerPort__13CInputManagerUc": "0x800d7348",
     "Render__7FEngine": "0x8004e990",
@@ -412,26 +634,49 @@
     "SetupSubtitle__12CMoviePlayerbPcN32i": "0x801a201c",
     "PlayMovie__12CMoviePlayerPviPcPFP12CMoviePlayer_b": "0x801a20f4",
     "_._12CMoviePlayer": "0x801a1fe8",
-    "GetMoviePathsStruct__19CShellMovieSettings10EMovieTypei": "0x80182d38",
     "FindNode__C6FEListPCc": "0x80049980",
     "SetNumJoyPads__7FEngineUc": "0x8004cc64",
     "ResetJoyPad__7FEngine": "0x8004cd48",
-    "LocalizeObjects__12ShellManagerP8FEObject": "0x80181608",
-    "DebugMessageQueued__12ShellManagerUlP8FEObjectP9FEPackageT2Ul": "0x8018187c",
-    "DebugMessageProcessed__12ShellManagerUlP8FEObjectT2P9FEPackageUl": "0x801818b0"
+    "sprintf": "0x80263a3c",
+    "GetString__C11FELocalizerPCcUl": "0x8004afd0",
+    "strlen": "0x80266b70",
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "TLT_ForceLoadFileNormalLocked__Fb": "0x801a9ab0",
+    "TLT_LoadFileNormal__FPCcPii": "0x801a9abc",
+    "ReadLocaleData__11FELocalizerPvUl": "0x8004b458",
+    "TLT_CloseFile__FPv": "0x801a9764",
+    "DebugMsg__FPCce": "0x80279094",
+    "QueuePackagePop__7FEngineP9FEPackage": "0x8004eff8",
+    "strcasecmp": "0x8026680c",
+    "__11CConfigFilePCc": "0x801a8aac",
+    "_._11CConfigFile": "0x801a8c4c",
+    "_vt.15SoundAliasEvent": "0x802ead68",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "SendEvent__15SoundAliasEvent": "0x801679b0",
+    "QueuePackageSwitch__7FEnginePCcP9FEPackage": "0x8004eebc",
+    "FindDeviceIDFromPortNum__C13CInputManagerUc": "0x800d72e0",
+    "GetNumPorts__C14CDeviceManager": "0x800d66c0",
+    "IsActive__C13CInputManagerSc": "0x800d702c",
+    "FindPackage__C13FEPackageListUc": "0x8005212c",
+    "FindPackage__C13FEPackageListPCcUc": "0x8005209c",
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "GetPortNum__C14CDeviceManagerUc": "0x800d6840",
+    "strncpy": "0x80266dd4",
+    "SetSection__11CConfigFilePCc": "0x801a8c98",
+    "AsString__11CConfigFilePCcPci": "0x801a8e6c",
+    "__pure_virtual": "0x8026c80c"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedMapControllers__Fi",
+    "RemovedFunction__Fv"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "shellManager.cpp",
   "original_file_index": 1580,
   "weak_copies": [
-    "UnloadUnreferencedLibrary__15FEGameInterfaceP9FEPackage",
-    "DrawMousePointer__15FEGameInterfaceR7FEMouse",
-    "DoesPointTouchObject__15FEGameInterfaceffP8FEObject",
-    "SetCellData__15FEGameInterfaceP13FECodeListBoxUlUl",
-    "OutputWarning__15FEGameInterfacePCc17FEng_WarningLevel",
-    "DebugMessageBeginUpdate__15FEGameInterface",
-    "DebugMessageEndUpdate__15FEGameInterface",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance_for_erase__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_baseN22",
+    "_vt.10SoundEvent",
     "_M_erase__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STLt13_Rb_tree_node1ZP9CUIObject",
     "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
     "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
@@ -439,7 +684,17 @@
     "_M_insert__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STL18_Rb_tree_node_baseT1RCP9CUIObjectT1",
     "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
     "insert_unique__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectRCP9CUIObject",
-    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
-    "_Rebalance_for_erase__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_baseN22"
+    "_._10SoundEvent",
+    "UpdateEvent__10SoundEventUi",
+    "EndEvent__10SoundEventUi",
+    "SetEmitter__10SoundEventP12SoundEmitter",
+    "SetListener__10SoundEventP8Listener",
+    "UnloadUnreferencedLibrary__15FEGameInterfaceP9FEPackage",
+    "DrawMousePointer__15FEGameInterfaceR7FEMouse",
+    "DoesPointTouchObject__15FEGameInterfaceffP8FEObject",
+    "SetCellData__15FEGameInterfaceP13FECodeListBoxUlUl",
+    "OutputWarning__15FEGameInterfacePCc17FEng_WarningLevel",
+    "DebugMessageBeginUpdate__15FEGameInterface",
+    "DebugMessageEndUpdate__15FEGameInterface"
   ]
 }

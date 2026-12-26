@@ -3,7 +3,7 @@
 The two methods were reconstructed with AI assistance from GR8E69 using
 the handler interfaces from [PR 64](https://github.com/lifewillbeokay/moh-rising-sun/pull/64)
 and [PR 65](https://github.com/lifewillbeokay/moh-rising-sun/pull/65).
-They call [ShellManager::PlayShellSound](../../src/frontend/shellManagerScreens.cpp)
+They call [ShellManager::PlayShellSound](../../src/frontend/shellManager.cpp)
 with numeric sound IDs. A request can still be ignored in that callee.
 
 | Handler | Text address | Bytes | String pool | Cached hashes |

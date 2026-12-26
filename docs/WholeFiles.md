@@ -170,6 +170,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction` in `FEMath.cpp` | `0.00001, 0, 1` before the constants of `GetMatrix`. |
 | `RemovedAllocateRequests` and `RemovedAllocate` in `FEPackage.cpp` | The file's bare name and the labels `:1030`, `:1032` and `:1045` between `UpdateObjectTracks`'s labels and `SetNumLibraryRefs`'s `:1079`, and `:1154` at the end. |
 | `RemovedOutputWarning` in `FengInterface.cpp` | `"OutputWarning '%s'\n"` before the string of `RegisterUIObject`. The class table has the base's inline `OutputWarning`, so it was no override. |
+| `RemovedMapControllers` and `RemovedFunction` in `shellManager.cpp` | `"Checking for attached controllers...\n"` and `"Mapping controllers for %d players\n"` before the strings of `LocalizeObjects`, and the `20.0f` that ends the pool. |
 
 ## Storage the manifests can declare
 
