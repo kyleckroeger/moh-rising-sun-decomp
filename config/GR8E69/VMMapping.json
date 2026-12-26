@@ -2,7 +2,6 @@
   "id": "VMMapping",
   "source": "src/dolphin/vm/VMMapping.c",
   "category": "restored_library",
-  "compiler_family": "GC",
   "compiler_version": "2.6",
   "compiler_flags": [
     "-char",
@@ -34,21 +33,17 @@
     "include/dolphin-sdk",
     "include/dolphin-sdk/libc"
   ],
-  "original_file": "VMMapping.c",
-  "original_file_index": 4681,
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
       "address": "0x8026168c",
-      "size": 452,
-      "type": 1
+      "size": 780
     },
     {
       "name": ".data",
       "address": "0x802e0820",
-      "size": 103,
-      "type": 1
+      "size": 103
     },
     {
       "name": ".sbss",
@@ -93,15 +88,32 @@
       "address": "0x8026183c",
       "size": 20,
       "binding": 1
+    },
+    {
+      "name": "__VMAllocVirtualToARAMLUT",
+      "address": "0x80261850",
+      "size": 168,
+      "binding": 1
+    },
+    {
+      "name": "__VMAllocARAMToVirtualLUT",
+      "address": "0x802618f8",
+      "size": 160,
+      "binding": 1
     }
   ],
   "externals": {
     "VMGetARAMBase": "0x80261050",
     "VMGetARAMSize": "0x80261048",
     "sprintf": "0x80263a3c",
-    "PPCHalt": "0x80231658"
+    "PPCHalt": "0x80231658",
+    "OSGetArenaLo": "0x802542bc",
+    "OSSetArenaLo": "0x802542cc"
   },
-  "sda_externals": [],
+  "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "discarded_functions": []
+  "original_file": "VMMapping.c",
+  "original_file_index": 4681,
+  "compiler_family": "GC",
+  "sda_externals": []
 }

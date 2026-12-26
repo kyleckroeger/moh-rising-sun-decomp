@@ -1,12 +1,11 @@
-// AI-assisted C reconstruction of the GR8E69 virtual memory map.
-// See docs/research/library-restoration.md.
 #include "vm_private.h"
 #include <dolphin/base/PPCArch.h>
 #include <stdio.h>
 
+// AI-assisted C reconstruction of the GR8E69 virtual memory map.
+// See docs/research/library-restoration.md.
 #define DIRTY_BIT 0x80000000U
 #define PAGE_INDEX(addr) (((addr) >> 12) & 0x1fff)
-
 static u32 g_nextARAMPageToCheck;
 static u32 g_totalAllocatedVM;
 static u32 *g_baseVMtoARAM;
@@ -60,4 +59,21 @@ void __VMSetARAMPageAsDirty(u32 address) {
 
 BOOL __VMIsARAMPageDirty(u32 address) {
     return (g_baseVMtoARAM[PAGE_INDEX(address)] & DIRTY_BIT) != 0;
+}
+
+void __VMAllocVirtualToARAMLUT(void) {
+    u32 i;
+    void *base = OSGetArenaLo();
+    g_baseVMtoARAM = (u32 *)base;
+    OSSetArenaLo(g_baseVMtoARAM + 8192);
+    for (i = 0; i < 8192 * sizeof(u32); i += sizeof(u32))
+        *(u32 *)((u8 *)g_baseVMtoARAM + i) = 0;
+}
+
+void __VMAllocARAMToVirtualLUT(void) {
+    u32 i;
+    g_baseARAMtoVM = OSGetArenaLo();
+    OSSetArenaLo(g_baseARAMtoVM + 4096);
+    for (i = 0; i < 4096 * sizeof(u32); i += sizeof(u32))
+        *(u32 *)((u8 *)g_baseARAMtoVM + i) = 0;
 }

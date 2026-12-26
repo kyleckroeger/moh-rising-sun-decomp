@@ -38,7 +38,7 @@ class VirtualMemory(unittest.TestCase):
                 yield r
 
     def test_mapping_tables_take_distinct_arena_ranges(self):
-        for r in self.runs("VMReverseLUT"):
+        for r in self.runs("VMMapping"):
             low = [TABLE]
             r.at("OSGetArenaLo", lambda: low[-1])
             r.at("OSSetArenaLo", lambda: low.append(r.rr(3)))
@@ -76,7 +76,7 @@ class VirtualMemory(unittest.TestCase):
             self.assertEqual(r.rd(addr("g_totalAllocatedVM")), 3 * PAGE)
 
     def test_group_and_slot_round_trip(self):
-        for r in self.runs("VMTables"):
+        for r in self.runs("VMBase"):
             r.wr(addr("g_vmBasePageTable"), TABLE)
             r.wr(addr("g_vmBaseLockedPageTable"), LOCKS)
             for group in (0, 1, 511, 1023):

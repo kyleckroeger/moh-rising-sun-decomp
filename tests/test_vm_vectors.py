@@ -34,7 +34,7 @@ class Machine(Run):
         for directory in sources:
             image = ppc.Elf32((directory / "compiled.elf").read_bytes())
             for sec in image.sections:
-                if sec["flags"] & 2 and sec["size"]:
+                if sec["flags"] & 2 and sec["size"] and sec["type"] != 8:
                     assert sec["name"] == ".text"
                     self.u.mem_write(sec["address"], image.contents(sec))
             for sym in image.symbols():
@@ -113,11 +113,11 @@ class VMHardware(unittest.TestCase):
                 yield Machine(sources)
 
     def test_interior_labels_preserve_original_offsets_and_binding(self):
-        labels = {"VMSetSDR1": ["__VMBASESetupVMRegisters_SetSDR1",
-                                "__VMBASESetupVMRegisters_End"],
+        labels = {"VMBase": ["__VMBASESetupVMRegisters_SetSDR1",
+                             "__VMBASESetupVMRegisters_End"],
                   "sndvd_exception": ["NotDvdDsi"]}
         for fault in VECTORS:
-            labels["VM" + fault + "Vector"] = [
+            labels["VMBase"] += [
                 "__VMBASE" + fault + "ExceptionHandler_" + suffix
                 for suffix in ("SetOriginalInstruction", "SetBranchBack")
             ]
@@ -133,7 +133,7 @@ class VMHardware(unittest.TestCase):
                     self.assertEqual(sym[field], ppc.symbols[name][field], (unit, name, field))
 
     def test_tlb_indices_and_walk(self):
-        for r in self.runs("VMInvalidateTLB", "VMClearTLB"):
+        for r in self.runs("VMBase"):
             for page in (0, 0x7e003def, 0x7fffffff, 0xffffffff):
                 r.trace.clear()
                 r.call("__VMBASEClearPageFromTLB", page)
@@ -145,7 +145,7 @@ class VMHardware(unittest.TestCase):
     def test_page_table_switch_and_conditional_restore(self):
         start = address("__VMBASESetupVMRegisters_SetSDR1")
         end = address("__VMBASESetupVMRegisters_End")
-        for r in self.runs("VMSetupRegisters", "VMRestoreRegisters", "VMSetSDR1"):
+        for r in self.runs("VMBase"):
             original = 0x00341234
             r.spr[SDR1] = original
             r.wr(address("g_vmBasePageTable"), 0x81120000)
@@ -166,7 +166,7 @@ class VMHardware(unittest.TestCase):
                     self.assertEqual((r.segment, r.spr[SDR1], r.trace), (0, 0x1121234, []))
 
     def test_vector_replacement_and_restoration(self):
-        for r in self.runs("VMSetupVectors", "VMRestoreVectors", "VMDSIVector", "VMISIVector"):
+        for r in self.runs("VMBase"):
             r.install()
             install, restore = [], []
             # Distinct saved instructions catch swapping the two slots.
@@ -197,7 +197,7 @@ class VMHardware(unittest.TestCase):
         for fault, vector in VECTORS.items():
             address_reg, status_reg = (DAR, DSISR) if fault == "DSI" else (SRR0, SRR1)
             dest = address("__VMBASE" + fault + "ServiceException")
-            for r in self.runs("VMSetupVectors", "VM" + fault + "Vector", "VM" + fault + "Prep"):
+            for r in self.runs("VMBase"):
                 r.install()
                 for page, missing in ((0x7dffffff, True), (0x7e000000, False),
                                       (0x7e000000, True), (0x7fffffff, True), (0x80000000, True)):

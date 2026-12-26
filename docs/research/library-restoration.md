@@ -20,9 +20,9 @@ the target. Existing SDK headers retain their [notices](../../src/dolphin/NOTICE
 | --- | ---: | ---: | --- |
 | VM | 9 | 1,060 | Arena allocation, page transfers, ARAM interrupt state and timed swap callback |
 | VMPageReplacement | 7 | 812 | Policy selector, page cursor, free-page state and lock checks |
-| VMMapping and VMReverseLUT | 7 | 612 | Mapping cursor, dirty bit, allocation checks and reverse table setup |
-| VMBase and VMTables | 23 | 1,832 | Alignment, page-table entries, address conversion and page locks |
-| VMDSI and VMISI | 2 | 188 | Temporary context and separate data and instruction fault addresses |
+| VMMapping | 7 | 612 | Mapping cursor, dirty bit, allocation checks and reverse table setup |
+| VMBase, page tables | 23 | 1,832 | Alignment, page-table entries, address conversion and page locks |
+| VMBase, fault services | 2 | 188 | Temporary context and separate data and instruction fault addresses |
 
 The page size is 4 KiB. The mapping lookup uses 13 page bits and the high
 bit of each forward entry marks a saved ARAM copy. A separate page table
@@ -34,7 +34,7 @@ The page replacement loop preserves the original comparison of the saved
 cursor with the current cursor before incrementing it. The mapping cursor
 has file-local storage here. Its original compiler suffix indicates a
 function-local static. Both have the same verified name stem, binding,
-address and size. Fragments refer to private storage through scoped externals.
+address and size.
 The later [forward LUT allocator](../Dolphin.md#audio-frame-viewport-hid0-and-forward-mapping)
 now verifies alongside the reverse allocator.
 
@@ -42,7 +42,7 @@ now verifies alongside the reverse allocator.
 
 Eleven more functions in `VMBase.c` account for **1,496 verified code bytes** under
 the same CodeWarrior GC 2.6 profile. Their names and the register storage
-symbols come from GR8E69. The source split and local variable names are inferred.
+symbols come from GR8E69. Local variable names are inferred.
 AI assistance was used for the source, register analysis and tests.
 
 | Operation | Functions | Code bytes | Evidence |
@@ -55,12 +55,12 @@ AI assistance was used for the source, register analysis and tests.
 
 CodeWarrior generates the TLB loop, register value calculations, calls, and
 vector writes from C. Inline hardware operations access registers and cache
-instructions. [VMSetSDR1.c](../../src/dolphin/vm/VMSetSDR1.c) uses two
+instructions. [VMBase.c](../../src/dolphin/vm/VMBase.c) uses two
 `rfi` transitions through named labels in a single frameless routine. The
 first runs without translation, the second returns to the cached address.
 The two labels carry no separate code credit.
 
-The [shared exception entry](../../src/dolphin/vm/VMFault.inc) runs before
+The two exception entries in [VMBase.c](../../src/dolphin/vm/VMBase.c) run before
 a C stack is available. Its context save adapts the repository's
 [OS exception vector](../../src/dolphin/os/OSExceptionVector.c) from
 [dolsdk2004](../../config/GR8E69/dolphin-source.json). The preparation
@@ -74,8 +74,8 @@ registers and executes the displaced instruction followed by a branch to
 the next vector word. The installer writes these words into the two named
 slots at the end of each handler. All four slots count within their owners.
 
-[VMRestoreVectors.c](../../src/dolphin/vm/VMRestoreVectors.c) matches
-all 144 bytes at `0x80262680` under the existing `VMDSI` profile.
+[VMBase.c](../../src/dolphin/vm/VMBase.c) matches
+all 144 bytes at `0x80262680` under the existing `VMBase` profile.
 The data fault path loads the saved instruction with a displacement.
 The instruction fault path constructs its address before the load.
 An inline one-word copy for DSI and a direct store for ISI reproduce
