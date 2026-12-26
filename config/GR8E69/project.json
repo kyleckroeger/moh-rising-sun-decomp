@@ -1716,7 +1716,6 @@
     "eagl_model_variables.json",
     "eagl_model_variable_end.json",
     "geometry_CollisionTableEntry.json",
-    "ai_BotManCtor.json",
     "player_PlayerLookDisable.json",
     "pum_loop.json",
     "line2_intersect.json",

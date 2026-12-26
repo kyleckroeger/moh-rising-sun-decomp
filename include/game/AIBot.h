@@ -89,7 +89,6 @@ class CampingPoint {
 };
 class CBotMan {
   public:
-    CBotMan();
     void SetupCampingPoints();
     void SetupMMG(int, CStaticObject *, BSObject *);
     int InitBotAttributes();

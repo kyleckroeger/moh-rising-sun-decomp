@@ -240,7 +240,7 @@ class GameplaySetup(unittest.TestCase):
         for base, count, stride in arrays:
             for i in range(count):
                 struct.pack_into('>f', expected, base + i * stride + 12, 1)
-        self.assertEqual(self.check('ai_BotManCtor', construct), expected)
+        self.assertEqual(self.check('ai_BotMan', construct), expected)
 
     def test_threat_slots(self):
         def construct(r):

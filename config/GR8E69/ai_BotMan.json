@@ -32,7 +32,7 @@
     {
       "name": ".rodata",
       "address": "0x8029d0c0",
-      "size": 712
+      "size": 720
     },
     {
       "name": ".data",
@@ -44,6 +44,12 @@
       "address": "0x803032f0",
       "size": 8628,
       "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.t.__7CBotMan",
+      "address": "0x8028152c",
+      "size": 184,
+      "target_name": ".text"
     },
     {
       "name": ".ctors",
@@ -195,6 +201,12 @@
       "address": "0x80092400",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "__7CBotMan",
+      "address": "0x8028152c",
+      "size": 184,
+      "binding": 1
     }
   ],
   "externals": {
@@ -268,7 +280,6 @@
     "GetPlayer__C6CScenei": "0x8014ac08",
     "MarkForDestruction__8ISubjecti": "0x8014ad2c",
     "Destroy__13IDestructible": "0x8014b2f4",
-    "__7CBotMan": "0x8028152c",
     "_._9IObserver": "0x8014ad64"
   },
   "discarded_functions": [],
