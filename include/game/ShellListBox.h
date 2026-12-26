@@ -5,7 +5,11 @@
 #include <vector>
 #include <string.h>
 class FEngine;
+#ifdef GAME_WHOLE_FILE
+static char s_xsNull[] = ""; // Each file that includes this header has its own.
+#else
 extern char s_xsNull[];
+#endif
 class ListBox {
   public:
     class Row {
