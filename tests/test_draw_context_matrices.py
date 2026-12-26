@@ -39,7 +39,7 @@ class DrawContextMatrices(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.context = native('draw_context_matrices')
-        cls.angles = native('camera_angles')
+        cls.angles = native('camera')
         if not all((path/'compiled.elf').exists() for path in (cls.context, cls.angles)):
             raise unittest.SkipTest('Build the draw context and camera units first')
         _, ppc.original = ppc.load_target()

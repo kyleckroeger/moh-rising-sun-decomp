@@ -104,7 +104,7 @@ class ScriptFiring(unittest.TestCase):
 
         for valid, w, point, bits in [(1, 1, (1, -1, 1), 0), (0, -2, (3, -4, 5), 25),
                                       (1, 1, (-2, 2, -2), 38)]:
-            self.assertEqual(self.check('camera_point_visible', run),
+            self.assertEqual(self.check('camera', run),
                              (int(not bits), bits, (0,) * 4, () if valid else (('update',),)))
 
     def test_guns(self):

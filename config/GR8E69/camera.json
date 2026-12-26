@@ -1,0 +1,413 @@
+{
+  "id": "camera",
+  "source": "src/camera/camera.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8012ba60",
+      "size": 6156
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a7588",
+      "size": 424
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4af8",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x8032d030",
+      "size": 80,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.7CCamera",
+      "address": "0x802e8410",
+      "size": 720,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a98",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "__7CCameraRC7CCamera",
+      "address": "0x8012ba60",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "_._7CCamera",
+      "address": "0x8012bb7c",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__7CCamera",
+      "address": "0x8012bc04",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "ShutdownClass__7CCamera",
+      "address": "0x8012bc54",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "BeginUpdate__7CCameraf",
+      "address": "0x8012bc94",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AttemptUpdate__7CCameraf",
+      "address": "0x8012bc98",
+      "size": 292,
+      "binding": 1
+    },
+    {
+      "name": "CommitUpdate__7CCamera",
+      "address": "0x8012bdbc",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "Draw__7CCameraR12CDrawContext",
+      "address": "0x8012bdc0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GetTMLocalToWorld__C7CCameraR7CMatrix",
+      "address": "0x8012bdc4",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetPosition__C7CCameraR8CVector3",
+      "address": "0x8012bdf0",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetRightward__C7CCameraR8CVector3",
+      "address": "0x8012be40",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetForward__C7CCameraR8CVector3",
+      "address": "0x8012be90",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetUpward__C7CCameraR8CVector3",
+      "address": "0x8012bee0",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "IsDrawEnabled__C7CCamera",
+      "address": "0x8012bf30",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "IsVisible__C7CCameraR12CDrawContext",
+      "address": "0x8012bf38",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "PreTransform__7CCameraRC7CMatrix",
+      "address": "0x8012bf40",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "Reset__7CCamera",
+      "address": "0x8012bf9c",
+      "size": 64,
+      "binding": 1
+    },
+    {
+      "name": "Transform__7CCameraRC7CMatrix",
+      "address": "0x8012bfdc",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "SetTMLocalToWorld__7CCameraRC7CMatrix",
+      "address": "0x8012c038",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "SetPosition__7CCameraRC8CVector3",
+      "address": "0x8012c074",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "SetBasis__7CCameraRC8CVector3N21",
+      "address": "0x8012c0b0",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "Move__7CCameraRC8CVector3",
+      "address": "0x8012c110",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "Rotate__7CCameraRC8CVector3f",
+      "address": "0x8012c14c",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "Pitch__7CCameraf",
+      "address": "0x8012c188",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "Roll__7CCameraf",
+      "address": "0x8012c290",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "Yaw__7CCameraf",
+      "address": "0x8012c398",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "Orthonormalize__7CCamera",
+      "address": "0x8012c4a0",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "SetPerspective__7CCameraff",
+      "address": "0x8012c4dc",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "SetOrthographic__7CCameraff",
+      "address": "0x8012c53c",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetHFOV__C7CCamera",
+      "address": "0x8012c560",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "GetVFOV__C7CCamera",
+      "address": "0x8012c588",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "IsPointVisible__C7CCameraRC8CVector3R12CDrawContext",
+      "address": "0x8012c5b0",
+      "size": 440,
+      "binding": 1
+    },
+    {
+      "name": "UpdateWorldToCamera__7CCamera",
+      "address": "0x8012c768",
+      "size": 424,
+      "binding": 1
+    },
+    {
+      "name": "UpdateCameraToClip__7CCamera",
+      "address": "0x8012c910",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "UpdateWorldToClip__7CCamera",
+      "address": "0x8012c98c",
+      "size": 916,
+      "binding": 1
+    },
+    {
+      "name": "Set__8CFrustumRC7CCameraR7CScreenR9CViewport",
+      "address": "0x8012cd20",
+      "size": 992,
+      "binding": 1
+    },
+    {
+      "name": "Transform__8CFrustumRC7CMatrix",
+      "address": "0x8012d100",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8012d1b4",
+      "size": 140,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I._7CCamera.ASPECT_4x3",
+      "address": "0x8012d240",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "_vt.9IObserver": "0x802e9aa0",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "DestroyBSObject__FP8BSObject": "0x800f6cec",
+    "_._9IObserver": "0x8014ad64",
+    "RegisterVar__Q24EAGL13DynamicLoaderPCcPv": "0x801eb030",
+    "UnRegisterVar__Q24EAGL13DynamicLoaderPCc": "0x801eb060",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
+    "Translate__7CMatrixRC8CVector3": "0x8007af2c",
+    "Rotate__7CMatrixRC8CVector3f": "0x8007af60",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "Orthonormalize__7CMatrix": "0x8007b5a4",
+    "tanf": "0x80270ae4",
+    "atanf": "0x80270630",
+    "Perspective__7CMatrixffff": "0x8007afe0",
+    "Orthographic__7CMatrixffff": "0x8007b0b4",
+    "sqrtf": "0x80270538",
+    "_7CScreen.m_sWidth": "0x80452574",
+    "_7CScreen.m_sHeight": "0x80452578",
+    "Transform__6CPlaneRC7CMatrix": "0x8007be5c",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84"
+  },
+  "discarded_functions": [
+    "__7CCamera",
+    "UnknownVector1__C7CCamera",
+    "UnknownVector2__C7CCamera"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "camera.cpp",
+  "original_file_index": 1264,
+  "weak_copies": [
+    "_vt.10ISceneNode",
+    "GetSlot__7CMatrixUi",
+    "UpdateAI__10ISceneNodef",
+    "CommitAI__10ISceneNode",
+    "UpdateCollisionVolumes__10ISceneNode",
+    "OnCollision__10ISceneNodeRC10CCollision",
+    "Constrain__10ISceneNodef",
+    "PostUpdate__10ISceneNodef",
+    "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi",
+    "Detach__10ISceneNode",
+    "GetLocalBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+    "GetWorldBoundingVolume__C10ISceneNodeQ210ISceneNode11EVolumeType",
+    "GetWorldLinearVelocity__C10ISceneNode",
+    "GetCentroid__C10ISceneNodeR8CVector3",
+    "SetDrawEnabled__10ISceneNodeb",
+    "GetCollisionId__C10ISceneNode",
+    "SetCollisionId__10ISceneNode7EClsnId",
+    "GetScriptObject__C10ISceneNode",
+    "TriggerScriptEvent__10ISceneNodeiPvb",
+    "HandleBulletCollision__10ISceneNodeP7CBulletRC10CCollision",
+    "AsMovingNode__16IMovingSceneNode",
+    "AsMovingNode__C16IMovingSceneNode",
+    "AsStaticObject__10ISceneNode",
+    "AsStaticObject__C10ISceneNode",
+    "AsHierObject__10ISceneNode",
+    "AsHierObject__C10ISceneNode",
+    "AsWorldObject__10ISceneNode",
+    "AsWorldObject__C10ISceneNode",
+    "AsAnimObject__10ISceneNode",
+    "AsAnimObject__C10ISceneNode",
+    "AsSoldierObject__10ISceneNode",
+    "AsSoldierObject__C10ISceneNode",
+    "AsPlayerObject__10ISceneNode",
+    "AsPlayerObject__C10ISceneNode",
+    "AsAnimatedPlayerObject__10ISceneNode",
+    "AsAnimatedPlayerObject__C10ISceneNode",
+    "AsPlayerWeaponObject__10ISceneNode",
+    "AsPlayerWeaponObject__C10ISceneNode",
+    "AsLight__10ISceneNode",
+    "AsLight__C10ISceneNode",
+    "AsProjector__10ISceneNode",
+    "AsProjector__C10ISceneNode",
+    "AsBullet__10ISceneNode",
+    "AsBullet__C10ISceneNode",
+    "AsCollisionVolume__10ISceneNode",
+    "AsCollisionVolume__C10ISceneNode",
+    "AsBotObject__10ISceneNode",
+    "AsBotObject__C10ISceneNode",
+    "GetAIDoodad__10ISceneNode",
+    "GetAIDoodad__C10ISceneNode",
+    "GetAIObject__10ISceneNode",
+    "SetAttachedLight__10ISceneNodeP6CLightRC8CVector3",
+    "GetAttachedLight__C10ISceneNode",
+    "SerializeSaveData__10ISceneNode",
+    "Halt__16IMovingSceneNode",
+    "ApplyForceTo__16IMovingSceneNodeRC8CVector3f",
+    "EnterLightVolume__16IMovingSceneNodeP14BPDLightVolume",
+    "ExitLightVolume__16IMovingSceneNodeP14BPDLightVolume",
+    "GetLightVolume__16IMovingSceneNode",
+    "SetLightVolumeTransitionDuration__16IMovingSceneNodef",
+    "GetName__16IMovingSceneNode",
+    "GetTeam__16IMovingSceneNode",
+    "GetPlayerIndex__16IMovingSceneNode",
+    "_._10ISceneNode",
+    "BeginUpdate__10ISceneNodef",
+    "AttemptUpdate__10ISceneNodef",
+    "CommitUpdate__10ISceneNode",
+    "Draw__10ISceneNodeR12CDrawContext",
+    "GetTMLocalToWorld__C10ISceneNodeR7CMatrix",
+    "GetPosition__C10ISceneNodeR8CVector3",
+    "GetRightward__C10ISceneNodeR8CVector3",
+    "GetForward__C10ISceneNodeR8CVector3",
+    "GetUpward__C10ISceneNodeR8CVector3",
+    "IsVisible__C10ISceneNodeR12CDrawContext",
+    "IsDrawEnabled__C10ISceneNode",
+    "AsMovingNode__10ISceneNode",
+    "AsMovingNode__C10ISceneNode"
+  ]
+}

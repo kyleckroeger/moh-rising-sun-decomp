@@ -141,7 +141,7 @@ class CharacterAndRender(unittest.TestCase):
             return r.trace, words(r, OBJ, 176)
 
         for ready in (False, True):
-            trace, fields = self.check("camera_copy", copy, ready)
+            trace, fields = self.check("camera", copy, ready)
             self.assertEqual(len(trace), 3 if ready else 4)
             self.assertEqual(fields[84:89], (5, 0, 0, 0xCCCCCCCC, 1))
             self.assertEqual(fields[95:172:8], (0x3F800000,) * 10)

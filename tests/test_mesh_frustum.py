@@ -136,7 +136,7 @@ class MeshFrustum(unittest.TestCase):
             return memory(r, OBJ, 320)
 
         for x, y in ((1.5, 0.5), (0.75, 1.25), (1.0, 1.0)):
-            actual = setup(self.linked('frustum_set'), x, y)
+            actual = setup(self.linked('camera'), x, y)
             self.assertEqual(actual, setup(Run(), x, y))
             for i in range(10):
                 normal = struct.unpack_from('>3f', actual, i * 32)

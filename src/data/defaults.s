@@ -99,7 +99,6 @@ storage _9CAIStatus.s_pTarget
 storage g_iGermanCreationQueueHeadIndex
 storage g_iGermanCreationQueueTailIndex
 storage g_iNumGermansQueuedThisFrame
-storage g_bReady_802c4af8
 storage _12CDrawContext.b_ReverseParticleVsTranslucentSorting
 storage sParamBlock, 16
 storage sVertices, 32

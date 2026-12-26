@@ -98,7 +98,6 @@ extern float g_numTicks;
 extern BSGO_Basic *g_pBoxList;
 extern BSGO_Basic *g_pTankList;
 extern int g_iNumberOfEnemiesSpawned;
-extern CCamera g_camera;
 extern int g_bTeamDM;
 
 void GetBaseName(const char *, char *);

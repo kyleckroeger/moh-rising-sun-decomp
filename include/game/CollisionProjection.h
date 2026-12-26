@@ -2,7 +2,7 @@
 #define GAME_COLLISION_PROJECTION_H
 #include "CMatrix.h"
 #include "CVector3.h"
-// Clip space keeps its own w. CVector3 would reset it to one in the copies (compare src/camera/point_visible.cpp).
+// Clip space keeps its own w. CVector3 would reset it to one in the copies (compare src/camera/camera.cpp).
 struct ClipPoint {
     float x, y, z, w;
     ClipPoint() {}

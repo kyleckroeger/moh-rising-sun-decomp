@@ -81,6 +81,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction1` and `RemovedFunction2` in `animated_volume.cpp` | Two `1.0f`s between the constructor's constant and `TransformSubVols`' label. |
 | `RemovedFunction` in `fiber.cpp` | A `1.0f` between the constants of the line constructor and `Create`. |
 | `RemovedFunction1` and `RemovedFunction2` in `capsule.cpp` | Two `1.0f`s before `Create`'s, the first constant of the surviving functions. |
+| `CCamera::UnknownVector1` and `UnknownVector2` in `Camera.h` | Two `1.0f`s after the inline default constructor's constants, at the end of `camera.cpp`'s pool. |
 
 ## Storage the manifests can declare
 

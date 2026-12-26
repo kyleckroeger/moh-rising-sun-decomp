@@ -64,7 +64,7 @@ and verified linked bytes follow the separate [progress rules](../Progress.md).
   an integer. Using that signature reproduces the argument scheduling even
   though the caller discards the result. The factory sets its initialized
   flag before allocating the NPC and player muzzle flashes.
-- The [camera destructor](../../src/camera/camera_dtor.cpp) conditionally
+- The [camera destructor](../../src/camera/camera.cpp) conditionally
   destroys the script at +0x2b0 and clears the field before destroying its
   ten frustum planes. This extends the supported [camera view](../Camera.md)
   by one word.

@@ -39,7 +39,6 @@ word BUFSTART_PADSIZE, 16
 word BUFEND_PADSIZE, 0
 word numPadFlags, 9
 scalar DEFAULT_FOV, 35.0
-scalar _7CCamera.ASPECT_4x3, 0.75
 scalar COLLISION_TOLERANCE, 0.01
 
 constant identitymatrix4

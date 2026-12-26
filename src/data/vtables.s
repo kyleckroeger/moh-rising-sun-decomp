@@ -1142,27 +1142,6 @@ end_table _vt.15CAnimatedPlayer
 
 # AI, cameras and lighting
 
-begin_table _vt.7CCamera
-    scene_lifetime type=7CCamera
-    scene_begin begin=7CCamera
-    scene_collision attempt=7CCamera
-    scene_commit commit=7CCamera, draw=7CCamera
-    scene_bounds transform=7CCamera
-    scene_axes position=7CCamera, right=7CCamera, forward=7CCamera, up=7CCamera
-    scene_visibility visible=7CCamera, get=7CCamera
-    scene_script
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-    moving_forces reset=7CCamera
-    moving_transform set=7CCamera, pre=7CCamera, transform=7CCamera, move=7CCamera
-    moving_rotate rotate=7CCamera, pitch=7CCamera, roll=7CCamera, yaw=7CCamera
-    moving_basis position=7CCamera, basis=7CCamera, normalize=7CCamera
-    moving_light
-    moving_player
-end_table _vt.7CCamera
-
 begin_table _vt.16CDrawContextEAGL
     method _._16CDrawContextEAGL
     method BeginDraw__16CDrawContextEAGLb

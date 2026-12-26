@@ -1,41 +1,26 @@
 # Camera projection and transforms
 
-Twenty-one `CCamera` functions compile to **2,684 matching executable bytes** in
-seven fragments, with twenty-four generated read-only bytes. The supporting
-`CFrustum::Transform` fragment adds **180 code bytes** and eight read-only bytes.
-They use ProDG 3.8.1
-with `-O2 -G0 -fno-exceptions -fno-implicit-templates`; this working profile
-does not identify the original compiler release.
+[`camera.cpp`](../src/camera/camera.cpp) is whole: 6,156 code bytes from `0x8012ba60` to `0x8012d26c`, 424 bytes
+of literals at `0x802a7588`, `CCamera`'s table at `0x802e8410`, the file's three statics and its startup function.
+It compiles with ProDG 3.9.3 as described in [WholeFiles.md](WholeFiles.md).
 
 The starting point was kyleckroeger's [runtime research from PR #11](research/ps2/runtime-rules.md),
 particularly its finding that `SetPerspective` takes half-angles. The contributor
 used Claude for those notes. This source reconstruction and its independent
 GameCube verification used Codex. No source was imported from the PS2 remake.
 
-## Accepted fragments
-
-| Manifest | Original text range (end exclusive) | Functions | Code bytes |
-| --- | --- | ---: | ---: |
-| `camera_get_transform` | `0x8012bdc4`–`0x8012bdf0` | 1 | 44 |
-| `camera_axes` | `0x8012bdf0`–`0x8012bf40` | 4 | 320 |
-| `camera_transforms` | `0x8012bf40`–`0x8012c188` | 8 | 584 |
-| `camera_projection` | `0x8012c4a0`–`0x8012c5b0` | 5 | 272 |
-| `camera_world_to_camera` | `0x8012c768`–`0x8012c910` | 1 | 424 |
-| `camera_update_projection` | `0x8012c910`–`0x8012c98c` | 1 | 124 |
-| `camera_world_to_clip` | `0x8012c98c`–`0x8012cd20` | 1 | 916 |
-| `frustum_transform` | `0x8012d100`–`0x8012d1b4` | 1 | 180 |
+## Functions
 
 The functions are `GetTMLocalToWorld`, `PreTransform`, `Reset`, `Transform`,
 `SetTMLocalToWorld`, `SetPosition`, `SetBasis`, `Move`, `Rotate`,
 `Orthonormalize`, `SetPerspective`, `SetOrthographic`, `GetHFOV`, `GetVFOV`
 and `UpdateCameraToClip`, `UpdateWorldToCamera`, `UpdateWorldToClip`, plus the four vector getters `GetPosition`,
-`GetRightward`, `GetForward` and `GetUpward`. Each manifest records individual original symbol
-names, addresses and sizes. The adjacent `camera.cpp` and `draw_context.cpp`
-compiler markers bound these global functions at `0x8012ba60`–`0x8012d26c`,
-supporting the code map's inferred file ownership. These are reconstruction
-fragments, not recovered historical source-file divisions.
-The frustum transform also lies in that camera-file interval and retains its
-original `CFrustum` method symbol; it is not counted as a camera method.
+`GetRightward`, `GetForward` and `GetUpward`. The file also holds `CFrustum::Set` and `CFrustum::Transform`.
+
+The literals after the startup function's are not read by any kept function. They are, in order: `CMatrix::GetSlot`'s
+and `ISceneNode`'s weak copies, then `0.001, 1000, 0.5, 1` from `CCamera`'s inline default constructor, which the
+compiler emits with the class table, then two `1.0f`s that need stand-ins in `Camera.h`. The `0.5625` after
+`ASPECT_4x3`'s `0.75` has no symbol; that it is a 16:9 counterpart is inferred from the value.
 
 ## Storage and interface evidence
 
@@ -95,7 +80,7 @@ generated constant at `0x802a76bc` is verified. The update sets only the
 camera-to-clip validity flag; no new invalidation or normalization is introduced.
 
 Camera transform mutations invalidate world-to-clip and world-to-camera.
-`Reset` calls `GetSlot(0)` to restore the identity matrix; `SetBasis` calls
+`Reset` calls `GetSlot(0)`, through the inferred inline `Ident`, to restore the identity matrix; `SetBasis` calls
 `SetRight`, `SetFront`, then `SetUp`. `Move` calls `Translate`. Pre- and
 post-transform copy the current matrix into the original shared
 `CMatrix::s_TempMat` before multiplying in the observed operand order. Its
@@ -217,8 +202,7 @@ is not established.
 
 ## Camera axis rotations
 
-[`angles.cpp`](../src/camera/angles.cpp) reconstructs three 264-byte methods
-with AI assistance from the GR8E69 instructions. `Pitch` at `0x8012c188`,
+Three 264-byte methods of `camera.cpp` turn the camera about its own axes. `Pitch` at `0x8012c188`,
 `Roll` at `0x8012c290` and `Yaw` at `0x8012c398` use the x, y and z axes
 respectively and negate the input angle. Each saves the position, clears it,
 builds a rotation and multiplies that rotation by a scratch copy of the
@@ -227,9 +211,8 @@ and world-to-camera flags. The camera-to-clip flag remains unchanged.
 This operand order differs from [`CMatrix::Rotate`](Matrix.md#rotation-coordinate-conversion-and-startup).
 
 The three methods match all 792 bytes and their combined 24-byte constant
-pool. Constructing the unit axis as a temporary bound to a local reference
-in the shared camera helper reproduces the scheduling before the matrix
-initialization check. The [earlier comparisons](research/frontline-retune.md)
+pool. The registers follow from nested inlines: a function per axis passes a temporary unit axis to a shared one that
+holds the rotation matrix. Frontline's `CMatrix` has `RotateX`, `RotateY` and `RotateZ` in that place. The [earlier comparisons](research/frontline-retune.md)
 record the remaining six bytes per method at that stage.
 [`test_draw_context_matrices.py`](../tests/test_draw_context_matrices.py)
 checks each axis with the matrix class initialized and uninitialized.

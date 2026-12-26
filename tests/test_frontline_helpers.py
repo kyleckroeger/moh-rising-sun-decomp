@@ -204,7 +204,7 @@ class FrontlineHelpers(unittest.TestCase):
                 memory(r, slot - 4, 12), struct.pack(">III", sentinel, 0, sentinel)
             )
 
-        self.check("camera_dtor", [(0, 0), (0, 2), (PLAYER, 0), (PLAYER, 1)], execute)
+        self.check("camera", [(0, 0), (0, 2), (PLAYER, 0), (PLAYER, 1)], execute)
 
 
 if __name__ == "__main__":
