@@ -54,7 +54,7 @@ Each manifest records original function names, bindings, addresses, sizes, secti
 
 The VM units use CodeWarrior `GC/2.6` with the common flags. The other SDK units use CodeWarrior `GC/1.2.5n` from the same checksum-pinned community compiler archive used for ProDG. The common profile is `-O4,p -inline auto -sym on -nodefaults -proc gekko -fp hard -Cpp_exceptions off -enum int -warn pragmas -requireprotos -pragma "cats off"`, with `__GEKKO__`, `RELEASE` and the reference tree's `SDK_REVISION=1` defined. That last macro selects reference-source conditionals; it is not a claim that the game uses the reference project's May 2004 revision. EXIBios uses its upstream `-O3,p` profile. DVD, OSFont and CARDOpen/CARDRename use signed `char`; the other accepted units use unsigned `char`.
 
-OSInterrupt, ai_src, OSCache, GXInit, OSTime, OSDumpContext, OS, OSSync and the [additional OS and EABI fragments](research/frontline-library.md) use `-opt nopeep`. This reproduces the observed C code following low-level routines in the references; it is a verified build setting, not proof of why the historical build selected it. OSAlarm, ai_src, OSMemory and OSFatalScreen disable unused-function stripping to retain private C callbacks referenced by original context. Explicit inline C helpers prevent absent out-of-line copies without replacing any function body with assembly.
+OSCache, GXInit, OSTime, OSSync and the [EABI fragments](research/frontline-library.md) use `-opt nopeep`. This reproduces the observed C code following low-level routines in the references. The whole files ai, OS, OSContext, OSInterrupt, OSMemory and OSReset need no such setting: in one file, the compiler itself stops its peephole pass after an assembly function. OSAlarm and OSFatalScreen disable unused-function stripping to retain private C callbacks referenced by original context. Explicit inline C helpers prevent absent out-of-line copies without replacing any function body with assembly.
 
 CodeWarrior emits relocatable objects directly. ProDG 3.8.1's linker resolves their relocations at pinned original addresses, using `--strip-unused` and `--fix-sda`. The original initialization and symbols establish `r13 = 0x80459220` and `r2 = 0x80469220`. The game places SDK `.sdata2` within the r13 bank; section names alone cannot select the register.
 
@@ -75,6 +75,8 @@ A relocatable GNU link applies `SUBALIGN(4)` to that string section before
 the usual SN link. The build rejects changes to allocated bytes, definitions
 or relocation targets in the intermediate object. The final code and strings
 must still match the target byte for byte. The strings earn no code credit.
+No accepted unit uses the field now: OS.c and OSContext.c are whole files.
+[test_dolphin_os.py](../tests/test_dolphin_os.py) keeps the mechanism covered with fragments of both.
 
 ## Adaptations to the target
 
@@ -95,10 +97,10 @@ All source differences from the pinned 2004 reference are inventoried by the pro
 - GBA fields use the types preserved by DWARF, including unsigned byte counts and a void pointer; two private callback/helper bindings are restored. GBAKey's reference DSP microcode remains data and earns no executable-code credit.
 - GXFrameBuf is a function-only fragment. Its display-mode objects remain original context because the four retained global mode symbols do not establish ownership of the intervening data. GXMisc restores the observed abort sequence. OSFont, OSLink, dvdqueue and fstload reproduce their complete retained functions and generated sections.
 
-- OSInterrupt and OSAlarm retain only their C routines; the original interrupt-entry routines remain context. SetTimer is explicitly inline. File-local dependencies are resolved against the original file, binding and address, including the audio callback stack switch and five audio timing variables.
-- Audio initialization restores its April 17, 2003 identifier and excludes later profiling globals. Its prefix and `__AI_SRC_INIT` are separate fragments around the original stack-switch routine. The retained C declarations account for every owned storage object, including state consumed by original context.
-- GXInit restores its April 21, 2003 identifier, function-local shutdown/reset state, and the original register-pointer storage order. The revision-register setup is inside GXInit, and the later indirect-mask call is absent. GXLight preserves the observed mask/merge operations for RGB colors and light masks. Matrix coverage is limited to the two C projection routines and their constant pool.
-- OS startup restores the older ClearArena saved-region behavior, April 17, 2003 identifier, storage bindings and declaration order. The floating-point zero objects are preserved for original context. OSDumpContext inlines the reference C context getter/clearer while leaving low-level context switching external. Reset callbacks stop at the first failure before synchronizing SRAM. Memory protection, fatal-screen rendering, cache, time conversion and system-call initialization are explicitly scoped C fragments.
+- OSAlarm retains only its C routines; the original interrupt entry is a separate unit. SetTimer is explicitly inline. File-local dependencies are resolved against the original file, binding and address.
+- Audio initialization restores its April 17, 2003 identifier and excludes later profiling globals. The declarations account for every owned storage object.
+- GXInit restores its April 21, 2003 identifier, function-local shutdown/reset state, and the original register-pointer storage order. The revision-register setup is inside GXInit, and the later indirect-mask call is absent. GXLight preserves the observed mask/merge operations for RGB colors and light masks. GXTransform is one file. Its constant pool starts with 0, 1 and 0.5 from `GXProject`, which the game's linker dropped.
+- OS startup restores the older ClearArena saved-region behavior, April 17, 2003 identifier, storage bindings and declaration order. OSDumpContext inlines the C context getter and clearer defined earlier in OSContext.c. Reset callbacks stop at the first failure before synchronizing SRAM. Memory protection, fatal-screen rendering, cache, time conversion and system-call initialization follow the reference C.
 
 These changes recover the observed older behavior; they are not proposed fixes for the SDK. No claim is made that unretained functions or debug configurations reproduce this game's SDK.
 
@@ -231,7 +233,8 @@ host instructions or physical hardware are involved.
 The pinned dolsdk2004 and PrimeDecomp references provide **62 CodeWarrior
 assembly definitions** totaling **3,592 bytes of restored library code**.
 The table above includes these bytes. The reboot handoff shares a unit
-with two C functions. The other 61 definitions occupy 22 fragments.
+with two C functions. The others belong to whole SDK files, except the
+few listed in the source record as separate units.
 
 The initial comparison used complete upstream files. It found 48
 relocation-free bodies matching 1,988 bytes and 13 names requiring
@@ -259,7 +262,7 @@ A follow-up found the startup routine and an older reboot handoff.
 
 AI assistance was used to select complete definitions from the
 [pinned reference](../config/GR8E69/dolphin-source.json), declare
-dependencies outside each fragment and verify the resulting native links.
+external dependencies and verify the resulting native links.
 The definitions retain the reference's register names, instructions,
 labels and comments. No body was transcribed from the game. The initial 60 definitions
 use the [PPCArch profile](../config/GR8E69/PPCArch.json).
@@ -288,7 +291,8 @@ identifies both the Frontline C source and the PrimeDecomp handoff.
 
 The [source test](../tests/test_dolphin_arch.py) checks the
 `assembly_definitions_sha256` digest of the complete definitions in each
-manifest's function order. It strips trailing whitespace from each line,
+manifest's function order. In a file that also has C functions, the source
+record's `assembly_functions` names the definitions covered. It strips trailing whitespace from each line,
 uses LF separators and joins the definitions with one LF. With a local
 checkout of dolsdk2004 at `2328b4164b1a98422a2255d83ce9a5a7548990cc`
 and PrimeDecomp at `693fa74f9a9a7cdbb97f09a09d30853415e40927`, the

@@ -12,7 +12,6 @@
 scalar half_177, double, 0.5
 scalar three_178, double, 3.0
 scalar negative_limit_179, float, -1.0e18
-scalar one_27, float, 1.0
 scalar max_u24_219, float, 16777215.0
 scalar half_190, float, 0.5
 scalar three_191, float, 3.0

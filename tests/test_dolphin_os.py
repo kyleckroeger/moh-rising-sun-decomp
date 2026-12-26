@@ -49,7 +49,33 @@ class OSRegistration(unittest.TestCase):
             ])
 
 
+FRAGMENT = """#include <dolphin/os.h>
+%s
+"""
+
+
+def fragment(config, whole, name, section, size, source, externals, private=()):
+    """One function of a whole SDK file and its only string, as a separately built fragment."""
+    import json
+
+    unit = json.loads((config / f"{whole}.json").read_text())
+    function, = [f for f in unit["functions"] if f["name"] == name]
+    text, data = [next(s for s in unit["sections"] if s["name"] == n) for n in (".text", section)]
+    literal = int(data["address"], 16) + data["size"] - size
+    # In the whole file, the assembly functions above stop the compiler's peephole pass.
+    unit.update(id=name, compiler_flags=unit["compiler_flags"] + ["-opt", "nopeep"],
+                functions=[function], sda_externals=[], discarded_functions=[],
+                discarded_local_functions=[], undefined_in_discarded_code=[],
+                externals=dict(externals), local_externals=list(private), sdk_string_fragment=section,
+                sections=[dict(text, address=function["address"], size=function["size"]),
+                          dict(data, address=f"0x{literal:08x}", size=size)])
+    return unit, FRAGMENT % source
+
+
 class SDKStringPlacement(unittest.TestCase):
+    """The build can place a lone literal of a split SDK file. No accepted unit needs it now that
+    OS.c and OSContext.c are whole, so these fragments are cut from the two files here."""
+
     @classmethod
     def setUpClass(cls):
         import json
@@ -58,8 +84,30 @@ class SDKStringPlacement(unittest.TestCase):
         except (ValueError, FileNotFoundError) as exc:
             raise unittest.SkipTest(str(exc))
         cls.config = ppc.ROOT / "config/GR8E69"
-        cls.units = [json.loads((cls.config / f"{name}.json").read_text())
-                     for name in ("OSRegisterVersion", "OSContext")]
+        address = {s["name"]: f'0x{s["address"]:08x}' for s in cls.original.symbols() if s["section"]}
+
+        def externals(*names):
+            return {name: address[name] for name in names}
+
+        cls.sources = {}
+        cls.units = []
+        for args in (
+            ("OS", "OSRegisterVersion", ".sdata", 4,
+             'void OSRegisterVersion(const char* id) { OSReport("%s\\n", id); }', externals("OSReport")),
+            ("OSContext", "__OSContextInit", ".data", 35,
+             """__OSExceptionHandler __OSSetExceptionHandler(__OSException, __OSExceptionHandler);
+extern void OSSwitchFPUContext(__OSException, OSContext*);
+extern void DBPrintf(char*, ...);
+volatile OSContext* __OSFPUContext AT_ADDRESS(OS_BASE_CACHED | 0x00D8);
+void __OSContextInit(void) {
+    __OSSetExceptionHandler(__OS_EXCEPTION_FLOATING_POINT, OSSwitchFPUContext);
+    __OSFPUContext = NULL;
+    DBPrintf("FPU-unavailable handler installed\\n");
+}""", externals("OSSwitchFPUContext", "__OSSetExceptionHandler", "DBPrintf"), ("OSSwitchFPUContext",)),
+        ):
+            unit, source = fragment(cls.config, *args)
+            cls.sources[unit["id"]] = source
+            cls.units.append(unit)
 
     def test_literal_requires_owning_file_and_exact_extent(self):
         from copy import deepcopy
@@ -79,13 +127,27 @@ class SDKStringPlacement(unittest.TestCase):
                     validate_units(self.original, [bad])
 
     def test_relocatable_link_preserves_native_input(self):
+        import tempfile
+        from project_build import compile_unit, verify_unit
         from sdk_build import fragment_contents
+        from setup import ROOT, setup
+        from setup_compiler import setup_compiler
 
+        if not (ROOT / "build/compiler/GC").is_dir():
+            self.skipTest("Run setup_compiler.py first")
+        compilers = {f"{family}/{version}": setup_compiler(version, family)
+                     for family, version in (("ProDG", "3.8.1"), ("GC", "1.2.5n"))}
+        scratch = tempfile.TemporaryDirectory(dir=ROOT / "build")
+        self.addCleanup(scratch.cleanup)
         for unit in self.units:
-            path = UNITS / unit["id"]
-            if not (path / "fragment.o").is_file():
-                self.skipTest("Build the SDK fragments first")
+            path = Path(scratch.name) / unit["id"]
+            path.mkdir()
+            source = Path(scratch.name) / (unit["id"] + ".c")
+            source.write_text(self.sources[unit["id"]])
             with self.subTest(unit=unit["id"]):
+                built = dict(unit, source=str(source))
+                compile_unit(built, self.original, setup(), compilers, path)
+                verify_unit(self.original, ppc.Elf32((path / "compiled.elf").read_bytes()), built)
                 raw, placed = [ppc.Elf32((path / name).read_bytes())
                                for name in ("compiled.o", "fragment.o")]
                 self.assertEqual(fragment_contents(raw), fragment_contents(placed))

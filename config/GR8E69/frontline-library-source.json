@@ -22,7 +22,7 @@
       "modified": true
     },
     {
-      "path": "src/dolphin/os/OSClearContext.c",
+      "path": "src/dolphin/os/OSContext.c",
       "upstream_path": "src/dolsdk2001/os/OSContext.c",
       "upstream_sha256": "8cfc70b92ed2c6e5f80e7c613bb2a6a325792b67a72b727d3e6ab2348df1e896",
       "modified": true
@@ -49,12 +49,6 @@
       "path": "src/dolphin/os/OSFont.c",
       "upstream_path": "src/dolsdk2001/os/OSFont.c",
       "upstream_sha256": "8e7d6a52ed4950e4a911a134a1337d31b6eb87480b7f9fa206b9e6abcc46e39c",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/os/OSGetCurrentContext.c",
-      "upstream_path": "src/dolsdk2001/os/OSContext.c",
-      "upstream_sha256": "8cfc70b92ed2c6e5f80e7c613bb2a6a325792b67a72b727d3e6ab2348df1e896",
       "modified": true
     },
     {
