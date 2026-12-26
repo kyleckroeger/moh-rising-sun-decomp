@@ -221,7 +221,7 @@ pool 802a8200, CrcHeader
 pool 802b7f44, BasicString
 pool 802b7f60, CrcHeader
 pool 8029b95c, BasicString
-pool 802ae6a8, BasicString, FrontEnd, BadAlloc, FESimpleImage
+pool 802ae6b8, FrontEnd, BadAlloc, FESimpleImage
 
 pool 80298984, CRC241, CRC250, CRC259, CRC268
 pool 8029745c, FEStandard
