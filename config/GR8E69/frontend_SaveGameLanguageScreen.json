@@ -1,0 +1,130 @@
+{
+  "id": "frontend_SaveGameLanguageScreen",
+  "source": "src/frontend/SaveGameLanguageScreen.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-fshort-wchar"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801a5314",
+      "size": 1408
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802b6c90",
+      "size": 260
+    },
+    {
+      "name": ".data",
+      "address": "0x802c5d88",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x803f5074",
+      "size": 116,
+      "type": 8
+    }
+  ],
+  "functions": [
+    {
+      "name": "__tcf_0",
+      "address": "0x801a5314",
+      "size": 44,
+      "binding": 0
+    },
+    {
+      "name": "Instance__23CSaveGameLanguageScreen",
+      "address": "0x801a5340",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "__23CSaveGameLanguageScreen",
+      "address": "0x801a539c",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "_._23CSaveGameLanguageScreen",
+      "address": "0x801a545c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "SelectLanguage__23CSaveGameLanguageScreen",
+      "address": "0x801a548c",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "OnUIEvent__23CSaveGameLanguageScreenUiP8FEObject",
+      "address": "0x801a5518",
+      "size": 632,
+      "binding": 1
+    },
+    {
+      "name": "OnSoundEvent__23CSaveGameLanguageScreenUiP8FEObject",
+      "address": "0x801a5790",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "GetLocaleID__23CSaveGameLanguageScreeni",
+      "address": "0x801a5794",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "GetButtonName__23CSaveGameLanguageScreeni",
+      "address": "0x801a5814",
+      "size": 128,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "atexit": "0x80264e58",
+    "__14CSaveGamePopupPCc": "0x801a219c",
+    "_vt.23CSaveGameLanguageScreen": "0x802ebf50",
+    "sprintf": "0x80263a3c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "g_pMiscTextDatabase": "0x802c5d60",
+    "LOCALE_setstate": "0x802172b8",
+    "_._14CSaveGamePopup": "0x801a22e8",
+    "Push__14CSaveGamePopup": "0x801a2924",
+    "g_Shell": "0x802f4420",
+    "PlayMovie__12ShellManagerP16_ShellMoviePathsb": "0x801813b8",
+    "Wait__14CSaveGamePopup": "0x801a2a00",
+    "Pop__14CSaveGamePopup": "0x801a29ac",
+    "g_GameSettings": "0x802f80c8",
+    "Set_Language__13CGameSettings10ELanguages": "0x8016d910",
+    "FindObjectByHash__9FEPackageUl": "0x80051274",
+    "LOCALE_getstr": "0x80217378",
+    "SetString__14CSaveGamePopupP8FEStringPCUwb": "0x801a2ccc"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "SaveGameLanguageScreen.cpp",
+  "original_file_index": 2111,
+  "evidence": "docs/research/save-popups.md"
+}

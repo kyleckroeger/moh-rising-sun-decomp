@@ -159,7 +159,6 @@ storage g_pMiscTextDatabase
 storage g_bWaitingForReply
 storage g_bIsBusy
 storage wasAlreadyHere.4236
-storage g_eResponse_802c5d88
 storage g_pMCInstance
 storage comment2.3246, 1
 storage gs_bChangeOfState
