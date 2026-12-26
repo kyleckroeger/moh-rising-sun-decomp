@@ -21,7 +21,7 @@
 struct AStarVolume {
     unsigned char network;
     TriggerObject *trigger;
-    bool operator==(const AStarVolume &other) const;
+    bool operator==(const AStarVolume &other) const { return network == other.network && trigger == other.trigger; }
 };
 
 typedef _STL::list<PathFindingNetworkLink> LinkList;

@@ -70,20 +70,18 @@ unreconstructed bodies earn no source credit.
 
 ## Pathfinding copy constructor
 
-[PathFindingNetwork.cpp](../src/pathfinding/PathFindingNetwork.cpp) reconstructs
+[AIAreaPathFinding.cpp](../src/ai/AIAreaPathFinding.cpp) emits, as a weak function,
 `__18PathFindingNetworkRC18PathFindingNetwork` at `0x80285dc8`, size 256 bytes.
 The original first copies a byte at offset zero, then constructs an STLport list
 at offset four. The library list occupies eight bytes in this profile. Its
 sentinel/node allocation and element copies agree with the independently retained
 map, list assignment and clear functions.
 
-The constructor uses ordinary member initialization. `field_00` and `links` are
-project descriptive names; their original member names are not recovered. The
-20-byte link payload remains unknown storage. This function is counted as
-**reconstructed game code**, separately from the 44 library instantiations.
-The filename and explicit constructor definition are project reconstruction
-choices. The original translation-unit boundary, and whether this constructor
-was explicitly written or compiler-synthesized, remain unconfirmed.
+No source defines it: the compiler generates the same bytes from
+[PathFindingNetwork.h](../include/game/PathFindingNetwork.h), which declares no
+copy constructor, and the original's copy is weak too. Member names are
+descriptive. This function is counted as **reconstructed game code**, separately
+from the 44 library instantiations.
 
 ## Further list, lookup and string operations
 

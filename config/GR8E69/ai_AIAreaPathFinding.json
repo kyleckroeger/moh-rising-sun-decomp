@@ -57,6 +57,12 @@
       "target_name": ".text"
     },
     {
+      "name": ".gnu.linkonce.t.__18PathFindingNetworkRC18PathFindingNetwork",
+      "address": "0x80285dc8",
+      "size": 256,
+      "target_name": ".text"
+    },
+    {
       "name": ".ctors",
       "address": "0x80295a6c",
       "size": 4
@@ -362,6 +368,12 @@
       "address": "0x80285d74",
       "size": 84,
       "binding": 1
+    },
+    {
+      "name": "__18PathFindingNetworkRC18PathFindingNetwork",
+      "address": "0x80285dc8",
+      "size": 256,
+      "binding": 1
     }
   ],
   "externals": {
@@ -415,7 +427,6 @@
     "GetFurthestVertex__C13CAreaPathNodeRC8CVector3T1P8CVector3b": "0x800e8070",
     "GetClosestPointSquared__C13CAreaPathNodeRC8CVector3P8CVector3": "0x800e8558",
     "GetCloserLink__C13CAreaPathNodeRC8CVector3": "0x800e87c4",
-    "__18PathFindingNetworkRC18PathFindingNetwork": "0x80285dc8",
     "insert_unique__Q24_STLt8_Rb_tree5ZUcZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt4less1ZUcZQ24_STLt9allocator1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCUcZ18PathFindingNetworkRCQ24_STLt4pair2ZCUcZ18PathFindingNetwork": "0x802857bc",
     "clear__Q24_STLt10_List_base2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink": "0x80285510",
     "__builtin_delete": "0x801a8990",

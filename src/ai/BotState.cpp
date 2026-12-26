@@ -1257,8 +1257,10 @@ static inline float Dot(const CVector3 &a, const CVector3 &b) {
 
 static inline void Normalize(CVector3 &v) {
     float length = sqrtf(v.LengthSquared());
-    if (length != 0.0f)
-        v *= 1.0f / length;
+    if (length != 0.0f) {
+        length = 1.0f / length;
+        v *= length;
+    }
 }
 
 int CBotObject::FindHealth(CVector3 *where) {

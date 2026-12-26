@@ -24,7 +24,6 @@ public:
     _STL::list<PathFindingNetworkLink> links; // +0x04
     PathFindingNetwork() : id(0) {}
     PathFindingNetwork(int network) : id(network) {}
-    PathFindingNetwork(const PathFindingNetwork&);
     void RegisterLinkTo(TriggerObject *, int, int, int);
     void RegisterLinkFrom(TriggerObject *, int, int, int);
     int GetLinkGoingTo(const class CVector3 &, unsigned char, unsigned char *, TriggerObject **, TriggerObject **);

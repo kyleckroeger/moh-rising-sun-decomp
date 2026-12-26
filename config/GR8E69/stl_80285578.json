@@ -34,9 +34,11 @@
   ],
   "externals": {
     "__builtin_new": "0x801a8910",
-    "__18PathFindingNetworkRC18PathFindingNetwork": "0x80285dc8",
     "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base": "0x80279b5c"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "weak_copies": [
+    "__18PathFindingNetworkRC18PathFindingNetwork"
+  ]
 }
