@@ -147,7 +147,7 @@ class LevelSetup(unittest.TestCase):
 
     def test_mesh_registration(self):
         for mode in ('already', 'empty', 'exists', 'new'):
-            flag, file, events = self.check('mesh_register_textures', registration, mode)
+            flag, file, events = self.check('staticmesh', registration, mode)
             self.assertEqual((flag, file), (1, 0 if mode == 'already' else FILE))
             self.assertEqual([e[0] for e in events].count('register'), int(mode == 'new'))
 

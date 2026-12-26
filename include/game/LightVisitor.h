@@ -5,6 +5,7 @@
 #pragma interface
 #endif
 #include "Light.h"
+#include "SceneNode.h"
 
 class CDestroyByID : public dwi::IVisitor<ISceneNode> {
   public:

@@ -6,7 +6,11 @@
 #ifndef GAME_WHOLE_FILE
 #pragma interface // A fragment must not emit the class table; whole files follow the first out-of-line virtual.
 #endif
+#ifdef GAME_WHOLE_FILE
+#include "MovingSceneNode.h" // Not the scene and its containers: staticmesh.cpp's string pool does not have theirs.
+#else
 #include "SceneNode.h"
+#endif
 #include "CMatrix.h"
 #include "CQuaternion.h"
 #include "CVector3.h"

@@ -3,11 +3,12 @@
 #define GAME_LIGHT_H
 #pragma interface
 #include "CMatrix.h"
-#include "SceneNode.h"
+#include "MovingSceneNode.h"
 #include "BPD.h"
 #include "Color.h"
 #include "FreePool.h"
 #include "LightColor.h"
+class CScene;
 
 // CLight's table at 0x802e8f48 follows the IMovingSceneNode slot map and adds
 // GetPropertyID at slot 89. Field names are descriptive. Later storage is still unresolved.

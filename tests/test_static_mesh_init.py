@@ -116,9 +116,9 @@ class StaticMeshInit(unittest.TestCase):
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
     def check(self, **options):
-        path = native('mesh_init')
+        path = native('staticmesh')
         if not (path / 'compiled.elf').exists():
-            self.skipTest('Build mesh_init first')
+            self.skipTest('Build staticmesh first')
         original = run(Run(), **options)
         self.assertEqual(original, run(Run(path), **options))
         return original

@@ -185,7 +185,7 @@ class CharacterAndRender(unittest.TestCase):
             r.call("_._15CStaticAnimMesh", OBJ, 3)
             return r.trace, r.rd(OTHER + 16)
 
-        trace, refs = self.check("mesh_anim_dtor", destroy)
+        trace, refs = self.check("staticmesh", destroy)
         self.assertEqual(trace, (("release", OTHER + 4, 3), ("free", DATA + 128),
                                  ("free", DATA + 256), ("array", DATA), ("base", OBJ, 3)))
         self.assertEqual(refs, 1)

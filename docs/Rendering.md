@@ -606,8 +606,7 @@ selects the requested frame, draws, then returns to frame 0.
 The [default constructor](research/frontline-schedules.md#other-verified-functions)
 now has a verified standalone definition. `CStaticMesh::~CStaticMesh` releases
 material binding vectors and clears both loader references. Its native 96-byte
-table at `0x802ebd48` matches in full. This unit uses the declaration-only
-constructor view to keep its standalone owner in `mesh_default`.
+table at `0x802ebd48` matches in full. `staticmesh.cpp` owns both class tables and all of the class's code.
 
 `GetBasis` unions the minima and maxima of the two mesh parts, using opposite
 finite float extrema for missing parts. Each output axis has one nonzero

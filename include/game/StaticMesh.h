@@ -1,13 +1,21 @@
 #ifndef GAME_STATICMESH_H
 #define GAME_STATICMESH_H
+#pragma interface
+#include "CMatrix.h"
 #include "CVector3.h"
 #include "DrawContext.h"
+#include "EAGLLoader.h"
 
 // Class, method and static member names come from the symbol table. Member names are inferred from
-// the reconstructed methods. Virtual functions the original defines inline after the file's
-// static initialization are declared here without bodies.
+// the reconstructed methods.
 class AnimShape;
+class CAnimObject;
 class MaterialAnim;
+namespace EAGL { class Model; }
+namespace _STL {
+template <class T> class allocator;
+template <class T, class Allocator> class vector;
+}
 
 // A mesh part's bounding data within the loaded file.
 struct StaticMeshPart {
@@ -23,18 +31,37 @@ struct MaterialAnimList {
     MaterialAnim *anims[1];
 };
 
+// A mesh file's image, read in place.
 struct StaticMesh {
-    unsigned char unknown00[32];
+    unsigned int unknown00, size;
+    struct ShapeNames {
+        int count;
+        char names[1]; // Zero-terminated, one after the other.
+    } *shapes;
+    int shapeBytes;
+    struct Block {
+        void *data;
+        unsigned int size;
+    } blocks[2]; // The files of the two models.
     union {
         struct {
             StaticMeshPart *part0; // +0x20
             StaticMeshPart *part1; // +0x24
         };
         StaticMeshPart *parts[2]; // Indexed by CPlayerWeaponObject::DrawWeapon.
+        EAGL::Model *models[2];   // StaticMeshPart is a view of a model's bounds.
     };
-    unsigned char unknown28[64 - 40];
+    EALA::Resource::Pointer<EALA::EAGLLoader> loaders[2]; // +0x28
+    int nodeCount;                                        // +0x30
+    int relocation[2], unknown3c;
     MaterialAnimList *materialAnims; // +0x40
+    unsigned int unknown44[3];
+    struct Node {
+        CMatrix matrix;
+        unsigned int id, unknown44, unknown48, unknown4c;
+    } nodes[1]; // +0x50; nodeCount of them.
 };
+typedef char CheckStaticMeshSize[sizeof(StaticMesh) == 160 ? 1 : -1];
 
 class CStaticMesh {
 public:
@@ -55,19 +82,19 @@ public:
     void GetBasis(CVector3 &right, CVector3 &up, CVector3 &front) const;
     virtual ~CStaticMesh();
     virtual void Update(float elapsed);
-    virtual void SetFrame(int frame);
+    virtual void SetFrame(int) {}
     virtual void Draw(CDrawContext &context, int, unsigned int, ERenderBins, ERenderBins);
-    virtual void EnableLighting(bool enable);
-    virtual void EnableFogging(bool enable);
-    virtual bool IsLightingEnabled();
-    virtual bool IsFoggingEnabled();
+    virtual void EnableLighting(bool enable) { lighting = enable; }
+    virtual void EnableFogging(bool enable) { fogging = enable; }
+    virtual bool IsLightingEnabled() { return lighting; }
+    virtual bool IsFoggingEnabled() { return fogging; }
     virtual unsigned int IsDrawEnabled() const;
     virtual int IsVisible(CDrawContext &context) const;
 
     StaticMesh *mesh;   // +0x00
     bool lighting;      // +0x04
     bool fogging;       // +0x08
-    struct AnimShapeList *animShapes; // +0x0c
+    _STL::vector<AnimShape, _STL::allocator<AnimShape> > *animShapes; // +0x0c
     int drawModes[2];   // +0x10, the cached mode of each part; the name is inferred
 };
 
@@ -79,7 +106,7 @@ public:
     int GetNumFrames() const;
     int GetTicksPerFrame() const;
     virtual ~CStaticAnimMesh();
-    virtual void SetFrame(int frame);
+    virtual void SetFrame(int frame) { mesh = frames[frame]; }
     virtual void Draw(CDrawContext &context, int, unsigned int, ERenderBins, ERenderBins);
 
     StaticMesh **frames; // +0x1c
@@ -87,18 +114,13 @@ public:
     int ticksPerFrame;   // +0x24
 };
 
-#ifndef STATIC_MESH_DECLARATIONS_ONLY
 inline CStaticAnimMesh::CStaticAnimMesh() : frames(0), numFrames(0) {}
 
 // The original has both direct inlining and a standalone definition. Keep
 // this after CStaticAnimMesh, whose constructor calls the standalone body.
-#ifndef STATIC_MESH_DEFAULT_IMPLEMENTATION
-inline
-#endif
-CStaticMesh::CStaticMesh()
+inline CStaticMesh::CStaticMesh()
     : mesh(0), lighting(1), fogging(1), animShapes(0) {
     drawModes[0] = -1;
     drawModes[1] = -1;
 }
-#endif
 #endif

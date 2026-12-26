@@ -11,9 +11,6 @@
 
 void DebugMsg(const char *, ...);
 
-inline void CStaticMesh::EnableLighting(bool value) { lighting = value; }
-inline void CStaticMesh::EnableFogging(bool value) { fogging = value; }
-
 CSkyBox *CSkyBox::mspSingleton = 0;
 int CSkyBox::mspInitialized = 0;
 int CSkyBox::msbAllocated = 0;

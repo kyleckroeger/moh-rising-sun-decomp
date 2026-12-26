@@ -529,12 +529,6 @@ char *TLT_GetRelocationTable(int key) {
     return entry.data;
 }
 
-inline void TLT_FindExtData::Reset() {
-    name[0] = 0;
-    extension[0] = 0;
-    index = 0;
-    extensionLength = 0;
-}
 void TLT_FindExtData::SetExt(char *ext) {
     if (ext && ext[0]) {
         if (ext[0] == '.')

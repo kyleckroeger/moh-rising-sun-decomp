@@ -35,7 +35,7 @@ class MeshFrustum(unittest.TestCase):
             return memory(r, DATA, 48)
 
         for a, b, half in [(PART_A, 0, (3, 5, 3)), (0, PART_B, (5, 2, 2)), (PART_A, PART_B, (6, 6, 4))]:
-            actual = basis(self.linked('mesh_basis'), a, b)
+            actual = basis(self.linked('staticmesh'), a, b)
             self.assertEqual(actual, basis(Run(), a, b))
             for i in range(3):
                 expected = [0.0, 0.0, 0.0]
@@ -55,7 +55,7 @@ class MeshFrustum(unittest.TestCase):
             r.call('SetAllShapesClamped__11CStaticMesh', OBJ)
             return [row[1:] for row in r.trace]
 
-        actual = clamp(self.linked('mesh_clamp'))
+        actual = clamp(self.linked('staticmesh'))
         self.assertEqual(actual, clamp(Run()))
         self.assertEqual(actual, [(PART_A, 0), (PART_A + 0x100 + 2 * 96, 0), (PART_A + 0x200 + 2 * 96, 0)])
 
@@ -74,7 +74,7 @@ class MeshFrustum(unittest.TestCase):
             r.call('_._11CStaticMesh', OBJ, 0)
             return r.trace, memory(r, IMAGE + 40, 8), r.rd(PART_B), r.rd(DATA + 84)
 
-        actual = release(self.linked('mesh_dtor'))
+        actual = release(self.linked('staticmesh'))
         self.assertEqual(actual, release(Run()))
         self.assertEqual(actual[1:], (bytes(8), 1, 0))
         self.assertEqual(actual[0][-1], ('release', PART_A, 3))

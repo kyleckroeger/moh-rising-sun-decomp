@@ -1,6 +1,6 @@
 # Static mesh initialization
 
-The AI-assisted [reconstruction](../../src/staticmesh/mesh_init.cpp) follows the original GR8E69 `Init__11CStaticMesh` at `0x8019d3d8`. It reuses the project's stream, EALA resource, EAGL model and [STLport](../STLport.md) interfaces. The field names and local views describe accesses in this function. They do not establish a complete file format.
+The AI-assisted [reconstruction](../../src/staticmesh/staticmesh.cpp) follows the original GR8E69 `Init__11CStaticMesh` at `0x8019d3d8`. It reuses the project's stream, EALA resource, EAGL model and [STLport](../STLport.md) interfaces. The field names and local views describe accesses in this function. They do not establish a complete file format.
 
 The function matches all 5,264 original bytes with the project's shared ProDG 3.8.1 profile, along with the 68 bytes of allocation and material-name literals at `0x802b5d5c`. The helper names and the block reader are inferred.
 
