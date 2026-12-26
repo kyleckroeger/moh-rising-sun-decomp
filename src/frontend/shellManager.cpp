@@ -25,7 +25,7 @@
 #include <stdio.h>
 #include "FengImage.h"
 #include "Color.h"
-#include "CameraShake.h"
+#include "PlayerObject.h"
 #include "FELocalizer.h"
 #include "GameSettingsViews.h"
 
