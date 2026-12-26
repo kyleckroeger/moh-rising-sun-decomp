@@ -519,7 +519,7 @@ See [targeting](Targeting.md) for isolated selector checks.
 
 `CFloodSearch` walks area path nodes outward from a start area, keeping a 32-entry queue, a
 visited bitmap and counts. Method names come from the symbol table; member names are inferred.
-[`AddConnectedAreas`](../src/ai/FloodConnected.cpp) adds each linked area of a node and stops once
+[`AddConnectedAreas`](../src/ai/FloodSearch.cpp) adds each linked area of a node and stops once
 the total reaches the limit.
 
 ## Path networks and volumes
