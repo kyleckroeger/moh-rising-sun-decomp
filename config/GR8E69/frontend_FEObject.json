@@ -1,0 +1,142 @@
+{
+  "id": "frontend_FEObject",
+  "source": "src/frontend/FEObject.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8004ff74",
+      "size": 2548
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80297cb8",
+      "size": 172
+    }
+  ],
+  "functions": [
+    {
+      "name": "Close__Ffff",
+      "address": "0x8004ff74",
+      "size": 40,
+      "binding": 0
+    },
+    {
+      "name": "__8FEObject",
+      "address": "0x8004ff9c",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "__8FEObjectRC8FEObjectb",
+      "address": "0x8005002c",
+      "size": 596,
+      "binding": 1
+    },
+    {
+      "name": "_._8FEObject",
+      "address": "0x80050280",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "SetDataSize__8FEObjectUl",
+      "address": "0x80050344",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "SetName__8FEObjectPCc",
+      "address": "0x8005039c",
+      "size": 140,
+      "binding": 1
+    },
+    {
+      "name": "FindScript__C8FEObjectUl",
+      "address": "0x80050428",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SetupMoveToTracks__8FEObject",
+      "address": "0x8005045c",
+      "size": 856,
+      "binding": 1
+    },
+    {
+      "name": "SetCurrentScript__8FEObjectP8FEScript",
+      "address": "0x800507b4",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "FindResponse__C8FEObjectUl",
+      "address": "0x800507e0",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SetTrackValue__8FEObject18FEKeyTrack_IndicesRC9FEVector3b",
+      "address": "0x80050814",
+      "size": 340,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.8FEObject": "0x802e1290",
+    "_vt.9FEMinList": "0x802e1180",
+    "_7FEngine.SysGUID": "0x802c1738",
+    "memset": "0x80266778",
+    "_vt.17FEMessageResponse": "0x802e1248",
+    "__nw__17FEMessageResponseUi": "0x8004c060",
+    "SetCount__17FEMessageResponseUl": "0x8004c314",
+    "__as__10FEResponseR10FEResponse": "0x8004bebc",
+    "AddNode__9FEMinListP9FEMinNodeT1": "0x80049790",
+    "__nw__8FEScriptUi": "0x80055550",
+    "__8FEScriptR8FEScriptb": "0x80055324",
+    "_8FEObject.pDestructorCallback": "0x802c1800",
+    "ObjDataPool": "0x802ee608",
+    "Free__11FEMultiPoolPUc": "0x80055d78",
+    "__builtin_vec_delete": "0x801a89b0",
+    "Purge__9FEMinList": "0x802780a4",
+    "_vt.9FEMinNode": "0x802e11c8",
+    "__builtin_delete": "0x801a8990",
+    "Alloc__11FEMultiPoolUl": "0x80055ca4",
+    "strlen": "0x80266b70",
+    "DWI_alloc": "0x801a8670",
+    "strcpy": "0x80266a7c",
+    "FEHashUpper__FPCc": "0x800499a4",
+    "GetHead__C9FERefList": "0x802780fc",
+    "__mi__C7FEColorRC7FEColor": "0x800567b4",
+    "__as__7FEColorRC7FEColor": "0x8005678c",
+    "FindTrack__C8FEScript18FEKeyTrack_Indices": "0x80055968",
+    "GetDataOffset__8FEObject18FEKeyTrack_Indices": "0x80050b28"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEObject.cpp",
+  "original_file_index": 319,
+  "local_externals": [
+    "ObjDataPool"
+  ]
+}

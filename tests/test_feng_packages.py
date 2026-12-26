@@ -561,7 +561,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("fengine_record_marker", [0, 1, 15, 16], marker)
 
     def test_close(self):
-        self.cases("feobject_close", itertools.product([0, 1, -1, float("nan")], [0, 1, -1, float("nan")], [0, 0.5, 1, -1]), close)
+        self.cases("frontend_FEObject", itertools.product([0, 1, -1, float("nan")], [0, 1, -1, float("nan")], [0, 0.5, 1, -1]), close)
 
     def test_color(self):
         self.cases("frontend_FETypes", itertools.product([(0, 1, 2, 3), (255, 128, 64, 0), (-1, -2, 300, -400)], repeat=2), color)
@@ -580,10 +580,10 @@ class FEngPackages(unittest.TestCase):
         self.cases("fepackage_script_messages", [(*bounds, target, special, sender) for bounds, target, special, sender in itertools.product([(0, 0), (0, 5), (3, 10), (7, 2), (-1, 10)], [-1, -6, -5, -4, 0, 123], [False, True], [False, True])], messages)
 
     def test_move_to(self):
-        self.cases("feobject_moveto", itertools.product(range(8), [0, 2, 3, 4, 5], [False, True], [False, True]), move_to)
+        self.cases("frontend_FEObject", itertools.product(range(8), [0, 2, 3, 4, 5], [False, True], [False, True]), move_to)
 
     def test_set_track(self):
-        self.cases("feobject_track_value", itertools.product([0, 1], [False, True]), set_track)
+        self.cases("frontend_FEObject", itertools.product([0, 1], [False, True]), set_track)
 
     def test_position(self):
         self.cases("feobject_position", itertools.product([-1, 0, 255, 256], [0, 1], [(0, 0, 0), (1, 2, 3), (0.0000001, 0, 0), (float("nan"), 0, 0)]), position)
@@ -592,7 +592,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("frontend_FEScript", itertools.product([0, 1, 3], [0, 1]), script_copy)
 
     def test_object_constructors(self):
-        self.cases("feobject_constructors", itertools.product([False, True], [0, 1, 2], [0, 1]), object_constructor)
+        self.cases("frontend_FEObject", itertools.product([False, True], [0, 1, 2], [0, 1]), object_constructor)
 
     def test_list_tags(self):
         self.cases("fereader_list_tags", [(code, tag, first) for code, tags in [(False, [0, 0x644c, 0x634c, 0x724c, 0x6343, 0x5443, 0x7443, 0x774c, 0x734c, 0x764c, 0x7243, 0x7343, 0x6943]), (True, [0, 0x444c, 0x4953, 0x6343, 0x6a4c, 0x744c, 0x764c, 0x7343])] for tag, first in itertools.product(tags, [False, True])], reader_list_tag)
