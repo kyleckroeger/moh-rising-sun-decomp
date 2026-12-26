@@ -1,10 +1,9 @@
 // The music path player: project states, their tracks and events, and the calls the game makes.
-// The file name is Frontline's (path.c); this program has no record of it.
-// Three functions are adapted from kyleckroeger/moh-frontline-decomp (CC0), and PATHI_eventstart follows
-// its draft there; see docs/research/frontline-runtime.md and docs/Sound.md.
+// PATHI_sortprojects, PATH_addmapfile, PATH_createtrackfrombuf and PATH_event are adapted from
+// kyleckroeger/moh-frontline-decomp (CC0), and PATHI_eventstart is related to its draft there;
+// see docs/research/frontline-runtime.md and docs/Sound.md.
 #include "PathTrack.h"
 #include <stddef.h>
-
 
 int PATHI_init(void) {
     int i;

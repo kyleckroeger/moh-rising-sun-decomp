@@ -433,15 +433,15 @@ inferred. The [combined playback unit](research/audio-exact.md) now matches
 `PATHX_status`, the six playback helpers and `music_Init`. Their 184-byte
 read-only section includes all 20 bytes of status constants and the following string.
 
-The music path player (`PATH_*`, `PATHI_*`) is one stretch of code from `0x800356a0` with no
-file evidence. Its units use the game's flags, without `-fno-strength-reduce`: loops such as
+The music path player (`PATH_*`, `PATHI_*`) is one stretch of code from `0x800356a0`. The
+symbol table has a file record `path.c`, Frontline keeps the same functions in a file of that name, and
+three of them match only when compiled as C. `sound_path` is that whole file, constants included. It uses
+the game's flags, without `-fno-strength-reduce`: loops such as
 `PATHI_gettrackptr`'s walk by 540 bytes. `pfstates` holds four 540-byte project states; each
 has a 24-entry track pointer table at `+444` and 16 queued 24-byte events at `+60`. A handle's
 top nibble selects projects, the next nibble songs and the low 24 bits tracks. Member names are
 inferred. The [Frontline runtime follow-up](research/frontline-runtime.md)
-links `PATH_addmapfile` and registers complete partials for
-`PATH_createtrackfrombuf` and `PATH_event`. Two additional AI-assisted reconstructions use the same ProDG 3.8.1
-profile as `sound_path`.
+describes the functions adapted from Frontline. Two of the others:
 
 - `PATHI_eventstart` at `0x80036144` matches all 1,100 bytes. It snapshots
   all 220 track bytes. For a failed request, bit 7 of the cell's first byte
@@ -454,9 +454,7 @@ profile as `sound_path`.
   informed the control-flow comparison. Rising Sun uses different layouts,
   flag bits and queue handling. See [attribution](research/frontline-runtime.md).
 - `PATHI_sortprojects` at `0x80035808` orders the four records by signed ID
-  and exchanges entire records. The guarded comparison has the original
-  length of 412 bytes with 106 differing bytes (87.864075% objdiff).
-  Index arithmetic, address reuse and register allocation still differ.
+  and exchanges entire records. It matches all 412 bytes.
 
 [The isolated tests](../tests/test_music_events.py) compare 12 event paths
 and all 24 permutations of four distinct project IDs plus two ties. They
