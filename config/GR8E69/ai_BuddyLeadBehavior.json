@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -21,7 +20,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -49,6 +48,24 @@
       "name": ".ctors",
       "address": "0x80295a60",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP12Checkpoint_tPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCiZP12Checkpoint_tT1",
+      "address": "0x80284a58",
+      "size": 292,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP12Checkpoint_tRCQ24_STLt4pair2ZCiZP12Checkpoint_t",
+      "address": "0x80284b7c",
+      "size": 280,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP12Checkpoint_tGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZP12Checkpoint_tRCQ24_STLt4pair2ZCiZP12Checkpoint_t",
+      "address": "0x80284c94",
+      "size": 616,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -147,6 +164,24 @@
       "address": "0x800e515c",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "_M_insert__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP12Checkpoint_tPQ24_STL18_Rb_tree_node_baseT1RCQ24_STLt4pair2ZCiZP12Checkpoint_tT1",
+      "address": "0x80284a58",
+      "size": 292,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP12Checkpoint_tRCQ24_STLt4pair2ZCiZP12Checkpoint_t",
+      "address": "0x80284b7c",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP12Checkpoint_tGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZP12Checkpoint_tRCQ24_STLt4pair2ZCiZP12Checkpoint_t",
+      "address": "0x80284c94",
+      "size": 616,
+      "binding": 1
     }
   ],
   "externals": {
@@ -156,19 +191,27 @@
     "g_pTriggerObjects": "0x80326d68",
     "GetInt__C13TriggerObjectPCc": "0x80122844",
     "__builtin_new": "0x801a8910",
-    "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP12Checkpoint_tGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZP12Checkpoint_tRCQ24_STLt4pair2ZCiZP12Checkpoint_t": "0x80284c94",
     "GetBool__C13TriggerObjectPCc": "0x8012298c",
     "GetScriptObject__C15CAIFilterObject": "0x800d980c",
     "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
-    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
     "ReleaseResources__9CBehavior": "0x800e28e0",
     "GetCRC__9CBehavior": "0x800e28ec",
     "Enable__9CBehavior": "0x800e28f4",
     "Disable__9CBehavior": "0x800e2900",
-    "GetScriptObject__9CBehavior": "0x800e290c"
+    "GetScriptObject__9CBehavior": "0x800e290c",
+    "__builtin_delete": "0x801a8990"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "_M_erase__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP12Checkpoint_tZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP12Checkpoint_tPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCiZP12Checkpoint_t"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "BuddyLeadBehavior.cpp",
-  "original_file_index": 1029
+  "original_file_index": 1029,
+  "weak_copies": [
+    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
+  ]
 }
