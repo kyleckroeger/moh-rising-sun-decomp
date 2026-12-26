@@ -526,7 +526,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("frontend_FELocalizer", itertools.product(["wide", "wide_invalid"], inputs, [b""]), strings)
 
     def test_length(self):
-        self.cases("fe_wide_length", [("length", a, b) for a, b in itertools.product([b"", b"menu"], [b"", b"x"])], strings)
+        self.cases("frontend_FEWideString", [("length", a, b) for a, b in itertools.product([b"", b"menu"], [b"", b"x"])], strings)
 
     def test_read_string(self):
         inputs = [b"", b"abc", b"abc\r\n\rnext", b"\n", b"a\x80\xff", b"\\65\\b",

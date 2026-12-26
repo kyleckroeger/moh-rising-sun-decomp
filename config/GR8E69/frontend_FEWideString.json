@@ -1,33 +1,57 @@
 {
-  "id": "fe_fewidestring",
-  "source": "src/frontend/fe_fewidestring.cpp",
+  "id": "frontend_FEWideString",
+  "source": "src/frontend/FEWideString.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
     {
       "name": ".text",
-      "address": "0x800568ec",
-      "size": 1208
+      "address": "0x8005682c",
+      "size": 1400
     },
     {
       "name": ".rodata",
-      "address": "0x80298960",
-      "size": 36
+      "address": "0x802988f8",
+      "size": 140
+    },
+    {
+      "name": ".data",
+      "address": "0x802c1830",
+      "size": 112
     }
   ],
   "functions": [
+    {
+      "name": "GenerateEscapeSequence__FPcPCcUl",
+      "address": "0x8005682c",
+      "size": 140,
+      "binding": 0
+    },
+    {
+      "name": "GetStringLength__FPCs",
+      "address": "0x800568b8",
+      "size": 52,
+      "binding": 1
+    },
     {
       "name": "__12FEWideString",
       "address": "0x800568ec",
@@ -102,18 +126,12 @@
     }
   ],
   "externals": {
-    "CopyString__H1Zs_PsPCX01_v": "0x80277f18",
-    "DWI_alloc": "0x801a8670",
-    "GenerateEscapeSequence__FPcPCcUl": "0x8005682c",
-    "GetStringLength__FPCs": "0x800568b8",
-    "SpecialColorCharacters": "0x802c1830",
-    "__builtin_delete": "0x801a8990",
     "__builtin_vec_delete": "0x801a89b0",
-    "strlen": "0x80266b70"
+    "__builtin_delete": "0x801a8990",
+    "CopyString__H1Zs_PsPCX01_v": "0x80277f18",
+    "strlen": "0x80266b70",
+    "DWI_alloc": "0x801a8670"
   },
-  "local_externals": [
-    "GenerateEscapeSequence__FPcPCcUl"
-  ],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FEWideString.cpp",

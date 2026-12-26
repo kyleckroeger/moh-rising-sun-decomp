@@ -1,10 +1,39 @@
 // FEWideString: FEng's wide-character string; characters are 16 bits, with the top bit
 // marking an escape code. See docs/Frontend.md.
+// AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
 #include "FEngStrings.h"
 #include <string.h>
+
+// An escape code's high byte, by the name it has in text. The list ends at the entry without a name.
 struct FEEscapeSequence { const char *name; short code; };
-extern FEEscapeSequence SpecialColorCharacters[];
-void GenerateEscapeSequence(char *, const char *, unsigned long); // File-local in the original.
+FEEscapeSequence SpecialColorCharacters[] = {
+    {"cmod", 0xc100}, {"cset", 0xc200}, {"cseta", 0xc300}, {"cadd", 0xc400}, {"wa", 0x8600}, {"sr", 0x8700}, {"sg", 0x8800},
+    {"sb", 0x8900}, {"r", 0x8100}, {"g", 0x8200}, {"b", 0x8300}, {"a", 0x8400}, {"w", 0x8500}, {0, 0}
+};
+
+static void GenerateEscapeSequence(char *out, const char *name, unsigned long value) {
+    *out++ = '\\';
+    if (name) {
+        while (*name) *out++ = *name++;
+    }
+    unsigned long divisor = 1;
+    while (value >= divisor * 10) divisor *= 10;
+    do {
+        unsigned long digit = value / divisor;
+        *out++ = digit + '0';
+        value -= digit * divisor;
+        divisor /= 10;
+    } while (divisor);
+    *out = '\\';
+    out[1] = divisor;
+}
+
+unsigned long GetStringLength(const short *text) {
+    if (!text) return 0;
+    unsigned long length = 0;
+    while (text[length]) ++length;
+    return length;
+}
 
 FEWideString::FEWideString() : text(0), capacity(0) { capacity = Length(); }
 FEWideString::FEWideString(const short *s) : text(0), capacity(0) {

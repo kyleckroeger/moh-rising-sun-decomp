@@ -177,7 +177,7 @@ the table keeps the original measurements.
 
 | Source fragment | Functions | Original bytes | Similarity | Differing bytes |
 | --- | ---: | ---: | ---: | ---: |
-| `fe_wide_length` | 1 | 52 | 76.85% | 22 |
+| `frontend_FEWideString` | 1 | 52 | 76.85% | 22 |
 | `frontend_FETypes` | 1 | 120 | 95.17% | 45 |
 | `frontend_FEEvent` | 1 | 216 | 89.85% | 117 |
 | `frontend_FEGroup` | 1 | 188 | 89.19% | 34 |
