@@ -316,4 +316,3 @@ pool 802ae6a8, BasicString, FrontEnd, BadAlloc, FESimpleImage
 pool 80298984, CRC241, CRC250, CRC259, CRC268
 pool 8029745c, FEStandard, FEStandard
 pool 80297f94, FEStandard, FEListBox, FEGroup
-pool 80298308, FEStandard

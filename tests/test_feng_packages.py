@@ -589,7 +589,7 @@ class FEngPackages(unittest.TestCase):
         self.cases("feobject_position", itertools.product([-1, 0, 255, 256], [0, 1], [(0, 0, 0), (1, 2, 3), (0.0000001, 0, 0), (float("nan"), 0, 0)]), position)
 
     def test_script_copy(self):
-        self.cases("fescript_copy", itertools.product([0, 1, 3], [0, 1]), script_copy)
+        self.cases("frontend_FEScript", itertools.product([0, 1, 3], [0, 1]), script_copy)
 
     def test_object_constructors(self):
         self.cases("feobject_constructors", itertools.product([False, True], [0, 1, 2], [0, 1]), object_constructor)
