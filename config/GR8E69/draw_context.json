@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -66,6 +65,24 @@
       "name": ".ctors",
       "address": "0x80295a9c",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.push_heap__H2ZP15DrawCommandDataZQ24_STLt4less1Z15DrawCommandData_4_STLX01X01X11_v",
+      "address": "0x80288b18",
+      "size": 532,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.__adjust_heap__H4ZP15DrawCommandDataZiZ15DrawCommandDataZQ24_STLt4less1Z15DrawCommandData_4_STLX01X11X11X21X31_v",
+      "address": "0x802885e4",
+      "size": 912,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.pop_heap__H2ZP15DrawCommandDataZQ24_STLt4less1Z15DrawCommandData_4_STLX01X01X11_v",
+      "address": "0x80288974",
+      "size": 420,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -202,6 +219,24 @@
       "binding": 0
     },
     {
+      "name": "__adjust_heap__H4ZP15DrawCommandDataZiZ15DrawCommandDataZQ24_STLt4less1Z15DrawCommandData_4_STLX01X11X11X21X31_v",
+      "address": "0x802885e4",
+      "size": 912,
+      "binding": 1
+    },
+    {
+      "name": "pop_heap__H2ZP15DrawCommandDataZQ24_STLt4less1Z15DrawCommandData_4_STLX01X01X11_v",
+      "address": "0x80288974",
+      "size": 420,
+      "binding": 1
+    },
+    {
+      "name": "push_heap__H2ZP15DrawCommandDataZQ24_STLt4less1Z15DrawCommandData_4_STLX01X01X11_v",
+      "address": "0x80288b18",
+      "size": 532,
+      "binding": 1
+    },
+    {
       "name": "_._12CDrawContext",
       "address": "0x80288d2c",
       "size": 152,
@@ -213,11 +248,9 @@
     "_7CMatrix.s_ClassInit": "0x802c2100",
     "InitClass__7CMatrix": "0x8007a9b4",
     "GetTMClipToView__C9CViewport": "0x8012f5f0",
-    "pop_heap__H2ZP15DrawCommandDataZQ24_STLt4less1Z15DrawCommandData_4_STLX01X01X11_v": "0x80288974",
     "__as__7CMatrixRC7CMatrix": "0x8007aa38",
     "__builtin_new": "0x801a8910",
     "__builtin_delete": "0x801a8990",
-    "push_heap__H2ZP15DrawCommandDataZQ24_STLt4less1Z15DrawCommandData_4_STLX01X01X11_v": "0x80288b18",
     "_7CMatrix.s_TempMat": "0x802fbf00",
     "BuildScale__7CMatrixRC8CVector3": "0x8007ab30",
     "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
@@ -266,6 +299,7 @@
   "original_file": "draw_context.cpp",
   "original_file_index": 1271,
   "weak_copies": [
-    "GetSlot__7CMatrixUi"
+    "GetSlot__7CMatrixUi",
+    "clear__Q24_STLt10_List_base2Z22PathFindingNetworkLinkZQ24_STLt9allocator1Z22PathFindingNetworkLink"
   ]
 }
