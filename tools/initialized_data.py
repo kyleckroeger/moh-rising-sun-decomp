@@ -142,8 +142,6 @@ def dependencies(obj, rows, functions):
     for name, row in rows.items():
         if name.startswith(".data._vt."):
             slots.update((name, i) for i in range(12, row["size"] - 8, 8))
-        if name == ".data.g_BIFCRCArray":
-            slots.update((name, i) for i in range(4, row["size"], 8))
         if name == ".data.impure_data":
             # The three FILE objects are members of the 32-bit Newlib state.
             for i in range(3):

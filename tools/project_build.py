@@ -140,7 +140,7 @@ def code_section(unit):
 
 
 def target_section(section):
-    """Permit read-only subsections and named native SN vtables, never code/BSS.
+    """Permit read-only subsections, named native SN vtables and single weak functions, never BSS.
 
     A class with several bases has further vtables, named _vt.CLASS.BASE.
     """
@@ -148,7 +148,8 @@ def target_section(section):
     target = section.get("target_name", name)
     readonly = target == ".rodata" and name.startswith(".rodata.")
     vtable = target == ".data" and re.fullmatch(r"\.gnu\.linkonce\.d\._vt\.[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)?", name)
-    if target != name and (not (readonly or vtable) or section.get("type", 1) != 1):
+    weak = target == ".text" and re.fullmatch(r"\.gnu\.linkonce\.t\.[A-Za-z0-9_.]+", name)
+    if target != name and (not (readonly or vtable or weak) or section.get("type", 1) != 1):
         raise ValueError("Unsupported source section mapping")
     return target
 
@@ -194,6 +195,27 @@ def validate_shared_rodata(unit, section, by_id):
         raise ValueError("Shared read-only pool needs one complete, independent owner")
 
 
+def weak_functions(unit):
+    """Inline functions emitted out of line: SN gives each its own section, and the linker gathers them elsewhere.
+
+    A section entry named .gnu.linkonce.t.SYMBOL owns exactly the one function of that name.
+    """
+    prefix = ".gnu.linkonce.t."
+    functions = {f["name"]: f for f in unit["functions"]}
+    weak = {}
+    for section in unit["sections"]:
+        if not section["name"].startswith(prefix):
+            continue
+        func = functions.get(section["name"][len(prefix):])
+        if (unit.get("compiler_family", "ProDG") != "ProDG" or unit.get("linkonce_destructor")
+                or section.get("target_name") != ".text" or func is None or func["binding"] != 1
+                or (func["address"], func["size"]) != (section["address"], section["size"])
+                or func["name"] in unit["discarded_functions"]):
+            raise ValueError("Weak code section must own its one function")
+        weak[section["name"]] = func
+    return weak
+
+
 def common_storage(unit):
     """Static members without an initializer: SN emits commons, which the original linker placed itself."""
     commons = unit.get("commons", {})
@@ -214,6 +236,86 @@ def check_common_original(unit, symbols, sections):
                 or (found[0]["address"], found[0]["size"]) != (address, size)
                 or sections[found[0]["section"]]["type"] != 8):
             raise ValueError(f"Common storage differs from the original object: {name}")
+
+
+def weak_copies(unit):
+    """Inline functions and vtables of shared headers that this object also emits, as weak linkonce sections.
+
+    The original linker kept one copy, which another source owns. Name: section name.
+    """
+    names = unit.get("weak_copies", [])
+    if "weak_copies" in unit and (not isinstance(names, list) or not names or len(set(names)) != len(names)
+                                  or unit.get("compiler_family", "ProDG") != "ProDG" or "sda_externals" in unit
+                                  or set(names) & ({f["name"] for f in unit["functions"]}
+                                                   | set(unit["discarded_functions"]) | set(unit["externals"]))):
+        raise ValueError("Invalid weak copy declaration")
+    return {n: f".gnu.linkonce.{'d' if n.startswith('_vt.') else 't'}.{n}" for n in names}
+
+
+def original_copies(original, unit):
+    """The kept copy of each weak definition: one complete global symbol in the target."""
+    result = {}
+    copies = weak_copies(unit)
+    if not copies:
+        return result
+    for symbol in original.symbols():
+        if symbol["name"] in copies and symbol["section"]:
+            kind = 1 if symbol["name"].startswith("_vt.") else 2
+            if symbol["name"] in result or symbol["type"] != kind or not symbol["binding"] or not symbol["size"]:
+                raise ValueError(f"Weak copy lacks one original definition: {symbol['name']}")
+            result[symbol["name"]] = symbol
+    if set(result) != set(copies):
+        raise ValueError(f"Weak copy is absent from the target: {sorted(set(copies) - set(result))}")
+    return result
+
+
+def check_weak_copies(unit, original, obj, linked):
+    """Every word of a weak copy must equal the kept one's, except that each object's copy loads a float
+    literal from its own pool: there the instruction and the literal's value must agree."""
+    kept, symbols = original_copies(original, unit), list(obj.symbols())
+
+    def read(elf, address, size):
+        section = next(s for s in elf.sections if s["flags"] & 2 and s["type"] == 1
+                       and s["address"] <= address < address + size <= s["address"] + s["size"])
+        start = address - section["address"]
+        return elf.contents(section)[start:start + size]
+
+    for name, section_name in weak_copies(unit).items():
+        address, size = kept[name]["address"], kept[name]["size"]
+        ours, theirs = read(linked, address, size), read(original, address, size)
+        index = next(s["index"] for s in obj.sections if s["name"] == section_name)
+        relocations = []
+        for section in obj.sections:
+            if section["type"] == 4 and section["info"] == index:
+                relocations += list(struct.iter_unpack(">IIi", obj.contents(section)))
+        pool = {}  # Word offset: relocation type, for references to this object's own .rodata.
+        for location, info, _ in relocations:
+            target = symbols[info >> 8]["section"]
+            if 0 < target < len(obj.sections) and obj.sections[target]["name"] == ".rodata":
+                pool[location & ~3] = info & 255
+        high = {}
+        for offset in range(0, size, 4):
+            mine, other = (struct.unpack_from(">I", data, offset)[0] for data in (ours, theirs))
+            if offset not in pool:
+                if mine != other:
+                    raise ValueError(f"Weak copy differs from the original's: {unit['id']} {name}")
+                continue
+            if mine >> 16 != other >> 16 and pool[offset] != 6 or pool[offset] not in (4, 6):
+                raise ValueError(f"Weak copy uses its literals differently: {unit['id']} {name}")
+            if pool[offset] == 6:  # lis: R_PPC_ADDR16_HA
+                if mine >> 16 != other >> 16 or mine >> 26 != 15 or mine >> 16 & 31:
+                    raise ValueError(f"Weak copy uses its literals differently: {unit['id']} {name}")
+                high[mine >> 21 & 31] = (mine << 16, other << 16)
+                continue
+            width = {48: 4, 50: 8}.get(mine >> 26)  # lfs, lfd: R_PPC_ADDR16_LO
+            base = high.get(mine >> 16 & 31)
+            if not width or not base:
+                raise ValueError(f"Weak copy uses a literal that is not a float load: {unit['id']} {name}")
+            low = [(value & 0xffff) - ((value & 0x8000) << 1) for value in (mine, other)]
+            values = [read(elf, (top + bottom) & 0xffffffff, width)
+                      for elf, top, bottom in zip((linked, original), base, low)]
+            if values[0] != values[1]:
+                raise ValueError(f"Weak copy's literal differs from the original's: {unit['id']} {name}")
 
 
 def destructor_sections(unit):
@@ -285,7 +387,11 @@ def validate_units(original, units):
             raise ValueError("Duplicate source section")
         text = code_section(unit)
         start, end = int(text["address"], 16), int(text["address"], 16) + text["size"]
-        functions = manifest_functions(unit)
+        elsewhere = {f["name"] for f in weak_functions(unit).values()}
+        functions = [f for f in manifest_functions(unit) if f[0] not in elsewhere]
+        for f in manifest_functions(unit):
+            if f[0] in elsewhere and [g for g in original_functions if f[1] < g[1] + g[2] and g[1] < f[1] + f[2]] != [f]:
+                raise ValueError(f"Weak function differs from the original: {f[0]}")
         if sorted(functions + shared_gpr_entries(unit)) != [f for f in original_functions if start <= f[1] < end]:
             raise ValueError(f"Original function coverage differs: {unit['id']}")
         assembly = assembly_section(unit)
@@ -294,7 +400,9 @@ def validate_units(original, units):
         if runtime_section(unit):
             check_runtime_original(unit, symbols, original.sections)
         cursor = start
-        for _, address, size, _ in sorted(compiled_functions(unit), key=lambda f: f[1]):
+        for name, address, size, _ in sorted(compiled_functions(unit), key=lambda f: f[1]):
+            if name in elsewhere:
+                continue
             if address != cursor or size <= 0:
                 raise ValueError("Code coverage has gaps or overlaps")
             cursor += size
@@ -307,7 +415,7 @@ def validate_units(original, units):
                        s["address"] <= address < address + size <= s["address"] + s["size"]]
             if len(matches) != 1:
                 raise ValueError("Source section is outside the original section")
-            if bool(matches[0]["flags"] & 4) != (section is text):
+            if bool(matches[0]["flags"] & 4) != (section is text or target_section(section) == ".text"):
                 raise ValueError("Source code and data section kinds differ")
             if section["name"].startswith(".gnu.linkonce.d."):
                 obj = check_vtable_storage(original, section, address, (1, 2))
@@ -322,6 +430,10 @@ def validate_units(original, units):
         check_common_original(unit, symbols, original.sections)
         for name, (address, size) in common_storage(unit).items():
             intervals.append((address, address + size, unit["id"], name))
+        for name, copy in original_copies(original, unit).items():
+            if any(b[2] == unit["id"] and b[0] < copy["address"] + copy["size"] and copy["address"] < b[1]
+                   for b in intervals[-len(unit["sections"]) - len(common_storage(unit)):]):
+                raise ValueError(f"Weak copy lies in this unit's own range: {name}")
         for name, address in unit["externals"].items():
             resolve_external(original, unit, name)
             if start <= int(address, 16) < end:
@@ -349,7 +461,8 @@ def validate_object(obj, unit):
     if obj.kind != 1:
         raise ValueError("Expected a relocatable compiler object")
     symbols = list(obj.symbols())
-    functions = [s for s in symbols if s["type"] == 2 and s["section"]]
+    copies = weak_copies(unit)
+    functions = [s for s in symbols if s["type"] == 2 and s["section"] and s["name"] not in copies]
     expected = {f[0] for f in compiled_functions(unit)} | set(unit["discarded_functions"])
     runtime = runtime_section(unit)
     if runtime and (function_records(obj) != [(unit["runtime_entry"]["name"], 0, runtime["size"], 1)]
@@ -372,7 +485,15 @@ def validate_object(obj, unit):
     if len(functions) != len(expected) or set(names) != expected:
         raise ValueError("Unexpected compiler function set")
     output = {s["name"]: s for s in allocated(obj)}
-    expected_sections = {s["name"] for s in unit["sections"]}
+    for name, section_name in copies.items():
+        section = output.get(section_name)
+        defined = [s for s in symbols if s["section"] and section and s["section"] == section["index"] and s["name"]
+                   and s["type"] != 3]
+        if (not section or section["type"] != 1 or section["flags"] != (3 if name.startswith("_vt.") else 6)
+                or [(s["name"], s["binding"], s["address"], s["size"]) for s in defined]
+                != [(name, 2, 0, section["size"])]):
+            raise ValueError(f"Expected one complete weak copy in its own section: {name}")
+    expected_sections = {s["name"] for s in unit["sections"]} | set(copies.values())
     weak = destructor_sections(unit)
     if weak:
         expected_sections.update(weak)
@@ -383,7 +504,7 @@ def validate_object(obj, unit):
     if [name for name in output if name in weak] != list(weak):
         raise ValueError("Native destructor order differs from target")
     ordinary = functions
-    for name, func in weak.items():
+    for name, func in (weak | weak_functions(unit)).items():
         section = output[name]
         body = [f for f in functions if f["section"] == section["index"]]
         if (section["type"] != 1 or section["flags"] != 6 or section["address"] != 0
@@ -391,7 +512,7 @@ def validate_object(obj, unit):
                 or body[0]["name"] != func["name"] or body[0]["binding"] != 2
                 or body[0]["address"] != 0 or body[0]["size"] != section["size"]
                 or func["name"] in unit["discarded_functions"]):
-            raise ValueError("Expected one complete weak destructor in its own section")
+            raise ValueError("Expected one complete weak function in its own section")
         ordinary = [f for f in ordinary if f["section"] != section["index"]]
     code_name = code_section(unit)["name"]
     text = output.get(code_name)
@@ -460,12 +581,19 @@ def inspect_unit(original, linked, unit):
     if linked.kind != 2:
         raise ValueError("Expected a linked source executable")
     actual_sections = allocated(linked)
+    copies, kept = weak_copies(unit), original_copies(original, unit)
+    by_name = {s["name"]: s for s in actual_sections}
+    for name, section_name in copies.items():
+        section = by_name.get(section_name)
+        if not section or (section["address"], section["size"]) != (kept[name]["address"], kept[name]["size"]):
+            raise ValueError(f"Weak copy is not linked at its original place: {unit['id']} {name}")
+    actual_sections = [s for s in actual_sections if s["name"] not in copies.values()]
     expected = sorted((s["name"], int(s["address"], 16), s["size"]) for s in unit["sections"])
     if sorted((s["name"], s["address"], s["size"]) for s in actual_sections) != expected:
         raise ValueError("Linked source sections differ from manifest")
     if assembly_section(unit):
         check_native(unit, linked, actual_sections[0])
-    records = function_records(linked)
+    records = [r for r in function_records(linked) if r[0] not in copies]
     names = comparator_names(unit, [record[0] for record in records])
     actual = sorted((name, *rec[1:]) for name, rec in zip(names, records))
     if actual != sorted(compiled_functions(unit) + shared_gpr_entries(unit)):
@@ -675,11 +803,16 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
             if weak and name == ".text":
                 inputs = " ".join(f"*({section})" for section in weak) + " *(.text)"
             script += f"{name} {section['address']} : {{ {inputs} }}\n"
+        for name, copy in original_copies(original, unit).items():
+            section = weak_copies(unit)[name]
+            script += f"{section} {copy['address']:#x} : {{ *({section}) }}\n"
         script += "".join(f"{name} = {address:#x};\n" for name, (address, _) in common_storage(unit).items())
         script += "".join(f"{name} = {address};\n" for name, address in unit["externals"].items()) + "}\n"
     (work / "source.ld").write_text(script)
     strip_args = ["--strip-unused"] + [arg for f in unit["functions"] if f["binding"]
                                         for arg in ("--undefined", f["name"])] if unit["strip_unused"] else []
+    if strip_args:
+        strip_args += [arg for name in weak_copies(unit) for arg in ("--undefined", name)]
     if unit.get("retain_function_symbols", False):
         # Preserve local entry points and their verification symbols without
         # creating unresolved global symbols through --undefined.
@@ -688,6 +821,8 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
     execute("link", wrapper, linker / "ngcld.exe", *strip_args,
             *(["--fix-sda"] if use_small_data else []), "-T", "source.ld",
             "-o", "compiled.elf", *([] if use_small_data else ["compiled.o"]))
+    if weak_copies(unit):
+        check_weak_copies(unit, original, obj, Elf32((work / "compiled.elf").read_bytes()))
 
 
 def build_project():

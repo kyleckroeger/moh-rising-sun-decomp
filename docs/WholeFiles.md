@@ -57,3 +57,10 @@ supplies them, only where the pool holds a value that no surviving function uses
   Each must be one complete global object of the original, and only one unit can own it.
 - **Secondary vtables.** A class with several bases has further tables, named `_vt.CLASS.BASE`. They map like
   primary vtables and get the same check for one complete object.
+- **Weak functions.** SN puts an inline function that is emitted out of line in a section of its own, and the
+  original linker gathered these away from the file's code. A section named `.gnu.linkonce.t.SYMBOL`, with
+  `target_name` `.text`, owns that one complete function.
+- **Weak copies.** Many files emit the same inline function or class table. The original linker kept one copy
+  and dropped the rest, but each file's own float constants stayed in its pool. `weak_copies` names the ones a
+  unit emits and doesn't own. Each must equal the kept copy word for word, or load an equal constant from the
+  unit's pool. They count toward nothing. Look for one of these before adding a stand-in.

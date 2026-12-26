@@ -15,7 +15,20 @@ from setup import setup
 from setup_compiler import setup_compiler
 
 MEMBER = "_33GeoPrim_Moh3_Cpt_Falloff_Texture2.gIdentifier"
+WEAK = ".gnu.linkonce.t."
 EMPTY, EMPTY2 = "MathLLAngleInit__Fv", "NightRunnerInit__Fv"
+
+# What SN emits for an inline function that needs a body: a weak symbol in a section of its own.
+INLINE = f"""
+void NightRunnerInit() __attribute__((weak, section("{WEAK}{EMPTY2}")));
+void NightRunnerInit() {{}}
+"""
+
+COPY = "GetRadius__C7IVolume"
+RADIUS = f"""
+struct IVolume {{ float GetRadius() const __attribute__((weak, section("{WEAK}{COPY}"))); }};
+float IVolume::GetRadius() const {{ return %s; }}
+"""
 
 
 class VtableNames(unittest.TestCase):
@@ -86,6 +99,84 @@ void MathLLAngleInit() {{}}
                      functions=[dict(name=EMPTY2, address=address, size=4, binding=1)])
         with self.assertRaisesRegex(ValueError, "overlap"):
             validate_units(self.original, [self.unit, other])
+
+    def weak_unit(self):
+        function = next(f for f in self.original.symbols() if f["name"] == EMPTY2 and f["type"] == 2)
+        address = hex(function["address"])
+        unit = copy.deepcopy(self.unit)
+        del unit["commons"]
+        unit["sections"].append(dict(name=WEAK + EMPTY2, target_name=".text", address=address, size=4))
+        unit["functions"].append(dict(name=EMPTY2, address=address, size=4, binding=1))
+        return unit
+
+    def test_weak_function_away_from_the_file(self):
+        unit = self.weak_unit()
+        validate_units(self.original, [unit])
+        with tempfile.TemporaryDirectory() as folder:
+            linked = self.build(unit, INLINE, Path(folder))
+            blobs = verify_unit(self.original, linked, unit)
+            self.assertEqual(sorted(b["address"] for b in blobs), sorted(int(s["address"], 16) for s in unit["sections"]))
+            obj = Elf32((Path(folder) / "work/compiled.o").read_bytes())
+            # Without the section entry, the function would hide inside the unit's code.
+            hidden = copy.deepcopy(unit)
+            hidden["sections"].pop()
+            with self.assertRaises(ValueError):
+                validate_object(obj, hidden)
+
+    def test_an_ordinary_function_is_not_weak(self):
+        with tempfile.TemporaryDirectory() as folder, self.assertRaises(ValueError):
+            self.build(self.weak_unit(), "\nvoid NightRunnerInit() {}\n", Path(folder))
+
+    def test_weak_function_must_be_one_original_function(self):
+        for section, function in ((dict(size=8), {}), (dict(size=8), dict(size=8)), (dict(name=WEAK + "Other__Fv"), {}),
+                                  ({}, dict(binding=0)), (dict(target_name=".rodata"), {}),
+                                  (dict(address=self.unit["sections"][0]["address"]), dict(address=self.unit["sections"][0]["address"]))):
+            unit = self.weak_unit()
+            unit["sections"][-1].update(section)
+            unit["functions"][-1].update(function)
+            with self.subTest(section=section, function=function), self.assertRaises(ValueError):
+                validate_units(self.original, [unit])
+        other = dict(self.unit, id="other", sections=[dict(name=".text", address=self.weak_unit()["sections"][-1]["address"], size=4)],
+                     functions=[self.weak_unit()["functions"][-1]])
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            validate_units(self.original, [self.weak_unit(), other])
+
+    def copy_unit(self):
+        """A unit that also emits IVolume::GetRadius, an inline virtual whose one kept copy lies in another file."""
+        unit = copy.deepcopy(self.unit)
+        del unit["commons"]
+        kept = next(f["address"] for f in self.original.symbols() if f["name"] == COPY)
+        rodata = next(s for s in self.original.sections if s["name"] == ".rodata")
+        data = self.original.contents(rodata)
+        pool = next(rodata["address"] + i for i in range(0, len(data), 4) if data[i:i + 4] == b"\xbf\x80\0\0")
+        unit["sections"].append(dict(name=".rodata", address=hex(pool), size=4))
+        unit["weak_copies"] = [COPY]
+        return unit, kept
+
+    def test_weak_copy_keeps_its_literal_and_owns_no_code(self):
+        unit, kept = self.copy_unit()
+        validate_units(self.original, [unit])
+        with tempfile.TemporaryDirectory() as folder:
+            blobs = verify_unit(self.original, self.build(unit, RADIUS % "-1.0f", Path(folder)), unit)
+            self.assertEqual({b["section"] for b in blobs}, {".text", ".rodata"})
+            self.assertFalse(any(b["address"] <= kept < b["address"] + b["size"] for b in blobs))
+            obj = Elf32((Path(folder) / "work/compiled.o").read_bytes())
+            undeclared = {k: v for k, v in unit.items() if k != "weak_copies"}
+            with self.assertRaises(ValueError):
+                validate_object(obj, undeclared)
+
+    def test_weak_copy_must_equal_the_kept_one(self):
+        unit, _ = self.copy_unit()
+        for value, message in (("1.0f", "literal differs"), ("-1.0f + unknown", ""), ("0.0f * unknown", "")):
+            with (self.subTest(value=value), tempfile.TemporaryDirectory() as folder,
+                  self.assertRaisesRegex((ValueError, RuntimeError), message)):
+                self.build(unit, "\nstatic float unknown = 2.0f;" + RADIUS % value if message == "" else RADIUS % value, Path(folder))
+
+    def test_weak_copy_needs_one_original_and_no_double_role(self):
+        unit, _ = self.copy_unit()
+        for names in ([], ["Absent__C7IVolume"], [COPY, COPY], [EMPTY]):
+            with self.subTest(names=names), self.assertRaises(ValueError):
+                validate_units(self.original, [dict(unit, weak_copies=names)])
 
 
 if __name__ == "__main__":
