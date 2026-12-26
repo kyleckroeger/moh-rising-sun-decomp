@@ -21,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -72,7 +72,9 @@
     "GetYaw__C11CAnimObject": "0x800a523c",
     "SetYaw__11CAnimObjectf": "0x800a5244"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "SetPhysics__7CAISnapP10CAIPhysics"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "AISnap.cpp",
   "original_file_index": 990

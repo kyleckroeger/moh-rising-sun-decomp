@@ -20,6 +20,7 @@ class CAISnap : public CAIModule {
     int active;        // +0x28
     unsigned char unknown2c[4];
     void Init();
+    void SetPhysics(CAIPhysics *movement) { physics = movement; } // Inline name inferred.
     void Update(float);
 };
 
