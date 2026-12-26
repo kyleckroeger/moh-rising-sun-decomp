@@ -180,7 +180,7 @@ class GameplaySetup(unittest.TestCase):
 
     def test_character_selection_and_creation_order(self):
         for team_dm, team in [(False, 1), (True, 2)]:
-            go, weak, hp, flag, assigned, skills, calls = self.check('ai_CreateBot', create_bot, team_dm, team)
+            go, weak, hp, flag, assigned, skills, calls = self.check('ai_BotMan', create_bot, team_dm, team)
             self.assertEqual((go, weak, hp, flag, assigned), (OBJ, NODE, 75, team if team_dm else 9, team))
             self.assertEqual(skills, (0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 1, 2.75, 3))
             self.assertIn(('allocate', 1234, 4), calls)

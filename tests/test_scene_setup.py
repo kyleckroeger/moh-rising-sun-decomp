@@ -129,7 +129,7 @@ class SceneSetup(unittest.TestCase):
 
         for populated, script in ((False, ''), (True, 'Type11'), (True, 'Other')):
             with self.subTest(populated=populated, script=script):
-                self.check('ai_BotManInit', run)
+                self.check('ai_BotMan', run)
 
     def test_team_centre(self):
         def run(r):
@@ -154,7 +154,7 @@ class SceneSetup(unittest.TestCase):
             (1, 2, 3, (5, 10, 15)), (1, 2, 4, (6, 12, 18)),
             (1, 0, 1, (12, 24, 36)), (0, 2, 3, (0, 0, 0)),
         ]:
-            self.check('ai_BotTeamCentre', run)
+            self.check('ai_BotMan', run)
 
     def test_camping_targets(self):
         def run(r):
@@ -189,7 +189,7 @@ class SceneSetup(unittest.TestCase):
             return r.trace, memory(r, OBJ, 0x18E8)
 
         groups = [4, 4, 1, 255, 255] + [4] * 7
-        self.check('ai_SetupCampingPoints', run)
+        self.check('ai_BotMan', run)
 
     def test_duplicate_bot_names(self):
         def run(r):
@@ -216,7 +216,7 @@ class SceneSetup(unittest.TestCase):
             return result
 
         names = ['Red', 'abcdefghij', 'Red', 'Solo', 'Red', 'abcdefghij']
-        self.check('ai_FixDuplicateNames', run)
+        self.check('ai_BotMan', run)
 
     def test_create_bots(self):
         def run(r):
@@ -244,4 +244,4 @@ class SceneSetup(unittest.TestCase):
             return r.trace, r.rd(addr('g_pBotMem')), result
 
         for count, existing in [(2, 0), (2, DATA), (0, DATA)]:
-            self.check('ai_CreateBots', run)
+            self.check('ai_BotMan', run)

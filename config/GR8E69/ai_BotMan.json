@@ -1,0 +1,283 @@
+{
+  "id": "ai_BotMan",
+  "source": "src/ai/BotMan.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers",
+    "src/triggers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8009071c",
+      "size": 7440
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029d0c0",
+      "size": 712
+    },
+    {
+      "name": ".data",
+      "address": "0x802c21d0",
+      "size": 20
+    },
+    {
+      "name": ".bss",
+      "address": "0x803032f0",
+      "size": 8628,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a24",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "DestroyBots__Fv",
+      "address": "0x8009071c",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "BotSetup__Fv",
+      "address": "0x800907b4",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "BotClean__Fv",
+      "address": "0x80090810",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "BotRestart__Fv",
+      "address": "0x80090858",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "GetBotMem__Fv",
+      "address": "0x80090894",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "FixDuplicateNames__Fv",
+      "address": "0x800908cc",
+      "size": 604,
+      "binding": 1
+    },
+    {
+      "name": "CreateBots__FP13TriggerObject",
+      "address": "0x80090b28",
+      "size": 292,
+      "binding": 1
+    },
+    {
+      "name": "CreateBot__FP13TriggerObjectiP24LevelFileContentsStruct_",
+      "address": "0x80090c4c",
+      "size": 1252,
+      "binding": 1
+    },
+    {
+      "name": "Init__7CBotMan",
+      "address": "0x80091130",
+      "size": 620,
+      "binding": 1
+    },
+    {
+      "name": "Update__7CBotManf",
+      "address": "0x8009139c",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "SetupMMG__7CBotManiP13CStaticObjectP8BSObject",
+      "address": "0x8009140c",
+      "size": 612,
+      "binding": 1
+    },
+    {
+      "name": "GetLookat__12CampingPointUc",
+      "address": "0x80091670",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "SetupCampingPoints__7CBotMan",
+      "address": "0x8009168c",
+      "size": 704,
+      "binding": 1
+    },
+    {
+      "name": "FindCampingPoint__7CBotManP10CBotObject",
+      "address": "0x8009194c",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "CampingPointInUseByTeammate__7CBotManP10CBotObjecti",
+      "address": "0x80091a94",
+      "size": 304,
+      "binding": 1
+    },
+    {
+      "name": "FindClosestHealthPack__7CBotManP10CBotObjectR8CVector3",
+      "address": "0x80091bc4",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "CalcMMGScore__7CBotManP10CBotObjectUlR8CVector3",
+      "address": "0x80091d00",
+      "size": 420,
+      "binding": 1
+    },
+    {
+      "name": "IsInUse__8MMG_Info",
+      "address": "0x80091ea4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SetInUse__8MMG_Infob",
+      "address": "0x80091ed8",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "FindMMG__7CBotManP10CBotObject",
+      "address": "0x80091f04",
+      "size": 300,
+      "binding": 1
+    },
+    {
+      "name": "InitBotAttributes__7CBotMan",
+      "address": "0x80092030",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "CalcTeamCentre__7CBotMani",
+      "address": "0x800920a0",
+      "size": 700,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x8009235c",
+      "size": 164,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_NumBotsCreated",
+      "address": "0x80092400",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "InitBotAreaData__Fv": "0x8009f320",
+    "FindJumpConnections2__Fv": "0x8009fc90",
+    "InitAreaEdges__Fv": "0x800a0654",
+    "ShrinkAreaMesh__Fv": "0x8009fc84",
+    "CleanBotAreaData__Fv": "0x8009f3c4",
+    "DWI_free": "0x801a8894",
+    "memset": "0x80266778",
+    "strcmp": "0x802669b4",
+    "strcpy": "0x80266a7c",
+    "strlen": "0x80266b70",
+    "strncpy": "0x80266dd4",
+    "sprintf": "0x80263a3c",
+    "SetName__10CBotObjectPCc": "0x80099414",
+    "g_GameSettings": "0x802f80c8",
+    "DWI_getallocid": "0x801a8664",
+    "DWI_setallocid": "0x801a8658",
+    "DWI_alloc": "0x801a8670",
+    "TLT_FindNextResourceByType__F13TLTResourceIDP24LevelFileContentsStruct_": "0x801a9690",
+    "__nw__12BSGO_SoldierUi": "0x8012adf4",
+    "_vt.12BSGO_Soldier": "0x802e8320",
+    "_vt.9IObserver": "0x802e9aa0",
+    "g_pGermanList": "0x8032d008",
+    "AddObjectToList__FP10BSGO_BasicPP10BSGO_Basic": "0x8012b380",
+    "g_AnimObjFactory": "0x803e6bb0",
+    "AllocateObject__18CAnimObjectFactoryUi12EObjectClass": "0x800cbcf4",
+    "g_scene": "0x803e6d90",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "GetChildScript__C13TriggerObject": "0x8012308c",
+    "CreateBSObject__FPCcPP8BSObjectP10BSGO_BasicP13TriggerObjectPPv": "0x800f6b5c",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "InitAI__10CBotObject": "0x8009ba04",
+    "SetCurrentWeapon__14CSoldierObjectiib": "0x800c2c2c",
+    "g_bTeamDM": "0x802c1b34",
+    "DebugMsg__FPCce": "0x80279094",
+    "SetUpperTranslation__16CAISoldierDoodadRC8CVector3": "0x800d7878",
+    "SetUpperXAngleDifference__16CAISoldierDoodadff": "0x800d789c",
+    "SetUpperZAngleDifference__16CAISoldierDoodadff": "0x800d78c0",
+    "ForceUpdateProximityTriggerStatus__FP10BSGO_Basicb": "0x80123bf8",
+    "g_NumPlayers": "0x802c1b3c",
+    "SetPlayerIndex__10CBotObjectUc": "0x8009940c",
+    "CollisionTableEntry__F7EClsnIdT0": "0x8007a950",
+    "GetFloat__C13TriggerObjectPCc": "0x801228b0",
+    "MathFunClamp__H1Zf_X01X01X01_X01": "0x8027aa30",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "GetRotationMatrix__C13TriggerObjectR7CMatrix": "0x80122df8",
+    "ToEulerXYZ__C7CMatrixRfN21": "0x8007b8b4",
+    "RotateAboutZ__8CVector3f": "0x8007bc68",
+    "SearchForClosestMachineGun__FP10ISceneNodef": "0x801222a4",
+    "g_pMGTriggerObject": "0x8032cb28",
+    "g_pNumTriggers": "0x80326d64",
+    "g_pTriggerObjects": "0x80326d68",
+    "GetClassName__C13TriggerObject": "0x80123118",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "CheckVisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3": "0x800d88a4",
+    "DistanceXY__C8CVector3RC8CVector3": "0x8007bd44",
+    "rand": "0x80265c98",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
+    "g_DumpObjectContainer": "0x8032ce58",
+    "GetFirstDumpObject__20CDumpObjectContainer": "0x80126ec4",
+    "GetNextDumpObject__20CDumpObjectContainerP10DumpObject": "0x80126ecc",
+    "IsMGUsed__FP13TriggerObject": "0x80122298",
+    "MarkMGAsUsed__FP13TriggerObjectb": "0x80122270",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "MarkForDestruction__8ISubjecti": "0x8014ad2c",
+    "Destroy__13IDestructible": "0x8014b2f4",
+    "__7CBotMan": "0x8028152c",
+    "_._9IObserver": "0x8014ad64"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "BotMan.cpp",
+  "original_file_index": 670,
+  "weak_copies": [
+    "_vt.t7WeakPtr2Z14CSoldierObjecti8",
+    "_._t7WeakPtr2Z14CSoldierObjecti8",
+    "HandleEvent__t7WeakPtr2Z14CSoldierObjecti8P8ISubject13ESubjectEvent"
+  ]
+}

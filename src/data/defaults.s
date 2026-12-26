@@ -67,8 +67,6 @@ storage _56_GLOBAL_.N.source_Character_AnimationAllocator.cppQFaaaa.g_pAllocator
 storage _Q251_GLOBAL_.N.source_Character_Choreographer.cppMLaaaa13ChoreoContext.m_uChoreoStackCount
 storage _49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition
 storage _Q34EALA9Character13PoolAllocator.m_pHead
-storage g_NumBotsCreated
-storage g_pBotMem
 storage g_ForceBotTargetLoc
 storage g_TargetSet
 storage g_ftX

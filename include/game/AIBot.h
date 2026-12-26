@@ -120,6 +120,7 @@ class CBotMan {
     unsigned char unknown18f8[0x1a2c - 0x18f8];
     float clock;                       // +0x1a2c
     int resetFlag;                     // +0x1a30; cleared by BotSetup.
+    unsigned char unknown1a34[12];     // The next object in the file starts after them.
 };
 extern CBotMan g_BotMan;
 // The bot derives from the soldier object. The IDestructible prefix supplies

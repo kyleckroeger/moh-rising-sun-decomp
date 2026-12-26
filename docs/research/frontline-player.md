@@ -57,7 +57,7 @@ All seven functions in the table now match and link. See the
   `+0xf20` or from a moving hierarchy’s position minus the saved offset.
   The build verifies all 264 bytes of the string and float pool at
   `0x8029f264` and the shared literals at `0x8029edf4` and
-  `0x8029eeb0`. The gun setup uses the existing `ai_SetupMMG` profile to
+  `0x8029eeb0`. The gun setup uses the existing `ai_BotMan` profile to
   share the trigger entry header.
 - The playback path defaults a missing surface to 40 and sends landing
   events 18, 18, 9 and 20 through `OpCodesSoundEvent`. Only horizontal
