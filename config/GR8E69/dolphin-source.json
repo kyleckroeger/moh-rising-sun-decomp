@@ -871,33 +871,29 @@
       "upstream_path": "src/base/PPCArch.c",
       "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
       "modified": true,
-      "assembly_definitions_sha256": "fbed534bc6746c6d20ef73525ed53e7e872d14357a0c3a2b1d9b2639e0c6600f"
-    },
-    {
-      "path": "src/dolphin/base/PPCDisableSpeculation.c",
-      "upstream_path": "src/base/PPCArch.c",
-      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/base/PPCFpscr.c",
-      "upstream_path": "src/base/PPCArch.c",
-      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
-      "modified": true
-    },
-    {
-      "path": "src/dolphin/base/PPCHid2.c",
-      "upstream_path": "src/base/PPCArch.c",
-      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
-      "modified": true,
-      "assembly_definitions_sha256": "f48fe66c47308dd31f5df15a9e06c9328916bb98c9594ea3010e2213d3ec02dd"
-    },
-    {
-      "path": "src/dolphin/base/PPCNonIEEE.c",
-      "upstream_path": "src/base/PPCArch.c",
-      "upstream_sha256": "e26f80e234006c55db21badab9e21260a3c28891a58a737075b0362520740443",
-      "modified": true,
-      "assembly_definitions_sha256": "f9e582dcbbfa83e2460fd6a8664dc4a1f904df66c3acede6275e844dd107cc81"
+      "assembly_definitions_sha256": "6a0a0a17afbbf00f51ddc9c196763ff93ca8af532955a602464f93630161f21b",
+      "assembly_functions": [
+        "PPCMfmsr",
+        "PPCMtmsr",
+        "PPCMfhid0",
+        "PPCMthid0",
+        "PPCMfl2cr",
+        "PPCMtl2cr",
+        "PPCMtdec",
+        "PPCSync",
+        "PPCHalt",
+        "PPCMtmmcr0",
+        "PPCMtmmcr1",
+        "PPCMtpmc1",
+        "PPCMtpmc2",
+        "PPCMtpmc3",
+        "PPCMtpmc4",
+        "PPCMfhid2",
+        "PPCMthid2",
+        "PPCMfwpar",
+        "PPCMtwpar",
+        "PPCSetFpNonIEEEMode"
+      ]
     },
     {
       "path": "src/dolphin/card/CARDBios.c",

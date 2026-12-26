@@ -1,6 +1,7 @@
-// AI-assisted selection from dolsdk2004 src/base/PPCArch.c. See docs/Dolphin.md.
+// AI-assisted adaptation of dolsdk2004 src/base/PPCArch.c. See docs/Dolphin.md.
 #include <dolphin.h>
 #include <dolphin/base/PPCArch.h>
+#include <dolphin/types.h>
 
 asm u32 PPCMfmsr() {
     nofralloc
@@ -94,4 +95,62 @@ asm void PPCMtpmc4(register u32 newPmc4) {
     nofralloc
     mtspr PMC4, newPmc4
     blr
+}
+
+u32 PPCMffpscr() {
+    union FpscrUnion m;
+
+    asm {
+        mffs fp31
+        stfd fp31, m.f;
+    }
+
+    return m.u.fpscr;
+}
+
+void PPCMtfpscr(register u32 newFPSCR) {
+    union FpscrUnion m;
+
+    asm {
+        li    r4, 0
+        stw   r4, m.u.fpscr_pad;
+        stw   newFPSCR, m.u.fpscr
+        lfd   fp31, m.f
+        mtfsf 0xff, fp31
+    }
+}
+
+asm u32 PPCMfhid2() {
+    nofralloc
+    mfspr r3, HID2
+    blr
+}
+
+asm void PPCMthid2(register u32 newhid2) {
+    nofralloc
+    mtspr HID2, newhid2
+    blr
+}
+
+asm u32 PPCMfwpar() {
+    nofralloc
+    sync
+    mfspr r3, WPAR
+    blr
+}
+
+asm void PPCMtwpar(register u32 newwpar) {
+    nofralloc
+    mtspr WPAR, newwpar
+    blr
+}
+
+void PPCDisableSpeculation(void) {
+    PPCMthid0(PPCMfhid0() | HID0_SPD);
+}
+
+asm void PPCSetFpNonIEEEMode() {
+	nofralloc
+	mtfsb1 29
+	blr
 }

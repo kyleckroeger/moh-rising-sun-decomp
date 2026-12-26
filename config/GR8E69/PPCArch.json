@@ -1,5 +1,7 @@
 {
-  "compiler_family": "GC",
+  "id": "PPCArch",
+  "source": "src/dolphin/base/PPCArch.c",
+  "category": "restored_library",
   "compiler_version": "1.2.5n",
   "compiler_flags": [
     "-char",
@@ -31,11 +33,14 @@
     "include/dolphin-sdk",
     "include/dolphin-sdk/libc"
   ],
-  "id": "PPCArch",
-  "source": "src/dolphin/base/PPCArch.c",
-  "original_file": "PPCArch.c",
-  "category": "restored_library",
   "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80231618",
+      "size": 288
+    }
+  ],
   "functions": [
     {
       "name": "PPCMfmsr",
@@ -126,21 +131,63 @@
       "address": "0x80231694",
       "size": 8,
       "binding": 1
-    }
-  ],
-  "sections": [
+    },
     {
-      "name": ".text",
-      "address": "0x80231618",
-      "size": 132,
-      "type": 1
+      "name": "PPCMffpscr",
+      "address": "0x8023169c",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "PPCMtfpscr",
+      "address": "0x802316bc",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "PPCMfhid2",
+      "address": "0x802316e4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "PPCMthid2",
+      "address": "0x802316ec",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "PPCMfwpar",
+      "address": "0x802316f4",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "PPCMtwpar",
+      "address": "0x80231700",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "PPCDisableSpeculation",
+      "address": "0x80231708",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "PPCSetFpNonIEEEMode",
+      "address": "0x80231730",
+      "size": 8,
+      "binding": 1
     }
   ],
   "externals": {},
-  "undefined_in_discarded_code": [],
   "discarded_functions": [],
-  "sda_externals": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "PPCArch.c",
   "original_file_index": 3437,
+  "compiler_family": "GC",
+  "sda_externals": [],
   "upstream": {
     "repository": "https://github.com/doldecomp/dolsdk2004",
     "commit": "2328b4164b1a98422a2255d83ce9a5a7548990cc",

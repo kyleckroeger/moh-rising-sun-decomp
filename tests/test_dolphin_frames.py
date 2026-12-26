@@ -119,7 +119,7 @@ class DolphinFrames(unittest.TestCase):
             self.assertEqual(writes[2:], [(4, struct.unpack(">I", struct.pack(">f", v))[0]) for v in expected])
 
     def test_speculation_preserves_other_hid0_bits(self):
-        for r in self.runs("PPCDisableSpeculation"):
+        for r in self.runs("PPCArch"):
             for original in (0, 0xABCD1234, 0xFFFFFFFF):
                 r.at("PPCMfhid0", lambda: original)
                 r.at("PPCMthid0", lambda: r.tracecall("write", r.rr(3)))

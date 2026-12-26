@@ -262,7 +262,7 @@ AI assistance was used to select complete definitions from the
 dependencies outside each fragment and verify the resulting native links.
 The definitions retain the reference's register names, instructions,
 labels and comments. No body was transcribed from the game. The initial 60 definitions
-use the [PPCDisableSpeculation profile](../config/GR8E69/PPCDisableSpeculation.json).
+use the [PPCArch profile](../config/GR8E69/PPCArch.json).
 Stripping is disabled so that local handlers referenced by original
 context keep their symbols. The manifests pin file records, including
 `OSAlarm.c` for the decrementer handler and `OSReset.c` for the local

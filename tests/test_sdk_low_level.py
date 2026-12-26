@@ -81,7 +81,7 @@ class SDKLowLevel(unittest.TestCase):
                              [("gqr", i, 0) for i in range(8)])
 
     def test_fp_control_round_trip(self):
-        for r in self.runs("PPCFpscr"):
+        for r in self.runs("PPCArch"):
             r.fw(31, -3.125)
             for mode in (0, 1, 2, 3, 0):
                 r.call("PPCMtfpscr", mode)
