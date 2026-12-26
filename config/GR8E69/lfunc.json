@@ -76,5 +76,7 @@
     "DWI_free": "0x801a8894"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": []
+  "discarded_functions": [],
+  "original_file": "lfunc.c",
+  "original_file_index": 66
 }

@@ -189,7 +189,7 @@ class CardLifecycleTests(unittest.TestCase):
     def test_ustr(self):
         cases=list(itertools.product(['length','copy','ncopy'],[[],[65],[0x3a9,0x65e5,0xffff]],[-1,0,1,2,8],[-1,0]))
         cases += [('ncopy',[65,66,67],2,1)]
-        self.cases('ustr',ustr,cases)
+        self.cases('ea_ustrcore',ustr,cases)
     def test_exits(self):
         layouts=[[0]*64,list(range(1,65)),[0 if i%2 else i+1 for i in range(64)],[7]*64,[1]*63+[0]]
         self.cases('ea_exit',exits,itertools.product([False,True],layouts,[0,1,7,64,0x80001000]))

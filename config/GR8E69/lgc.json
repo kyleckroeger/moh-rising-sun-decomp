@@ -164,5 +164,7 @@
     "luaO_nilobject": "0x80296568"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": []
+  "discarded_functions": [],
+  "original_file": "lgc.c",
+  "original_file_index": 69
 }

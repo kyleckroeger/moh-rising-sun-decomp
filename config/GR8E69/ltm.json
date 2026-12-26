@@ -91,5 +91,7 @@
     "lua_copytagmethods",
     "lua_gettagmethod",
     "lua_newtag"
-  ]
+  ],
+  "original_file": "ltm.c",
+  "original_file_index": 211
 }

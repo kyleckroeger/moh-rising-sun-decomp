@@ -1,6 +1,6 @@
 {
-  "id": "ea_debugbreak",
-  "source": "src/ea/debugbreak.cpp",
+  "id": "ea_fixdmult",
+  "source": "src/ea/fixdmult.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -19,30 +19,22 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x802184cc",
+      "address": "0x80274afc",
       "size": 64
-    },
-    {
-      "name": ".rodata",
-      "address": "0x802bf71c",
-      "size": 4
     }
   ],
   "functions": [
     {
-      "name": "DEBUG_break",
-      "address": "0x802184cc",
+      "name": "fixedmult",
+      "address": "0x80274afc",
       "size": 64,
       "binding": 1
     }
   ],
-  "externals": {
-    "OSPanic": "0x80255318",
-    "debugexit": "0x804512c4"
-  },
-  "sda_externals": [
-    "debugexit"
-  ],
+  "externals": {},
+  "sda_externals": [],
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "fixdmult.cpp",
+  "original_file_index": 5070
 }

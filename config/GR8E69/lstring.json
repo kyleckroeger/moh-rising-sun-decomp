@@ -88,5 +88,7 @@
   "discarded_functions": [
     "luaS_createudata",
     "luaS_newudata"
-  ]
+  ],
+  "original_file": "lstring.c",
+  "original_file_index": 200
 }

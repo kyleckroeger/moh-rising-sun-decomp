@@ -172,5 +172,7 @@
     "luaH_next": "0x80041fb0"
   },
   "undefined_in_discarded_code": [],
-  "discarded_functions": []
+  "discarded_functions": [],
+  "original_file": "lvm.c",
+  "original_file_index": 239
 }

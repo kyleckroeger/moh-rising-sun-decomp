@@ -1,6 +1,6 @@
 {
-  "id": "ustr",
-  "source": "src/ea/ustr.cpp",
+  "id": "ea_debugger",
+  "source": "src/ea/debugger.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -19,32 +19,32 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x802175c4",
-      "size": 160
+      "address": "0x802184cc",
+      "size": 64
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bf71c",
+      "size": 4
     }
   ],
   "functions": [
     {
-      "name": "USTR_length",
-      "address": "0x802175c4",
-      "size": 40,
-      "binding": 1
-    },
-    {
-      "name": "USTR_copy",
-      "address": "0x802175ec",
-      "size": 40,
-      "binding": 1
-    },
-    {
-      "name": "USTR_ncopy",
-      "address": "0x80217614",
-      "size": 80,
+      "name": "DEBUG_break",
+      "address": "0x802184cc",
+      "size": 64,
       "binding": 1
     }
   ],
-  "externals": {},
+  "externals": {
+    "OSPanic": "0x80255318",
+    "debugexit": "0x804512c4"
+  },
+  "sda_externals": [
+    "debugexit"
+  ],
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
-  "evidence": "docs/research/card-interface-lifecycle.md"
+  "original_file": "debugger.cpp",
+  "original_file_index": 3006
 }

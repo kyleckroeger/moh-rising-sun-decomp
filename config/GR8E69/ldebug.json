@@ -175,5 +175,7 @@
     "lua_setcallhook",
     "lua_setlinehook",
     "lua_setlocal"
-  ]
+  ],
+  "original_file": "ldebug.c",
+  "original_file_index": 38
 }

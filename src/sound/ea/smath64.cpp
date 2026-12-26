@@ -1,4 +1,3 @@
-// This file group has no name in the original symbols; the file name is descriptive.
 // The file ends with the unsigned 64-bit helpers: a 32x32 multiply built from
 // 16-bit partial products and a 64/32 shift-subtract division (the high word
 // must be below the divisor). SINT64 is named by the mangled symbols; its

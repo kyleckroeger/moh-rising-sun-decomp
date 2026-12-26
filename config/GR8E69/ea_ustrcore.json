@@ -1,0 +1,52 @@
+{
+  "id": "ea_ustrcore",
+  "source": "src/ea/ustrcore.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G8",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x802175c4",
+      "size": 160
+    }
+  ],
+  "functions": [
+    {
+      "name": "USTR_length",
+      "address": "0x802175c4",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "USTR_copy",
+      "address": "0x802175ec",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "USTR_ncopy",
+      "address": "0x80217614",
+      "size": 80,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "evidence": "docs/research/card-interface-lifecycle.md",
+  "original_file": "ustrcore.cpp",
+  "original_file_index": 2966
+}
