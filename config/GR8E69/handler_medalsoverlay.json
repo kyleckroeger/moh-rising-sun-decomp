@@ -1,18 +1,25 @@
 {
   "id": "handler_medalsoverlay",
-  "source": "src/frontend/handler_medalsoverlay.cpp",
+  "source": "src/frontend/handlerMedalsOverlay.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -23,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b4428",
-      "size": 64
+      "address": "0x802b43d8",
+      "size": 144
     }
   ],
   "functions": [
@@ -37,11 +44,11 @@
   ],
   "externals": {
     "FEHashUpper__FPCc": "0x800499a4",
-    "HasMedal__C13CGameSettingsi": "0x801715b8",
     "SetProfileNameOnScreen__14PackageHandleri": "0x80188c94",
-    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54",
     "g_GameSettings": "0x802f80c8",
-    "sprintf": "0x80263a3c"
+    "sprintf": "0x80263a3c",
+    "HasMedal__C13CGameSettingsi": "0x801715b8",
+    "SetScript__14PackageHandlerP9FEPackagePCcT2": "0x80187d54"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

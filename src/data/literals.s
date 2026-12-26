@@ -305,7 +305,6 @@ pool 8029844c, FrontEnd
 pool 802984b0, FrontEnd
 pool 80297438, FEStandard, FEStandard, FEStandard
 pool 80297f70, FEStandard, FEStandard, FEListBox, FEGroup
-pool 802b43d8, FrontEnd, BadAlloc
 pool 802b4638, FrontEnd, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand, FESimpleImage, FEImage
 pool 802b32e0, FrontEnd, BadAlloc, FrontEnd, FESimpleImage, BadAlloc
 pool 802b5448, FrontEnd, BadAlloc, FESimpleImage, FEImage, FrontEnd, BadAlloc, FESimpleImage

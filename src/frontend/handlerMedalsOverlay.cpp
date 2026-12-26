@@ -1,7 +1,11 @@
 // HandlerMedalsOverlay, the medals screen; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include <stdio.h>
+
 int HandlerMedalsOverlay::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     if (event == FEHashUpper("Get Medal Status")) {
         char name[16];
