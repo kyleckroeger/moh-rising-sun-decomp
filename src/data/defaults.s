@@ -146,11 +146,6 @@ storage g_iNumPathFindingAreas
 storage g_pPathFindingBSPs
 storage g_iNumPathFindingBSP
 storage g_CoverpointsOutOfAreaValid
-storage g_uniqueIDCount
-storage g_pBSObjectListStart
-storage g_pBSObjectListEnd
-storage g_pBSObjectMemStack
-storage g_numBSObjectsOnMemStack
 storage g_MessageQueueHead
 storage g_MessageQueueTail
 storage g_pScriptMemStack

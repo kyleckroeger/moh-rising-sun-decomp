@@ -1,0 +1,183 @@
+{
+  "id": "script_bsobject",
+  "source": "src/script/bsobject.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800f6a58",
+      "size": 2076
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a50c8",
+      "size": 232
+    },
+    {
+      "name": ".data",
+      "address": "0x802c34f0",
+      "size": 20
+    },
+    {
+      "name": ".bss",
+      "address": "0x8031d134",
+      "size": 28,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a7c",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "BSObjectGetMemoryRequirements__Fv",
+      "address": "0x800f6a58",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "BSInitBSObject__Fv",
+      "address": "0x800f6a8c",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "BSFreeAllBSObject__Fv",
+      "address": "0x800f6ad4",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "CreateBSObject__FPCcPP8BSObjectP10BSGO_BasicP13TriggerObjectPPv",
+      "address": "0x800f6b5c",
+      "size": 400,
+      "binding": 1
+    },
+    {
+      "name": "DestroyBSObject__FP8BSObject",
+      "address": "0x800f6cec",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "BSObjectTriggerEvent__FP8BSObjectUsPvT0b",
+      "address": "0x800f6d90",
+      "size": 408,
+      "binding": 1
+    },
+    {
+      "name": "BSInitBSObjectStartupAllocator__Fi",
+      "address": "0x800f6f28",
+      "size": 120,
+      "binding": 1
+    },
+    {
+      "name": "BSGetObjectByIndex__Fs",
+      "address": "0x800f6fa0",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "BSGetIndexByObject__FP8BSObject",
+      "address": "0x800f7008",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "GetFreeBSObject__Fv",
+      "address": "0x800f7088",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "FreeBSObject__FP8BSObject",
+      "address": "0x800f7168",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "AddBSObjectToList__FP8BSObject",
+      "address": "0x800f71c0",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "RemoveBSObjectFromList__FP8BSObject",
+      "address": "0x800f71f8",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800f7244",
+      "size": 4,
+      "binding": 0
+    },
+    {
+      "name": "_GLOBAL_.I.g_pBSObjectListStart",
+      "address": "0x800f7248",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "ComputeNeededSize__35BSUtilObjectInstanceMemoryAllocatoriii": "0x800f8330",
+    "BSUtilGetMemory__Fii": "0x800f8a90",
+    "Init__35BSUtilObjectInstanceMemoryAllocatorPviii": "0x800f8370",
+    "_._8MemStack": "0x801acc38",
+    "BSFileGetClass__FPCcPP14BSClass_struct": "0x800f44e4",
+    "BSUtilGetObjectInstanceMemory__FP14BSClass_struct": "0x800f8ac4",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "BSCreateThread__FP8BSObjectP13BSCode_structP22BSMachineThread_structPv": "0x800f505c",
+    "BSDestroyThread__FP22BSMachineThread_struct": "0x800f516c",
+    "BSUnregisterTimerEvents__FP8BSObject": "0x8011e1d8",
+    "BSUtilFreeObjectInstanceMemory__FPv": "0x800f8b54",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "BotEvent__FP8BSObjectUsPv": "0x8009c47c",
+    "BSEventFindDeclaredState__FUsP22BSMachineThread_structPP31BSCode_EventHandlerEntry_struct": "0x8011dad8",
+    "BSEventFindAnyEventHandler__FUsP14BSClass_struct": "0x8011daac",
+    "BSEventQueueImmediateEvent__FP8BSObjectP22BSMachineThread_structP31BSCode_EventHandlerEntry_structUsPvT0Us": "0x8011d768",
+    "BSEventTriggerEvent__FP8BSObjectP22BSMachineThread_structP31BSCode_EventHandlerEntry_structUsPvT0Us": "0x8011d640",
+    "BSEventProcessImmediateEvents__Fv": "0x8011d86c",
+    "BSEventIsEventMemoryBlock__FPv": "0x8011dc24",
+    "BSEventCheckMemBlockReferenceCount__FPv": "0x8011dbdc",
+    "DWI_alloc": "0x801a8670",
+    "__8MemStacki": "0x801acbe8",
+    "GetObjectByIndex__35BSUtilObjectInstanceMemoryAllocatori": "0x800f851c",
+    "DoWeOwnThisMemory__35BSUtilObjectInstanceMemoryAllocatorPv": "0x800f84bc",
+    "GetIndexOfObject__35BSUtilObjectInstanceMemoryAllocatorPv": "0x800f8508",
+    "BSUtilGetScriptingSystemState__Fv": "0x800f8cc0",
+    "Alloc__8MemStackii": "0x801acc84",
+    "GetFreeElement__35BSUtilObjectInstanceMemoryAllocatorb": "0x800f83f4",
+    "_vt.9IObserver": "0x802e9aa0",
+    "_vt.t7WeakPtr2Z10BSGO_Basici8": "0x802e8228",
+    "_._9IObserver": "0x8014ad64",
+    "FreeElement__35BSUtilObjectInstanceMemoryAllocatorPv": "0x800f8430"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "bsobject.cpp",
+  "original_file_index": 1116
+}

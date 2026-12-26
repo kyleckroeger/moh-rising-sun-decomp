@@ -11,6 +11,8 @@ public:
     int totalWords;
     int *base;
     int *freeHead;
+    // Empty: files with a static allocator still get startup code for it.
+    BSUtilObjectInstanceMemoryAllocator() {}
     int PayloadSize() { return payloadWords * 4; }
     int ComputeElementSize(int, int);
     int ComputeNeededSize(int, int, int);

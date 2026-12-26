@@ -1565,7 +1565,7 @@ The complete diagnostic pools are checked at `0x802a518c` (36 bytes,
 neighboring `bad_alloc` strings or original storage receive credit.
 
 The state setter stores its argument unchanged and the getter returns it;
-there is no transition validation. `ScriptStartup.h` retains the enum tag from
+there is no transition validation. `ScriptSystem.h` retains the enum tag from
 the symbol and names the observed startup/running values 1 and 2. It does not
 claim the complete original enum or impose those two values on the accessors.
 

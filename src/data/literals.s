@@ -166,7 +166,7 @@ pool_\address:
 .irp addr, 802a36a0, 802a3fd4, 802a4200, 802a46d8, 802a48a8, 802a4afc, 802a4cd8, 802a4f90
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
 .endr
-.irp addr, 802a50c8, 802a51b0, 802a60a8, 802a6170, 802a6250, 802a7588, 802a9f00, 802a9ff0
+.irp addr, 802a51b0, 802a60a8, 802a6170, 802a6250, 802a7588, 802a9f00, 802a9ff0
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
 .endr
 .irp addr, 802aa0c8, 802aa360, 802aa614, 802ab748, 802ab810, 802ac470, 802b6f60
