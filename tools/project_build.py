@@ -404,22 +404,56 @@ def check_dropped_destructor(unit, obj):
         raise ValueError("Destructor list differs from its declaration")
 
 
-def check_only_dtors_dropped(obj, copy):
-    """Every other loaded section, its relocations and all function symbols must be unchanged."""
+def stripped_weak_functions(unit, obj):
+    """Discarded functions that the compiler put in weak sections of their own: section name -> function.
+
+    The original linker kept such a function only where something refers to it. validate_units has checked that the
+    original has none of these; here, no code or data that stays may refer to one.
+    """
+    names = set(unit["discarded_functions"])
+    symbols = list(obj.symbols())
+    dropped = {}
+    for section in allocated(obj):
+        name = section["name"].removeprefix(".gnu.linkonce.t.")
+        if name == section["name"] or name not in names:
+            continue
+        body = [(s["name"], s["type"], s["binding"], s["address"], s["size"]) for s in symbols
+                if s["section"] == section["index"] and s["type"] != 3 and s["name"]]
+        if (body != [(name, 2, 2, 0, section["size"])] or (section["type"], section["flags"]) != (1, 6)
+                or not unit["strip_unused"] or unit.get("compiler_family", "ProDG") != "ProDG"):
+            raise ValueError(f"Expected one complete stripped weak function in its own section: {name}")
+        dropped[section["name"]] = section["index"]
+    text = next((s["index"] for s in allocated(obj) if s["name"] == ".text"), None)
+    unused = [f for f in symbols if f["type"] == 2 and f["section"] == text and f["name"] in names]
+    for section in obj.sections:
+        if section["type"] != 4 or not obj.sections[section["info"]]["flags"] & 2 or section["info"] in dropped.values():
+            continue
+        for location, info, _ in struct.iter_unpack(">IIi", obj.contents(section)):
+            if symbols[info >> 8]["section"] in dropped.values() and not (section["info"] == text and any(
+                    f["address"] <= location < f["address"] + f["size"] for f in unused)):
+                raise ValueError(f"Retained code or data refers to a stripped weak function: {symbols[info >> 8]['name']}")
+    return dropped
+
+
+def check_only_dropped(obj, copy, dropped):
+    """Every other loaded section, its relocations and all other function symbols must be unchanged."""
+    gone = {n.removeprefix(".gnu.linkonce.t.") for n in dropped}
+
     def content(elf):
         symbols = list(elf.symbols())
         def place(symbol):
             section = elf.sections[symbol["section"]]["name"] if 0 < symbol["section"] < len(elf.sections) else symbol["section"]
             return section, "" if symbol["type"] == 3 else symbol["name"], symbol["address"], symbol["binding"]
         sections = {s["name"]: (s["type"], s["flags"], s["size"], s["type"] != 8 and elf.contents(s))
-                    for s in allocated(elf) if s["name"] != ".dtors"}
+                    for s in allocated(elf) if s["name"] not in dropped}
         relocations = {elf.sections[s["info"]]["name"]: [(a, i & 255, place(symbols[i >> 8]), n)
                                                           for a, i, n in struct.iter_unpack(">IIi", elf.contents(s))]
                        for s in elf.sections if s["type"] == 4 and elf.sections[s["info"]]["flags"] & 2
-                       and elf.sections[s["info"]]["name"] != ".dtors"}
-        return sections, relocations, function_records(elf)
-    if content(obj) != content(copy) or any(s["name"] == ".dtors" for s in allocated(copy)):
-        raise ValueError("Dropping the destructor entry changed the object")
+                       and elf.sections[s["info"]]["name"] not in dropped}
+        return sections, relocations, [f for f in function_records(elf) if f[0] not in gone]
+    if (content(obj) != content(copy) or any(s["name"] in dropped for s in allocated(copy))
+            or any(s["name"] in gone and s["section"] for s in copy.symbols())):
+        raise ValueError("Dropping the unused sections changed the object")
 
 
 def destructor_sections(unit):
@@ -608,6 +642,8 @@ def validate_object(obj, unit):
     check_dropped_destructor(unit, obj)
     if dropped_destructor(unit):
         expected_sections.add(".dtors")
+    stripped = stripped_weak_functions(unit, obj)
+    expected_sections.update(stripped)
     weak = destructor_sections(unit)
     if weak:
         expected_sections.update(weak)
@@ -617,7 +653,7 @@ def validate_object(obj, unit):
         raise ValueError("Unexpected allocated compiler output")
     if [name for name in output if name in weak] != list(weak):
         raise ValueError("Native destructor order differs from target")
-    ordinary = functions
+    ordinary = [f for f in functions if f["section"] not in stripped.values()]
     for name, func in (weak | weak_functions(unit)).items():
         section = output[name]
         body = [f for f in functions if f["section"] == section["index"]]
@@ -683,8 +719,8 @@ def validate_object(obj, unit):
             if info & 255 == 109 and not symbol["section"]:
                 small_externals.add(symbol["name"])
             if symbol["name"] in absent:
-                if not text or section["info"] != text["index"] or not any(
-                        f["address"] <= location < f["address"] + f["size"] for f in discarded):
+                if section["info"] not in stripped.values() and (not text or section["info"] != text["index"] or not any(
+                        f["address"] <= location < f["address"] + f["size"] for f in discarded)):
                     raise ValueError("Retained code or data references an absent dependency")
     if small_externals != set(unit.get("sda_externals", [])):
         raise ValueError("Small-data external dependencies differ")
@@ -924,12 +960,14 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
     obj = Elf32((work / "compiled.o").read_bytes())
     validate_object(obj, unit)
     linked_object = "compiled.o"
-    if dropped_destructor(unit):
-        # SN's linker cannot discard a section, and this one would keep the exit function.
-        linked_object = "without-dtors.o"
-        execute("drop-dtors", tools / "powerpc-eabi-objcopy", "--remove-section=.dtors",
-                "--remove-section=.rela.dtors", "compiled.o", linked_object)
-        check_only_dtors_dropped(obj, Elf32((work / linked_object).read_bytes()))
+    dropped = ([".dtors"] if dropped_destructor(unit) else []) + (
+        list(stripped_weak_functions(unit, obj)) if family == "ProDG" else [])
+    if dropped:
+        # SN's linker cannot discard a section, and a .dtors entry would keep the exit function.
+        linked_object = "without-unused.o"
+        execute("drop-unused", tools / "powerpc-eabi-objcopy", *(f"--remove-section={prefix}{name}" for name in dropped
+                                                                 for prefix in ("", ".rela")), "compiled.o", linked_object)
+        check_only_dropped(obj, Elf32((work / linked_object).read_bytes()), dropped)
     if "sdk_string_fragment" in unit:
         obj = place_string_fragment(unit, obj, tools, work, execute)
         validate_object(obj, unit)

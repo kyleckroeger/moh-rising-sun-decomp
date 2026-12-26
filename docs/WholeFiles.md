@@ -176,3 +176,5 @@ supplies them, only where the pool holds a value that no surviving function uses
 - **Pictures inside a file's data.** `MemoryCardGC.cpp` holds the save icon and banner as arrays. They are the game's
   artwork, so the repository leaves them out: the arrays and the three small variables behind them are `extern`
   declarations for the original data. A port has to load the pictures from the user's own copy and define all five.
+- **Stripped weak functions.** The original linker dropped weak functions that nothing refers to. One that a
+  unit emits and the original lacks goes in `discarded_functions`; nothing that stays may refer to it.

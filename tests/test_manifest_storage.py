@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from audit import load_target
 from formats import Elf32
-from project_build import check_dropped_destructor, check_only_dtors_dropped, compile_unit, record_process, target_section, validate_object, validate_units, verify_unit
+from project_build import check_dropped_destructor, check_only_dropped, compile_unit, record_process, stripped_weak_functions, target_section, validate_object, validate_units, verify_unit
 from setup import setup
 from setup_compiler import setup_compiler
 
@@ -129,6 +129,32 @@ class CommonStorage(Compiled):
     def test_an_ordinary_function_is_not_weak(self):
         with tempfile.TemporaryDirectory() as folder, self.assertRaises(ValueError):
             self.build(self.weak_unit(), "\nvoid NightRunnerInit() {}\n", Path(folder))
+
+    def test_unused_weak_function_is_dropped(self):
+        """The original linker removed a weak function that nothing refers to."""
+        name = "Unused__Fi"
+        unit = dict(self.unit, strip_unused=True, discarded_functions=[name], undefined_in_discarded_code=["Other__Fv"])
+        del unit["commons"]
+        source = f"""
+void Other();
+int Unused(int) __attribute__((weak, section("{WEAK}{name}")));
+int Unused(int n) {{ Other(); return n ? Unused(n - 1) : 0; }}
+"""
+        validate_units(self.original, [unit])
+        with tempfile.TemporaryDirectory() as folder:
+            verify_unit(self.original, self.build(unit, source, Path(folder)), unit)
+        for change, extra, message in ((dict(discarded_functions=[]), "", "function set"),
+                                       (dict(strip_unused=False), "", "complete stripped"),
+                                       ({}, "int (*keep)(int) = Unused;", "")):
+            with (self.subTest(change=change, extra=extra), tempfile.TemporaryDirectory() as folder,
+                  self.assertRaisesRegex(ValueError, message)):
+                self.build(dict(unit, **change), source + extra, Path(folder))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "work/compiled.o"
+            with self.assertRaises(ValueError):
+                self.build(unit, source + "int (*keep)(int) = Unused;", Path(folder))
+            with self.assertRaisesRegex(ValueError, "refers to a stripped weak function"):
+                stripped_weak_functions(unit, Elf32(path.read_bytes()))
 
     def test_weak_function_must_be_one_original_function(self):
         for section, function in ((dict(size=8), {}), (dict(size=8), dict(size=8)), (dict(name=WEAK + "Other__Fv"), {}),
@@ -331,11 +357,11 @@ void MathLLAngleInit() {}
             path = self.compile(self.SOURCE, Path(folder))
             obj = Elf32(path.read_bytes())
             check_dropped_destructor(self.exit_unit(), obj)
-            check_only_dtors_dropped(obj, self.without(path, ".dtors", ".rela.dtors"))
+            check_only_dropped(obj, self.without(path, ".dtors", ".rela.dtors"), [".dtors"])
             for sections in ((".ctors", ".rela.ctors", ".dtors", ".rela.dtors"), (".rela.text", ".dtors", ".rela.dtors"),
                              (".comment",)):
                 with self.subTest(sections=sections), self.assertRaisesRegex(ValueError, "changed the object"):
-                    check_only_dtors_dropped(obj, self.without(path, *sections))
+                    check_only_dropped(obj, self.without(path, *sections), [".dtors"])
             other = dict(self.exit_unit(), dropped_destructor="_GLOBAL_.D.Other", discarded_functions=["_GLOBAL_.D.Other"])
             with self.assertRaisesRegex(ValueError, "differs from its declaration"):
                 check_dropped_destructor(other, obj)
