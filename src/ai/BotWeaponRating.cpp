@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
-#include "AIBot.h"
+#include "BotWeapon.h"
 #include "Weapon.h"
 
 static const float unavailable[] __attribute__((section(".rodata.unavailable"), aligned(4))) = {-1.0f};

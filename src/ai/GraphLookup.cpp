@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
-#include "AIBot.h"
+#include "Graph.h"
 
 float CGraph::GetValue(float x) {
     if (!(x >= points[0].x))

@@ -1,5 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/Behaviors.md.
-#include "AIBot.h"
+#include "BotWeapon.h"
 #include "Weapon.h"
 
 static SGraphPair ShotGun_RangeData[] = {{6, 2}, {35, 0}};
