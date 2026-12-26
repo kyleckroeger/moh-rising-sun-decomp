@@ -1,6 +1,5 @@
 // FEObject.cpp: an object's construction, name, scripts and keyed data. See docs/Frontend.md and
-// docs/research/feng-packages.md. Constants of functions the original linker dropped lie between SetPosition's and its
-// neighbours', so the file stays in three parts: FEObjectPosition.cpp and FEObjectScript.cpp have the rest.
+// docs/research/feng-packages.md.
 #include "FESlotPool.h"
 #include "FEImage.h"
 #include "FEColoredImage.h"
@@ -11,7 +10,10 @@
 #include "FEngInterpolation.h"
 #include <string.h>
 
-extern FEMultiPool ObjDataPool; // Private to the original file; FEObjectScript.cpp has it.
+FEObjectDestructorCallback *FEObject::pDestructorCallback = 0;
+static FEMultiPool ObjDataPool;
+// Data for the object type with the most of it.
+static FEColoredImageData MaximumObjData;
 
 static bool Close(float a, float b, float tolerance) {
     bool close = false;
@@ -169,4 +171,65 @@ void FEObject::SetTrackValue(FEKeyTrack_Indices index, const FEVector3 &value, b
     }
     if (relative) *(FEVector3 *)(data + GetDataOffset(index)) += value;
     else SetVector(*(FEVector3 *)(data + GetDataOffset(index)), value);
+}
+
+// Inferred helper: sets the components in x, y, z order; the FEVector3 constructor stores them the other way round.
+static inline void SetVector(FEVector3 &out, float x, float y, float z) {
+    out.x = x;
+    out.y = y;
+    out.z = z;
+}
+// Inferred helper: true when all three components agree within the tolerance.
+static inline bool Same(const FEVector3 &a, const FEVector3 &b) {
+    if (!(Close(a.x, b.x, 0.000001f) && Close(a.y, b.y, 0.000001f))) return false;
+    return Close(a.z, b.z, 0.000001f);
+}
+// Stand-in for a function the original linker dropped: the pool holds this 0 and 0.000001 before SetPosition's own, and
+// again after them. SetPivot and SetSize, which would test their vectors the same way, are guesses.
+void RemovedSetPivot(FEObject *object, const FEVector3 &value) {
+    FEVector3 zero;
+    SetVector(zero, 0.0f, 0.0f, 0.0f);
+    if (!Same(value, zero)) object->flags |= 0x400000;
+}
+void FEObject::SetPosition(const FEVector3 &value, bool relative) {
+    if (type > 255) return;
+    if (relative) {
+        FEVector3 zero;
+        SetVector(zero, 0.0f, 0.0f, 0.0f);
+        if (Same(value, zero) != true) flags |= 0x400000;
+    } else if (!Same(value, ((FEObjData *)data)->position)) flags |= 0x400000;
+    SetTrackValue((FEKeyTrack_Indices)2, value, relative);
+}
+// The second one; see RemovedSetPivot.
+void RemovedSetSize(FEObject *object, const FEVector3 &value) {
+    FEVector3 zero;
+    SetVector(zero, 0.0f, 0.0f, 0.0f);
+    if (!Same(value, zero)) object->flags |= 0x400000;
+}
+void FEObject::SetScript(unsigned long hash, bool restart) { SetScript(FindScript(hash), restart); }
+void FEObject::SetScript(FEScript *script, bool restart) {
+    if (restart || script != currentScript) {
+        SetCurrentScript(script);
+        currentScript->time = 0;
+    }
+}
+
+long FEObject::GetDataOffset(FEKeyTrack_Indices index) {
+    switch (index) {
+    case 0: return 0;
+    case 1: return 16;
+    case 2: return 28;
+    case 3: return 40;
+    case 4: return 56;
+    case 5: return 68;
+    case 6: return 76;
+    case 7: return 84;
+    case 8: return 100;
+    case 9: return 116;
+    case 10: return 132;
+    }
+    return 0;
+}
+FEObject *FEObject::Clone(bool deep) {
+    return new ("source/FEngine/FEObject.cpp:633") FEObject(*this, deep);
 }

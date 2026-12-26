@@ -163,6 +163,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `ViewPort::UnknownSign` and `UnknownScale` in `viewport.cpp` | `0, -1, 1` and a second `1.0f` between the constants of the functions around them. |
 | `DynamicModel::UnknownIdentity`, `UnknownDisplayList`, `UnknownDrawName`, `UnknownUnsigned` and `UnknownSigned` in `model.cpp` | `1, 0`, the strings `DisplayList` and `Dynamic Model Draw`, and the two conversion constants. |
 | A disabled allocation in `DynamicModel::AddGeoPrim` in `model.cpp` | Its label, `"Dynamic Model DrawArray list"`, among the strings of that function. |
+| `RemovedSetPivot` and `RemovedSetSize` in `FEObject.cpp` | `0, 0.000001` before and after `SetPosition`'s own. That the neighbours set the pivot and the size is a guess. |
 
 ## Storage the manifests can declare
 

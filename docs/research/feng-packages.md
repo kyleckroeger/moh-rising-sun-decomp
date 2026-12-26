@@ -191,7 +191,7 @@ the table keeps the original measurements.
 | `frontend_FEObject` | 1 | 40 | 64.00% | 38 |
 | `frontend_FEObject` | 2 | 740 | 80.63% | 530 |
 | `frontend_FEObject` | 1 | 856 | 54.04% | 693 |
-| `frontend_FEObjectPosition` | 1 | 304 | 68.78% | 240 |
+| `frontend_FEObject` | 1 | 304 | 68.78% | 240 |
 | `frontend_FEObject` | 1 | 340 | 80.29% | 167 |
 | `frontend_FEPackage` | 1 | 516 | 75.39% | 320 |
 | `frontend_FEPackage` | 1 | 484 | 36.00% | 342 |
