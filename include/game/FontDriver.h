@@ -1,7 +1,7 @@
 // AI-assisted reconstruction from GR8E69. See docs/Loading.md.
 #ifndef GAME_FONT_DRIVER_H
 #define GAME_FONT_DRIVER_H
-#include "Font.h"
+#include "FontLibrary.h"
 
 /* inferred: a glyph record (12 bytes, or 16 with the wide-advance flag):
    code, size, advance and offsets */

@@ -213,7 +213,7 @@ class ViewPortFont(unittest.TestCase):
     def test_texture_and_palette(self):
         formats = [(0x15, 4, 0, 0), (0x1E, 14, 0, STATES), (0x18, 8, 0x32, 0), (0x19, 9, 0x30, STATES)]
         for fmt, gx, palette, existing in formats:
-            *fields, log = self.check('eagl_font_texture', texture, fmt, palette, existing)
+            *fields, log = self.check('eagl_font', texture, fmt, palette, existing)
             self.assertEqual(fields, [STATES, CLUT if palette else 0, FONT + 256, (1, 1, 1/64, 1/128)])
             self.assertEqual(sum(c[0] == 'MEM_alloc' for c in log), int(not existing))
             self.assertIn(('GXInitTexObjCI' if palette else 'GXInitTexObj',
@@ -222,7 +222,7 @@ class ViewPortFont(unittest.TestCase):
                 self.assertIn(('GXInitTlutObj', STATES + 28, CLUT + 16, palette - 0x30, 256), log)
 
     def test_glyph_quads(self):
-        words, log = self.check('eagl_font_texture', glyphs)
+        words, log = self.check('eagl_font', glyphs)
         self.assertIn(('GXBegin', 128, 7, 8), log)
         self.assertEqual(len(words), 48)
         for i in range(8):
@@ -233,7 +233,7 @@ class ViewPortFont(unittest.TestCase):
 
     def test_font_state(self):
         for filtered, depth in ((0, 1), (1, 0)):
-            saved, proj, log = self.check('eagl_font_start', font_start, filtered, depth)
+            saved, proj, log = self.check('eagl_font', font_start, filtered, depth)
             self.assertEqual((saved, proj), (bytes(range(60)), 1))
             self.assertIn(('GXInitTexObjLOD', STATES + 40, filtered, filtered), log)
             self.assertIn(('GXLoadTlut', STATES + 28, 0), log)
@@ -241,7 +241,7 @@ class ViewPortFont(unittest.TestCase):
 
     def test_font_lifetime(self):
         for active in (0, 1):
-            state, log = self.check('eagl_font_draw', font_end, active)
+            state, log = self.check('eagl_font', font_end, active)
             self.assertEqual(state, 0)
             self.assertEqual(log.count(('MEM_free', STATES)), 1)
             self.assertIn(('glyph', GLYPH, 3.5, 2, 1), log)

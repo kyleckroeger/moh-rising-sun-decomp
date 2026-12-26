@@ -8,7 +8,7 @@ namespace EAGL {
 class EAGLFont {
   public:
     static ViewPort *viewport;
-    static GeoPrimStateExtension savestate;
+    static GeoPrimState savestate;
     static int projection;
     static void drawarray(FONT *, FONTCHARBUF *, int);
     static void createfont(FONT *);
@@ -16,6 +16,7 @@ class EAGLFont {
     static void draw(FONT *, const FONTCHAR *, float, float);
     static void destroyfont(FONT *);
     static void enddraw(FONT *);
+    static void UnknownProfile(); // Stand-in, see fonteagl.cpp.
 };
 
 // Inferred GameCube driver views. The first word of FontDrawData is FONT::color.

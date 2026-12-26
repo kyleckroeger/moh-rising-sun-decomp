@@ -831,7 +831,7 @@ matrix and GX calls. The viewport static initializers are now in [startup](Start
 ## EAGL font driver
 
 The AI-assisted `fonteagl.cpp` reconstruction uses the shared EAGL profile.
-[Texture creation and glyph batches](../src/eagl/eagl_font_texture.cpp)
+[Texture creation and glyph batches](../src/eagl/fonteagl.cpp)
 reproduce the 104 bytes of direct, palette and indexed format tables at
 `0x802d2d50`. The shape offset is relative to the font base. The driver
 assumes supported formats. It reuses an 80-byte allocation when present.
@@ -840,9 +840,9 @@ fields from `FONT + 32` through the state pointer at `FONT + 124`.
 The data names and the interpretation of the flag at `ViewPort + 416`
 remain inferred.
 
-[Draw setup](../src/eagl/eagl_font_start.cpp) saves the current primitive
+[Draw setup](../src/eagl/fonteagl.cpp) saves the current primitive
 state, selects depth and filtering settings and binds the texture.
-[Single glyphs](../src/eagl/eagl_font_draw.cpp) use the batch path. Each
+[Single glyphs](../src/eagl/fonteagl.cpp) use the batch path. Each
 quad includes a half-pixel adjustment and adds one to the glyph width and
 height. Texture coordinates use unsigned halfwords at glyph offsets 4 and 6.
 This differs from the signed byte offsets used for position.

@@ -1,4 +1,5 @@
 // AI-assisted reconstruction from GR8E69 font.cpp. See docs/Rendering.md.
+#include "Font.h"
 #include "FontDriver.h"
 #include "Screen.h"
 #include <math.h>
