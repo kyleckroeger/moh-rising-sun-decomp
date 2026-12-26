@@ -1,9 +1,15 @@
 // HandlerAudioConfig, the audio settings screen; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
+#include "FEImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "GameSettingsViews.h"
 #include "PauseMenu.h"
 #include <stdio.h>
+
 void SoundGetVolumes(float &, float &);
 int HandlerAudioConfig::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     int direction = 0;
