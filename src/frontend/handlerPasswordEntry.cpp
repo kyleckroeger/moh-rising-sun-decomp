@@ -1,8 +1,13 @@
 // HandlerPasswordEntry, the password keyboard; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "GameSettingsViews.h"
 #include "PauseMenu.h"
+
 int HandlerPasswordEntry::HandleEvent(unsigned int event, FEObject *object, unsigned long param) {
     if (event == FEHashUpper("Text Entry Done")) {
         if (g_Shell.CheckIfValidPassword(text)) g_Shell.PlayShellSound((EShellSoundType)4);
