@@ -13,21 +13,7 @@
 class CPlayerObject;
 struct LevelFileContentsStruct_;
 
-#ifdef GAME_ANIMATION_TYPES
 #include "CharacterSkeleton.h"
-#else
-// Fragments do not read the containers that the real header needs.
-namespace EALA {
-class Task;
-namespace Character {
-class Skeleton {
-  public:
-    class Partition;
-    int FindJoint(const char *) const;
-};
-}
-}
-#endif
 
 class CPlayerWeaponObject : public CAnimObject {
   public:
@@ -61,21 +47,16 @@ class CPlayerWeaponObject : public CAnimObject {
     virtual int SetAnimationState(const char *, EALA::Task *);
     int SetAnimationState(const char *, int, Partition);
     void InitProperties(LevelFileContentsStruct_ *);
+    virtual void Init();
+    void SetDrawDelay(int);
+    virtual CPlayerWeaponObject *AsPlayerWeaponObject();
+    virtual const CPlayerWeaponObject *AsPlayerWeaponObject() const;
 #ifdef GAME_WHOLE_FILE
-    virtual void Init() { CAnimObject::Init(); }
-    void SetDrawDelay(int delay) { state = delay; }
-    virtual CPlayerWeaponObject *AsPlayerWeaponObject() { return this; }
-    virtual const CPlayerWeaponObject *AsPlayerWeaponObject() const { return this; }
     // Inferred: the class table's file keeps a 1.0f of each of three more inlines behind the constants of GetSlot. The
     // fourth words of three vectors give them.
     void SetModelOffset(const CVector3 &v) { modelOffset = v; }
     void SetModelRotation(const CVector3 &v) { modelRotation = v; }
     void SetModelScale(const CVector3 &v) { modelScale = v; }
-#else
-    virtual void Init();
-    void SetDrawDelay(int);
-    virtual CPlayerWeaponObject *AsPlayerWeaponObject();
-    virtual const CPlayerWeaponObject *AsPlayerWeaponObject() const;
 #endif
 
     static CPlayerWeaponObject *m_pPlayerWeaponFirst;

@@ -1,7 +1,8 @@
 # Player object
 
-`src/player/Player*.cpp` reconstructs `CPlayerObject` transform and query functions
-from the pinned GR8E69 executable. Claude Code assisted the analysis and verification.
+`src/player/player.cpp` is the whole original file: all of `CPlayerObject` and its nested helpers, from the pinned
+GR8E69 executable, with its constants, its class tables and the map and sort instances it was the first to use.
+It matches only with `-ffast-math`; see "Floating point" below. Claude Code assisted the analysis and verification.
 Medal of Honor: Frontline was a semantic reference; the layouts differ.
 
 `CPlayerObject` has one definition, in `include/game/PlayerObject.h`, with its real base, virtual functions and members
@@ -27,9 +28,9 @@ covers `BeginUpdate`, including movement, mounted weapons and activation.
 
 ## Yaw and world transform
 
-- [`Yaw`](../src/player/PlayerYaw.cpp) rotates the world transform with the inline in
+- [`Yaw`](../src/player/player.cpp) rotates the world transform with the inline in
   `BasisRotation.h` and adds the angle to the stored yaw.
-- [`SetTMLocalToWorld`](../src/player/PlayerSetLocalToWorld.cpp) takes pitch and yaw from the
+- [`SetTMLocalToWorld`](../src/player/player.cpp) takes pitch and yaw from the
   matrix and rebuilds the camera matrix. It applies pitch unless path flag `0x200` is set
   without `pitchWhileMounted`. See the [Frontline follow-up](research/frontline-mid.md).
 
@@ -37,8 +38,8 @@ covers `BeginUpdate`, including movement, mounted weapons and activation.
 
 `weaponMap` at `+0xe60` is a `map<int, CPlayerWeaponObject *>`; `SetScript`, the light
 volume forwards, `GetWeaponByCRC`, `Reset` and `ReInit` use its real STLport inlines.
-The member is the real map when `<map>` was read before `PlayerObject.h`, and raw storage in the
-fragments that need no STL headers. The units that use it add `include/stlport-runtime` and `include/stlport-containers`.
+The member is the real map when `<map>` was read before `PlayerObject.h`, and raw storage in
+files that need no STL headers. The units that use it add `include/stlport-runtime` and `include/stlport-containers`.
 `GetCurrentWeapon` selects `mountedWeapon` at `+0xe98` while bit 15 of `+0xd44` is set,
 otherwise the wielded weapon object's `CWeapon`. `SetZoom` clamps to 5..35 and passes the
 result to `TransitionFOV` with rate 2100; a mounted gun's flag and zoom value lower the
@@ -66,9 +67,14 @@ protection and the contact's location (3x damage for locations 0 and 1), then ra
 event 40, drives rumble and plays the impact sound. `SetMPShotLocation` still computes the
 location group it once recorded; the switch has no effect in this build, as in the original.
 
-## Parked
+## Floating point
 
-- `Yaw` and `SetTMLocalToWorld`: see above.
+The file was compiled with `-ffast-math`. Without it the comparisons in the sort instances come out longer, and other
+comparisons match only as `!(a >= b)`. The flag also lets the compiler regroup products with a constant: `x * (c * y)` is
+calculated as `(x * c) * y`. The grouping in the source therefore differs in places from the order of the instructions.
+
+`DEFAULT_FOV` is defined here; the machine gun's view and the main loop read it. The `RemovedFunction`s and `RemovedInline`s
+are stand-ins, listed in [WholeFiles.md](WholeFiles.md).
 
 ## Death sequence
 
@@ -112,9 +118,8 @@ ammunition and selectability and the thrown weapon's ammunition to and from the 
 parameter without normalizing it. `AddPlayerWeapon` allocates a weapon object once per CRC,
 gives it the box volumes at `+0xe0` and `+0x130` and inserts it into the ring at `weaponList`
 in ascending `weaponType`. `CCameraShake::Update` ramps toward the target and restarts with the
-fade time when the duration passes. Both overloads of `SetShake` now link in the
-[shared camera shake unit](CameraShake.md). [HitPickup](research/player-lifecycle.md)
-links independently by placing its minimum-health constant in a separate section.
+fade time when the duration passes. See [camera shake](CameraShake.md) for `SetShake` and
+[player lifetime and pickups](research/player-lifecycle.md) for `HitPickup`.
 
 ## Look-at trigger and aim adjustment
 

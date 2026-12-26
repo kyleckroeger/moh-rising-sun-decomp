@@ -34,14 +34,6 @@ storage g_poissonNumSamples
 storage _Q34EALA9Character9Animation.m_pHead
 storage _49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition
 storage _Q34EALA9Character13PoolAllocator.m_pHead
-storage RESPAWN_FIRE_DELAY
-storage ACCUM_PUSH
-storage g_pScreen_802c2604
-storage g_cScreenWidth
-storage g_cScreenHeight
-storage g_pCamera
-storage angVelX
-storage angVelZ
 storage _9CAIStatus.s_paioAttacker
 storage _9CAIStatus.s_pTarget
 storage g_bIsRubberGrenadeCheatEnabled

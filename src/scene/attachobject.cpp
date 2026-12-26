@@ -189,7 +189,7 @@ static inline void SetPosition(CPlayerObject *player, const CVector3 &position) 
 
 static inline void SetAngles(CPlayerObject *player, float pitch, float roll) {
     player->field_10b4 = pitch;
-    *(float *)player->unknown_10b8 = roll;
+    player->field_10b8 = roll;
 }
 
 static inline void ApplyMount(CMatrix &world, const CMatrix &mount) {

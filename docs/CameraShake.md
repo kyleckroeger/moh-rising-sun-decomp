@@ -15,8 +15,8 @@ shake at `+0xd58`, the background shake at `+0xd7c` and three motion-shake float
 
 | Manifest | Functions | Code bytes | Generated data |
 | --- | --- | ---: | --- |
-| `camera_shake` | `CCameraShake` constructor, both `SetShake` forms, `Evaluate`, `Update` | 800 | 116 bytes at `0x8029f478` |
-| `player_camera_shake` | `SetCameraShake`, `StartCameraShake`, `StopCameraShake`, `StartBackgroundCameraShake`, `StopBackgroundCameraShake`, `DoMotionShake` | 268 | 12 bytes at `0x8029f1f8` |
+| `player` | `CCameraShake` constructor, both `SetShake` forms, `Evaluate`, `Update` | 800 | 116 bytes at `0x8029f478` |
+| `player` | `SetCameraShake`, `StartCameraShake`, `StopCameraShake`, `StartBackgroundCameraShake`, `StopBackgroundCameraShake`, `DoMotionShake` | 268 | 12 bytes at `0x8029f1f8` |
 
 ## Behavior
 

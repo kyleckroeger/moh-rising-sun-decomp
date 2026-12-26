@@ -1,16 +1,15 @@
 # Multiplayer target detection
 
 The AI-assisted reconstruction of `CPlayerObject::TargetFind::DetectTargets`
-uses the GR8E69 `player.cpp` symbol at 0x800b9404, the target record layout
-in `PlayerTargetFind.cpp`, and the matrix and projection patterns in
-`PlayerFacing.h`, `MatrixProduct.h` and `PlayerAimTarget.cpp`. ProDG 3.8.1
+uses the GR8E69 `player.cpp` symbol at 0x800b9404, `TargetInfo` in
+`TargetTypes.h`, and the matrix and projection patterns of the same file. It
 reproduces the 2,296-byte function and the 28-byte float pool at 0x8029f4fc.
 The translation offset is this file's local `g_CameraOffset`. Returning a
 reference from the inferred matrix initialization helper keeps both the
 local matrix and rotation temporary addresses live across their class
 initialization checks.
 
-The multiplayer caller in `PlayerAttemptUpdateFacing.cpp` passes the player
+The multiplayer caller in `player.cpp` passes the player
 transform to the finder at player +0x1d30. The search builds a view from
 the camera offset and negative pitch, transforms it into world space, and
 projects candidates onto a 150-unit segment along the normalized front row.

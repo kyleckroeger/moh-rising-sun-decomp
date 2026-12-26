@@ -103,6 +103,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction` in `AIObject.cpp` | A `1.0f` and a `0.0f` between the constants of `PerformCollisionTest` and `ComputeStatusDistance`. |
 | `CanFire`, `SetFireDirection`, `SetFirePosition` and `ClearFireTimer` in `Weapon.h` | `0, 1, 1` before the constant of `CWeapon::GetPosition` and `0` after it. Callers repeat their code. |
 | `SetModelOffset`, `SetModelRotation` and `SetModelScale` in `PlayerWeaponObject.h` | Three `1.0f`s that end `player_weapon_object.cpp`'s pool, behind `CMatrix::GetSlot`'s. The order of the three is a guess. |
+| `RemovedFunction1` to `4` in `player.cpp` | `140` before `DEFAULT_FOV`, and `1, 5`, `1, 0.5, 2.5, 0, 100, 50` and `1` between the constants of `EjectMountedMGShell` and `AimAdjust::UpdatePlayer`. The split follows from the repeated constants. |
+| `RemovedInline1` to `4` in `PlayerObject.h` | `1, 1, 1, 0, 0, 1`, which end `player.cpp`'s pool behind `CPlayerObject::GetWorldLinearVelocity`'s constant. |
 | `SetMovieExtension` in `PauseMenu.cpp` | The string `.MAD` after the constants of `CheckCheatCodes`. The two movie functions that follow no longer play anything; other files replace a movie's extension with it. |
 | `PromptUserMessage(unsigned int, PopUpMessageHandler *)` and `RemovedFunction` in `pumhandler.cpp` | The constants 3.5, 1, 5, 320, 1.0 and 20 between the other `PromptUserMessage` and `StartupSubtitles`. Frontline has the first function there, with a fixed time and place; these are Rising Sun's times and places. The function that used the 20.0f is unknown. |
 | `RemovedFunction` in `bsutil.cpp` | A `1.0f` between the constants of `BSUtilUpdate` and the next allocation label. |

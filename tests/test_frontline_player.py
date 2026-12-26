@@ -364,7 +364,7 @@ def mounted(r, case):
 
 
 cases = {
-    "player_set_mounted": (
+    "set_mounted": (
         mounted,
         [
             (0, 0, 0, 0, 0, 0),
@@ -375,7 +375,7 @@ cases = {
             (1, 1, 0, 1, 0, 2),
         ],
     ),
-    "player_play_sounds": (
+    "play_sounds": (
         sound,
         [
             (1, 1, 5.0, 1, 0.2, 0, 0, 0, 0),
@@ -388,8 +388,8 @@ cases = {
             (1, 0, 0, 1, 0.3, 0.2, 0x80000, 0, 0),
         ],
     ),
-    "player_begin_update": (capsule, [(1, 1.1, 0, 0.39, 0)]),
-    "player_update_height": (
+    "begin_update": (capsule, [(1, 1.1, 0, 0.39, 0)]),
+    "update_height": (
         capsule,
         [
             (0, 0.9, 0.4, 0.39, 0),
@@ -399,7 +399,7 @@ cases = {
             (0, 0.7, 0, 2, 1),
         ],
     ),
-    "player_peek_side": (
+    "peek_side": (
         peek,
         [
             (0x1000000, 127, 0),
@@ -411,7 +411,7 @@ cases = {
             (0, 0, 0.3),
         ],
     ),
-    "player_attempt_facing": (
+    "attempt_facing": (
         facing,
         [
             (0x8000, 0, 0, 0, 0, 0),
@@ -421,7 +421,7 @@ cases = {
             (0, 1, 1, -0.5, 0.01, 1),
         ],
     ),
-    "player_attempt": (
+    "attempt": (
         attempt,
         [
             (0, 0, 0, 0, 0),
@@ -445,37 +445,37 @@ class PlayerComparisons(unittest.TestCase):
         _, ppc.original = ppc.load_target()
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
 
-    def check(self, unit):
-        candidate = ppc.built_unit(unit)
+    def check(self, name):
+        candidate = ppc.built_unit("player")
         if not (candidate / "compiled.elf").exists():
-            candidate = UNITS / unit
+            candidate = UNITS / "player"
         if not (candidate / "compiled.elf").exists():
             self.skipTest("Run reconstruct.py and comparisons.py first")
-        body, inputs = cases[unit]
+        body, inputs = cases[name]
         for case in inputs:
             with self.subTest(case=case):
                 ppc.compare(candidate, case, body)
 
     def test_play_sounds(self):
-        self.check("player_play_sounds")
+        self.check("play_sounds")
 
     def test_start_crouched(self):
-        self.check("player_begin_update")
+        self.check("begin_update")
 
     def test_update_height(self):
-        self.check("player_update_height")
+        self.check("update_height")
 
     def test_peek_side(self):
-        self.check("player_peek_side")
+        self.check("peek_side")
 
     def test_attempt_facing(self):
-        self.check("player_attempt_facing")
+        self.check("attempt_facing")
 
     def test_attempt(self):
-        self.check("player_attempt")
+        self.check("attempt")
 
     def test_set_mounted(self):
-        self.check("player_set_mounted")
+        self.check("set_mounted")
 
 
 if __name__ == "__main__":

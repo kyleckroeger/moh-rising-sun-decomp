@@ -1,9 +1,8 @@
 # Player frame setup
 
-[`CPlayerObject::BeginUpdate(float)`](../../src/player/PlayerBeginUpdate.cpp)
+[`CPlayerObject::BeginUpdate(float)`](../../src/player/player.cpp)
 matches all 12,736 bytes at `0x800ad7d0` through `0x800b098f` in the shared
-GR8E69 executable. The `player_begin_update` unit uses the existing player
-profile with ProDG 3.8.1.
+GR8E69 executable. It is part of the whole file `player.cpp`.
 
 Codex adapted [Frontline’s player.cpp](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/src/game/player.cpp)
 by kyleckroeger and contributors. Their [licensing notes](https://github.com/kyleckroeger/moh-frontline-decomp/blob/0c72cd69ec2edfdf286e1ebfe90cb466daaca801/docs/Licensing.md)
@@ -16,8 +15,7 @@ it left open. Field names and inline helper boundaries remain inferred.
 
 - The light-volume pass walks a tree from the map header at player
   `+0xe64`. Each node carries the weapon pointer at `+0x14`. This uses
-  the repository's [STLport tree declarations](../../src/stlport/tree.h)
-  and a scoped entry view for the map also used in `PlayerLightVolumes.cpp`.
+  `weaponMap`'s own iterator.
 - The ground probe extends 0.05 beyond the capsule radius. Aiming uses two
   thresholds on input 15. A value above 32 begins aiming and one above 16
   sustains it. The alternate control layouts select pitch input 130 or 132.
@@ -47,11 +45,8 @@ and `StartPlayerCrouched`. Their 1,076 and 388 bytes were already linked
 separately and remain counted once. Their 12 literal bytes
 let the seven floats starting at `0x8029f03c` lead into the aligned signed
 conversion constant at `0x8029f058`. Both methods verify byte for byte.
-The final hierarchy recoil distance occupies a separate four-byte section at
-`0x8029f0d0` to avoid widening the double-aligned pool into the following
-routine. The right-hand attachment string at `0x8029edf4` is shared with
-`player_set_mounted`. Both units independently emit and verify
-the complete eight bytes. The four mutable oscillation values occupy
+The final hierarchy recoil distance is at `0x8029f0d0`, and the right-hand attachment
+string at `0x8029edf4`. The four mutable oscillation values occupy
 `0x802c2614` through `0x802c2623`.
 
 The reconstruction preserves the sequence of direct and indirect call sites.

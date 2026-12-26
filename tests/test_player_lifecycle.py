@@ -264,55 +264,55 @@ class PlayerLifecycle(unittest.TestCase):
         return actual
 
     def test_startup(self):
-        self.assertEqual(self.check("startup_playerEntry", startup, None), (("initialize", 1, 65535),))
+        self.assertEqual(self.check("player", startup, None), (("initialize", 1, 65535),))
         for mode in ((1, 65535), (0, 65535), (1, 23)):
-            self.check("startup_player", startup, mode)
+            self.check("player", startup, mode)
 
     def test_turn_rate_boundary(self):
         for rate, expected in ((0, 0.5), (0.25, 0.75), (0.5, 1), (0.75, 1.75), (1, 2.5)):
-            self.assertEqual(self.check("player_turn_rate", turn_rate, rate), expected)
+            self.assertEqual(self.check("player", turn_rate, rate), expected)
 
     def test_sound_emitter(self):
         for node in (NODE, 0):
-            self.check("player_sound_alias", sound, node)
+            self.check("player", sound, node)
 
     def test_construction(self):
         for cold in (True, False):
-            result, trace, _, _ = self.check("player_constructor", construct, cold)
+            result, trace, _, _ = self.check("player", construct, cold)
             self.assertEqual(result, PLAYER)
             self.assertIn(("allocate", 24), trace)
 
     def test_destruction(self):
         for mode in (0, 2, 3):
-            trace, crosshair, _ = self.check("player_destructor", destroy, mode)
+            trace, crosshair, _ = self.check("player", destroy, mode)
             self.assertEqual(crosshair, 0)
             self.assertEqual(("__dl__13CPlayerObjectPv", PLAYER) in trace, bool(mode & 1))
 
     def test_init(self):
         for multiplayer in (0, 1):
-            self.check("player_init", initialize, multiplayer)
+            self.check("player", initialize, multiplayer)
 
     def test_hit_pickup(self):
         for kind in ("missing", "weapon", "ammo", "grenade", "message", "health", "full", "negative"):
             with self.subTest(kind=kind):
-                trace, health, _ = self.check("player_hit_pickup", pickup, kind)
+                trace, health, _ = self.check("player", pickup, kind)
                 self.assertEqual(("consume", OTHER) in trace, kind not in ("missing", "full"))
                 if kind == "negative":
                     self.assertEqual(health, 0)
 
     def test_mounted_shell(self):
-        self.assertEqual(self.check("player_eject_shell", eject, False), ())
-        trace = self.check("player_eject_shell", eject, True)
+        self.assertEqual(self.check("player", eject, False), ())
+        trace = self.check("player", eject, True)
         self.assertEqual(len([event for event in trace if event[0] == "range"]), 6)
         self.assertEqual(trace[-1], ("update", 1.0))
 
     def test_muzzle_flash(self):
         for case in ((0, 0, 0), (0, 1, 1), (1, 1, 0), (2, 1, 0), (3, 1, 0)):
             with self.subTest(case=case):
-                trace, _, _, _ = self.check("player_draw", draw, case)
+                trace, _, _, _ = self.check("player", draw, case)
                 self.assertEqual(sum(e[0] == "draw" for e in trace), case[1] * (2 if case[0] == 3 else 1))
 
     def test_look_at(self):
         for case in ((0, 1, NODE), (1, 0, NODE), (1, 0.25, NODE), (1, 1, 0), (1, 2, NODE)):
             with self.subTest(case=case):
-                self.check("player_look_update", look, case)
+                self.check("player", look, case)

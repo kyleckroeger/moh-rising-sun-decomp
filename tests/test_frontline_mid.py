@@ -299,7 +299,7 @@ class FrontlineMid(unittest.TestCase):
             return r.rf(obj + offset, 1)[0], r.trace
 
         for name, symbol, offset, transform in (
-            ("player_yaw", "Yaw__13CPlayerObjectf", 628, 80),
+            ("player", "Yaw__13CPlayerObjectf", 628, 80),
             ("scene_anim_obj", "Yaw__11CAnimObjectf", 344, 208),
         ):
             for angle in (0.5, -8.0, 14.25):

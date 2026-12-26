@@ -317,7 +317,7 @@ class GameplaySetup(unittest.TestCase):
             r.call(name, OBJ)
             return [r.rd(a) for a in [STATE, NODE + 4, OBJ + 8, OBJ + 12, OBJ + 16, OBJ + 20, OBJ + 52]]
 
-        self.assertEqual(self.check('player_PlayerLookDisable', disable), [NODE, STATE, 0, 0, OBJ, 0, 0])
+        self.assertEqual(self.check('player', disable), [NODE, STATE, 0, 0, OBJ, 0, 0])
 
     def test_node_pair_order(self):
         def compare(r):

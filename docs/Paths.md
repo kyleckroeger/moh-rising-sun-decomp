@@ -371,9 +371,9 @@ The AI fragments use `AILocomotion.cpp` (1075) and `AIFilter.cpp` (970).
 
 | Unit | Functions / code bytes | Required constant pool |
 | --- | --- | --- |
-| `player_path_controls` | `MoveOnPath`, `StopPath`: 2 / 80 at `0x800b472c` | 12 bytes at `0x8029f210` |
-| `player_spline_position` | `EvaluateSplinePath`: 1 / 144 at `0x800b477c` | 16 bytes at `0x8029f220` |
-| `player_spline_tangent` | `EvaluateSplineTangent`: 1 / 144 at `0x800b480c` | 16 bytes at `0x8029f230` |
+| `player` | `MoveOnPath`, `StopPath`: 2 / 80 at `0x800b472c` | 12 bytes at `0x8029f210` |
+| `player` | `EvaluateSplinePath`: 1 / 144 at `0x800b477c` | 16 bytes at `0x8029f220` |
+| `player` | `EvaluateSplineTangent`: 1 / 144 at `0x800b480c` | 16 bytes at `0x8029f230` |
 | `ai_AILocomotion` | `GetDistanceToArbitraryPoint`: 1 / 44 at `0x800ef004` | None |
 | `ai_AILocomotion` | `SetupArbitraryPointUpdate`: 1 / 16 at `0x800ef090` | None |
 | `ai_AILocomotion` | `StartWalkToArbitraryPoint`: 1 / 224 at `0x800ef0a0` | 4 bytes at `0x802a4980` |

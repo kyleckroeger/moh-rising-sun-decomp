@@ -45,8 +45,7 @@ The large [frame update](player-begin-update.md) is measured separately.
 - `Init` reads resource types 33, 25 and 27. It creates three mounted
   weapons, applies explosion settings, and can start the player crouched.
   The HUD owner at player `+0x1c50` is the pointer at HUD `+0x840`.
-  The muzzle string at `0x8029eeb0` is the same complete literal emitted
-  by `player_set_mounted`.
+  The muzzle string at `0x8029eeb0` is also used by `SetUsingMountedMachineGun`.
 - `HitPickup` distinguishes weapon, grenade, message and health pickups.
   Acquiring an unselectable weapon may cycle the active weapon before
   deciding whether ammunition can be added. Health pickups at maximum

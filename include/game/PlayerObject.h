@@ -110,7 +110,7 @@ class CPlayerObject : public IMovingSceneNode {
         void UpdatePlayer(const CMatrix &, float &, float &, float);
         void Enable(ISceneNode *, float);
         void Enable(const CVector3 &, float);
-        void Disable();
+        void Disable(); // Inline, but player.cpp defines it after its callers.
         WeakPtr<ISceneNode, 8> node;
         unsigned char unknown_18[8];
         CVector3 target;         // +0x20
@@ -121,15 +121,9 @@ class CPlayerObject : public IMovingSceneNode {
     // Finds the node the player looks at and names it on the display.
     class TargetFind {
       public:
-        struct Target {
-            WeakPtr<ISceneNode, 8> node;
-            unsigned char flag;
-            float distance;
-            CVector3 position;
-        };
         TargetFind() : player(0), chosen(0), count(0), enabled(0), hudState(0) {
             for (int i = 0; i < 8; ++i) {
-                Target &target = targets[i];
+                TargetInfo &target = targets[i];
                 target.node.Assign(0);
                 target.distance = 9999.0f;
                 target.flag = 0;
@@ -143,7 +137,7 @@ class CPlayerObject : public IMovingSceneNode {
         void ClearTargets();
         WeakPtr<CPlayerObject, 8> player;
         WeakPtr<ISceneNode, 8> chosen; // +0x18
-        Target targets[8];       // +0x30
+        TargetInfo targets[8];       // +0x30
         int count;               // +0x1b0
         unsigned char unknown_1b4[12];
         CVector3 field_1c0;      // +0x1c0
@@ -205,7 +199,6 @@ class CPlayerObject : public IMovingSceneNode {
     };
     CPlayerObject();
     virtual ~CPlayerObject();
-    virtual void Destroy();
     virtual void BeginUpdate(float);
     virtual void UpdateAI(float);
     virtual void AttemptUpdate(float);
@@ -218,7 +211,6 @@ class CPlayerObject : public IMovingSceneNode {
     virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
     virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     virtual void GetTMLocalToWorld(CMatrix &) const;
-    virtual CVector3 GetWorldLinearVelocity() const;
     virtual void GetPosition(CVector3 &) const;
     virtual void GetCentroid(CVector3 &) const;
     virtual void GetRightward(CVector3 &) const;
@@ -227,14 +219,8 @@ class CPlayerObject : public IMovingSceneNode {
     virtual int IsVisible(CDrawContext &) const;
     virtual unsigned int IsDrawEnabled() const;
     virtual EClsnId GetCollisionId() const;
-    virtual void SetCollisionId(EClsnId);
-    virtual BSObject *GetScriptObject() const;
     virtual void TriggerScriptEvent(int, void *, bool);
     virtual void HandleBulletCollision(CBullet *, const CCollision &);
-    virtual CPlayerObject *AsPlayerObject();
-    virtual const CPlayerObject *AsPlayerObject() const;
-    virtual CAIDoodad *GetAIDoodad();
-    virtual const CAIDoodad *GetAIDoodad() const;
     virtual CAIObject *GetAIObject();
     virtual void Reset();
     virtual void Halt();
@@ -253,10 +239,37 @@ class CPlayerObject : public IMovingSceneNode {
     virtual void EnterLightVolume(BPDLightVolume *);
     virtual void ExitLightVolume(BPDLightVolume *);
     virtual void SetLightVolumeTransitionDuration(float);
-    virtual const char *GetName();
-    virtual int GetTeam();
-    virtual unsigned char GetPlayerIndex();
     virtual void SetScript(BSObject *);
+#ifdef GAME_WHOLE_FILE // In the order in which player.cpp has them.
+    virtual BSObject *GetScriptObject() const { return script; }
+    virtual CAIDoodad *GetAIDoodad() { return &aiDoodad; }
+    virtual const CAIDoodad *GetAIDoodad() const { return &aiDoodad; }
+    virtual CPlayerObject *AsPlayerObject() { return this; }
+    virtual const CPlayerObject *AsPlayerObject() const { return this; }
+    virtual void SetCollisionId(EClsnId id) { collisionId = id; }
+    virtual CVector3 GetWorldLinearVelocity() const { return velocity; }
+    virtual const char *GetName() { return name; }
+    virtual unsigned char GetPlayerIndex() { return playerIndex; }
+    virtual int GetTeam() { return team; }
+    virtual void Destroy() { delete (ISceneNode *)this; }
+    // Stand-ins; see player.cpp. The class's inlines end with 1, 1, 1, 0, 0, 1, which nothing uses.
+    float RemovedInline1() const { return 1.0f; }
+    float RemovedInline2() const { return 1.0f; }
+    float RemovedInline3(float value) const { return value == 1.0f ? 0.0f : value; }
+    float RemovedInline4(float value) const { return value == 0.0f ? 1.0f : value; }
+#else
+    virtual BSObject *GetScriptObject() const;
+    virtual CAIDoodad *GetAIDoodad();
+    virtual const CAIDoodad *GetAIDoodad() const;
+    virtual CPlayerObject *AsPlayerObject();
+    virtual const CPlayerObject *AsPlayerObject() const;
+    virtual void SetCollisionId(EClsnId);
+    virtual CVector3 GetWorldLinearVelocity() const;
+    virtual const char *GetName();
+    virtual unsigned char GetPlayerIndex();
+    virtual int GetTeam();
+    virtual void Destroy();
+#endif
 
     void SetPlayersMountedMGPositions(CMatrix *);
     int GetCurrentWeaponClipAmoCount() const;
@@ -433,7 +446,7 @@ class CPlayerObject : public IMovingSceneNode {
     unsigned char unknown_109c[0x10a0 - 0x109c];
     CVector3 field_10a0;     // +0x10a0
     float field_10b0, field_10b4; // Yaw and pitch offsets in AttemptUpdate.
-    unsigned char unknown_10b8[4];
+    float field_10b8;
     int cameraPitchUnhinged; // +0x10bc
     short surfaceSound; // +0x10c0; name from Frontline.
     short field_10c2;        // +0x10c2
@@ -460,7 +473,8 @@ class CPlayerObject : public IMovingSceneNode {
     CCamera camera;          // +0x1150
     CCamera *GetCamera() { return &camera; } // Inferred: some callers go through the table, which a direct member call does not.
     CHeadsUpDisplay hud;     // +0x1410
-    unsigned char unknown_1c64[0x1c72 - 0x1c64];
+    unsigned char unknown_1c64[0x1c70 - 0x1c64];
+    short field_1c70;
     char name[0x1c80 - 0x1c72]; // +0x1c72; returned by GetName.
     union {
         int teamWord;        // +0x1c80; written whole by InitMultiplayer.
@@ -469,7 +483,7 @@ class CPlayerObject : public IMovingSceneNode {
             unsigned char team; // +0x1c83
         };
     };
-    unsigned char unknown_1c84[4];
+    int field_1c84;
     int fireDelay;           // +0x1c88; set from RESPAWN_FIRE_DELAY. Name from Frontline.
     union {
         float mountedHeading; // +0x1c8c; GetHeading's answer while bit 29 of the flags is set.
@@ -480,7 +494,8 @@ class CPlayerObject : public IMovingSceneNode {
     AimAdjust aimAdjust;     // +0x1ca0
     LookAtTarget lookAt;     // +0x1cf0
     TargetFind targetFind;   // +0x1d30
-    unsigned char unknown_1f10[0x1f20 - 0x1f10]; // The allocations are this long.
+    int field_1f10;          // +0x1f10; -1 from Init. src/bpd/propdat.cpp reads it too.
+    unsigned char unknown_1f14[0x1f20 - 0x1f14]; // The allocations are this long.
 };
 #ifndef GAME_CAMERA_SHAKE_DESTRUCTOR // The kept weak copy's unit defines it out of line.
 inline CPlayerObject::CCameraShake::~CCameraShake() {}

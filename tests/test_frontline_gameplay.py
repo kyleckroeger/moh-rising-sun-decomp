@@ -317,7 +317,7 @@ class GameplayComparisons(unittest.TestCase):
 
     def test_player(self):
         self.check(
-            "player_on_collision",
+            "player",
             player,
             [
                 (kind, 1, False, False)

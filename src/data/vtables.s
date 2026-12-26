@@ -430,31 +430,6 @@ end_table _vt.Q34EALA9Character7Message
 
 # Game objects and their secondary interfaces
 
-begin_table _vt.13CPlayerObject
-    scene_lifetime type=13CPlayerObject, destroy=13CPlayerObject
-    scene_begin begin=13CPlayerObject, ai=13CPlayerObject
-    scene_collision attempt=13CPlayerObject, volumes=13CPlayerObject, contact=13CPlayerObject, constrain=13CPlayerObject
-    scene_commit commit=13CPlayerObject, post=13CPlayerObject, draw=13CPlayerObject
-    scene_bounds local=13CPlayerObject, world=13CPlayerObject, transform=13CPlayerObject, velocity=13CPlayerObject
-    scene_axes position=13CPlayerObject, center=13CPlayerObject, right=13CPlayerObject, forward=13CPlayerObject, up=13CPlayerObject
-    scene_visibility visible=13CPlayerObject, get=13CPlayerObject
-    scene_script id=13CPlayerObject, change=13CPlayerObject, script=13CPlayerObject, event=13CPlayerObject, bullet=13CPlayerObject
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts player=13CPlayerObject
-    scene_other_casts
-    scene_properties doodad=13CPlayerObject, ai=13CPlayerObject
-    moving_forces reset=13CPlayerObject, halt=13CPlayerObject, force=13CPlayerObject
-    moving_transform set=13CPlayerObject, pre=13CPlayerObject, transform=13CPlayerObject, move=13CPlayerObject
-    moving_rotate rotate=13CPlayerObject, pitch=13CPlayerObject, roll=13CPlayerObject, yaw=13CPlayerObject
-    moving_basis position=13CPlayerObject, basis=13CPlayerObject, normalize=13CPlayerObject
-    moving_light enter=13CPlayerObject, exit=13CPlayerObject, duration=13CPlayerObject
-    moving_player name=13CPlayerObject, team=13CPlayerObject, index=13CPlayerObject
-    method SetScript__13CPlayerObjectP8BSObject
-end_table _vt.13CPlayerObject
-
-begin_table _vt.Q213CPlayerObject12CCameraShake
-    method _._Q213CPlayerObject12CCameraShake
-end_table _vt.Q213CPlayerObject12CCameraShake
 
 begin_table _vt.16CCollisionVolume
     scene_lifetime mark=16CCollisionVolume, type=16CCollisionVolume, destroy=16CCollisionVolume

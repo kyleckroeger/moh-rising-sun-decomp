@@ -530,3 +530,9 @@ void CPlayerWeaponObject::InitProperties(LevelFileContentsStruct_ *level) {
     }
     SetWeaponName(label);
 }
+
+// Inline, but defined after the class: player.cpp calls SetDrawDelay.
+inline void CPlayerWeaponObject::Init() { CAnimObject::Init(); }
+inline void CPlayerWeaponObject::SetDrawDelay(int delay) { state = delay; }
+inline CPlayerWeaponObject *CPlayerWeaponObject::AsPlayerWeaponObject() { return this; }
+inline const CPlayerWeaponObject *CPlayerWeaponObject::AsPlayerWeaponObject() const { return this; }

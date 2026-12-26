@@ -95,17 +95,15 @@ their original class names and exact implementation hierarchy are unknown.
 The remaining TargetInfo fields are a copied byte at `0x18`, a float sort key at
 `0x1c`, and a 16-byte payload at `0x20`. The payload copies three floats and sets
 the fourth to **1.0f** on construction. Assignment writes three floats and returns
-a value, producing the original temporary with that fourth component. The helper
-is deliberately named `TargetVectorStorage`: this evidence does not by itself
-establish that its original type was CVector3, so the shared CVector3 declaration
-remains opaque. `DetectTargets` at `0x800b9404` is the original sort caller.
+a value, producing the original temporary with that fourth component. That is `CVector3`,
+and the member is one: `DetectTargets`'s callers store positions in it. `DetectTargets` at `0x800b9404` is the original sort caller.
 
 Nine separate four-byte constant pools, `0x8029f524` through `0x8029f544`, contain
 1.0f and are checked at the addresses referenced by their respective generated
 functions. They add 36 verified data bytes and no code-progress credit.
 
-These target-sorting fragments require `-ffast-math` in addition to the existing
-ProDG 3.8.1 `-O2 -G0 -fno-exceptions -fno-implicit-templates` profile. The other
+The target sort belongs to [`player.cpp`](../src/player/player.cpp), which owns its instances and constants. It requires
+`-ffast-math`, and so does the rest of that file. The other
 new container/algorithm families use the existing profile. This is evidence for
 compatible compilation of these ranges, not proof of the historical compiler
 release or flags for the entire game. Do not infer IEEE NaN ordering guarantees

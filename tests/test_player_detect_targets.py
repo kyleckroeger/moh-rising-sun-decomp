@@ -11,7 +11,7 @@ from test_frontend_screens import private
 from test_frontline_player import PLAYER, TABLE, WORLD, addr, data, initialize
 from test_shortlist_partials import Run
 
-UNIT = Path(__file__).resolve().parents[1] / "build/reconstruction/units/player_detect_targets"
+UNIT = Path(__file__).resolve().parents[1] / "build/reconstruction/units/player"
 SEARCH = PLAYER + 0x1D30
 RECORDS = SEARCH + 0x30
 SCENE = 0x10040000

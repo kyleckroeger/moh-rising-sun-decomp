@@ -14,7 +14,7 @@ from test_frontline_player import initialize, addr, data, PLAYER, PATH, FLAGS, T
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATE = ROOT / "build/reconstruction/units/player_begin_update"
+CANDIDATE = ROOT / "build/reconstruction/units/player"
 SETTINGS = 0x10100000
 HEADER = 0x10023000
 SCRIPT = 0x10025000

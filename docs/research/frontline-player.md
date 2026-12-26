@@ -32,7 +32,7 @@ All seven functions in the table now match and link. See the
   capsule line and refreshes the transformed copy. The subsequent height
   calculation clamps the proposed value to 0.5 through 1.1, clears the
   transition bit at either limit and raises the bottom of the capsule while
-  peeking. [`UpdateHeight`](../../src/player/PlayerUpdateHeight.cpp) initializes
+  peeking. [`UpdateHeight`](../../src/player/player.cpp) initializes
   both endpoints through a shared inline helper before applying the peek
   adjustment. This reproduces the original stack stores and all 16 bytes of
   constants. The helper name and boundary are inferred.

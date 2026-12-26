@@ -1,8 +1,9 @@
 // Scoped observer/target operation models; see docs/GameAlgorithms.md.
-// ObserverLinkBase, ObserverLink, ObserverHead and TargetVectorStorage are
+// ObserverLinkBase, ObserverLink and ObserverHead are
 // descriptive reconstruction types, not recovered original class names.
 #ifndef MOH_TARGET_CONTAINER_TYPES_H
 #define MOH_TARGET_CONTAINER_TYPES_H
+#include "../game/CVector3.h"
 #include "../game/ObserverTypes.h"
 class ISceneNode;
 template <class T, int N> class WeakPtr : public IObserver {
@@ -28,29 +29,20 @@ template <class T, int N> class WeakPtr : public IObserver {
             Assign(0);
     }
 };
-struct TargetVectorStorage {
-    float x, y, z, w;
-    TargetVectorStorage(const TargetVectorStorage &other)
-        : x(other.x), y(other.y), z(other.z), w(1.0f) {}
-    TargetVectorStorage operator=(const TargetVectorStorage &other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
+// One of the players or bots near the crosshair; see CPlayerObject::TargetFind. The name comes from the sort's symbols, the
+// member names are inferred.
 struct TargetInfo {
-    WeakPtr<ISceneNode, 8> field_00;
-    unsigned char field_18;
-    float field_1c;
-    TargetVectorStorage field_20;
-    bool operator<(const TargetInfo &other) const { return field_1c < other.field_1c; }
+    WeakPtr<ISceneNode, 8> node;
+    unsigned char flag;
+    float distance;
+    CVector3 position;
+    float GetDistance() const { return distance; }
+    bool operator<(const TargetInfo &other) const { return distance < other.distance; }
 };
 
 typedef char DestructiblePrefixCheck[sizeof(IDestructible) == 4 ? 1 : -1];
 typedef char SubjectStorageCheck[sizeof(ISubject) == 8 ? 1 : -1];
 typedef char ObserverStorageCheck[sizeof(IObserver) == 24 ? 1 : -1];
 typedef char WeakSceneStorageCheck[sizeof(WeakPtr<ISceneNode, 8>) == 24 ? 1 : -1];
-typedef char TargetVectorStorageCheck[sizeof(TargetVectorStorage) == 16 ? 1 : -1];
 typedef char TargetInfoStorageCheck[sizeof(TargetInfo) == 48 ? 1 : -1];
 #endif
