@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -37,6 +36,18 @@
       "name": ".data",
       "address": "0x802c59a8",
       "size": 72
+    },
+    {
+      "name": ".gnu.linkonce.t._M_insert__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STL18_Rb_tree_node_baseT1RCP9CUIObjectT1",
+      "address": "0x8028c68c",
+      "size": 276,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.insert_unique__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectRCP9CUIObject",
+      "address": "0x8028c7a0",
+      "size": 280,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -135,6 +146,18 @@
       "address": "0x8017d044",
       "size": 160,
       "binding": 1
+    },
+    {
+      "name": "_M_insert__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STL18_Rb_tree_node_baseT1RCP9CUIObjectT1",
+      "address": "0x8028c68c",
+      "size": 276,
+      "binding": 1
+    },
+    {
+      "name": "insert_unique__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectRCP9CUIObject",
+      "address": "0x8028c7a0",
+      "size": 280,
+      "binding": 1
     }
   ],
   "externals": {
@@ -168,10 +191,18 @@
     "g_inputMgr": "0x803077c4",
     "IsReady__C13CInputManagerSc": "0x800d6ff8",
     "GetValue__C13CInputManagerUcUs": "0x800d6f08",
-    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc"
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "FengInterface.cpp",
-  "original_file_index": 1563
+  "original_file_index": 1563,
+  "weak_copies": [
+    "_M_erase__Q24_STLt8_Rb_tree5ZP9CUIObjectZP9CUIObjectZQ24_STLt9_Identity1ZP9CUIObjectZQ24_STLt4less1ZP9CUIObjectZQ24_STLt9allocator1ZP9CUIObjectPQ24_STLt13_Rb_tree_node1ZP9CUIObject",
+    "_Rotate_left__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rotate_right__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_Rebalance__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_baseRPQ24_STL18_Rb_tree_node_base",
+    "_M_decrement__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base",
+    "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base"
+  ]
 }
