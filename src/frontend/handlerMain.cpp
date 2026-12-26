@@ -1,8 +1,13 @@
 // PackageHandlerMain, the first menu; see docs/Frontend.md.
+#include "FEString.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "MohLoader.h"
 #include "Shell.h"
+
 void PackageHandlerMain::HandleTick() {
     HandlerProfileSelect::InSelection();
     HandlerMPProfile::InSelection();
