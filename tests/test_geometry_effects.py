@@ -118,7 +118,7 @@ class GeometryEffects(unittest.TestCase):
             r.call('__6CGlareR14CGlareResource', OBJ, DEF)
             return r.rd(OBJ), r.rd(OBJ + 80), r.rd(OBJ + 84), r.rf(OBJ + 76, 1)
 
-        self.assertEqual(self.check('game_glare_node', move), (addr('_vt.6CGlare'), 1, DEF, (1,)))
+        self.assertEqual(self.check('glare', move), (addr('_vt.6CGlare'), 1, DEF, (1,)))
 
     def test_decal_creation(self):
         def create(r):
@@ -312,7 +312,7 @@ class GeometryEffects(unittest.TestCase):
             for inner, outer, degrees in cones:
                 with self.subTest(near=near, far=far, inner=inner, outer=outer):
                     ptr, calls, angles, values = self.check(
-                        'game_glare_resource', init, near, far, inner, outer)
+                        'glare', init, near, far, inner, outer)
                     self.assertEqual(ptr, FILE)
                     self.assertEqual(calls, [
                         ('TLT_LoadFromRepository__FPCcPiPb', TEXTURE),
@@ -347,7 +347,7 @@ class GeometryEffects(unittest.TestCase):
             r.at('IsSphereInView__Q24EAGL8ViewPortRC6COORD3f', test)
             return r.call('IsVisible__C6CGlareR12CDrawContext', OBJ, CTX), r.trace[-1]
 
-        self.assertEqual(self.check('game_glare_visible', visible), (1, ('sphere', CAMERA, (2, -3, 1), 5)))
+        self.assertEqual(self.check('glare', visible), (1, ('sphere', CAMERA, (2, -3, 1), 5)))
 
     def test_decal_contact(self):
         def place(r, reverse):

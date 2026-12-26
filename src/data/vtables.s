@@ -606,27 +606,6 @@ begin_table _vt.13CDecalManager
     scene_properties
 end_table _vt.13CDecalManager
 
-begin_table _vt.6CGlare
-    scene_lifetime type=6CGlare
-    scene_begin
-    scene_collision
-    scene_commit draw=6CGlare
-    scene_bounds
-    scene_axes
-    scene_visibility visible=6CGlare, get=6CGlare
-    scene_script
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-    moving_forces
-    moving_transform
-    moving_rotate
-    moving_basis position=6CGlare
-    moving_light
-    moving_player
-end_table _vt.6CGlare
-
 begin_table _vt.12CCompartment
     scene_lifetime type=12CCompartment
     scene_begin begin=12CCompartment

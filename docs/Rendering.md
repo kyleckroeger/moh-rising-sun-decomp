@@ -1216,7 +1216,7 @@ vertex writes three positions and two texture coordinates through the
 GameCube FIFO. The order is 0, 2, 3, 1. The tests trace all twenty writes
 of one quad, the empty-list case and fog state changes.
 
-[`CGlareResource::Init`](../src/game/game_glare_resource.cpp) matches all
+[`CGlareResource::Init`](../src/game/glare.cpp) matches all
 396 code bytes at `0x8006d208` and 20 bytes of constants at `0x8029a848`.
 The two fade comparisons use zero in f11. The cone checks reuse another
 zero in f13. A GNU C++ local register declaration for the fade value
@@ -1231,7 +1231,7 @@ to zero. An outer angle at or below the corrected inner angle becomes
 the inner angle plus 30 degrees. The tests cover 63 combinations and
 check the arguments of the cosine, texture and clamp calls.
 
-[CGlare::IsVisible](../src/game/game_glare_visible.cpp) now matches all
+[CGlare::IsVisible](../src/game/glare.cpp) now matches all
 168 bytes. The routine clears a 12-byte position, copies XYZ and passes a
 separate coordinate copy and the third record's radius to the active
 viewport. The [PowerPC fixture](../tests/test_geometry_effects.py) checks the
