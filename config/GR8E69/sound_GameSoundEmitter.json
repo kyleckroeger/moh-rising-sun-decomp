@@ -44,6 +44,24 @@
       "address": "0x802eadf0",
       "size": 72,
       "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t.GetFilterDef__C12SoundEmitter",
+      "address": "0x8028366c",
+      "size": 8,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.12SoundEmitter",
+      "address": "0x802e4ca0",
+      "size": 72,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.t._._12SoundEmitter",
+      "address": "0x80283638",
+      "size": 52,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -142,6 +160,18 @@
       "address": "0x80168358",
       "size": 8,
       "binding": 1
+    },
+    {
+      "name": "_._12SoundEmitter",
+      "address": "0x80283638",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetFilterDef__C12SoundEmitter",
+      "address": "0x8028366c",
+      "size": 8,
+      "binding": 1
     }
   ],
   "externals": {
@@ -159,10 +189,9 @@
     "InitClass__7CMatrix": "0x8007a9b4",
     "FastInverse__7CMatrixRC7CMatrix": "0x8007b164",
     "atan2f": "0x8026fa5c",
-    "GetFilterDef__C12SoundEmitter": "0x8028366c",
     "_._9IObserver": "0x8014ad64",
-    "_vt.12SoundEmitter": "0x802e4ca0",
-    "__builtin_delete": "0x801a8990"
+    "__builtin_delete": "0x801a8990",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [
     "__20PositionSoundEmitter",
