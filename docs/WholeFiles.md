@@ -166,6 +166,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedSetPivot` and `RemovedSetSize` in `FEObject.cpp` | `0, 0.000001` before and after `SetPosition`'s own. That the neighbours set the pivot and the size is a guess. |
 | `RemovedScrollName`, `RemovedCopyConstructor`, `RemovedCopyProperties` and `RemovedFunction1` to `3` in `FEListBox.cpp` | The strings `Scroll Left` to `Scroll Down` before the constructor's constants; the label `:118` with the constructor's `0, 1, -1/720` again; the labels `:180`, `:192`, `:204` and a new cell's `1`; and three `0.0f`s before `ScrollSelection`'s. `FECodeListBox` has a copy constructor and `CopyProperties` in that place. |
 | `RemovedFunction` in `FECodeListBox.cpp` | A `0.0f` and both integer conversion constants between the constants of `AllocateStrings` and `Update`. |
+| `RemovedFunction1` and `2` in `FEEvent.cpp` | The allocation labels `:36` and `:122` before `SetCount`'s `:161`. |
+| `RemovedFunction` in `FEMath.cpp` | `0.00001, 0, 1` before the constants of `GetMatrix`. |
 
 ## Storage the manifests can declare
 

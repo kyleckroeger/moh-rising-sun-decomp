@@ -184,7 +184,7 @@ pool 80299790, Memory, BadAlloc, Sphere, Buffer, MorphOps
 pool 802abed0, Memory, BadAlloc, Sphere, Buffer, MorphOps, Frustum, RightHand
 pool 802a8720, Memory, Sphere, BadAlloc, Buffer, MorphOps
 
-.irp addr, 802972e8, 802974f0, 802979b4
+.irp addr, 802974f0
     pool \addr, FEStandard
 .endr
 

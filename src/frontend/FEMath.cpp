@@ -1,6 +1,13 @@
 // AI-assisted reconstruction from GR8E69; see docs/research/feng-animation-lists.md.
+#include "FEngStandard.h"
 #include "FEngMath.h"
 #include "FEngMemory.h"
+
+// Stand-in for a function the original linker dropped: the pool holds 0.00001, 0 and 1 before GetMatrix's constants, as
+// a tolerance and the identity quaternion would leave. The body is a guess.
+void RemovedFunction(FEQuaternion *q) {
+    if (q->w < 0.00001f) { q->x = 0.0f; q->w = 1.0f; }
+}
 
 void FEQuaternion::GetMatrix(FEMatrix4 *out) {
     float x2 = x + x, y2 = y + y, z2 = z + z;

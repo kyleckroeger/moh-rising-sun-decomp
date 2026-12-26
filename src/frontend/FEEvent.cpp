@@ -6,6 +6,11 @@
 
 extern "C" void *DWI_alloc(const char *, int, int);
 
+// Stand-ins for two functions the original linker dropped: the pool holds these two labels before SetCount's.
+// FEEvent.cpp's other allocations are of event arrays, so these are too; the rest is unknown.
+void *RemovedFunction1(unsigned long count) { return new ("source/FEngine/FEEvent.cpp:36") FEEvent[count]; }
+void *RemovedFunction2(unsigned long count) { return new ("source/FEngine/FEEvent.cpp:122") FEEvent[count]; }
+
 void FEEventList::operator=(FEEventList &other) {
     SetCount(other.count);
     { void *to = events; void *from = other.events; memcpy(to, from, count * sizeof(FEEvent)); }

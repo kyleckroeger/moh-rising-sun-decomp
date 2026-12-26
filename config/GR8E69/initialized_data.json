@@ -5,10 +5,8 @@
     ".dtors.dtor_list": ["0x80295bc0", 8, null]
   },
   "literals": {
-    ".rodata.pool_802972e8": ["0x802972e8", 36, null],
     ".rodata.pool_8029745c": ["0x8029745c", 36, null],
     ".rodata.pool_802974f0": ["0x802974f0", 36, null],
-    ".rodata.pool_802979b4": ["0x802979b4", 36, null],
     ".rodata.pool_802979f4": ["0x802979f4", 36, null],
     ".rodata.pool_80298984": ["0x80298984", 96, null],
     ".rodata.pool_80299790": ["0x80299790", 160, null],

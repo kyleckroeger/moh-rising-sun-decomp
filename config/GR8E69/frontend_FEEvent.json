@@ -8,7 +8,8 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-static-dtors"
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
@@ -20,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -29,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x8029734c",
-      "size": 32
+      "address": "0x802972e8",
+      "size": 132
     }
   ],
   "functions": [
@@ -48,13 +49,16 @@
     }
   ],
   "externals": {
+    "DWI_alloc": "0x801a8670",
     "memcpy": "0x802665e8",
     "__builtin_delete": "0x801a8990",
-    "DWI_alloc": "0x801a8670",
     "memset": "0x80266778",
     "__builtin_vec_delete": "0x801a89b0"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedFunction1__FUl",
+    "RemovedFunction2__FUl"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "FEEvent.cpp",
   "original_file_index": 270

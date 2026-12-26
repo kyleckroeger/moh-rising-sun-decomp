@@ -8,7 +8,8 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-static-dtors"
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
@@ -20,7 +21,7 @@
     "include/stlport-containers",
     "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
@@ -29,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802979e4",
-      "size": 16
+      "address": "0x802979b4",
+      "size": 64
     }
   ],
   "functions": [
@@ -62,7 +63,9 @@
   "externals": {
     "memcpy": "0x802665e8"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "RemovedFunction__FP12FEQuaternion"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "FEMath.cpp",
   "original_file_index": 303
