@@ -132,30 +132,30 @@ def object_record(symbol):
 
 
 def small_bss_guard(elf, section, unit):
-    """Recover one SN guard extent from its dedicated four-byte native section.
+    """Recover the extents of the labels in a native .sbss section that holds one SN guard.
 
-    NgcAs 3.8.1 drops .size on this compiler-generated NOTYPE label. This
-    opt-in handles only a single local initialization guard occupying the whole
-    .sbss section, not arbitrary unsized labels. inspect_unit still requires an
-    independently sized, file-scoped original object with the same identity.
+    NgcAs 3.8.1 drops .size on labels of this section. This opt-in handles only one local initialization guard at its
+    start, alone or followed by global objects, not arbitrary unsized labels. Each label extends to the next one.
+    inspect_unit still requires independently sized original objects with the same identities.
     No native object or linked symbol is changed.
     """
-    symbols = [s for s in elf.symbols() if s['section'] == section['index']
-               and s['name'] and s['type'] != 3]
+    symbols = sorted((s for s in elf.symbols() if s['section'] == section['index']
+                      and s['name'] and s['type'] != 3), key=lambda s: s['address'])
     if (unit.get('standalone_small_bss_guard') is not True
             or unit.get('compiler_family', 'ProDG') != 'ProDG'
             or unit.get('compiler_version') != '3.8.1'
             or section['name'] != '.sbss' or section['type'] != 8
-            or section['flags'] != 3 or section['size'] != 4
-            or section['alignment'] != 4 or section['address'] % 4
-            or len(symbols) != 1):
+            or section['flags'] != 3 or not section['size'] or section['size'] % 4
+            or section['alignment'] != 4 or section['address'] % 4 or not symbols):
         raise ValueError('Invalid standalone small-BSS guard section')
-    symbol = symbols[0]
-    if (symbol['binding'] != 0 or symbol['type'] != 0
-            or symbol['address'] != section['address'] or symbol['size'] not in (0, 4)
-            or not re.fullmatch(r'_\.tmp_\d+\.\d+', symbol['name'])):
+    ends = [s['address'] for s in symbols[1:]] + [section['address'] + section['size']]
+    sizes = [end - s['address'] for s, end in zip(symbols, ends)]
+    if (symbols[0]['address'] != section['address'] or sizes[0] != 4
+            or not re.fullmatch(r'_\.tmp_\d+\.\d+', symbols[0]['name'])
+            or any(s['type'] != 0 or s['size'] not in (0, size) or size <= 0 or s['binding'] != (index > 0)
+                   for index, (s, size) in enumerate(zip(symbols, sizes)))):
         raise ValueError('Invalid standalone small-BSS guard symbol')
-    return object_record(dict(symbol, size=4))
+    return [object_record(dict(s, size=size)) for s, size in zip(symbols, sizes)]
 
 
 def code_section(unit):
@@ -278,7 +278,7 @@ def weak_copies(unit):
     """
     names = unit.get("weak_copies", [])
     if "weak_copies" in unit and (not isinstance(names, list) or not names or len(set(names)) != len(names)
-                                  or unit.get("compiler_family", "ProDG") != "ProDG" or "sda_externals" in unit
+                                  or unit.get("compiler_family", "ProDG") != "ProDG"
                                   or set(names) & ({f["name"] for f in unit["functions"]}
                                                    | set(unit["discarded_functions"]) | set(unit["externals"]))):
         raise ValueError("Invalid weak copy declaration")
@@ -372,7 +372,7 @@ def dropped_destructor(unit):
     name = unit["dropped_destructor"]
     if (not isinstance(name, str) or not name.startswith("_GLOBAL_.D.") or not unit["strip_unused"]
             or name not in unit["discarded_functions"] or unit.get("compiler_family", "ProDG") != "ProDG"
-            or "sda_externals" in unit or any(s["name"] == ".dtors" for s in unit["sections"])):
+            or any(s["name"] == ".dtors" for s in unit["sections"])):
         raise ValueError("Invalid dropped destructor declaration")
     return name
 
@@ -478,7 +478,7 @@ def validate_units(original, units):
         if (not isinstance(guard, bool) or (guard and
                 (not unit.get('original_file') or file_index is None
                  or len([s for s in unit['sections'] if s['name'] == '.sbss'
-                         and s.get('type') == 8 and s['size'] == 4]) != 1))):
+                         and s.get('type') == 8 and s['size'] % 4 == 0]) != 1))):
             raise ValueError('Standalone small-BSS guard requires scoped four-byte storage')
         retain_functions = unit.get("retain_function_symbols", False)
         if not isinstance(retain_functions, bool) or (retain_functions and not unit["strip_unused"]):
@@ -765,7 +765,7 @@ def inspect_unit(original, linked, unit):
                               for s in linked.symbols() if s["type"] in storage_types and s["size"]
                               and s["section"] == section["index"]]
             if unit.get('standalone_small_bss_guard') and section['name'] == '.sbss':
-                actual_objects = [small_bss_guard(linked, section, unit)]
+                actual_objects = small_bss_guard(linked, section, unit)
             if not original_objects or sorted(actual_objects) != sorted(original_objects):
                 raise ValueError(f"BSS object ownership differs: {unit['id']} {section['name']}")
         data = linked.contents(section) if section["type"] != 8 else None
@@ -923,7 +923,9 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
         validate_object(obj, unit)
     use_small_data = family == "GC" or "sda_externals" in unit
     if use_small_data:
-        script = sdk_link_script(unit, obj, original, tools, work, execute)
+        extra = {weak_copies(unit)[n]: c["address"] for n, c in original_copies(original, unit).items()}
+        script = sdk_link_script(unit, obj, original, tools, work, execute, linked_object, extra,
+                                 {n: a for n, (a, _) in common_storage(unit).items()})
     else:
         weak = destructor_sections(unit)
         script = "SECTIONS {\n"

@@ -110,7 +110,7 @@ def place_string_fragment(unit, obj, tools, work, execute):
     return fragment
 
 
-def sdk_link_script(unit, obj, original, tools, work, execute):
+def sdk_link_script(unit, obj, original, tools, work, execute, linked_object="compiled.o", copies={}, commons={}):
     """Zero-size anchors supply ELF section identity, never code or data bytes.
 
     SN's --fix-sda selects r2/r13 from the final address. SDA21
@@ -127,7 +127,7 @@ def sdk_link_script(unit, obj, original, tools, work, execute):
             symbol = symbols[info >> 8]
             if info & 255 == 109 and symbol["section"] == 0:
                 small.add(symbol["name"])
-    source = "fragment.o" if "sdk_string_fragment" in unit else "compiled.o"
+    source = "fragment.o" if "sdk_string_fragment" in unit else linked_object
     script = ["SECTIONS {"]
     for section in unit["sections"]:
         name = section["name"]
@@ -142,6 +142,8 @@ def sdk_link_script(unit, obj, original, tools, work, execute):
                 raise ValueError("Startup permission anchor unexpectedly contains bytes")
             inputs += " startup.o(.startup_permissions)"
         script.append(f"{name} {section['address']} : {{ {inputs} }}")
+    script += [f"{name} {address:#x} : {{ {source}({name}) }}" for name, address in copies.items()]
+    script += [f"{name} = {address:#x};" for name, address in commons.items()]
     originals = list(original.symbols())
     for index, (name, address) in enumerate(unit["externals"].items()):
         if name not in small:

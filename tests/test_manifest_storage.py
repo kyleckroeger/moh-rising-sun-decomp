@@ -168,6 +168,24 @@ class CommonStorage(Compiled):
             with self.assertRaises(ValueError):
                 validate_object(obj, undeclared)
 
+    def test_small_data_unit_may_have_commons_and_weak_copies(self):
+        name = "SetRadius__7IVolumef"
+        unit = dict(self.unit, compiler_version="3.8.1", compiler_flags=["-O2", "-G8", "-fno-exceptions"],
+                    sda_externals=[], weak_copies=[name])
+        source = f"""
+unsigned int GeoPrim_Moh3_Cpt_Falloff_Texture2::gIdentifier;
+struct IVolume {{ void SetRadius(float) __attribute__((weak, section("{WEAK}{name}"))); }};
+void IVolume::SetRadius(float) {{ %s }}
+"""
+        validate_units(self.original, [unit])
+        with tempfile.TemporaryDirectory() as folder:
+            linked = self.build(unit, source % "", Path(folder))
+            verify_unit(self.original, linked, unit)
+            member = next(s for s in linked.symbols() if s["name"] == MEMBER)
+            self.assertEqual(member["address"], 0x8045263c)
+        with tempfile.TemporaryDirectory() as folder, self.assertRaises((ValueError, RuntimeError)):
+            self.build(unit, source % "extern int other; other = 1;", Path(folder))
+
     def test_weak_copy_must_equal_the_kept_one(self):
         unit, _ = self.copy_unit()
         for value, message in (("1.0f", "literal differs"), ("-1.0f + unknown", ""), ("0.0f * unknown", "")):

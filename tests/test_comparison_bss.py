@@ -24,7 +24,7 @@ class SmallBssGuard(unittest.TestCase):
         return small_bss_guard(elf,self.section if section is None else section,self.unit if unit is None else unit)
     def test_dedicated_guard_extent_and_index(self):
         for size in [0,4]:
-            self.assertEqual(self.check(symbol=dict(self.symbol,size=size)),('_.tmp_0',0x80451f34,4,0))
+            self.assertEqual(self.check(symbol=dict(self.symbol,size=size)),[('_.tmp_0',0x80451f34,4,0)])
         self.assertEqual(self.symbol['size'],0) # The native symbol is never rewritten.
     def test_other_labels_shapes_and_profiles_are_rejected(self):
         mutations=[('symbol','name','ordinary_label'),('symbol','name','_.tmp_0'),('symbol','binding',1),
@@ -38,6 +38,23 @@ class SmallBssGuard(unittest.TestCase):
                 self.check(**{target:dict(getattr(self,target),**{key:value})})
         with self.assertRaisesRegex(ValueError,'guard'):
             self.check(extra=[dict(self.symbol,name='another_label')])
+
+    def test_guard_followed_by_globals_uses_every_byte(self):
+        section=dict(self.section,size=12)
+        first=dict(self.symbol,name='gFirst',binding=1,address=0x80451f38)
+        second=dict(first,name='gSecond',address=0x80451f3c)
+        for extra in ([first,second],[second,first]): # Symbol table order carries no meaning.
+            self.assertEqual(self.check(section=section,extra=extra),
+                             [('_.tmp_0',0x80451f34,4,0),('gFirst',0x80451f38,4,1),('gSecond',0x80451f3c,4,1)])
+        for change in (dict(binding=0),dict(type=1),dict(size=8),dict(address=0x80451f34),
+                       dict(address=0x80451f36),dict(address=0x80451f3c),dict(address=0x80451f40)):
+            with self.subTest(change=change),self.assertRaisesRegex(ValueError,'guard'):
+                self.check(section=section,extra=[dict(first,**change),second])
+        with self.assertRaisesRegex(ValueError,'guard'): # A guard may not come second.
+            self.check(symbol=dict(self.symbol,address=0x80451f38),section=section,
+                       extra=[dict(first,address=0x80451f34),second])
+        with self.assertRaisesRegex(ValueError,'guard'):
+            self.check(section=dict(section,size=10),extra=[first,second])
 
 class NativeBssComparisons(unittest.TestCase):
     @classmethod
