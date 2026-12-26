@@ -49,7 +49,7 @@ class FontAndConversions(unittest.TestCase):
         seen = set()
         for unit in ('endian', 'endian_prop_vector',
                      'propdat', 'script_bsfile', 'endian_builtin_table',
-                     'endian_flexprop_class', 'offset_shape', 'offset_cdb', 'bpd_navigation_pointers'):
+                     'endian_flexprop_class', 'sprite', 'offset_cdb', 'bpd_navigation_pointers'):
             cfg = json.loads((ROOT / 'config/GR8E69' / (unit + '.json')).read_text())
             r = Run(self.path(unit))
             for fn in cfg['functions']:

@@ -27,7 +27,7 @@ for GameCube evidence, and no original files or dumps are included.
 | `propdat` | Header and property table conversions | 12 | 528 |
 | `script_bsfile`, `endian_builtin_table` | Script pointers | 6 | 264 |
 | `bpd_navigation_pointers` | Three conversions and six relocations | 9 | 276 |
-| `offset_shape`, `offset_cdb` | Shape and collision database relocations | 8 | 192 |
+| `sprite`, `offset_cdb` | Shape and collision database relocations | 8 | 192 |
 
 The `propdat` unit in `src/bpd/propdat.cpp` compiles 14
 contiguous functions from `0x801207dc` through `0x80121653`. Its 3,704

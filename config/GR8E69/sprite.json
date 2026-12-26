@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -19,7 +18,8 @@
     "include/dolphin-sdk",
     "include/stlport-runtime",
     "include/stlport-containers",
-    "include/game-containers"
+    "include/game-containers",
+    "src/bpd"
   ],
   "strip_unused": true,
   "sections": [
@@ -37,6 +37,12 @@
       "name": ".data",
       "address": "0x802c1bc8",
       "size": 52
+    },
+    {
+      "name": ".gnu.linkonce.t.offsetPtr__H1Z5SHAPE_RPX01i_v",
+      "address": "0x80279478",
+      "size": 24,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -147,6 +153,12 @@
       "address": "0x8005e4b0",
       "size": 500,
       "binding": 1
+    },
+    {
+      "name": "offsetPtr__H1Z5SHAPE_RPX01i_v",
+      "address": "0x80279478",
+      "size": 24,
+      "binding": 1
     }
   ],
   "externals": {
@@ -172,7 +184,6 @@
     "GetState__Q24EAGL11DrawGouraud": "0x801e840c",
     "_._Q24EAGL11DrawGouraud": "0x801e6228",
     "_._Q24EAGL12DrawTextured": "0x801e6ed8",
-    "offsetPtr__H1Z5SHAPE_RPX01i_v": "0x80279478",
     "__Q24EAGL3TARPC5SHAPE": "0x801e09cc",
     "SetClampMode__Q24EAGL3TARQ24EAGL9ClampMode": "0x801e0b6c",
     "Get__Q24EAGL6Device": "0x801db480",
