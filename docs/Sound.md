@@ -136,10 +136,10 @@ matching bytes in the explosion helpers or `CommitUpdate`.
 
 | Manifest | Functions | Address | Code bytes | Generated data |
 | --- | --- | --- | ---: | --- |
-| `sound_entry` | `SetEmitter`, `DoNotifyCallback` | `0x8015b8f4` | 176 | None |
-| `sound_entry_spatial` | `Calculate3D` | `0x8015ba60` | 272 | None |
-| `sound_entry_update` | `UpDateSoundParams` | `0x8015bb70` | 212 | None |
-| `sound_entry_volume` | `CalculateVolDistance` | `0x8015bc44` | 84 | 8 bytes at `0x802a9fe8` |
+| `sound_SoundEntry` | `SetEmitter`, `DoNotifyCallback` | `0x8015b8f4` | 176 | None |
+| `sound_SoundEntry` | `Calculate3D` | `0x8015ba60` | 272 | None |
+| `sound_SoundEntry` | `UpDateSoundParams` | `0x8015bb70` | 212 | None |
+| `sound_SoundEntry` | `CalculateVolDistance` | `0x8015bc44` | 84 | 8 bytes at `0x802a9fe8` |
 | `sound_SoundEntryPool` | `SoundEntryPool::Clear`, `AddEntry` | `0x80168720` | 364 | None |
 | `sound_soundschedule` | `SoundSchedule::AddSounds` | `0x8015a284` | 244 | None |
 
@@ -267,9 +267,9 @@ implementation is imported.
 
 | Manifest | Functions | Address | Code bytes | Generated data |
 | --- | --- | --- | ---: | --- |
-| `sound_entry` | `SoundEntry` destructor | `0x8015b1cc` | 120 | None |
-| `sound_entry` | `SoundEntry` copy constructor | `0x8015b420` | 60 | None |
-| `sound_entry` | `GetOpts` | `0x8015b9a4` | 188 | 12 bytes at `0x802a9fdc` |
+| `sound_SoundEntry` | `SoundEntry` destructor | `0x8015b1cc` | 120 | None |
+| `sound_SoundEntry` | `SoundEntry` copy constructor | `0x8015b420` | 60 | None |
+| `sound_SoundEntry` | `GetOpts` | `0x8015b9a4` | 188 | 12 bytes at `0x802a9fdc` |
 | `sound_SoundEntryBank` | `SoundEntryBank` copy constructor, `Clone` | `0x8015bc98` | 128 | None |
 | `sound_SoundEntryBank` | `Play` | `0x8015bd18` | 280 | 12 bytes at `0x802aa0b4` |
 | `sound_SoundEntryBank` | `IsFinished`, `SetFade`, `ResolveSlotNum`, `Stop` | `0x8015be30` | 236 | None |

@@ -1,12 +1,14 @@
-// AI-assisted reconstruction from GR8E69. See docs/research/audio-exact.md.
+// A sound to play or playing (SoundEntry.cpp): its settings from a table row, its position and its volume. AI-assisted
+// reconstruction from GR8E69; see docs/Sound.md and docs/research/audio-exact.md.
+#include "profile.h"
+#include <map>
+#include "GameObjects.h"
 #include "SoundManager.h"
 #include "SoundEvents.h"
-#include "SoundPlayOptions.h"
+#include "SND.h"
 #include <string.h>
 
 long long MathFunRandomI64(long long, long long);
-
-static const float defaultZero[] __attribute__((section(".rodata.defaults"), aligned(4))) = {0.0f};
 
 SoundEntry::SoundEntry() {
     field_00 = 0;
@@ -18,16 +20,16 @@ SoundEntry::SoundEntry() {
     field_14 = 4096;
     field_16 = 4096;
     pitch = 4096;
-    volume = defaultZero[0];
-    volumeLimit = defaultZero[0];
-    attenuation = defaultZero[0];
-    delay = defaultZero[0];
+    volume = 0.0f;
+    volumeLimit = 0.0f;
+    attenuation = 0.0f;
+    delay = 0.0f;
     field_4c = 0;
     emitter = 0;
-    distance = defaultZero[0];
+    distance = 0.0f;
     azimuth = 0;
     eventID = -12;
-    bussStep = defaultZero[0];
+    bussStep = 0.0f;
     bussStepReady = 0;
     field_84 = 0;
     field_88 = 0;
@@ -42,15 +44,15 @@ SoundEntry::SoundEntry() {
     fading = 0;
     fadeInSteps = 70;
     fadeOutSteps = 70;
-    currentVolume = defaultZero[0];
+    currentVolume = 0.0f;
     slotMode = 0;
-    field_cc = defaultZero[0];
+    field_cc = 0.0f;
     filterEnabled = 0;
     memset(bussCRCs, 0, sizeof(bussCRCs));
     int *parameter = params;
     for (int i = 3; i > 0; --i)
         *parameter++ = 0;
-    callbackDelta = defaultZero[0];
+    callbackDelta = 0.0f;
     SetEmitter(0);
 }
 
@@ -191,11 +193,13 @@ void SoundEntry::SetEmitter(const SoundEmitter *p) {
         p->Clone(emitter);
     } else emitter = 0;
 }
+
 // Descriptive helper; the original inline name is unknown.
 static inline int ShouldNotify(const SoundEntry &entry, SoundCBEventCode code) {
     if (entry.field_84) return (code & entry.field_88) != 0;
     return 0;
 }
+
 void SoundEntry::DoNotifyCallback(SoundCBEventCode code) {
     if (ShouldNotify(*this, code))
         ((void (*)(SoundEntry *, SoundCBEventCode))field_84)(this, code);
@@ -210,12 +214,53 @@ static inline unsigned char ConvertVolume(float v) {
     }
     return 127;
 }
+
 void SoundEntry::GetOpts(SNDPLAYOPTS &opts, float &v) {
     SNDplaysetdef(&opts);
     if (field_04 == 1) {
         v = CalculateVolDistance();
-        opts.short8 = azimuth;
+        opts.azimuth = azimuth;
     } else v = volume;
-    opts.byte0 = ConvertVolume(v);
-    opts.shortC = pitch;
+    opts.volume = ConvertVolume(v);
+    opts.pitchMult = pitch;
+}
+
+void SoundEntry::Calculate3D() {
+    int oldAzimuth = azimuth;
+    float oldDistance = distance;
+    if (emitter) {
+        if (emitter->GetObjRef() == 0 && emitter->GetType() == 0) {
+            if (looping) field_4c = 1;
+        } else {
+            azimuth = emitter->GetAzimuth();
+            distance = emitter->GetDistance();
+        }
+        if (oldDistance != distance) updates |= 2;
+        if (oldAzimuth != azimuth) updates |= 4;
+    }
+}
+
+int SoundEntry::UpDateSoundParams() {
+    int result = 0;
+    if (updates & 4) result = SND3dpos(handle, azimuth, 0);
+    if ((updates & 2) || (updates & 1)) {
+        if (spatial) currentVolume = CalculateVolDistance();
+        else currentVolume = volume;
+        SetNormSndVol(currentVolume);
+    }
+    if (updates & 8) SetSndPitch(pitch);
+    updates = 0;
+    return result;
+}
+
+float SoundEntry::CalculateVolDistance() {
+    float slope = volumeLimit * (attenuation * (1.0f / 30.0f));
+    float v;
+    if (!(distance <= 0.0f))
+        v = volumeLimit - slope * distance;
+    else
+        v = volume;
+    if (!(v < volumeLimit))
+        v = volumeLimit;
+    return v;
 }

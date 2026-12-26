@@ -1,36 +1,43 @@
 {
-  "id": "sound_entry",
+  "id": "sound_SoundEntry",
   "source": "src/sound/SoundEntry.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
+    "include/dolphin-sn",
     "include/newlib-compiler",
-    "include/newlib"
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
-  "strip_unused": false,
+  "strip_unused": true,
   "sections": [
     {
       "name": ".text",
       "address": "0x8015b098",
-      "size": 2504
-    },
-    {
-      "name": ".rodata.defaults",
-      "target_name": ".rodata",
-      "address": "0x802a9fc4",
-      "size": 4
+      "size": 3072
     },
     {
       "name": ".rodata",
-      "address": "0x802a9fc8",
-      "size": 32
+      "address": "0x802a9f00",
+      "size": 240
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10SoundEntry",
+      "address": "0x802ea930",
+      "size": 104,
+      "target_name": ".data"
     }
   ],
   "functions": [
@@ -81,18 +88,43 @@
       "address": "0x8015b9a4",
       "size": 188,
       "binding": 1
+    },
+    {
+      "name": "Calculate3D__10SoundEntry",
+      "address": "0x8015ba60",
+      "size": 272,
+      "binding": 1
+    },
+    {
+      "name": "UpDateSoundParams__10SoundEntry",
+      "address": "0x8015bb70",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "CalculateVolDistance__10SoundEntry",
+      "address": "0x8015bc44",
+      "size": 84,
+      "binding": 1
     }
   ],
   "externals": {
     "memset": "0x80266778",
-    "_vt.10SoundEntry": "0x802ea930",
     "__builtin_delete": "0x801a8990",
-    "MathFunRandomI64__Fxx": "0x801339dc",
     "__floatdisf": "0x8026c1e8",
+    "MathFunRandomI64__Fxx": "0x801339dc",
     "SNDplaysetdef": "0x8021f44c",
-    "CalculateVolDistance__10SoundEntry": "0x8015bc44"
+    "SND3dpos": "0x80218e18",
+    "__pure_virtual": "0x8026c80c"
   },
-  "discarded_functions": [],
+  "discarded_functions": [
+    "SetAzimuth__10SoundEntryi",
+    "SetCallback__10SoundEntryii",
+    "SetDistance__10SoundEntryf",
+    "SetPitch__10SoundEntryi",
+    "SetVolume__10SoundEntryf",
+    "WantsCallback__C10SoundEntryi"
+  ],
   "undefined_in_discarded_code": [],
   "original_file": "SoundEntry.cpp",
   "original_file_index": 1409

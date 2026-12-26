@@ -886,20 +886,6 @@ end_table _vt.13IDestructible
 
 # Sound and game
 
-begin_table _vt.10SoundEntry
-    method _._10SoundEntry
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-    method __pure_virtual
-end_table _vt.10SoundEntry
-
 begin_table _vt.14SoundEntryPool
     method _._14SoundEntryPool
 end_table _vt.14SoundEntryPool

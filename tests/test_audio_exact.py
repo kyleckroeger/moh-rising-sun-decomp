@@ -180,7 +180,7 @@ class AudioExact(unittest.TestCase):
                 self.assertEqual(run(Run(), case), run(Run(path), case))
 
     def test_entry(self):
-        self.check('sound_entry', entry, product([0, 1], [-1, 0, 7, None]))
+        self.check('sound_SoundEntry', entry, product([0, 1], [-1, 0, 7, None]))
 
     def test_generic_patch(self):
         self.check('sound_sgparse', generic_patch, [
