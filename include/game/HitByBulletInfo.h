@@ -13,7 +13,7 @@ struct BS_STRUCT_HitByBulletInfo_struct {
     int direction;    // +0x08; bullets give a quarter 0-3; blows and explosions give 1 if the object faces away from them.
     int bulletType;   // +0x0c
     int location;     // +0x10; the body part or shot location.
-    int unknown_14;
+    int hitCount;     // +0x14; a soldier counts the hits of one burst here.
     float offsetX, offsetY; // +0x18; the hit position relative to the object.
 };
 typedef char HitByBulletInfoSizeCheck[sizeof(BS_STRUCT_HitByBulletInfo_struct) == 32 ? 1 : -1];

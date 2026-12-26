@@ -48,8 +48,7 @@ struct ActorConstraints : public CClsnConstraintsBase {
     unsigned char unknown_4c[4];
     SClsnConstraint firstStorage[96], secondStorage[16];
     ActorContact actorStorage[16];
-    explicit ActorConstraints(ISceneNode *node) {
-        owner = node;
+    explicit ActorConstraints(ISceneNode *node) : CClsnConstraintsBase(node) {
         first.UseBuffer(firstStorage, 96);
         second.UseBuffer(secondStorage, 16);
         actors.UseBuffer(actorStorage, 16);

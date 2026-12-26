@@ -414,7 +414,7 @@ class TestOriginalAI(unittest.TestCase):
             self.assertEqual(r.trace, [(SCRIPT, 40, kind, 3, 1, 10)])
 
     def soldier_fixture(self):
-        r = self.hit_fixture("scene_SoldierBulletHit")
+        r = self.hit_fixture("scene_Soldier_object")
         r.wr(OBJ + 0x120, SCRIPT)
         r.wr(addr("g_bInMultiplayerMode"), 0)
         r.at("PlayImpactSound__FUsUsRC8CVector3b", lambda: 0)

@@ -13,25 +13,21 @@
 class CPlayerObject;
 struct LevelFileContentsStruct_;
 
-// The animation types a fragment sees; whole files that read the containers have the real ones.
-namespace EAGLAnim { class Skeleton; }
+#ifdef GAME_ANIMATION_TYPES
+#include "CharacterSkeleton.h"
+#else
+// Fragments do not read the containers that the real header needs.
 namespace EALA {
 class Task;
 namespace Character {
-#ifndef GAME_ANIMATION_TYPES
 class Skeleton {
   public:
     class Partition;
     int FindJoint(const char *) const;
 };
-class AimModifier {
-  public:
-    void Init(const EAGLAnim::Skeleton *, float, float, int, int, int);
-    void SetEnabled(bool);
-};
+}
+}
 #endif
-}
-}
 
 class CPlayerWeaponObject : public CAnimObject {
   public:

@@ -42,8 +42,6 @@ storage g_cScreenHeight
 storage g_pCamera
 storage angVelX
 storage angVelZ
-storage g_bHulkArms
-storage g_nextLipSyncSoldier
 storage _9CAIStatus.s_paioAttacker
 storage _9CAIStatus.s_pTarget
 storage g_bMathFunRandomSeeded

@@ -265,8 +265,7 @@ descriptive. These observations apply to the paths in these functions.
   impact sound 1 or 2 and samples the bullet velocity. The vector overload
   changes its argument and detaches after `BeginUpdate`. A zero return can
   also mean the ejected helmet does not stop bullets. `SetHelmetOffset`
-  only looks up the attachment. Both units verify their copy of `"head"`
-  against the eight bytes owned by `scene_SoldierCleanUp` at `0x8029f94c`.
+  only looks up the attachment.
 - `BindHeadMesh` assigns a by-value resource pointer at `+0xf78`. Its local
   view confines the inferred owning member and its destructor to that unit.
 
@@ -276,8 +275,7 @@ Multiplayer aiming copies the last seen position. Single-player aiming
 rotates `(-0.15, 0, -0.15)` and scales that offset by two divided by
 distance with a minimum distance of two. Switching from an empty slot only
 changes the slot index. Otherwise the low bit of the property at `+0x62`
-plus the side argument selects the hand. The unit verifies both
-hand strings against their shared storage in `scene_SoldierWeapons`.
+plus the side argument selects the hand.
 An explicit validity flag preserves the early return and hand selection
 in the compiled code. A null state selects the null string overload of
 `SetAuthoredTransitionState`. The pointer table's full extent remains unknown.
@@ -322,9 +320,7 @@ the client only on input. The live pose is applied in both directions.
 The four-byte bool serializer visits presence and visibility flags for
 the weapon and `JO_prop`, then ten behavior flags. Each serialized
 behavior is applied immediately. A restored three-bit team that differs
-from the trigger's `Team` raises event 377. The complete eight-byte
-`JO_prop` pool at `0x8029f7bc` is shared with `scene_SoldierWeapons`.
-Neither that pool nor the serializer's working storage adds code credit.
+from the trigger's `Team` raises event 377.
 
 `LipSyncFilterUpdate` accepts slots 0 through 31. An input callback
 receives the channel byte at filter offset `+0x1a`. A nonpositive result
@@ -622,7 +618,7 @@ for the related game’s collision and motion code.
   32 internal slots. They reset the minimum damage class in both records.
   All 452 code bytes and the four-byte constant match.
 
-`scene_SoldierBeginUpdate` at `0x800bd864` matches all 1,336 code bytes.
+`CSoldierObject::BeginUpdate` at `0x800bd864` matches all 1,336 code bytes.
 It checks teleport and fade state, updates weapons and lip sync and
 optionally expands shoulder descendants. The lip sync predicate compares
 the entire animation state word with 1. Returning a byte keeps the compiler
@@ -670,8 +666,7 @@ vertices in triangle-strip order are checked with stubbed graphics calls.
 `CSoldierObject::Init` matches all 3,452 bytes. The inline expression reset
 clears the current and pending times and rates before setting expression 4.
 The capsule and animated-volume paths converge on box, shadow, joint and
-partition setup. The gun and prop joint strings share the complete pools
-already owned by `scene_SoldierWeapons`.
+partition setup.
 
 `UpdateSingleAttachedObject` drops a child when its script queue identity
 has changed. Mounted player pitch uses the inverse of the base matrix at
@@ -720,13 +715,11 @@ addresses on opposite sides of the signed 32-bit boundary.
 
 ## Actor lifetimes
 
-The AI-assisted [moving node](../include/game/MovingNodeConstruction.h),
-[actor](../include/game/ActorConstruction.h),
-[soldier](../include/game/SoldierConstruction.h),
+The AI-assisted [actor](../include/game/AnimObject.h),
+[soldier](../include/game/SoldierObject.h),
 [bot](../include/game/AIBot.h) and
-[static object](../include/game/StaticObject.h) declarations describe the
-offsets and construction order visible in GR8E69. The construction headers serve
-only the constructor and destructor units; other code uses the class headers. The constructors install the
+[static object](../include/game/StaticObject.h) headers describe the
+offsets and construction order visible in GR8E69. The constructors install the
 primary table, the choreographer client table at +0x38 on animated actors,
 and the game object table at +0x40 on actors or +0x3c on static objects
 and [bullets](Bullets.md#bullet-lifetimes). Those stores establish

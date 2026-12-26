@@ -132,7 +132,7 @@ On the post-97 source the paired-pointer pattern reproduced the manually
 discovered `CCompartment::HideNodes` fix. In a separate sweep of the other
 317 comparison units, no automatic edit recovered another whole function.
 The slot pointer suggestion helped narrow the differences in
-`CSoldierObject::SetCurrentWeapon`. The [linked version](../src/scene/SoldierSetCurrentWeapon.cpp)
+`CSoldierObject::SetCurrentWeapon`. The [linked version](../src/scene/Soldier_object.cpp)
 uses a direct slot lookup and an explicit state validity flag.
 A smaller raw byte difference in `GetJoyPadMask` lowered
 objdiff similarity, so that suggestion was discarded.

@@ -6403,7 +6403,7 @@ void BIFunc_SetExpression(int **stack, void *object) {
     **stack = -1;
 }
 
-// Same timing fields as CSoldierObject::SetBlink in SoldierExpression.cpp.
+// Same timing fields as CSoldierObject::SetBlink in SoldierInlines.h.
 // GR8E69 inlines the stores in this wrapper.
 static inline void SetBlink(CSoldierObject *soldier, int state) {
     switch (state) {

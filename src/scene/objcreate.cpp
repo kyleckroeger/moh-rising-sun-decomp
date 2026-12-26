@@ -578,9 +578,9 @@ BSGO_Soldier *CreateGerman(TriggerObject *trigger, int value, int animation, boo
     go->proximityData[3] = 0;
     go->proximityData[2] = 0;
     go->scriptData.hitPoints = trigger->GetInt("HitPoints");
-    go->scriptData.value40 = 0;
-    go->scriptData.value44 = 0;
-    go->scriptData.value48 = 0;
+    go->scriptData.hasGag = 0;
+    go->scriptData.gag = 0;
+    go->scriptData.gagType = 0;
     go->scriptData.value4c = 0;
     go->scriptData.value50 = 2;
     go->scriptData.value3c = 1;

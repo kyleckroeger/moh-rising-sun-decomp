@@ -68,7 +68,7 @@ class SoldierState(unittest.TestCase):
                 values.append(r.fr(1))
             return values, r.rd(SOLDIER + 0x157C)
 
-        self.assertEqual(self.check('SoldierValues', run), ([1, 1, 3, 7, -0.75, 1.25, 0, 3.5], 0))
+        self.assertEqual(self.check('Soldier_object', run), ([1, 1, 3, 7, -0.75, 1.25, 0, 3.5], 0))
 
     def test_evasion(self):
         def run(r, name, level, roll, blocked, on_mesh):
@@ -92,7 +92,7 @@ class SoldierState(unittest.TestCase):
         for name, direction in [('DoDodgeLeft', 6), ('DoDodgeRight', 2)]:
             for level, roll, blocked, on_mesh in [(0, 33, 0, 1), (1, 33, 0, 1), (2, 98, 0, 0),
                                                   (2, 98, 0, 1), (2, 0, 1, 1)]:
-                value, calls = self.check('SoldierValues', run, name, level, roll, blocked, on_mesh)
+                value, calls = self.check('Soldier_object', run, name, level, roll, blocked, on_mesh)
                 attempt = not blocked and roll < (33, 66, 99)[level]
                 self.assertEqual(value, int(attempt and on_mesh))
                 self.assertEqual(('collision', direction, 1.0, 3) in calls, attempt)
@@ -116,7 +116,7 @@ class SoldierState(unittest.TestCase):
         for kind, team, other, friendly in [(None, 1, 1, 0), ('', 1, 1, 0), ('soldier', 1, 1, 1),
                                              ('soldier', 1, 2, 0), ('soldier', 0, 2, 0),
                                              ('soldier', 2, 0, 1), ('player', 1, 0, 1), ('player', 2, 0, 0)]:
-            calls = self.check('SoldierNearMiss', run, kind, team, other)
+            calls = self.check('Soldier_object', run, kind, team, other)
             self.assertEqual(calls, [(TIMER, 5, 50, SCRIPT, friendly, 1)])
 
     def test_save_state(self):
@@ -170,7 +170,7 @@ class SoldierState(unittest.TestCase):
                     r.rf(SOLDIER + 0x1584, 4), memory(r, DATA, 64))
 
         for reading, saved, equipped in product((0, 1), repeat=3):
-            calls, restored, team, pose, _ = self.check('SoldierSave', run, reading, saved, equipped)
+            calls, restored, team, pose, _ = self.check('Soldier_object', run, reading, saved, equipped)
             self.assertEqual(restored, reading)
             self.assertEqual(team, bytes([1 + reading]))
             self.assertEqual(('event', 377, 2, 0) in calls, bool(reading))
@@ -207,7 +207,7 @@ class SoldierState(unittest.TestCase):
 
         for slot, present, returned, samples in [(32, False, 2, 0), (1, False, 2, 0), (0, True, None, 1),
                                                  (31, True, 0, 2), (31, True, 1, 2938)]:
-            result, calls, state, peak, avg = self.check('SoldierLipSyncFilter', run, slot, present, returned, samples)
+            result, calls, state, peak, avg = self.check('Soldier_object', run, slot, present, returned, samples)
             self.assertEqual(result, 0 if returned == 0 else 2)
             if present and returned is not None:
                 self.assertEqual(calls[0], ('input', INPUT, 2, DATA, BUFFER, 3))

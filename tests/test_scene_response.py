@@ -122,7 +122,7 @@ class SceneResponse(unittest.TestCase):
                     results.append(value)
             return results
 
-        self.check('scene_BumpType', execute)
+        self.check('scene_Soldier_object', execute)
 
     def test_thrown_reflection_restitution_and_friction(self):
         def execute(r):

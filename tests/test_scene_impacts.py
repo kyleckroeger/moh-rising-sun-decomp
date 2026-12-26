@@ -427,7 +427,7 @@ class SceneImpacts(unittest.TestCase):
                                        ('enable',), ('pre',), ('disable',)])
             return r.trace
 
-        self.check('scene_SoldierBeginUpdate', execute)
+        self.check('scene_Soldier_object', execute)
 
     def test_soldier_lipsynch_state_transitions(self):
         def execute(r):
@@ -443,7 +443,7 @@ class SceneImpacts(unittest.TestCase):
                                        ('enable',), ('pre',), ('pre',), ('disable',)])
             return r.trace
 
-        self.check('scene_SoldierBeginUpdate', execute)
+        self.check('scene_Soldier_object', execute)
 
     def test_soldier_shoulder_descendants_and_cached_indices(self):
         def execute(r):
@@ -485,7 +485,7 @@ class SceneImpacts(unittest.TestCase):
                                        ('find', 'JO_shoulder_L'), ('pre',)])
             return memory(r, DST, 64 * len(parents)), r.trace
 
-        self.check('scene_SoldierBeginUpdate', execute)
+        self.check('scene_Soldier_object', execute)
 
     @staticmethod
     def matrix_calls(r):
@@ -622,7 +622,7 @@ class SceneImpacts(unittest.TestCase):
             self.assertEqual(r.trace[-2:], [('matrix', 2), ('draw', PLAYER)])
             return r.trace
 
-        self.check('scene_SoldierDrawMuzzleFlash', execute)
+        self.check('scene_Soldier_object', execute)
 
     def test_shell_joint_and_velocity_override(self):
         def execute(r):

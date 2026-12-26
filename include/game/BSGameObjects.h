@@ -50,18 +50,27 @@ class BSGO_Soldier : public BSGO_Basic {
     virtual void *GetProximityData() { return proximityData; }
     static void *operator new(unsigned int);
     static void operator delete(void *);
-    // Script data view: CreateGerman fills these; the fields' meanings are unknown except the first.
-    struct {
-        float hitPoints;   // +0x14
-        void *scriptState; // +0x18; filled by CreateBSObject.
-        unsigned char unknown_1c[0x3c - 0x1c];
-        int value3c;       // +0x3c
-        int value40;       // +0x40
-        int value44;       // +0x44
-        int value48;       // +0x48
-        int value4c;       // +0x4c
-        int value50;       // +0x50
-        unsigned char unknown_54[0xe4 - 0x54];
+    // What the soldier's script reads and writes. CreateGerman fills part of it; names are inferred from use.
+    struct ScriptData {
+        float hitPoints;       // +0x14
+        void *scriptState;     // +0x18; filled by CreateBSObject.
+        unsigned char unknown_1c[0x30 - 0x1c];
+        int canEvade;          // +0x30; the dodge and back-away values are 0 without it.
+        unsigned char unknown_34[0x3c - 0x34];
+        int value3c;           // +0x3c; saved with the soldier.
+        int hasGag;            // +0x40; the saved gag, its type and its place are only used while this is set.
+        int gag;               // +0x44
+        int gagType;           // +0x48
+        int value4c;           // +0x4c; set after a save is loaded.
+        int value50;           // +0x50; saved with the gag.
+        unsigned char unknown_54[0x58 - 0x54];
+        int dodgeLevel;        // +0x58; 0, 1 and 2 give a 33, 66 and 99 percent chance.
+        unsigned char unknown_5c[0x78 - 0x5c];
+        int weaponAction;      // +0x78; 2 means bolt action.
+        unsigned char unknown_7c[0xc8 - 0x7c];
+        int needToReload;      // +0xc8
+        float storedTurnAngle; // +0xcc
+        unsigned char unknown_d0[0xe4 - 0xd0];
     } scriptData;
     WeakPtr<CSoldierObject, 8> target; // +0xe4
     int proximityData[4];              // +0xfc

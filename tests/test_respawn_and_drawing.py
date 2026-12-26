@@ -245,7 +245,7 @@ class RespawnAndDrawing(unittest.TestCase):
                                  [(False, True), (True, True), (False, False), (True, False)])
             return r.trace
 
-        self.check('scene_SoldierDrawFlag', execute)
+        self.check('scene_Soldier_object', execute)
 
     def test_soldier_draw_pose_guard_and_shadow(self):
         def execute(r):
@@ -266,7 +266,7 @@ class RespawnAndDrawing(unittest.TestCase):
             self.assertEqual(r.trace[-1][1], MATRIX)
             return r.trace
 
-        self.check('scene_SoldierDraw', execute)
+        self.check('scene_Soldier_object', execute)
 
     def test_character_initialization_with_existing_partitions(self):
         def execute(r):
@@ -304,7 +304,7 @@ class RespawnAndDrawing(unittest.TestCase):
             self.assertEqual(sum(t[0].startswith('AddPose') for t in r.trace), modifiers)
             return r.trace, memory(r, OBJ, 0x1620), memory(r, BOX, 256)
 
-        for unit, suffix, modifiers in [('scene_SoldierInit', '14CSoldierObject', 3),
+        for unit, suffix, modifiers in [('scene_Soldier_object', '14CSoldierObject', 3),
                                         ('animplayer', '15CAnimatedPlayer', 1)]:
             with self.subTest(unit=unit):
                 self.check(unit, execute)

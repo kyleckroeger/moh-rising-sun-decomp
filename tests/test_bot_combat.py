@@ -421,7 +421,7 @@ class BotCombat(unittest.TestCase):
             self.assertEqual(r.rd(BOT + 0x154), OTHER)
             return r.trace, memory(r, BOT, 0x2000)
 
-        self.check('scene_SoldierUpdateAI', execute)
+        self.check('scene_Soldier_object', execute)
 
     def test_collision_directions_and_height_probes(self):
         def execute(r):

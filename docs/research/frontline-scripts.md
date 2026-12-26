@@ -49,7 +49,7 @@ The table omits the `BIFunc_` prefix on built-ins.
 - `SetMood` selects the facial expression, jaw motion and blink state,
   preserving the number and order of random draws. Mood 2 reads an
   expression word at soldier offset `+0x10e8`. `SetBlinkState` inlines
-  the timing fields also used in `src/scene/SoldierExpression.cpp`.
+  the timing fields also used in `include/game/SoldierInlines.h`.
 - `GetSoundInfo` queries azimuth, integer distance, weapon sound type or
   scaled speed. Mission 4 level 2 adds 0.16 to both path speeds used in
   the ratio for path states above 1. The velocity fallback multiplies by

@@ -33,10 +33,10 @@ both mixed update schedules.
 
 ### Why credit disappears
 
-The [soldier collision handler](../../src/scene/SoldierBulletHit.cpp#L75-L87) starts a
+The [soldier collision handler](../../src/scene/Soldier_object.cpp#L1163-L1175) starts a
 0.25-second timer on a shotgun contact. While positive it groups other projectiles
 hitting this soldier, even across shooters and weapons. The [credit
-condition](../../src/scene/SoldierBulletHit.cpp#L135-L140) runs after the event and
+condition](../../src/scene/Soldier_object.cpp#L1223-L1228) runs after the event and
 requires a count of at most one. Gunny's pellet takes the first position without earning
 player credit. The player's bullet gets position two.
 
@@ -64,7 +64,7 @@ placed pickups for a [live replay](#live-replay).
   second. Each schedule has 30 updates. The first seven are
   `2 2 2 3 2 2 2` or `2 2 2 2 3 2 2`, followed by 23 updates of two ticks. The first leaves about −7.45 × 10⁻⁹
   seconds at tick 15 and clears the group on the next update. The second lands at zero,
-  where the [update](../../src/scene/SoldierBeginUpdate.cpp#L85-L90) leaves the previous
+  where the [update](../../src/scene/Soldier_object.cpp#L839-L844) leaves the previous
   count intact. The second shell loses credit even at 601 ticks. Three pellets per shell
   gave the same result. Steady 30 and 60 Hz updates cleared the group before the next
   shell at tick 62. Ordinary bullets still count at exact zero.

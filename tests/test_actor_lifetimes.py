@@ -193,14 +193,14 @@ class ActorLifetimes(unittest.TestCase):
         self.assertEqual([p[1] for p in calls], [OBJ + i for i in (676, 320, 136, 84, 0)])
 
     def test_soldier(self):
-        result, calls, vectors, words, _ = self.check('scene_SoldierConstructor', init_soldier)
+        result, calls, vectors, words, _ = self.check('scene_Soldier_object', init_soldier)
         self.assertEqual(result, OBJ)
         self.assertEqual(vectors, [(OBJ + 912, 96, 0), (OBJ + 2448, 16, 0), (OBJ + 2704, 16, 0)])
         self.assertEqual([c[2] for c in calls if c[0] == 'modifier'], [OBJ + 4392, OBJ + 4392, OBJ + 4400])
         self.assertEqual(words, [OBJ, 32, 31, addr('LipSyncFilterInit__14CSoldierObjectPvii'),
                                  addr('LipSyncFilterUpdate__14CSoldierObjectPviT1T1i'),
                                  addr('LipSyncFilterRestore__14CSoldierObjectPv')])
-        calls, refs, _ = self.check('scene_SoldierDestructor', drop_soldier)
+        calls, refs, _ = self.check('scene_Soldier_object', drop_soldier)
         self.assertEqual(refs, 1)
         self.assertEqual(calls[1:3], [('delete', LOCAL, 3), ('delete', WORLD, 3)])
         self.assertEqual([c[1] for c in calls if c[0] == 'DWI_free'], [BLOCKS + i for i in (5, 4, 3, 2, 0)])

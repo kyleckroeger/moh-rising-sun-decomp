@@ -286,7 +286,5 @@ void AimModifier::ModifyPose(float step, float *pose) {
         }
     }
 }
-
-AimModifier::~AimModifier() {}
 } // namespace Character
 } // namespace EALA

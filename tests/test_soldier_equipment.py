@@ -40,7 +40,7 @@ class SoldierEquipment(unittest.TestCase):
         for old, new, counts in [(WEAPON, OTHER, (0, 2)), (WEAPON, 0, (0, 2)),
                                  (OTHER, OTHER, (1, 1)), (0, OTHER, (1, 2))]:
             with self.subTest(old=old, new=new):
-                self.check('scene_SoldierBindHeadMesh', run)
+                self.check('scene_Soldier_object', run)
 
     def test_fire_current(self):
         def run(r):
@@ -80,7 +80,7 @@ class SoldierEquipment(unittest.TestCase):
 
         for valid, method, reload, success in [(0, 1, 0, 1), (1, 1, 1, 1), (1, 2, 0, 0)]:
             with self.subTest(valid=valid, method=method):
-                self.check('scene_SoldierFireCurrent', run)
+                self.check('scene_Soldier_object', run)
 
     def test_aim_target(self):
         def run(r):
@@ -102,7 +102,7 @@ class SoldierEquipment(unittest.TestCase):
         for multiplayer, distance, expected in [(1, 0, (11, 12, 13)), (0, 0, (-0.15, 0, -0.15)),
                                                 (0, 4, (-0.075, 4, -0.075))]:
             with self.subTest(multiplayer=multiplayer, distance=distance):
-                self.check('scene_SoldierAimTarget', run)
+                self.check('scene_Soldier_object', run)
 
     def test_switch_weapon(self):
         def run(r):
@@ -144,7 +144,7 @@ class SoldierEquipment(unittest.TestCase):
             (0, 0, 1, 0, 0), (OTHER, 1, 1, 0, 8), (OTHER, 0, 0, 1, 0), (OTHER, -1, 0, 0, 0),
         ]:
             with self.subTest(old=old, side=side):
-                self.check('scene_SoldierSetCurrentWeapon', run)
+                self.check('scene_Soldier_object', run)
 
     def test_player_properties(self):
         def run(r):

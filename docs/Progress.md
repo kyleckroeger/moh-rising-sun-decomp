@@ -215,11 +215,11 @@ Several fragments of one original ProDG file can emit the same literal pool.
 For example, the two geometry computations' lifetime units in EAGL use the same names. The owner declares its complete `.rodata` section.
 Each other emitter adds `"shared_from": "eagl_gouraud_lifetime"` to the identical
 section declaration. A copy may also occupy a complete named read-only
-subsection with `target_name` set to `.rodata`, as in `scene_SoldierSave`.
+subsection with `target_name` set to `.rodata`, as in `player_init`.
 Its extent must equal the owner's entire pool. When the owner also emits
 that named subsection, the complete section declarations must agree except
-for `shared_from`. For example, `scene_SoldierWeapons` owns the attachment
-names used by `scene_SoldierInit` and `scene_SoldierSave`.
+for `shared_from`. For example, `player_set_mounted` owns the muzzle
+name used by `player_init`.
 Both units must identify the same original file record,
 category, compiler, flags and include paths. Every compiled copy must match the
 original bytes. Only the owner's copy enters the image and data totals.

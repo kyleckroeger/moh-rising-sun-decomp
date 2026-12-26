@@ -1,0 +1,1014 @@
+{
+  "id": "scene_Soldier_object",
+  "source": "src/scene/Soldier_object.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800bb104",
+      "size": 33000
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029f680",
+      "size": 2408
+    },
+    {
+      "name": ".data",
+      "address": "0x802c2630",
+      "size": 40
+    },
+    {
+      "name": ".bss",
+      "address": "0x80306bd0",
+      "size": 1312,
+      "type": 8
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.14CSoldierObject.Q34EALA9Character19ChoreographerClient",
+      "address": "0x802e5400",
+      "size": 120,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.14CSoldierObject.11IGameObject",
+      "address": "0x802e5478",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.14CSoldierObject",
+      "address": "0x802e5498",
+      "size": 920,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q214CSoldierObject12LookAtClient",
+      "address": "0x802e5830",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q214CSoldierObject9AimClient",
+      "address": "0x802e5850",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.Q214CSoldierObject17AimModifierClient",
+      "address": "0x802e5870",
+      "size": 32,
+      "target_name": ".data"
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295a38",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "GetTMLocalToWorld__CQ214CSoldierObject17AimModifierClientRQ24EAGL9Transform",
+      "address": "0x800bb104",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "GetTarget__CQ214CSoldierObject9AimClientR6COORD3",
+      "address": "0x800bb13c",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "GetTarget__CQ214CSoldierObject12LookAtClientR6COORD3",
+      "address": "0x800bb1ac",
+      "size": 180,
+      "binding": 1
+    },
+    {
+      "name": "InitClass__14CSoldierObject",
+      "address": "0x800bb260",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "__14CSoldierObject",
+      "address": "0x800bb304",
+      "size": 872,
+      "binding": 1
+    },
+    {
+      "name": "Init__14CSoldierObject",
+      "address": "0x800bb66c",
+      "size": 3452,
+      "binding": 1
+    },
+    {
+      "name": "InitAI__14CSoldierObject",
+      "address": "0x800bc3e8",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "InitAI2__14CSoldierObject",
+      "address": "0x800bc424",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "GetAIObject__14CSoldierObject",
+      "address": "0x800bc48c",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_._14CSoldierObject",
+      "address": "0x800bc494",
+      "size": 624,
+      "binding": 1
+    },
+    {
+      "name": "CleanUp__14CSoldierObject",
+      "address": "0x800bc704",
+      "size": 272,
+      "binding": 1
+    },
+    {
+      "name": "RemoveWeapons__14CSoldierObject",
+      "address": "0x800bc814",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "SetFaceAnimationState__14CSoldierObjectUsi",
+      "address": "0x800bc930",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "UpdateAnimation__14CSoldierObjectf",
+      "address": "0x800bc948",
+      "size": 444,
+      "binding": 1
+    },
+    {
+      "name": "DrawTeamFlag__14CSoldierObjectR12CDrawContextPPv",
+      "address": "0x800bcb04",
+      "size": 1024,
+      "binding": 1
+    },
+    {
+      "name": "ShouldDrawFlag__14CSoldierObjectR12CDrawContext",
+      "address": "0x800bcf04",
+      "size": 224,
+      "binding": 1
+    },
+    {
+      "name": "Draw__14CSoldierObjectR12CDrawContext",
+      "address": "0x800bcfe4",
+      "size": 1276,
+      "binding": 1
+    },
+    {
+      "name": "DrawMuzzleFlash__14CSoldierObjectR12CDrawContextP7CWeaponb",
+      "address": "0x800bd4e0",
+      "size": 900,
+      "binding": 1
+    },
+    {
+      "name": "BeginUpdate__14CSoldierObjectf",
+      "address": "0x800bd864",
+      "size": 1336,
+      "binding": 1
+    },
+    {
+      "name": "UpdateAI__14CSoldierObjectf",
+      "address": "0x800bdd9c",
+      "size": 828,
+      "binding": 1
+    },
+    {
+      "name": "AttemptUpdate__14CSoldierObjectf",
+      "address": "0x800be0d8",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "CommitUpdate__14CSoldierObject",
+      "address": "0x800be148",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "UpdateLocalBoundingVolume__14CSoldierObjectQ210ISceneNode11EVolumeTypeRC8CVector3T2",
+      "address": "0x800be20c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetLocalBoundingVolume__C14CSoldierObjectQ210ISceneNode11EVolumeType",
+      "address": "0x800be240",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "GetWorldBoundingVolume__C14CSoldierObjectQ210ISceneNode11EVolumeType",
+      "address": "0x800be2a4",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "BumpType__F7EClsnIdT0",
+      "address": "0x800be308",
+      "size": 384,
+      "binding": 0
+    },
+    {
+      "name": "UpdateCollisionVolumes__14CSoldierObject",
+      "address": "0x800be488",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "Constrain__14CSoldierObjectf",
+      "address": "0x800be4d4",
+      "size": 400,
+      "binding": 1
+    },
+    {
+      "name": "OnCollision__14CSoldierObjectRC10CCollision",
+      "address": "0x800be664",
+      "size": 1272,
+      "binding": 1
+    },
+    {
+      "name": "SetAttachedLight__14CSoldierObjectP6CLightRC8CVector3",
+      "address": "0x800beb5c",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "AddWeapon__14CSoldierObjectiii",
+      "address": "0x800bebec",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "GetLookMatrix__14CSoldierObjectR7CMatrix",
+      "address": "0x800bec88",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "HandleBulletCollision__14CSoldierObjectP7CBulletRC10CCollision",
+      "address": "0x800bed0c",
+      "size": 2548,
+      "binding": 1
+    },
+    {
+      "name": "EjectHelmet__14CSoldierObjectP7CBulletRC10CCollision",
+      "address": "0x800bf700",
+      "size": 456,
+      "binding": 1
+    },
+    {
+      "name": "EjectHelmet__14CSoldierObjectR8CVector3",
+      "address": "0x800bf8c8",
+      "size": 384,
+      "binding": 1
+    },
+    {
+      "name": "GetBulletEmitterMatrix__14CSoldierObjectR7CMatrix",
+      "address": "0x800bfa48",
+      "size": 188,
+      "binding": 1
+    },
+    {
+      "name": "FireWeapon__14CSoldierObjectiRC8CVector3T2fb",
+      "address": "0x800bfb04",
+      "size": 1344,
+      "binding": 1
+    },
+    {
+      "name": "FireCurrentWeapon__14CSoldierObjectf11EFireMethod",
+      "address": "0x800c0044",
+      "size": 480,
+      "binding": 1
+    },
+    {
+      "name": "FireMMG__14CSoldierObjectP13CStaticObject",
+      "address": "0x800c0224",
+      "size": 864,
+      "binding": 1
+    },
+    {
+      "name": "GetAttachPoint__14CSoldierObjectPCc",
+      "address": "0x800c0584",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "AttachObject__14CSoldierObjectiPci",
+      "address": "0x800c0630",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "GetAttachedObjectAt__14CSoldierObjectPc",
+      "address": "0x800c0724",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "AttachObject__14CSoldierObjectP13CStaticObjectPci",
+      "address": "0x800c0784",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "DetachObject__14CSoldierObjectPc",
+      "address": "0x800c08cc",
+      "size": 184,
+      "binding": 1
+    },
+    {
+      "name": "AttachMesh__14CSoldierObjectP11CStaticMeshPci",
+      "address": "0x800c0984",
+      "size": 260,
+      "binding": 1
+    },
+    {
+      "name": "DetachMesh__14CSoldierObjectPc",
+      "address": "0x800c0a88",
+      "size": 88,
+      "binding": 1
+    },
+    {
+      "name": "SetHelmetOffset__14CSoldierObjectRC8CVector3",
+      "address": "0x800c0ae0",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "GetAttachPointMatrix__14CSoldierObjectPcP7CMatrix",
+      "address": "0x800c0b08",
+      "size": 72,
+      "binding": 1
+    },
+    {
+      "name": "OnSwordDraw__14CSoldierObject",
+      "address": "0x800c0b50",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "OnSwordSheath__14CSoldierObject",
+      "address": "0x800c0ba0",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "SetBulletEmitter__14CSoldierObjectP13CStaticObjectPc",
+      "address": "0x800c0bf0",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "FadeOut__14CSoldierObjectf",
+      "address": "0x800c0d38",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "FadeValue__C14CSoldierObject",
+      "address": "0x800c0d88",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "GetAimTarget__C14CSoldierObjectR8CVector3",
+      "address": "0x800c0dac",
+      "size": 544,
+      "binding": 1
+    },
+    {
+      "name": "EnableAimModifier__14CSoldierObjectb",
+      "address": "0x800c0fcc",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "EnablePropAimModifier__14CSoldierObjectb",
+      "address": "0x800c1020",
+      "size": 84,
+      "binding": 1
+    },
+    {
+      "name": "ResumeAimModifier__14CSoldierObject",
+      "address": "0x800c1074",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "ResumePropAimModifier__14CSoldierObject",
+      "address": "0x800c108c",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "SetHeadTrackPlayer__14CSoldierObjectb",
+      "address": "0x800c10a4",
+      "size": 56,
+      "binding": 1
+    },
+    {
+      "name": "SetHeadTrans__14CSoldierObjectb",
+      "address": "0x800c10dc",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "EnableSkeletalPartition__14CSoldierObjectQ214CSoldierObject9Partition",
+      "address": "0x800c1110",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "DisableSkeletalPartition__14CSoldierObjectQ214CSoldierObject9Partition",
+      "address": "0x800c1160",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "BindHeadMesh__14CSoldierObjectGQ34EALA8Resourcet7Pointer1ZQ34EALA9Character4Mesh",
+      "address": "0x800c11b0",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "Destroy__14CSoldierObject",
+      "address": "0x800c1274",
+      "size": 92,
+      "binding": 1
+    },
+    {
+      "name": "SpecifyTurnAngle__14CSoldierObjectf",
+      "address": "0x800c12d0",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "GetLipsynchBlendWeight__14CSoldierObject",
+      "address": "0x800c12e0",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "SetLipsynchBlendWeight__14CSoldierObjectf",
+      "address": "0x800c132c",
+      "size": 116,
+      "binding": 1
+    },
+    {
+      "name": "GetValue__14CSoldierObjectPCc",
+      "address": "0x800c13a0",
+      "size": 2184,
+      "binding": 1
+    },
+    {
+      "name": "OnLocomotionEnd__14CSoldierObject",
+      "address": "0x800c1c28",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetAnimationState__14CSoldierObjectPCciQ214CSoldierObject9Partition",
+      "address": "0x800c1c2c",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "SetAnimationState__14CSoldierObjectPCci",
+      "address": "0x800c1d08",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "SetAnimationState__14CSoldierObjectPCcPQ24EALA4Task",
+      "address": "0x800c1d6c",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "LineAlmostCollided__C14CSoldierObjectP7CBullet",
+      "address": "0x800c1dd0",
+      "size": 516,
+      "binding": 1
+    },
+    {
+      "name": "SerializeSaveData__14CSoldierObject",
+      "address": "0x800c1fd4",
+      "size": 1924,
+      "binding": 1
+    },
+    {
+      "name": "SetCurrentGag__14CSoldierObjectii",
+      "address": "0x800c2758",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "SaveGagState__14CSoldierObject",
+      "address": "0x800c2788",
+      "size": 204,
+      "binding": 1
+    },
+    {
+      "name": "IsInAnyOtherCompartment__14CSoldierObjecti",
+      "address": "0x800c2854",
+      "size": 212,
+      "binding": 1
+    },
+    {
+      "name": "EvaluateScript__14CSoldierObjectPCcUiT1",
+      "address": "0x800c2928",
+      "size": 32,
+      "binding": 1
+    },
+    {
+      "name": "LipSyncFilterInit__14CSoldierObjectPvii",
+      "address": "0x800c2948",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "LipSyncFilterRestore__14CSoldierObjectPv",
+      "address": "0x800c2a0c",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "LipSyncFilterUpdate__14CSoldierObjectPviT1T1i",
+      "address": "0x800c2a70",
+      "size": 436,
+      "binding": 1
+    },
+    {
+      "name": "GetLipSyncFilterDef__14CSoldierObject",
+      "address": "0x800c2c24",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "SetCurrentWeapon__14CSoldierObjectiib",
+      "address": "0x800c2c2c",
+      "size": 444,
+      "binding": 1
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x800c2de8",
+      "size": 168,
+      "binding": 0
+    },
+    {
+      "name": "GetAIDoodad__14CSoldierObject",
+      "address": "0x800c2e90",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetAIDoodad__C14CSoldierObject",
+      "address": "0x800c2e98",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "AsSoldierObject__14CSoldierObject",
+      "address": "0x800c2ea0",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "AsSoldierObject__C14CSoldierObject",
+      "address": "0x800c2ea4",
+      "size": 4,
+      "binding": 1
+    },
+    {
+      "name": "SetUpperTranslation__14CSoldierObjectRC8CVector3",
+      "address": "0x800c2ea8",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "SetUpperXAngleDifference__14CSoldierObjectff",
+      "address": "0x800c2ef4",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "SetUpperZAngleDifference__14CSoldierObjectff",
+      "address": "0x800c2f00",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "IsCurrentWeaponReloading__C14CSoldierObject",
+      "address": "0x800c2f0c",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentWeaponType__C14CSoldierObject",
+      "address": "0x800c2f38",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "GetCurrentWeapon__C14CSoldierObject",
+      "address": "0x800c2f6c",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "GetWeapon__C14CSoldierObjecti",
+      "address": "0x800c2f80",
+      "size": 16,
+      "binding": 1
+    },
+    {
+      "name": "SetExpression__14CSoldierObject15EExpressionTypef",
+      "address": "0x800c2f90",
+      "size": 176,
+      "binding": 1
+    },
+    {
+      "name": "SetBlink__14CSoldierObjecti",
+      "address": "0x800c3040",
+      "size": 384,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I.GetTMLocalToWorld__CQ214CSoldierObject17AimModifierClientRQ24EAGL9Transform",
+      "address": "0x800c31c0",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "g_scene": "0x803e6d90",
+    "GetPlayer__C6CScenei": "0x8014ac08",
+    "Init__Q24EAGL12DrawTextured": "0x801e6fec",
+    "GetState__Q24EAGL12DrawTextured": "0x801e84fc",
+    "SetPrimitiveType__Q24EAGL12GeoPrimStateQ24EAGL13PrimitiveType": "0x801df198",
+    "SetShading__Q24EAGL12GeoPrimStateQ24EAGL7Shading": "0x801df1d8",
+    "SetTextureEnable__Q24EAGL12GeoPrimStateb": "0x801df228",
+    "SetAlphaBlendMode__Q24EAGL12GeoPrimStateQ24EAGL14AlphaBlendMode": "0x801df1f8",
+    "SetTransparencyMethod__Q24EAGL12GeoPrimStateQ24EAGL18TransparencyMethod": "0x801df238",
+    "SetZWritesEnable__Q24EAGL21GeoPrimStateExtensionb": "0x801df2d0",
+    "SetDepthTestMethod__Q24EAGL12GeoPrimStateQ24EAGL15DepthTestMethod": "0x801df1ec",
+    "SetAlphaCompareValue__Q24EAGL12GeoPrimStatei": "0x801df210",
+    "SetCullEnable__Q24EAGL12GeoPrimStateb": "0x801df1e0",
+    "__11CAnimObject": "0x800a24f0",
+    "__16CAISoldierDoodad": "0x800d7620",
+    "DWI_free": "0x801a8894",
+    "_7CMatrix.s_ClassInit": "0x802c2100",
+    "InitClass__7CMatrix": "0x8007a9b4",
+    "_vt.10CVolSphere": "0x802e9520",
+    "__18CObjectFadeManager": "0x8006c220",
+    "__16CCharacterShadow": "0x800678a8",
+    "__14CJawController": "0x800d3588",
+    "__Q34EALA9Character11AimModifierPQ44EALA9Character11AimModifier6Client": "0x8007d4c4",
+    "__Q211CAnimObject9StateDone": "0x800a5c94",
+    "MUTEX_create": "0x80217f28",
+    "Init__11CAnimObject": "0x800a2654",
+    "rand": "0x80265c98",
+    "SetMotionType__14CJawController8EJawType": "0x800d37a4",
+    "memset": "0x80266778",
+    "g_bInMultiplayerMode": "0x802c1b30",
+    "__builtin_new": "0x801a8910",
+    "_vt.11CVolCapsule": "0x802e9940",
+    "AllocateAnimatedVolume__Fv": "0x8012b574",
+    "__15CAnimatedVolume": "0x8013e24c",
+    "AllocateBoxVolume__Fv": "0x8012b5cc",
+    "SetRight__7CMatrixRC8CVector3": "0x8007ae28",
+    "SetFront__7CMatrixRC8CVector3": "0x8007ae44",
+    "SetUp__7CMatrixRC8CVector3": "0x8007ae60",
+    "SetPos__7CMatrixRC8CVector3": "0x8007ae7c",
+    "SetShadowCaster__16CCharacterShadowP11CAnimObject": "0x80067d14",
+    "g_WeaponFactory": "0x803e6d40",
+    "CreateWeapon__14CWeaponFactoryiP10ISceneNodei": "0x8014f030",
+    "FindJoint__CQ34EALA9Character8SkeletonPCc": "0x800826a4",
+    "Init__Q34EALA9Character11AimModifierPCQ28EAGLAnim8Skeletonffiii": "0x8007d58c",
+    "AddPoseModifier__Q34EALA9Character13ChoreographerPQ44EALA9Character13Choreographer12PoseModifier": "0x8007fee0",
+    "Initialized__CQ44EALA9Character8Skeleton9Partition": "0x800820f4",
+    "Initialize__Q44EALA9Character8Skeleton9PartitionPCQ34EALA9Character8Skeletonib": "0x8008205c",
+    "__apl__Q44EALA9Character8Skeleton9PartitionPCc": "0x8008210c",
+    "__co__CQ44EALA9Character8Skeleton9Partition": "0x80082158",
+    "_vt.Q44EALA9Character8Skeleton9Partition": "0x802e3010",
+    "Init__16CAISoldierDoodadP14CSoldierObject": "0x800d7744",
+    "GetAIObject__C16CAISoldierDoodad": "0x800d7864",
+    "SetSoldierObject__16CAISoldierObjectP14CSoldierObject": "0x800dd6b4",
+    "RegisterWithAI__7CWeapon": "0x8014b8b0",
+    "MUTEX_destroy": "0x80217f50",
+    "_vt.Q34EALA9Character11AimModifier": "0x802e2e80",
+    "_._16CCharacterShadow": "0x80067918",
+    "_._16CAISoldierDoodad": "0x800d765c",
+    "_._11CAnimObject": "0x800a324c",
+    "FreeBoxVolume__FPv": "0x8012b624",
+    "DeallocateStaticObject__20CStaticObjectFactoryP13CStaticObject": "0x800cd820",
+    "CleanUp__16CAISoldierDoodad": "0x800d780c",
+    "Release__16CCharacterShadow": "0x8006774c",
+    "IsNodeInScene__C6CScenePC10ISceneNode": "0x8014ac34",
+    "Remove__6CSceneR10ISceneNode": "0x80146e9c",
+    "DestroyWeapon__14CWeaponFactoryP7CWeapon": "0x8014f470",
+    "UpdateAnimation__11CAnimObjectf": "0x800a3428",
+    "MathFunRandomReal__Fff": "0x80133a54",
+    "Update__14CJawControllerf": "0x800d35e4",
+    "g_bMPEndLevel": "0x803e7570",
+    "g_pAlliedIcon": "0x802c52e8",
+    "g_pJapaneseIcon": "0x802c52ec",
+    "sqrtf": "0x80270538",
+    "PreTranslate__7CMatrixRC8CVector3": "0x8007ae98",
+    "SetTexture__Q24EAGL12DrawTexturedPQ24EAGL3TAR": "0x801e7bf0",
+    "SetModelMatrix__Q24EAGL12DrawTexturedRC7MATRIX4": "0x801e8504",
+    "Begin__Q24EAGL12DrawTexturedQ24EAGL13PrimitiveType": "0x801e7578",
+    "AddVertex__Q24EAGL12DrawTexturedRC6COORD3RCQ24EAGL6ColourRC6COORD2": "0x801e7974",
+    "End__Q24EAGL12DrawTextured": "0x801e772c",
+    "InternalFlush__Q24EAGL12DrawTextured": "0x801e8414",
+    "g_bTeamDM": "0x802c1b34",
+    "g_cheats": "0x802f98e4",
+    "AddCommand__12CDrawContext11ERenderBinsRC11DrawCommand": "0x8012ea14",
+    "DebugMsg__FPCce": "0x80279094",
+    "AreFading__18CObjectFadeManager": "0x8006c26c",
+    "GetShadowAlphaScale__18CObjectFadeManager": "0x8006c314",
+    "Draw__11CAnimObjectR12CDrawContext": "0x800a3a64",
+    "DrawMesh__11CAnimObjectR12CDrawContextPPv": "0x800a3ccc",
+    "_7CMatrix.s_TempMat": "0x802fbf00",
+    "__as__7CMatrixRC7CMatrix": "0x8007aa38",
+    "Multiply__7CMatrixRC7CMatrixT1": "0x802794b8",
+    "ClipSphere__11CAnimObjectRC7MATRIX4RC6COORD3ffRf": "0x800a38e0",
+    "Draw__16CCharacterShadowR12CDrawContext": "0x80067d78",
+    "GetMuzzleFlashStatus__7CWeapon": "0x8014cf04",
+    "BuildRot__7CMatrixRC8CVector3f": "0x8007ab7c",
+    "g_bCoopMultiplayer": "0x802c1b2c",
+    "BuildScale__7CMatrixf": "0x8007aae8",
+    "SetAttached__11CAnimObjectb": "0x800a54cc",
+    "BeginUpdate__11CAnimObjectf": "0x800a43e4",
+    "Update__16CCharacterShadowf": "0x80068108",
+    "Update__7CWeaponfb": "0x8014bc54",
+    "Update__18CObjectFadeManagerf": "0x8006c2d8",
+    "Disable__Q34EALA9Character13ChoreographerPQ44EALA9Character8Skeleton9Partition": "0x80080e48",
+    "SetState__Q34EALA9Character13ChoreographerPCcPQ24EALA4TaskfPCQ44EALA9Character8Skeleton9Partition": "0x8008055c",
+    "Enable__Q34EALA9Character13ChoreographerPQ44EALA9Character8Skeleton9Partition": "0x80080d1c",
+    "MathFunGetPanAngleDiffNoRoll__FP8CVector3N20": "0x801337b0",
+    "AddObserver__8ISubjectP9IObserver": "0x8014ae44",
+    "AttemptUpdate__11CAnimObjectf": "0x800a45dc",
+    "CommitUpdate__11CAnimObject": "0x800a4b64",
+    "HalfDone__18CObjectFadeManager": "0x8006c2a0",
+    "SetCorners__7CVolBoxRC8CVector3T1": "0x8013827c",
+    "TransformedCopy__10CVolSphereRC7IVolumeRC7CMatrix": "0x80136a58",
+    "SatisfyConstraints__20CClsnConstraintsBaseR7CMatrixfff": "0x80134628",
+    "LARGEST_MOVE_PER_TICK": "0x802c4d48",
+    "OnCollision__11CAnimObjectRC10CCollision": "0x800a4ca8",
+    "AddConstraints__20CClsnConstraintsBaseRC10CCollisionb": "0x801344d8",
+    "COLLISION_TOLERANCE": "0x802a7e1c",
+    "IsClimbable__12CSurfaceTypeUsb": "0x8005ce70",
+    "GetSoundIndex__12CSurfaceTypeUsb": "0x8005cd40",
+    "BSObjectTriggerEvent__FP8BSObjectUsPvT0b": "0x800f6d90",
+    "GetVarValue__C9CAIStatus12aistatus_var": "0x8028399c",
+    "FindMatchingBehavior__9CAIObject13EBehaviorType": "0x800dc8b4",
+    "BumpPlayer__20CBuddyFollowBehavior": "0x800e5698",
+    "CreateWeaponByCRC__14CWeaponFactoryiP10ISceneNodei": "0x8014f2b4",
+    "FindAttachPoint__Q34EALA9Character8SkeletonPCc": "0x80082630",
+    "BSEventGetEventMemoryBlock__FUi": "0x8011dba8",
+    "MathFunRandomI64__Fxx": "0x801339dc",
+    "g_GameSettings": "0x802f80c8",
+    "Set_hits__13CGameSettingsUib": "0x8016da1c",
+    "Set_shotLocation__13CGameSettingsUi14EShotLocationsb": "0x8016da94",
+    "PlayImpactSound__FUsUsRC8CVector3b": "0x80157958",
+    "GetStringCRC__FPCc": "0x801acb98",
+    "Create__10CPSManagerUib15eParticleSystem": "0x80066a70",
+    "IsBeingHandled__24CGrenadeResponseBehaviorP13CThrownBullet": "0x800f0760",
+    "g_pDirectHitNode": "0x802c4d88",
+    "Explode__13CThrownBullet": "0x80153b18",
+    "GetChildType__C13TriggerObject": "0x80122f98",
+    "CreateSpecialThrownObject__FP13TriggerObjectii": "0x80128fd0",
+    "DoesHelmetTypeStopBullets__20CStaticObjectFactoryi": "0x800ceb18",
+    "SetVelocity__13CThrownObjectR8CVector3": "0x800d017c",
+    "GetPosition__C13TriggerObjectR8CVector3": "0x80122c4c",
+    "Constrain__8CVector3R8CVector3f": "0x8007ba98",
+    "Shoot__7CWeapon16EWeaponShootTypeff": "0x8014ba20",
+    "DoneReloading__7CWeapon": "0x8014bb1c",
+    "AddAmo__7CWeapons": "0x8014ba40",
+    "HasValidTarget__C12CAITargeting": "0x800edb64",
+    "GetModifiedTargetPosition__12CAITargetingR8CVector3": "0x800ecec8",
+    "DoBlindFire__12CAITargeting": "0x800ee5b8",
+    "GetTargetGuessPosition__12CAITargetingR8CVector3": "0x800ee468",
+    "acosf": "0x8026f5e4",
+    "sinf": "0x80270a08",
+    "strcasecmp": "0x8026680c",
+    "AllocateStaticObject__20CStaticObjectFactoryiiP10PickupInfo": "0x800cc91c",
+    "Inverse__7CMatrixRC7CMatrix": "0x8007b290",
+    "Add__6CSceneR10ISceneNodeP10ISceneNode": "0x80146e08",
+    "SetSwordDrawn__14CSwordBehaviorb": "0x800e59bc",
+    "Hide__Q34EALA9Character4MeshPCc": "0x80081f4c",
+    "Show__Q34EALA9Character4MeshPCc": "0x80081e90",
+    "StartFadeOut__18CObjectFadeManagerff": "0x8006c22c",
+    "FadeValue__C18CObjectFadeManager": "0x8006c348",
+    "GetAdjustedAimTargetPosition__12CAITargetingR8CVector3": "0x800ee4a4",
+    "SetEnabled__Q34EALA9Character11AimModifierb": "0x8007d560",
+    "MUTEX_lock": "0x80217f7c",
+    "MUTEX_unlock": "0x80217fa0",
+    "strcmp": "0x802669b4",
+    "MathFunAtan2F__Fff": "0x80133590",
+    "MathFunNormalizeAngleNegativePiToPi__Ff": "0x80133714",
+    "MathFunGetTiltAngleDiffNoRoll__FP8CVector3N30": "0x80133838",
+    "fmodf": "0x8026fc7c",
+    "DistanceSquared__C8CVector3RC8CVector3": "0x8007bdac",
+    "atan2f": "0x8026fa5c",
+    "MathFunGetRandomPercent__Fv": "0x80133b6c",
+    "MathFunTestPercent__Fxx": "0x80133bb0",
+    "GetDistanceToTargetSquaredXYZReal__12CAITargeting": "0x800ed948",
+    "PerformCollisionTest__9CAIObject23ECollisionTestDirectionfQ29CAIObject19ECollisionTestStyle": "0x800da27c",
+    "GetBehaviorCapability__9CAIObject11ECapability": "0x800dc60c",
+    "IsNearbyPositionOnAStarMesh__9CAIObject23ECollisionTestDirectionf": "0x800da7b0",
+    "SetAnimationState__11CAnimObjectPCci": "0x800a3380",
+    "SetAnimationState__11CAnimObjectPCcPQ24EALA4Task": "0x800a33e4",
+    "BSRegisterTimerEvent__FiUsP8BSObjectPv19ETimerReplaceMethod": "0x8011e034",
+    "SerializeValue__13CGameSettingsRf": "0x80170d04",
+    "SerializeValue__13CGameSettingsRiUi": "0x80170c14",
+    "SerializeValue__13CGameSettingsRb": "0x80170c7c",
+    "SerializeValue__13CGameSettingsRUiUi": "0x80170b9c",
+    "SerializingIn__C13CGameSettings": "0x80170ee0",
+    "IsBehaviorEnabled__9CAIObject13EBehaviorType": "0x800dcab0",
+    "EnableBehavior__9CAIObject13EBehaviorType": "0x800dc9c8",
+    "DisableBehavior__9CAIObject13EBehaviorType": "0x800dca3c",
+    "GetInt__C13TriggerObjectPCc": "0x80122844",
+    "__10CCollision": "0x80133bd4",
+    "Test__10CCollision": "0x80134084",
+    "_._10CCollision": "0x80133d10",
+    "LUAEvaluateState__FPvPCciT1": "0x801a764c",
+    "UpdateManualUpdateVars__22CAIFilterSoldierObject": "0x800d91e0",
+    "SetAuthoredTransitionState__Q34EALA9Character13ChoreographerRQ34EALA8Resourcet7Pointer1ZQ34EALA9Character5State": "0x80080c80",
+    "SetAuthoredTransitionState__Q34EALA9Character13ChoreographerPCc": "0x80080ae8",
+    "MoveTo__11CAnimObjectRC6COORD3f": "0x800a2940",
+    "GetSkeleton__11CAnimObject": "0x800a5e80",
+    "GetPosition__11CAnimObject": "0x800a54e8",
+    "GetRotation__11CAnimObject": "0x800a5550",
+    "SetPosition__11CAnimObjectRC6COORD3": "0x800a5570",
+    "SetRotation__11CAnimObjectRCf": "0x800a55a4",
+    "StartAnimCallback__11CAnimObjectRCf": "0x800a2974",
+    "UpdateAnimCallback__11CAnimObjectRCf": "0x800a29a8",
+    "OnCycleEnd__11CAnimObject": "0x800a2794",
+    "IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient": "0x80281604",
+    "IGO_Recycle__11IGameObject": "0x8028160c",
+    "MarkForDestruction__11CAnimObjecti": "0x800a55c8",
+    "HandleEvent__9IObserverP8ISubject13ESubjectEvent": "0x8014ae84",
+    "GetTMLocalToWorld__C11CAnimObjectR7CMatrix": "0x800a4e7c",
+    "GetWorldLinearVelocity__C11CAnimObject": "0x800a5de0",
+    "GetPosition__C11CAnimObjectR8CVector3": "0x800a52c4",
+    "GetRightward__C11CAnimObjectR8CVector3": "0x800a5314",
+    "GetForward__C11CAnimObjectR8CVector3": "0x800a5364",
+    "GetUpward__C11CAnimObjectR8CVector3": "0x800a53b4",
+    "IsVisible__C11CAnimObjectR12CDrawContext": "0x800a4ea8",
+    "IsDrawEnabled__C11CAnimObject": "0x800a5038",
+    "GetCollisionId__C11CAnimObject": "0x800a5040",
+    "SetCollisionId__11CAnimObject7EClsnId": "0x800a5dc8",
+    "GetScriptObject__C11CAnimObject": "0x800a5dd8",
+    "TriggerScriptEvent__11CAnimObjectiPvb": "0x800a3e68",
+    "AsAnimObject__11CAnimObject": "0x800a5dd0",
+    "AsAnimObject__C11CAnimObject": "0x800a5dd4",
+    "Reset__11CAnimObject": "0x800a5048",
+    "Halt__11CAnimObject": "0x800a4cac",
+    "ApplyForceTo__11CAnimObjectRC8CVector3f": "0x800a4ccc",
+    "SetTMLocalToWorld__11CAnimObjectRC7CMatrix": "0x800a5470",
+    "PreTransform__11CAnimObjectRC7CMatrix": "0x800a5e68",
+    "Transform__11CAnimObjectRC7CMatrix": "0x800a5e6c",
+    "Move__11CAnimObjectRC8CVector3": "0x800a50b4",
+    "Rotate__11CAnimObjectRC8CVector3f": "0x800a5e70",
+    "Pitch__11CAnimObjectf": "0x800a5e74",
+    "Roll__11CAnimObjectf": "0x800a5e78",
+    "Yaw__11CAnimObjectf": "0x800a50d8",
+    "SetPosition__11CAnimObjectRC8CVector3": "0x800a5090",
+    "SetBasis__11CAnimObjectRC8CVector3N21": "0x800a5e7c",
+    "Orthonormalize__11CAnimObject": "0x800a52a0",
+    "EnterLightVolume__11CAnimObjectP14BPDLightVolume": "0x800a5404",
+    "ExitLightVolume__11CAnimObjectP14BPDLightVolume": "0x800a5428",
+    "GetLightVolume__11CAnimObject": "0x800a544c",
+    "SetLightVolumeTransitionDuration__11CAnimObjectf": "0x800a5e10",
+    "Shutdown__11CAnimObject": "0x800a5db8",
+    "SetMoveTarget__11CAnimObjectRC8CVector3": "0x800a3608",
+    "SetScript__11CAnimObjectP8BSObject": "0x800a5dbc",
+    "GetTMLocalToWorld__C11CAnimObjectRQ24EAGL9Transform": "0x800a4e10",
+    "AttachFloatingBone__11CAnimObject": "0x800a5e38",
+    "DetachFloatingBone__11CAnimObject": "0x800a5e3c",
+    "SetAnimCallback__11CAnimObject13EAnimCallback": "0x800a2960",
+    "FadeIn__11CAnimObjectf": "0x800a5e64",
+    "__pure_virtual": "0x8026c80c",
+    "__Q44EALA9Character8Skeleton9Partition": "0x80082008",
+    "__Q24EAGL12DrawTextured": "0x801e6de0",
+    "_vt.t7WeakPtr2Z14CSoldierObjecti8": "0x802e4008",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [
+    "RemovedFunction__Fb",
+    "__Q214CSoldierObject17AimModifierClientP14CSoldierObject",
+    "__Q214CSoldierObject9AimClientP14CSoldierObject",
+    "__Q214CSoldierObject12LookAtClientP14CSoldierObject",
+    "RemovedFunction1__C14CSoldierObject",
+    "RemovedFunction2__C14CSoldierObject",
+    "RemovedFunction3__C14CSoldierObject",
+    "RemovedFunction4__C14CSoldierObject",
+    "RemovedFunction5__C14CSoldierObjectf",
+    "RemovedFunction6__C14CSoldierObjectf",
+    "RemovedFunction7__C14CSoldierObject",
+    "SetMood__14CSoldierObject9EMoodType",
+    "RemovedFunction8__C14CSoldierObject"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "Soldier_object.cpp",
+  "original_file_index": 875,
+  "weak_copies": [
+    "Set__6CLine3RC8CVector3T1",
+    "_vt.Q44EALA9Character13Choreographer12PoseModifier",
+    "_vt.7IVolume",
+    "GetSlot__7CMatrixUi",
+    "CommitAI__10ISceneNode",
+    "PostUpdate__10ISceneNodef",
+    "Attach__10ISceneNodeR10ISceneNodeP7CMatrixUi",
+    "Detach__10ISceneNode",
+    "GetCentroid__C10ISceneNodeR8CVector3",
+    "SetDrawEnabled__10ISceneNodeb",
+    "AsMovingNode__16IMovingSceneNode",
+    "AsMovingNode__C16IMovingSceneNode",
+    "AsStaticObject__10ISceneNode",
+    "AsStaticObject__C10ISceneNode",
+    "AsHierObject__10ISceneNode",
+    "AsHierObject__C10ISceneNode",
+    "AsWorldObject__10ISceneNode",
+    "AsWorldObject__C10ISceneNode",
+    "AsPlayerObject__10ISceneNode",
+    "AsPlayerObject__C10ISceneNode",
+    "AsAnimatedPlayerObject__10ISceneNode",
+    "AsAnimatedPlayerObject__C10ISceneNode",
+    "AsPlayerWeaponObject__10ISceneNode",
+    "AsPlayerWeaponObject__C10ISceneNode",
+    "AsLight__10ISceneNode",
+    "AsLight__C10ISceneNode",
+    "AsProjector__10ISceneNode",
+    "AsProjector__C10ISceneNode",
+    "AsBullet__10ISceneNode",
+    "AsBullet__C10ISceneNode",
+    "AsCollisionVolume__10ISceneNode",
+    "AsCollisionVolume__C10ISceneNode",
+    "AsBotObject__10ISceneNode",
+    "AsBotObject__C10ISceneNode",
+    "GetAttachedLight__C10ISceneNode",
+    "GetName__16IMovingSceneNode",
+    "GetTeam__16IMovingSceneNode",
+    "GetPlayerIndex__16IMovingSceneNode",
+    "_._Q44EALA9Character13Choreographer12PoseModifier",
+    "_._7IVolume",
+    "Create__C7IVolume",
+    "TransformedCopy__7IVolumeRC7IVolumeRC7CMatrix",
+    "TestCollision__C7IVolumeRC7IVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC7CVolBoxR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CVolSphereR10CCollisionb",
+    "TestCollision__C7IVolumeRC11CVolCapsuleR10CCollisionb",
+    "TestCollision__C7IVolumeRC10CCDBObjectR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CVolFiberR10CCollisionb",
+    "TestCollision__C7IVolumeRC15CAnimatedVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC12CWorldVolumeR10CCollisionb",
+    "TestCollision__C7IVolumeRC8CVector3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CLine3R10CCollisionb",
+    "TestCollision__C7IVolumeRC6CPlaneR10CCollisionb",
+    "TestCollision__C7IVolumeRC9CTriangleR10CCollisionb",
+    "TestVisibility__C7IVolumeR12CDrawContext",
+    "GetExtents__C7IVolumeR8CVector3T1",
+    "GetRadius__C7IVolume",
+    "SetRadius__7IVolumef"
+  ]
+}

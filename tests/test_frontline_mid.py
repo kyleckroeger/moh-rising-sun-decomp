@@ -252,7 +252,7 @@ class FrontlineMid(unittest.TestCase):
             (1, 0.4, 0.5, 0),
             (0, 0.1, -0.5, 2),
         ):
-            data, events = self.compare("scene_SoldierUpdateAnimation", execute)
+            data, events = self.compare("scene_Soldier_object", execute)
             self.assertEqual(data[-4:], bytes(4))
             self.assertEqual(events, [("base", 1.0), ("jaw", obj + 4264, 1.0)])
 

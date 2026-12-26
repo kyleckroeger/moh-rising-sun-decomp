@@ -12,7 +12,7 @@ class AimModifier : public Choreographer::PoseModifier {
   public:
     class Client; // AimModifierClient.h
     explicit AimModifier(Client *);
-    virtual ~AimModifier();
+    virtual ~AimModifier() {}
     virtual void ModifyPose(float, float *);
     void SetEnabled(bool);
     void Init(const EAGLAnim::Skeleton *, float, float, int, int, int);

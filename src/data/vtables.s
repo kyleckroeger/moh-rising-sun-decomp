@@ -456,63 +456,6 @@ begin_table _vt.Q213CPlayerObject12CCameraShake
     method _._Q213CPlayerObject12CCameraShake
 end_table _vt.Q213CPlayerObject12CCameraShake
 
-begin_table _vt.14CSoldierObject.Q34EALA9Character19ChoreographerClient, -56
-    choreographer_motion
-    method GetValue__14CSoldierObjectPCc, -56
-    method EvaluateScript__14CSoldierObjectPCcUiT1, -56
-    method OnLocomotionEnd__14CSoldierObject, -56
-    method OnCycleEnd__11CAnimObject, -56
-    method IsLoopingDisabled__CQ34EALA9Character19ChoreographerClient
-end_table _vt.14CSoldierObject.Q34EALA9Character19ChoreographerClient
-
-begin_table _vt.14CSoldierObject.11IGameObject, -60
-    method _._14CSoldierObject, -60
-    method IGO_Recycle__11IGameObject
-end_table _vt.14CSoldierObject.11IGameObject
-
-begin_table _vt.14CSoldierObject
-    scene_lifetime mark=11CAnimObject, type=14CSoldierObject, destroy=14CSoldierObject
-    scene_begin begin=14CSoldierObject, ai=14CSoldierObject
-    scene_collision attempt=14CSoldierObject, volumes=14CSoldierObject, contact=14CSoldierObject, constrain=14CSoldierObject
-    scene_commit commit=14CSoldierObject, draw=14CSoldierObject
-    scene_bounds local=14CSoldierObject, world=14CSoldierObject, transform=11CAnimObject, velocity=11CAnimObject
-    scene_axes position=11CAnimObject, right=11CAnimObject, forward=11CAnimObject, up=11CAnimObject
-    scene_visibility visible=11CAnimObject, get=11CAnimObject
-    scene_script id=11CAnimObject, change=11CAnimObject, script=11CAnimObject, event=11CAnimObject, bullet=14CSoldierObject
-    scene_node_casts moving=16IMovingSceneNode
-    scene_player_casts anim=11CAnimObject, soldier=14CSoldierObject
-    scene_other_casts
-    scene_properties doodad=14CSoldierObject, ai=14CSoldierObject, setLight=14CSoldierObject, save=14CSoldierObject
-    moving_forces reset=11CAnimObject, halt=11CAnimObject, force=11CAnimObject
-    moving_transform set=11CAnimObject, pre=11CAnimObject, transform=11CAnimObject, move=11CAnimObject
-    moving_rotate rotate=11CAnimObject, pitch=11CAnimObject, roll=11CAnimObject, yaw=11CAnimObject
-    moving_basis position=11CAnimObject, basis=11CAnimObject, normalize=11CAnimObject
-    moving_light enter=11CAnimObject, exit=11CAnimObject, get=11CAnimObject, duration=11CAnimObject
-    moving_player
-    anim_state init=14CSoldierObject, cleanup=14CSoldierObject, set=14CSoldierObject, state=14CSoldierObject, update=14CSoldierObject
-    anim_collision volume=14CSoldierObject, line=14CSoldierObject
-    anim_attachments attach=14CSoldierObject, detach=14CSoldierObject, matrix=14CSoldierObject, sword=14CSoldierObject, sheath=14CSoldierObject
-    anim_fade value=14CSoldierObject, out=14CSoldierObject
-    method AttachObject__14CSoldierObjectiPci
-    method GetAimTarget__C14CSoldierObjectR8CVector3
-    method EnableAimModifier__14CSoldierObjectb
-end_table _vt.14CSoldierObject
-
-begin_table _vt.Q214CSoldierObject12LookAtClient
-    method GetTMLocalToWorld__CQ214CSoldierObject17AimModifierClientRQ24EAGL9Transform
-    method GetTarget__CQ214CSoldierObject12LookAtClientR6COORD3
-end_table _vt.Q214CSoldierObject12LookAtClient
-
-begin_table _vt.Q214CSoldierObject9AimClient
-    method GetTMLocalToWorld__CQ214CSoldierObject17AimModifierClientRQ24EAGL9Transform
-    method GetTarget__CQ214CSoldierObject9AimClientR6COORD3
-end_table _vt.Q214CSoldierObject9AimClient
-
-begin_table _vt.Q214CSoldierObject17AimModifierClient
-    method GetTMLocalToWorld__CQ214CSoldierObject17AimModifierClientRQ24EAGL9Transform
-    method __pure_virtual
-end_table _vt.Q214CSoldierObject17AimModifierClient
-
 begin_table _vt.16CCollisionVolume
     scene_lifetime mark=16CCollisionVolume, type=16CCollisionVolume, destroy=16CCollisionVolume
     scene_begin begin=16CCollisionVolume

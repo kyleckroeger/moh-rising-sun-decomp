@@ -163,14 +163,14 @@ differs.
 | 2, 2, 2, 2, 2, 2, 3, 3, 2 | 0 and 0 | 1, 1 | 2 |
 | Ten updates of 2 or twenty of 1 | 0 and 0 | 1, 1 | 2 |
 
-[Soldier hit handling](../../src/scene/SoldierBulletHit.cpp#L75-L84)
+[Soldier hit handling](../../src/scene/Soldier_object.cpp#L1163-L1172)
 starts a 0.25 timer and increments a grouped hit count. The
-[update](../../src/scene/SoldierBeginUpdate.cpp#L85-L90) clears the count
+[update](../../src/scene/Soldier_object.cpp#L839-L844) clears the count
 when it encounters a negative timer. Landing exactly on zero leaves the
 count intact. A later shot can then increment it to 2, failing the
-[credit check](../../src/scene/SoldierBulletHit.cpp#L135-L140).
+[credit check](../../src/scene/Soldier_object.cpp#L1223-L1228).
 The test overlays only the hit handler. The update runs from the original
-executable. Its [linked reconstruction](../../config/GR8E69/scene_SoldierBeginUpdate.json) matches all 1,336 code bytes.
+executable. Its [linked reconstruction](../../src/scene/Soldier_object.cpp) matches the original byte for byte.
 Both the event receiver and statistics writer are observation stubs. The
 test reaches neither actual health changes nor final medal scoring.
 
@@ -305,7 +305,7 @@ a connection to the two-human co-op tether from this AI helper.
   projectile 14 and type 2 for raw projectile 28. The [mapper](../../src/bullets/projectilebullet.cpp)
   runs inside both impact tests. Confirm which class actually receives the
   hit and what the extinguisher emits in the [ship replay](mac-port-player-reports.md#shipboard-fire).
-- `test_soldier_hit_direction` sends the same pair to a [soldier](../../src/scene/SoldierBulletHit.cpp#L70-L132)
+- `test_soldier_hit_direction` sends the same pair to a [soldier](../../src/scene/Soldier_object.cpp#L1158-L1220)
   in single-player. Raw 14 produces no hit event. For raw 28 at contact
   feature 3, damage 10 becomes 5. Aligning the shot with the soldier's
   forward vector yields direction 1, opposing it yields 0. No body-part name

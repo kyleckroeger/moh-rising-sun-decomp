@@ -79,6 +79,10 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `FindSkinMaterialVariables` in `SkinMaterialVariables.h` | `"EAGLAnimationBuffer"`, `"EAGL::ViewPort::gpViewMatrix"` and `"g_pMOHLightBlock"` in `anim_obj.cpp`, between the shared headers' strings and its own. |
 | `CStaticObject::GetVelocity` in `StaticObject.h` | The same in `static_obj.cpp`. |
 | `CStaticObject::SetPathFlag` in `StaticObject.h` | An int conversion and `0.01f` after that. `BIFunc_MechSetPathFlag` in `bsbifunc.cpp` still matches when it calls this inline, so only its name is a guess. |
+| `RemovedFunction` in `Soldier_object.cpp` | A `1.0f` and a `0.0f` between the constants of `CommitUpdate` and `BumpType`. |
+| `CSoldierObject::RemovedFunction1` to `7` in `SoldierInlines.h` | `1, 1, 1, 1, 1, 0, -1, 0, -1, 1, 1` between the constants of `SetUpperTranslation` and `SetMood` at the end of `Soldier_object.cpp`'s pool. The split follows from the repeated constants. |
+| `CSoldierObject::RemovedFunction8` in `SoldierInlines.h` | The `1.0f` that ends the same pool, after the constants of `SetBlink`. |
+| `CSoldierObject::SetMood` in `SoldierInlines.h` | Not a stand-in: `Init` and `BIFunc_SetMood` hold its code, and its `1, 0.7, 0.8` stay in the same pool. Frontline has the function. |
 | `CAILocomotion::GetArbitraryPoint` in `AILocomotion.cpp` | A `1.0f` between the constants of `UpdateArbitraryPoint` and `GetCurrentObjectivePosition`. |
 | `CCoverPoint::CCoverPoint()` in `CoverPoint.cpp` | The startup function's name, which is taken from the file's first function. |
 | `CCoverPoint::CheckLineCollision` in `CoverPoint.cpp` | `1.0f, 1.5f, 0.8f` in the middle of the pool. Frontline has the function, with these distances. |

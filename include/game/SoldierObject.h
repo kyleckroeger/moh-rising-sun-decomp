@@ -20,6 +20,7 @@ class CAISoldierObject;
 class CWeapon;
 // Original enum tag; its members are unknown.
 enum EFireMethod { FireMethodUnknown = 0 };
+enum EMoodType { MoodUnknown = 0 }; // Frontline's tag, from its symbol for SetMood; BIFunc_SetMood passes 0-6.
 enum EExpressionType { ExpressionNone = -1 }; // Named by CSoldierObject::SetExpression's symbol; members inferred.
 
 class CSoldierObject : public CAnimObject {
@@ -87,10 +88,10 @@ class CSoldierObject : public CAnimObject {
     virtual IVolume *GetLocalBoundingVolume(ISceneNode::EVolumeType) const;
     virtual IVolume *GetWorldBoundingVolume(ISceneNode::EVolumeType) const;
     virtual void HandleBulletCollision(CBullet *, const CCollision &);
-    virtual CSoldierObject *AsSoldierObject();
-    virtual const CSoldierObject *AsSoldierObject() const;
-    virtual CAIDoodad *GetAIDoodad();
-    virtual const CAIDoodad *GetAIDoodad() const;
+    virtual CAIDoodad *GetAIDoodad() { return &aiDoodad; }
+    virtual const CAIDoodad *GetAIDoodad() const { return &aiDoodad; }
+    virtual CSoldierObject *AsSoldierObject() { return this; }
+    virtual const CSoldierObject *AsSoldierObject() const { return this; }
     virtual CAIObject *GetAIObject();
     virtual void SetAttachedLight(CLight *, const CVector3 &);
     virtual void SerializeSaveData();
@@ -136,6 +137,16 @@ class CSoldierObject : public CAnimObject {
     CWeapon *GetWeapon(int) const;
     int GetCurrentWeaponType() const;
     bool IsCurrentWeaponReloading() const;
+    // Stand-ins; see SoldierInlines.h.
+    float RemovedFunction1() const;
+    float RemovedFunction2() const;
+    float RemovedFunction3() const;
+    float RemovedFunction4() const;
+    float RemovedFunction5(float) const;
+    float RemovedFunction6(float) const;
+    float RemovedFunction7() const;
+    float RemovedFunction8() const;
+    inline void SetMood(EMoodType); // SoldierInlines.h; no symbol, because every call expands it. Frontline has the function.
     void SetExpression(EExpressionType, float);
     void SetBlink(int);
     void SetUpperTranslation(const CVector3 &);

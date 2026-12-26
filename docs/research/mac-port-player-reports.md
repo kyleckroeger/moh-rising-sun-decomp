@@ -164,9 +164,9 @@ with the ID the follower retains.
 
 | Replay | Code and test | Proposed fix and pass condition |
 | --- | --- | --- |
-| Hold forward in a narrow door, release and bump again. | [Player collision](../../src/scene/SoldierOnCollision.cpp#L70-L78) calls the buddy behavior. `test_buddy_contact` shows the timer can extend without a second notification. Check who received event 268 and whether the destination was reachable. | Pick a reachable side step outside the doorway. Retry a failed move without a new event on every frame. Both actors pass without oscillation. |
+| Hold forward in a narrow door, release and bump again. | [Player collision](../../src/scene/Soldier_object.cpp#L1078-L1090) calls the buddy behavior. `test_buddy_contact` shows the timer can extend without a second notification. Check who received event 268 and whether the destination was reachable. | Pick a reachable side step outside the doorway. Retry a failed move without a new event on every frame. Both actors pass without oscillation. |
 | Aim at a tower from a stationary spot without touching the buddy. Repeat unscoped and from the opposite side. | Measure how long the buddy blocks the muzzle-to-target segment. A bump handler cannot by itself explain this case. Check [follow thresholds](../../src/ai/BuddyFollowBehavior.cpp) and the chosen formation point. | Penalize a sustained obstruction when a safe alternate position exists. Brief crossings remain possible. A buddy should never step into danger to clear the scope. |
-| Expose one hostile, then interrupt sight, change the ally's order or start a scripted action. | Trace [sight](../../src/ai/AISoldierObject.cpp), state, threat, target assignment, [script firing request](../../src/script/bsbifunc.cpp) and [weapon dispatch](../../src/scene/SoldierFireCurrent.cpp). `test_threat_events` covers only one kind of threat. | Restore a missing response only for a free, armed ally with a valid target and safe line of fire. Keep hold-fire and scripted tasks intact. |
+| Expose one hostile, then interrupt sight, change the ally's order or start a scripted action. | Trace [sight](../../src/ai/AISoldierObject.cpp), state, threat, target assignment, [script firing request](../../src/script/bsbifunc.cpp) and [weapon dispatch](../../src/scene/Soldier_object.cpp). `test_threat_events` covers only one kind of threat. | Restore a missing response only for a free, armed ally with a valid target and safe line of fire. Keep hold-fire and scripted tasks intact. |
 
 ## Hit feedback and accuracy
 
@@ -202,7 +202,7 @@ event dispatched by the damage script.
 **Replay.** Compare approaching from behind without firing, grazing the hand
 and landing a clear rear hit. Repeat with a target already acquired and with
 the gunner forced to the post. `test_soldier_hit_direction` separates [event
-40's direction and contact feature](../../src/scene/SoldierBulletHit.cpp#L70-L132).
+40's direction and contact feature](../../src/scene/Soldier_object.cpp#L1158-L1220).
 Log the damage event, [the script notification](../../src/script/bsbifunc.cpp),
 claim, hit flag, range branch, target, [score and retry](../../src/ai/MountedMachineGunBehavior.cpp).
 `test_gunner` isolates the world-origin dependency. `test_rear_hit` shows a
@@ -227,7 +227,7 @@ position changes, render visibility and first damage tick.
 | First difference | Suspect and control | Proposed fix and pass condition |
 | --- | --- | --- |
 | A new actor appears. | Trace the spawning script and wave ID. [Enemy count](../../src/script/bsbifunc.cpp) adjusts accounting only. | Stage reinforcements behind a plausible entrance with an audible approach. A one-shot wave must fire once across remounts and reloads. |
-| The same actor jumps. | Follow `test_stall` into the [soldier update](../../src/scene/SoldierBeginUpdate.cpp#L66-L74) and [pending move test](../../tests/test_scene_impacts.py). Check [emergency teleport](../../src/script/bsbifunc.cpp) independently. [The fallback test](../../tests/test_script_actions.py) places the actor ten units above the player when all four probes fail. | Retry reachable positions outside both cameras. Preserve escort and objective triggers. Never relocate into a watched, cleared room. |
+| The same actor jumps. | Follow `test_stall` into the [soldier update](../../src/scene/Soldier_object.cpp#L821-L828) and [pending move test](../../tests/test_scene_impacts.py). Check [emergency teleport](../../src/script/bsbifunc.cpp) independently. [The fallback test](../../tests/test_script_actions.py) places the actor ten units above the player when all four probes fail. | Retry reachable positions outside both cameras. Preserve escort and objective triggers. Never relocate into a watched, cleared room. |
 | An existing actor becomes visible without a jump. | Compare first visibility, occlusion, animation and damage. A concealed survivor is another possibility. | Fix premature exposure or delayed drawing if reproduced. A newly exposed enemy should be readable before firing. Keep intentional ambushes viable. |
 
 ## Singapore Sling
@@ -270,7 +270,7 @@ mission or assuming this is the separate machine-gun hill in the review.
 **Replay.** Walk, sprint and flank beyond the grass, stop just past the line,
 then return. Log whether the actors are still active, their facing, target
 kind, last-seen flag, [activity-zone radius](../../src/ai/AIActivityZone.cpp),
-cover order and [firing state](../../src/scene/SoldierFireCurrent.cpp).
+cover order and [firing state](../../src/scene/Soldier_object.cpp).
 `test_memory_without_target` applies only if the remembered point survives
 target loss. Check for a scripted end to the ambush before changing memory.
 

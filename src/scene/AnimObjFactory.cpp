@@ -20,6 +20,7 @@
 #include "EAGLDynamicLoader.h"
 #include "GameSettings.h"
 #include "PlayerWeaponObject.h"
+#include "AIBot.h"
 #include "SerializeInput.h"
 #include "StaticMesh.h"
 #include <stdio.h>
@@ -33,13 +34,6 @@ void *GetBotMem();
 void *TLT_LoadFromRepository(const char *, int *, bool *);
 CVolSphere *AllocateSphereVolume();
 long long MathFunRandomI64(long long, long long);
-
-// Construction only; BotConstruction.h and AIBot.h have the class's views.
-class CBotObject : public CSoldierObject {
-  public:
-    CBotObject();
-    virtual ~CBotObject();
-};
 
 static int g_staticObjCount = 0;
 
