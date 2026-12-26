@@ -1,5 +1,44 @@
+// AI-assisted reconstruction from GR8E69; see docs/FEHash.md.
+// AI-assisted GR8E69 reconstruction; see docs/research/feng-packages.md.
 // FEMinList and FEList: FEng's doubly linked lists.
-#include "FEngLists.h"
+#include "FEList.h"
+#include "FEHash.h"
+#include <string.h>
+
+int FEUpperCase(char c) {
+    if (c >= 'a' && c <= 'z') {
+        c -= 32;
+    }
+    return c;
+}
+
+int FEStricmp(const char *a, const char *b) {
+    int left, right;
+    do { left = FEUpperCase(*a++); right = FEUpperCase(*b++); }
+    while (left && left == right);
+    return left - right;
+}
+
+FENode::FENode() : name(0), hash(0) {}
+FENode::~FENode() {
+    if (name) delete[] name;
+}
+int FENode::SetName(const char *text) {
+    int copied = 0;
+    if (name) {
+        delete[] name;
+        name = 0;
+    }
+    if (text) {
+        name = new ("source/FEngine/FEList.cpp:130") char[strlen(text) + 1];
+        if (name) {
+            strcpy(name, text);
+            copied = 1;
+        }
+    }
+    hash = FEHashUpper(name);
+    return copied;
+}
 
 void FEMinList::AddNode(FEMinNode *after, FEMinNode *node) {
     if (!node) return;
@@ -61,3 +100,15 @@ FENode *FEList::FindNode(const char *name, FENode *start) const {
     return found;
 }
 FENode *FEList::FindNode(const char *name) const { return FindNode(name, (FENode *)head); }
+
+unsigned int FEHashUpper(const char *text) {
+    unsigned int hash = 0xffffffff;
+    if (text) {
+        while (*text) {
+            hash += hash << 5;
+            hash += static_cast<unsigned char>(FEUpperCase(*text));
+            ++text;
+        }
+    }
+    return hash;
+}

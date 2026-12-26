@@ -514,7 +514,7 @@ class FEngPackages(unittest.TestCase):
                 compare(unit, case, body)
 
     def test_stricmp(self):
-        self.cases("fe_stricmp", [("stricmp", a, b) for a, b in itertools.product([b"", b"menu", b"MENU", b"men", b"\xff"], repeat=2)], strings)
+        self.cases("frontend_FEList", [("stricmp", a, b) for a, b in itertools.product([b"", b"menu", b"MENU", b"men", b"\xff"], repeat=2)], strings)
 
     def test_locale_numbers(self):
         self.cases("felocale_numbers", [("atoi", a, b) for a, b in itertools.product([b"", b"123x", b"-1", b" 7", b"4294967295"], [b"", b"x"])] + [("itoa", str(i).encode(), b"") for i in [0, 1, 9, 10, 12345, 999999999]], strings)

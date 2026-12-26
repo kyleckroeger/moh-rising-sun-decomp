@@ -1,0 +1,126 @@
+{
+  "id": "frontend_FEList",
+  "source": "src/frontend/FEList.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-fsigned-char"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x800495f0",
+      "size": 1048
+    },
+    {
+      "name": ".rodata",
+      "address": "0x80297530",
+      "size": 68
+    }
+  ],
+  "functions": [
+    {
+      "name": "FEUpperCase__Fc",
+      "address": "0x800495f0",
+      "size": 24,
+      "binding": 1
+    },
+    {
+      "name": "FEStricmp__FPCcT0",
+      "address": "0x80049608",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "__6FENode",
+      "address": "0x8004966c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_._6FENode",
+      "address": "0x8004969c",
+      "size": 100,
+      "binding": 1
+    },
+    {
+      "name": "SetName__6FENodePCc",
+      "address": "0x80049700",
+      "size": 144,
+      "binding": 1
+    },
+    {
+      "name": "AddNode__9FEMinListP9FEMinNodeT1",
+      "address": "0x80049790",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "RemNode__9FEMinListP9FEMinNode",
+      "address": "0x800497fc",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "RemHead__9FEMinList",
+      "address": "0x80049878",
+      "size": 60,
+      "binding": 1
+    },
+    {
+      "name": "FindNode__C9FEMinListUl",
+      "address": "0x800498b4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "FindNode__C6FEListPCcP6FENode",
+      "address": "0x800498e8",
+      "size": 152,
+      "binding": 1
+    },
+    {
+      "name": "FindNode__C6FEListPCc",
+      "address": "0x80049980",
+      "size": 36,
+      "binding": 1
+    },
+    {
+      "name": "FEHashUpper__FPCc",
+      "address": "0x800499a4",
+      "size": 100,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "_vt.6FENode": "0x802e11e0",
+    "__builtin_vec_delete": "0x801a89b0",
+    "_vt.9FEMinNode": "0x802e11c8",
+    "__builtin_delete": "0x801a8990",
+    "strlen": "0x80266b70",
+    "DWI_alloc": "0x801a8670",
+    "strcpy": "0x80266a7c"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "FEList.cpp",
+  "original_file_index": 292,
+  "evidence": "docs/research/feng-packages.md"
+}
