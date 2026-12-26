@@ -772,20 +772,6 @@ begin_table _vt.Q34EALA9Character11LinearBlend
     task_types
 end_table _vt.Q34EALA9Character11LinearBlend
 
-begin_table _vt.Q34EALA9Character4Jump.8ISubject, -8
-    method MarkForDestruction__8ISubjecti
-    method _._Q34EALA9Character4Jump, -8
-    method Destroy__13IDestructible
-end_table _vt.Q34EALA9Character4Jump.8ISubject
-
-begin_table _vt.Q34EALA9Character4Jump
-    task_evaluate type=4Jump, busy=4Jump, pose=4Jump
-    task_motion
-    method Dump__Q34EALA9Character4JumpUi
-    task_messages
-    task_types jump=4Jump
-end_table _vt.Q34EALA9Character4Jump
-
 begin_table _vt.Q34EALA9Character11MatrixBlend.8ISubject, -8
     method MarkForDestruction__8ISubjecti
     method _._Q34EALA9Character11MatrixBlend, -8

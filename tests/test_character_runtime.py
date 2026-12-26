@@ -492,7 +492,7 @@ class CharacterRuntime(unittest.TestCase):
         self.paired("PoseBuffer", pose_buffers)
 
     def test_pools(self):
-        for unit in ("StateIteratorPool", "LinearBlendPool", "JumpPool", "MatrixBlendPool", "MessagePool",
+        for unit in ("StateIteratorPool", "LinearBlendPool", "Jump", "MatrixBlendPool", "MessagePool",
                      "PlaybackPool", "SequencePool", "Sentinel", "TransitionPool", "TurnPool"):
             self.paired(unit, pool, [unit.removesuffix("Pool")])
 
