@@ -162,7 +162,7 @@ class FrontlineMid(unittest.TestCase):
             ((0, 1, 0), (0, 0, 1), (1, 0, 0)),
             ((0.8, -0.6, 0), (0.6, 0.8, 0), (0, 0, 1)),
         ):
-            data, calls = self.compare("quaternion_from_matrix", execute)
+            data, calls = self.compare("quaternion", execute)
             self.assertEqual(calls, [("normalize", obj)])
             self.assertAlmostEqual(
                 sum(v * v for v in struct.unpack(">4f", data)), 1.0, places=5

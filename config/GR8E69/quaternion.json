@@ -1,0 +1,99 @@
+{
+  "id": "quaternion",
+  "source": "src/quaternion/quaternion.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007ccc8",
+      "size": 2044
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b110",
+      "size": 68
+    }
+  ],
+  "functions": [
+    {
+      "name": "Set__11CQuaternionffff",
+      "address": "0x8007ccc8",
+      "size": 20,
+      "binding": 1
+    },
+    {
+      "name": "Normalize__11CQuaternion",
+      "address": "0x8007ccdc",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "GetMatrix__C11CQuaternionR7CMatrix",
+      "address": "0x8007cd64",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "SetFromMatrix__11CQuaternionRC7CMatrix",
+      "address": "0x8007ce2c",
+      "size": 460,
+      "binding": 1
+    },
+    {
+      "name": "SetFromEuler__11CQuaternionfff",
+      "address": "0x8007cff8",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "Slerp__11CQuaternionT0T0f",
+      "address": "0x8007d0ec",
+      "size": 372,
+      "binding": 1
+    },
+    {
+      "name": "Multiply__11CQuaternionT0",
+      "address": "0x8007d260",
+      "size": 340,
+      "binding": 1
+    },
+    {
+      "name": "Rotate__11CQuaternionR8CVector3RC8CVector3",
+      "address": "0x8007d3b4",
+      "size": 272,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "sqrtf": "0x80270538",
+    "cosf": "0x80270840",
+    "sinf": "0x80270a08",
+    "acosf": "0x8026f5e4"
+  },
+  "discarded_functions": [
+    "RemovedFunction__FRC11CQuaternion"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "quaternion.cpp",
+  "original_file_index": 555
+}

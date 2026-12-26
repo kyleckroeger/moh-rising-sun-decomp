@@ -429,8 +429,8 @@ class GeometryEffects(unittest.TestCase):
             r.call('Rotate__11CQuaternionR8CVector3RC8CVector3', OBJ, OTHER, OTHER)
             return r.rf(OTHER, 4)
 
-        self.assertEqual(self.check('quaternion_product', product), (0, 0, 0, 1))
-        self.assertEqual(self.check('quaternion_rotate', rotation), (-1, -2, 3, 9))
+        self.assertEqual(self.check('quaternion', product), (0, 0, 0, 1))
+        self.assertEqual(self.check('quaternion', rotation), (-1, -2, 3, 9))
 
     def test_decal_submission(self):
         from struct import pack, unpack

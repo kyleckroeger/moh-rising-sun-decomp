@@ -42,7 +42,7 @@ match and which content varies. Use [Disc 1 for local builds](Build.md#check-the
 | Characters | [eala](../src/eala/) | [Meshes](research/character-mesh.md), [animation memory pools](research/animation-allocator.md) |
 | Lighting and effects | [lighting](../src/lighting/), [particles](../src/particles/), [animshape](../src/animshape/) | [Light volumes](LightVolumes.md), [particle recipes](ParticleRecipes.md), [particle drawing](research/particle-drawing.md), [animated textures](research/broad-source-sweep.md#animated-textures), [shape chunks](research/ea-shape.md) |
 | Properties | [bpd](../src/bpd/), [flexprop](../src/flexprop/) | [BPD and endian conversion](BPD.md), [FlexProp and string CRC](FlexProp.md) |
-| Math | [mathfun](../src/mathfun/), [matrix](../src/matrix/), [quaternion](../src/quaternion/) | [MathFun](MathFun.md), [matrices and vectors](Matrix.md), [quaternions and geometry](Geometry.md) |
+| Math | [MathFun.cpp](../src/MathFun.cpp), [matrix](../src/matrix/), [quaternion](../src/quaternion/) | [MathFun](MathFun.md), [matrices and vectors](Matrix.md), [quaternions and geometry](Geometry.md) |
 | Collision | [geometry](../src/geometry/) | [Volumes](Collision.md), [partial matches](research/collision-batch.md), [distance and traversal](research/collision-distance-traversal.md) |
 | Memory and containers | [memory](../src/memory/), [observers](../src/observers/), [stlport](../src/stlport/) | [Allocation](Memory.md), [observers](Observers.md), [containers](GameContainers.md), [algorithms](GameAlgorithms.md), [STLport](STLport.md) |
 | Platform | [dolphin](../src/dolphin/) | [Dolphin SDK](Dolphin.md), [network libraries](Network.md) |

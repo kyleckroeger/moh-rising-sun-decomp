@@ -1,11 +1,81 @@
 {
+  "id": "MathFun",
   "source": "src/MathFun.cpp",
-  "compiler_version": "3.8.1",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
-    "-G0"
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80133590",
+      "size": 1604
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a7c10",
+      "size": 232
+    },
+    {
+      "name": ".data",
+      "address": "0x802c4d40",
+      "size": 4
+    }
   ],
   "functions": [
+    {
+      "name": "MathFunAtan2F__Fff",
+      "address": "0x80133590",
+      "size": 164,
+      "binding": 1
+    },
+    {
+      "name": "MathFunRotateAboutY__FPfT0f",
+      "address": "0x80133634",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "MathFunRotateAboutZ__FPfT0f",
+      "address": "0x801336a4",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "MathFunNormalizeAngleNegativePiToPi__Ff",
+      "address": "0x80133714",
+      "size": 156,
+      "binding": 1
+    },
+    {
+      "name": "MathFunGetPanAngleDiffNoRoll__FP8CVector3N20",
+      "address": "0x801337b0",
+      "size": 136,
+      "binding": 1
+    },
+    {
+      "name": "MathFunGetTiltAngleDiffNoRoll__FP8CVector3N30",
+      "address": "0x80133838",
+      "size": 204,
+      "binding": 1
+    },
     {
       "name": "MathFunCloseToZero__Fff",
       "address": "0x80133904",
@@ -41,24 +111,46 @@
       "address": "0x801339dc",
       "size": 120,
       "binding": 1
+    },
+    {
+      "name": "MathFunRandomReal__Fff",
+      "address": "0x80133a54",
+      "size": 108,
+      "binding": 1
+    },
+    {
+      "name": "MathFunRandomRealSigned__Fff",
+      "address": "0x80133ac0",
+      "size": 172,
+      "binding": 1
+    },
+    {
+      "name": "MathFunGetRandomPercent__Fv",
+      "address": "0x80133b6c",
+      "size": 68,
+      "binding": 1
+    },
+    {
+      "name": "MathFunTestPercent__Fxx",
+      "address": "0x80133bb0",
+      "size": 36,
+      "binding": 1
     }
   ],
   "externals": {
+    "atanf": "0x80270630",
+    "sinf": "0x80270a08",
+    "cosf": "0x80270840",
     "srand": "0x80265c8c",
     "rand": "0x80265c98",
-    "g_bMathFunRandomSeeded": "0x802c4d40"
+    "iDebugMsg__FPCce": "0x8028b928"
   },
-  "id": "MathFun",
-  "category": "reconstructed_game",
-  "include_dirs": [],
-  "strip_unused": false,
-  "sections": [
-    {
-      "name": ".text",
-      "address": "0x80133904",
-      "size": 336
-    }
+  "discarded_functions": [
+    "RemovedAngleFunction__Ff",
+    "RemovedRandomTest__Fiif",
+    "RemovedToleranceFunction__Ff"
   ],
-  "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "MathFun.cpp",
+  "original_file_index": 1305
 }

@@ -15,10 +15,7 @@ camera reconstructions possible without inventing vector storage.
 
 | Manifest | Functions | Original text start | Code bytes | Generated data |
 | --- | --- | --- | ---: | --- |
-| `quaternion_normalize` | `Set`, `Normalize` | `0x8007ccc8` | 156 | 4 bytes at `0x8029b110` |
-| `quaternion_get_matrix` | `GetMatrix` | `0x8007cd64` | 200 | 8 bytes at `0x8029b11c` |
-| `quaternion_from_euler` | `SetFromEuler` | `0x8007cff8` | 244 | 4 bytes at `0x8029b13c` |
-| `quaternion_slerp` | `Slerp` | `0x8007d0ec` | 372 | 12 bytes at `0x8029b140` |
+| `quaternion` | all of `quaternion.cpp` | `0x8007ccc8` | 2,044 | 68 bytes at `0x8029b110` |
 | `line3_length_squared` | `GetLengthSquared` | `0x8027c878` | 60 | None |
 | `line3_degenerate` | `IsDegenerate` | `0x8007cbf8` | 80 | 4 bytes at `0x8029b0b8` |
 | `ai_Bot_Object`, which keeps the weak copy | `Set` | `0x80281690` | 176 | 4 bytes at `0x8029e25c` |
@@ -27,11 +24,11 @@ camera reconstructions possible without inventing vector storage.
 | `math_sin_cos` | `MathLLAngleInit`, `MathSinCos` | `0x8007cc48` | 128 | 16 bytes at `0x8029b0e0` |
 
 The manifests record every original symbol, function boundary, binding, generated
-section and external reference. Separate source files are reconstruction
-fragments; they do not establish original translation-unit boundaries. All
-allocated output is compared, including native constant-pool alignment bytes.
-There are no instruction patches, assembly implementations, discarded functions
-or partial-match credit.
+section and external reference. `quaternion.cpp` is a whole original file. The
+other separate sources are reconstruction fragments; they do not establish
+original translation-unit boundaries. All allocated output is compared,
+including native constant-pool alignment bytes. There are no instruction
+patches, assembly implementations or partial-match credit.
 
 ## Quaternion storage and behavior
 

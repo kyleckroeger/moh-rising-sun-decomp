@@ -127,7 +127,7 @@ class FrontlineSchedules(unittest.TestCase):
     def test_angle_reduction(self):
         for angle in (0.0, -0.0, 3.1415927, -3.1415927, 6.2831855, -6.3, 16.5, 25000.0):
             result = []
-            for r in self.runs("mathfun_normalize"):
+            for r in self.runs("MathFun"):
                 r.fw(1, struct.unpack(">f", struct.pack(">f", angle))[0])
                 r.call("MathFunNormalizeAngleNegativePiToPi__Ff")
                 self.assertLessEqual(abs(r.fr(1)), 3.141593)

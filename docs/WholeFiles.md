@@ -109,6 +109,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RemovedFunction` in `motionblur.cpp` | A `0.0f` between the constants of `Update` and `Pause`. |
 | `CFont::CFont()` in `font.cpp` | The startup function's name, which is taken from the file's first function. |
 | `Serialize_MemManager::alloc` in `serialize.cpp` | The startup function's name, which is taken from the file's first function. |
+| `RemovedAngleFunction`, `RemovedToleranceFunction` and `RemovedRandomTest` in `MathFun.cpp` | `0, 2 pi` before the constants of `MathFunNormalizeAngleNegativePiToPi`, `0.01, -0.01` after them, and three messages with `0, 0.1, 100` before those of `MathFunRandomReal`. |
+| `RemovedFunction` in `quaternion.cpp` | `1, 0.001` between the constants of `Normalize` and `GetMatrix`. |
 | `g_particleTimers` in `particlesystemmanager.cpp` | The startup function's name, which is taken from the file's first initialized global. |
 | `CLight::RemovedFunction1` and `RemovedFunction2` in `light.cpp` | `0.0, 1.0, 1.0` between the constants of `CLight`'s constructor and `IsVisible`. |
 | `EAGL::UnknownBeforeInitialize` in `dlopen.cpp` | The string `"Model"` between the strings of `Resolve` and `Initialize`; `ModelType` has its own copy. |
