@@ -89,7 +89,7 @@ class SDKLowLevel(unittest.TestCase):
                 self.assertEqual(r.fr(31), -3.125)
 
     def test_dvd_register_dispatch(self):
-        for r in self.runs("sndvd_dispatch"):
+        for r in self.runs("sndvd"):
             r.u.mem_map(DI, 0x1000)
             r.at("ForceDvdTcIrq", lambda: r.tracecall("complete", r.rr(3)))
             r.at("ForceDvdDeIrq", lambda: r.tracecall("error"))

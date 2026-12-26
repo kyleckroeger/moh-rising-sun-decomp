@@ -115,7 +115,7 @@ class VMHardware(unittest.TestCase):
     def test_interior_labels_preserve_original_offsets_and_binding(self):
         labels = {"VMBase": ["__VMBASESetupVMRegisters_SetSDR1",
                              "__VMBASESetupVMRegisters_End"],
-                  "sndvd_exception": ["NotDvdDsi"]}
+                  "sndvd": ["NotDvdDsi"]}
         for fault in VECTORS:
             labels["VMBase"] += [
                 "__VMBASE" + fault + "ExceptionHandler_" + suffix
@@ -239,7 +239,7 @@ class VMHardware(unittest.TestCase):
                         self.assertEqual(r.trace, [])
 
     def test_dvd_write_breakpoint(self):
-        for r in self.runs("sndvd_breakpoint"):
+        for r in self.runs("sndvd"):
             r.call("EnaDvdBP")
             self.assertEqual(r.spr[DABR], 0xcc00601e)
             r.call("DisDvdBP")
@@ -248,7 +248,7 @@ class VMHardware(unittest.TestCase):
                                        ("spr", DABR, 0), ("isync",)])
 
     def test_dvd_exception_dispatch_and_debugger_fallback(self):
-        for r in self.runs("sndvd_exception"):
+        for r in self.runs("sndvd"):
             for watchpoint in (True, False):
                 status = 0x40000000 | (int(watchpoint) << 22)
                 r.spr[DSISR], r.spr[DAR] = status, 0xcc00601c

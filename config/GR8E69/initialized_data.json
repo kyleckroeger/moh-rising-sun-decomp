@@ -356,7 +356,6 @@
     ".data.g_pMCInstance": ["0x802c7d94", 4],
     ".data.comment2.3246": ["0x802c7d98", 1],
     ".data.gs_bChangeOfState": ["0x802c7da0", 4],
-    ".data.g_hDVD": ["0x802cc340", 4],
     ".data._12EAGLInternal.CurrentVariation": ["0x802cdae0", 4],
     ".data._Q212EAGLInternal13DevicePrivate.gpCurrentDevice": ["0x802cdae8", 4],
     ".data._Q212EAGLInternal13DevicePrivate.gpCurrentRenderContext": ["0x802cdaec", 4],

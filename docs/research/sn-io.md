@@ -56,14 +56,14 @@ initialization and status-buffer bounds. No device I/O is performed.
 ## DVD breakpoint and exception entry
 
 Three additional functions restore **248 bytes** using the same compiler
-profile. The [breakpoint helpers](../../src/sn/sndvd_breakpoint.c) at
+profile. The [breakpoint helpers](../../src/sn/sndvd.c) at
 `0x801b07e4` and `0x801b0804` disable the data address breakpoint or set it
 to watch writes to the disc interface control register. Their PowerPC
 interface loads a memory operand into r3, writes DABR and synchronizes.
 The compiler emits the frame and materializes each value in a stack slot.
 The assembly operand spelling is inferred from both routines.
 
-The [exception entry](../../src/sn/sndvd_exception.c) starts at
+The [exception entry](../../src/sn/sndvd.c) starts at
 `0x801b0994`. The ProDG `naked` attribute preserves the interrupted stack
 and link register. The assembly uses the OS exception convention to save
 the remaining GPRs and GQR1–7. DSISR bit `0x00400000` selects the DVD
@@ -79,7 +79,7 @@ a hardware watchpoint, exercise the debugger or transfer disc data.
 
 ## DVD command dispatch
 
-[`DSIHandler`](../../src/sn/sndvd_dispatch.c) now matches and links 628
+[`DSIHandler`](../../src/sn/sndvd.c) now matches and links 628
 bytes at `0x801b0a48` and its 24-byte diagnostic string pool at
 `0x802b8418`. The handler decodes a register
 store from the saved instruction at context offset 408. It snapshots ten

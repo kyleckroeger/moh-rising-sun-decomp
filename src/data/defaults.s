@@ -108,7 +108,6 @@ storage wasAlreadyHere.4236
 storage g_pMCInstance
 storage comment2.3246, 1
 storage gs_bChangeOfState
-storage g_hDVD
 storage _12EAGLInternal.CurrentVariation
 storage _Q212EAGLInternal13DevicePrivate.gpCurrentDevice
 storage _Q212EAGLInternal13DevicePrivate.gpCurrentRenderContext

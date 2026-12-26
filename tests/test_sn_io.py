@@ -106,7 +106,7 @@ class SNTransfers(unittest.TestCase):
                 self.assertEqual(r.rd(addr("g_nRWasyncPhase")), 2)
 
     def test_dvd_completion(self):
-        for r in self.runs("sndvd_io"):
+        for r in self.runs("sndvd"):
             calls = []
             r.at("ForceDvdTcIrq", lambda: calls.append("complete"))
             r.at("ForceDvdDeIrq", lambda: calls.append("error"))
@@ -123,7 +123,7 @@ class SNTransfers(unittest.TestCase):
             self.assertEqual(r.call("CheckSeekOffset", 0x57060000), 0x52100)
 
     def test_status_flags(self):
-        for r in self.runs("sndvd_control"):
+        for r in self.runs("sndvd"):
             r.at("DisDvdBP", lambda: None)
             r.at("EnaDvdBP", lambda: None)
             r.wr(addr("g_hDVD"), 0)
