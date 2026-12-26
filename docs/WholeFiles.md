@@ -14,6 +14,11 @@ This shows the setting reproduces the original bytes. It does not prove which co
 
 ## The EAGL libraries and -O3
 
+The EAGL render library in `src/eagl` was built with `-O3`, that is `-O2` with `-finline-functions`. None of the files
+merged so far matches without the flag, because it decides where the compiler writes the startup function: after the large
+functions and before the small ones, which it keeps back as candidates for inlining. Without the flag the startup function
+follows every ordinary function.
+
 The EAGL animation library was probably built with `-O3`, which is `-O2` with `-finline-functions`: the compiler then
 inlines small ordinary functions too, and writes them after the file's large ones, each group in source order. Four files
 show it. In `BoneMask.cpp`, `operator~` has two ordinary constructors inlined. In `FnTurnBlender.cpp` the methods can
@@ -25,7 +30,7 @@ Constants that no function owns can come from such a copy, so try this before ad
 
 | Exact | Files |
 | --- | --- |
-| only with the flag | `BoneMask.cpp`, `MemoryPoolManager.cpp`, `DeltaChan.cpp`, `FnTurnBlender.cpp` in its present order |
+| only with the flag | `device.cpp`, `device_cmn.cpp`, `rendermethod.cpp`, `rendercontext.cpp`, `rendercontext_cmn.cpp`, `viewport.cpp`, `viewport_cmn.cpp`, `model.cpp`, `BoneMask.cpp`, `MemoryPoolManager.cpp`, `DeltaChan.cpp`, `FnTurnBlender.cpp` in its present order |
 | only without it | `FnRunBlender.cpp`: with the flag the ordinary methods give the same code, but its smallest stand-ins move to the end; `CompoundChannel.cpp`: the code is the same, but `Eval` comes before the small methods |
 | either way | `sympool.cpp`, `dlopen.cpp`, `RawStateChan.cpp`, `RawPoseChannel.cpp`, `FnPoseBlender.cpp`, `FnStatelessQ.cpp`, `FnStatelessF3.cpp`, `ScratchBuffer.cpp`, `FnDeltaQ.cpp`, `FnDeltaQFast.cpp`, `FnPhaseChan.cpp`, `FnPoseAnim.cpp`, `FnRawPoseChannel.cpp`, `FnAnimMemoryMap.cpp` |
 
@@ -147,6 +152,13 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `AiVocalsSoundEvent::AiVocalsSoundEvent()` in `Moh3SoundEvents.h` | An eleventh `0.0f, 1.0f` pair at the end of `Moh3SoundEvent.cpp`'s pool. The classes' other default constructors and the startup function account for ten. |
 | `CCompartment::RemovedFunction` in `compartment.cpp` | A `1.0f` between the constants of `InitGeomExt` and `CullTreeNodes`. |
 | `FindCompartmentMaterialVariables` in `CompartmentMaterialVariables.h` | `EAGL::ViewPort::gpViewMatrix` and `Compartment::Lights` between the shared headers' strings and `compartment.cpp`'s own. |
+| `DeviceExtension::NewTextureRenderContext` and `DeleteTextureRenderContext` in `device.cpp` | Their deprecation messages, which name them. |
+| `RenderContextExtension::SetPS2StyleOverBright`, `GetPS2StyleOverBright`, `StartDataStuffing`, `SetFogParameters` and `GetFogParameters`, and `RenderContextExtensionBase::GetMaxAnisotropy` in `rendercontext.cpp` | Their deprecation messages, which name them. |
+| `SetMipmapLODBiasOverride`, `UnknownFrameCycles`, `UnknownIndirectMatrix` and `UnknownProfile` in `rendercontext.cpp` | `3.99, -4.0`; an unsigned conversion constant; the nine floats of an indirect texture matrix; and the strings `End Frame` and `Wait for GP`. |
+| A disabled message in `RenderContext::EndFrame` in `rendercontext.cpp` | `"ASSERT - external frame buffer address is out of bounds\n"`, among the strings of that function. |
+| `ViewPort::UnknownSign` and `UnknownScale` in `viewport.cpp` | `0, -1, 1` and a second `1.0f` between the constants of the functions around them. |
+| `DynamicModel::UnknownIdentity`, `UnknownDisplayList`, `UnknownDrawName`, `UnknownUnsigned` and `UnknownSigned` in `model.cpp` | `1, 0`, the strings `DisplayList` and `Dynamic Model Draw`, and the two conversion constants. |
+| A disabled allocation in `DynamicModel::AddGeoPrim` in `model.cpp` | Its label, `"Dynamic Model DrawArray list"`, among the strings of that function. |
 
 ## Storage the manifests can declare
 
