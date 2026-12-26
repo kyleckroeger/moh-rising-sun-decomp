@@ -47,7 +47,7 @@ class BotPaths(unittest.TestCase):
             return memory(r, PATH, 296)
 
         for following in (0, NEXT):
-            self.check('BotSpline', run)
+            self.check('SplinePath', run)
 
     def test_curve(self):
         def run(r):
@@ -73,7 +73,7 @@ class BotPaths(unittest.TestCase):
         for length, blocked, count, calls in [(0.5, 0, 0, 3), (3, 0, 3, 7), (20, 0, 10, 14),
                                                (4, 3, 0, 3), (4, 5, 0, 5)]:
             with self.subTest(length=length, blocked=blocked):
-                self.check('BotSpline', run)
+                self.check('SplinePath', run)
 
     def test_target(self):
         def run(r):
@@ -89,7 +89,7 @@ class BotPaths(unittest.TestCase):
             self.assertEqual(r.rd(PATH + 288), 1)
             return memory(r, PATH, 296)
 
-        self.check('BotSpline', run)
+        self.check('SplinePath', run)
 
     def test_jump_scan(self):
         def run(r):

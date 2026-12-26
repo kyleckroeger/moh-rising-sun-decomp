@@ -2703,7 +2703,7 @@
     "ai_AreaPathBot.json",
     "ai_AreaPathRetry.json",
     "ai_AreaPathGreedy.json",
-    "ai_BotSpline.json",
+    "ai_SplinePath.json",
     "ai_BotSplineCtor.json",
     "ai_BotJumpScan.json",
     "ai_BotAddLink.json",
