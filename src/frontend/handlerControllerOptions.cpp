@@ -1,9 +1,15 @@
 // HandlerControllerOptions, the controller settings screen; see docs/Frontend.md.
+#include "FEString.h"
+#include "profile.h"
+#include <map>
+#include "FESimpleImage.h"
+#include "FEImage.h"
 #include "PackageHandlers.h"
 #include "GameSettings.h"
 #include "PauseMenu.h"
 #include "MathFun.h"
 #include <stdio.h>
+
 int HandlerControllerOptions::HandleEvent(unsigned int event, FEObject *, unsigned long) {
     int direction = 0;
     if (event == FEHashUpper("Pad_Left")) {
