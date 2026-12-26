@@ -1,6 +1,6 @@
 {
-  "id": "sound_sfxrevc_modules",
-  "source": "src/sound/ea/sfxrevc_modules.cpp",
+  "id": "sound_sfxrevc",
+  "source": "src/sound/ea/sfxrevc.cpp",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -19,22 +19,77 @@
   "sections": [
     {
       "name": ".text",
-      "address": "0x8022471c",
-      "size": 1356
+      "address": "0x80224378",
+      "size": 2808
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802bfa90",
+      "size": 4
+    },
+    {
+      "name": ".data",
+      "address": "0x802d5ea0",
+      "size": 1596
+    },
+    {
+      "name": ".bss",
+      "address": "0x8041e438",
+      "size": 2020,
+      "type": 8
     }
   ],
   "functions": [
+    {
+      "name": "MIX_getwetbuffer",
+      "address": "0x80224378",
+      "size": 12,
+      "binding": 1
+    },
+    {
+      "name": "remap__Fiii",
+      "address": "0x80224384",
+      "size": 40,
+      "binding": 1
+    },
+    {
+      "name": "SNDMIXI_modlapifxadd",
+      "address": "0x802243ac",
+      "size": 508,
+      "binding": 1
+    },
+    {
+      "name": "SNDMIXI_restorefx2__Fv",
+      "address": "0x802245a8",
+      "size": 372,
+      "binding": 1
+    },
     {
       "name": "SNDMIXI_initfx__FiPv",
       "address": "0x8022471c",
       "size": 1356,
       "binding": 1
+    },
+    {
+      "name": "MIX_initreverb",
+      "address": "0x80224c68",
+      "size": 460,
+      "binding": 1
+    },
+    {
+      "name": "MIX_restorereverb",
+      "address": "0x80224e34",
+      "size": 60,
+      "binding": 1
     }
   ],
   "externals": {
-    "SNDMEMI_allocz__Fi": "0x8021ae30",
     "memset": "0x80266778",
+    "sndmix": "0x8041ec1c",
     "SNDI_getb__FPvi": "0x80224e70",
+    "SFILTER_initSOURCE__FP8SRCSTATEPv": "0x80229170",
+    "SNDMEMI_free__FPv": "0x8021b034",
+    "SNDMEMI_allocz__Fi": "0x8021ae30",
     "SFILTER_createSOURCE__FP8SRCSTATE": "0x8022918c",
     "SFILTER_createLPFRC__FP10LPFRCSTATE": "0x80228554",
     "SFILTER_modifyLPFRC__FP10LPFRCSTATEPi": "0x80228594",
@@ -52,28 +107,11 @@
     "SFILTER_modifyECHO__FP9ECHOSTATEPi": "0x80227bd8",
     "SFILTER_createMIX__FP10MIXERSTATE": "0x802288d4",
     "SFILTER_createSPLIT__FP10SPLITSTATE": "0x802290d0",
-    "remap__Fiii": "0x80224384",
     "SFILTER_connect": "0x80227f50",
-    "pheaderinfo": "0x8041e438",
-    "pfilterlist": "0x8041e43c",
-    "phead": "0x8041e440",
-    "plisthead": "0x8041e444",
-    "pconhead": "0x8041e448",
-    "validstructoutputs": "0x8041e450",
-    "sndfx": "0x8041e454",
-    "filehead": "0x8041ebd8",
-    "modlist": "0x8041ec10",
-    "conlist": "0x8041ec14",
-    "FXfilterindex": "0x8041ec18",
-    "sndmix": "0x8041ec1c",
-    "filtersizetable": "0x802d6488",
-    "filtermodsizetable": "0x802d64b0"
+    "SNDI_memcpy": "0x8021ab84"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "sfxrevc.c",
-  "original_file_index": 3166,
-  "local_externals": [
-    "FXfilterindex"
-  ]
+  "original_file_index": 3166
 }

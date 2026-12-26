@@ -175,8 +175,8 @@ rows. These formulas reproduce the values. The original tools used to
 compute them are unknown.
 
 The [routing source](../src/data/routing.s) generates both the one-based
-slots used by [remap](../src/sound/ea/smixwet.cpp) and the zero-based
-destination lists for the [effects mixer](../src/sound/ea/smixfx_modlap.cpp).
+slots used by [remap](../src/sound/ea/sfxrevc.cpp) and the zero-based
+destination lists for the [effects mixer](../src/sound/ea/sfxrevc.cpp).
 Each active slot fills the following unused slots up to the next active
 destination. Only mono duplicates into a sixth output. The two tables
 occupy 1,512 bytes. The slot numbers alone do not establish speaker names.

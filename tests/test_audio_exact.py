@@ -193,7 +193,7 @@ class AudioExact(unittest.TestCase):
             [0x10000, 0xc000], [0, 1], [0, 2], [None, -1, 8]))
 
     def test_modules(self):
-        self.check('sound_sfxrevc_modules', modules, product([10, 11], [0, 1]))
+        self.check('sound_sfxrevc', modules, product([10, 11], [0, 1]))
 
     def test_xa(self):
         self.check('sound_eaxadecf', xa, product([0, 1], [0, 7, 28, 71], [(56,), (5, 12, 34, 40)]))

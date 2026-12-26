@@ -25,20 +25,6 @@
     .endif
 .endm
 
-.section .data.mapchannel,"aw",@progbits
-.globl mapchannel
-.type mapchannel,@object
-mapchannel:
-    .irp inputs,1,2,3,4,5,6
-        .irp outputs,1,2,3,4,5,6
-            .irp slot,1,2,3,4,5,6
-                route \inputs, \outputs, \slot
-                .byte .Ldest
-            .endr
-        .endr
-    .endr
-.size mapchannel,.-mapchannel
-
 # SNDMIXI_modlapifxadd processes each active destination once. Copy to
 # the unused slots following it until the next active destination.
 # Here destinations are zero-based and unused entries are -1.
@@ -71,13 +57,3 @@ mapchannel:
     .endr
 .endm
 
-.section .data.tablecopyto,"aw",@progbits
-.globl tablecopyto
-.type tablecopyto,@object
-tablecopyto:
-    .irp inputs,1,2,3,4,5,6
-        .irp outputs,1,2,3,4,5,6
-            copies \inputs, \outputs
-        .endr
-    .endr
-.size tablecopyto,.-tablecopyto

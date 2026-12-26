@@ -114,4 +114,4 @@ class MixerInitialization(unittest.TestCase):
         ])
 
     def test_reverb_layout(self):
-        self.paired(EXACT / "sound_sfxrevc_init", reverb, [1, 2, 3, 6])
+        self.paired(EXACT / "sound_sfxrevc", reverb, [1, 2, 3, 6])

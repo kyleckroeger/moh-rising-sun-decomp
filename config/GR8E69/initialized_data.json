@@ -409,8 +409,6 @@
     ".data.sndcents": ["0x802d5504", 256]
   },
   "routing": {
-    ".data.mapchannel": ["0x802d63b0", 216],
-    ".data.tablecopyto": ["0x802d5ea0", 1296]
   },
   "defaults": {
     ".data.pfstate": ["0x802c1680", 4],
@@ -670,7 +668,6 @@
     ".data.FONTcurrentdriverext": ["0x802d3318", 28],
     ".data.vbltmrsub": ["0x802d51e0", 32],
     ".data.tmrsub": ["0x802d5200", 32],
-    ".data.SNDMIXfxv2inited": ["0x802d64d8", 4],
     ".data._ctors": ["0x802e0f48", 8],
     ".data._dtors": ["0x802e0f50", 8],
     ".data._9FEPackage.uHoldDirtyFlags": ["0x802c1808", 4],
