@@ -22,12 +22,6 @@
       "size": 52
     },
     {
-      "name": ".gnu.linkonce.d._vt.20PositionSoundEmitter",
-      "address": "0x802eada8",
-      "size": 72,
-      "target_name": ".data"
-    },
-    {
       "name": ".gnu.linkonce.d._vt.12SoundEmitter",
       "address": "0x802e4ca0",
       "size": 72,
@@ -43,12 +37,6 @@
     }
   ],
   "externals": {
-    "_._20PositionSoundEmitter": "0x8016831c",
-    "Clone__C20PositionSoundEmitterP12SoundEmitter": "0x801680a4",
-    "GetDistance__C20PositionSoundEmitter": "0x80167f08",
-    "GetAzimuth__C20PositionSoundEmitter": "0x8016800c",
-    "GetObjRef__C20PositionSoundEmitter": "0x80168350",
-    "GetType__20PositionSoundEmitter": "0x80168358",
     "GetFilterDef__C12SoundEmitter": "0x8028366c",
     "__pure_virtual": "0x8026c80c",
     "__builtin_delete": "0x801a8990"

@@ -5,7 +5,6 @@ struct AEMS_VEHICLEMOVEMENTEVENT {
     int unknown, state, vehicle, mode, oneShot, changes;
 };
 
-inline SceneNodeSoundEmitter::SceneNodeSoundEmitter() {}
 
 VehicleMvmtSoundEvent::VehicleMvmtSoundEvent(const AEMS_VEHICLEMOVEMENTEVENT *event) {
     state = event->state;

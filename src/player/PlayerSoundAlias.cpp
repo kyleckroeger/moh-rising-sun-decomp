@@ -3,7 +3,6 @@
 #include "Moh3SoundEvents.h"
 #include "SceneNode.h"
 
-inline SceneNodeSoundEmitter::SceneNodeSoundEmitter() {}
 
 static void PlaySoundAlias(ISceneNode *node, unsigned int alias) {
     SoundAliasEvent instance;

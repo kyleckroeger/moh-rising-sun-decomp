@@ -1,4 +1,5 @@
 // AI-assisted reconstruction from GR8E69. See docs/Sound.md.
+#include "CVector3.h"
 #include "SoundPlaybackInit.h"
 class CPlayerObject;
 extern int g_bDisableSound;

@@ -16,7 +16,6 @@ struct VocalEntry {
 };
 extern VocalEntry vocalData[32] __asm__("_18AiVocalsSoundEvent.s_dataTable");
 
-inline SceneNodeSoundEmitter::SceneNodeSoundEmitter() {}
 inline VehicleMvmtSoundEvent::VehicleMvmtSoundEvent()
     : state(1), vehicle(0), mode(2), oneShot(0), field_4c(0), basePitch(4096),
       speed(field_0c), id(0), handle(0), field_60(field_0c), field_64(0) {}

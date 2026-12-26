@@ -1,7 +1,9 @@
 // AI-assisted scoped reconstruction from GR8E69; see docs/Sound.md and docs/Script.md.
 #ifndef GAME_SOUND_MANAGER_H
 #define GAME_SOUND_MANAGER_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 // Keep out-of-line constructors and virtual tables in their original units.
 
 #include <string.h>

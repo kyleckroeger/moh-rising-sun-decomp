@@ -201,9 +201,8 @@ as zero. A separate check enters the block at +0x584, changes the settings
 pointer during `ClearTimer` and compares both volume arguments for each
 of the four profiles. The complete loop remains untested.
 
-`CalculateAzimuth` shares the listener rotation with `GetAzimuthAndDistance`.
-Both now match. It lies between the functions of `GameSoundEmitter.cpp`, in front of
-`mainloop.cpp`'s first one. The current measurements are in the progress snapshot.
+`CalculateAzimuth`, in `GameSoundEmitter.cpp`, shares the listener rotation with
+`GetAzimuthAndDistance`. Both now match. The current measurements are in the progress snapshot.
 
 ## Game singleton and background worker
 

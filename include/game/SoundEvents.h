@@ -1,7 +1,9 @@
 // AI-assisted scoped reconstruction from GR8E69; see docs/Sound.md.
 #ifndef GAME_SOUND_EVENTS_H
 #define GAME_SOUND_EVENTS_H
+#ifndef GAME_WHOLE_FILE
 #pragma interface
+#endif
 #include "SoundEmitter.h"
 
 class SoundEvent {

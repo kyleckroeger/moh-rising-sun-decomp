@@ -15,9 +15,6 @@ unsigned short GetAzimuth(const CVector3 &, const CPlayerObject *);
 
 inline Moh3SoundEvent::Moh3SoundEvent() : field_24(0), field_28(0.0f), field_2c(1),
     field_30(0), volume(1.0f), field_38(1) {}
-inline SceneNodeSoundEmitter::SceneNodeSoundEmitter() {}
-inline PositionSoundEmitter::PositionSoundEmitter() { x = 0.0f; y = 0.0f; z = 0.0f; }
-inline PositionSoundEmitter::~PositionSoundEmitter() {}
 inline OpCodesSoundEvent::OpCodesSoundEvent() {}
 inline ReloadSoundEvent::ReloadSoundEvent() : field_3c(0), field_40(0) {}
 inline ProjImpactSoundEvent::ProjImpactSoundEvent() : field_3c(1) {}

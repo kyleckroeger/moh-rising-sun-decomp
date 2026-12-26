@@ -12,9 +12,6 @@ inline SoundAliasEvent::SoundAliasEvent() : SoundEvent(), alias(0) {}
 inline Moh3SoundEvent::Moh3SoundEvent() : field_24(0), field_28(0.0f), field_2c(1),
     field_30(0), volume(1.0f), field_38(1) {}
 #ifdef GAME_WHOLE_FILE
-inline PositionSoundEmitter::PositionSoundEmitter() { x = 0.0f; y = 0.0f; z = 0.0f; }
-inline PositionSoundEmitter::~PositionSoundEmitter() {}
-inline SceneNodeSoundEmitter::SceneNodeSoundEmitter() {}
 inline GunshotSoundEvent::GunshotSoundEvent()
     : field_3c(1), field_40(0), field_44(0), field_48(0), field_4c(0) {}
 inline ChangeWeaponSoundEvent::ChangeWeaponSoundEvent() : field_3c(1) {}

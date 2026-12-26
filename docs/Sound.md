@@ -64,8 +64,8 @@ is imported. The fragments generate no allocated data and use the same ProDG
 | --- | --- | --- | ---: |
 | `sound_alias_send` | `SoundAliasEvent::SendEvent` | `0x801679b0` | 320 |
 | `sound_alias_destructor` | `SoundAliasEvent` deleting destructor | `0x80167b30` | 52 |
-| `position_sound_copy` | `PositionSoundEmitter::Clone`, `SetPosition` | `0x801680a4` | 76 |
-| `position_sound_defaults` | deleting destructor, `GetObjRef`, `GetType` | `0x8016831c` | 68 |
+| `sound_GameSoundEmitter` | `PositionSoundEmitter::Clone`, `SetPosition` | `0x801680a4` | 76 |
+| `sound_GameSoundEmitter` | deleting destructor, `GetObjRef`, `GetType` | `0x8016831c` | 68 |
 | `sound_event_defaults` | `SoundEvent::UpdateEvent`, `EndEvent`, `SetEmitter`, `SetListener` | `0x80283618` | 32 |
 | `sound_emitter_defaults` | `SoundEmitter::GetFilterDef` | `0x8028366c` | 8 |
 
@@ -618,7 +618,7 @@ tests do not play audio or run the game.
 largest float. `GetFilterDef` returns the soldier's lip-sync filter. The destructor and the `GetObjRef` and
 `GetType` bodies are class-body functions emitted with the table at the end of the file. The local cast from
 `CPlayerObject` to `ISceneNode` stands in for a base class the shared view does not declare.
-[`CalculateAzimuth`](../src/game/mainloop_azimuth.cpp) now matches.
+[`CalculateAzimuth`](../src/sound/GameSoundEmitter.cpp) now matches.
 
 ## Sound busses and event destructors
 
