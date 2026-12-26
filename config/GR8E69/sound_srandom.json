@@ -20,7 +20,18 @@
     {
       "name": ".text",
       "address": "0x80226b68",
-      "size": 52
+      "size": 316
+    },
+    {
+      "name": ".data",
+      "address": "0x802d65dc",
+      "size": 24
+    },
+    {
+      "name": ".bss",
+      "address": "0x8041ee1c",
+      "size": 24,
+      "type": 8
     }
   ],
   "functions": [
@@ -29,12 +40,15 @@
       "address": "0x80226b68",
       "size": 52,
       "binding": 1
+    },
+    {
+      "name": "iSNDrandom__Fv",
+      "address": "0x80226b9c",
+      "size": 264,
+      "binding": 1
     }
   ],
-  "externals": {
-    "SNDIrandseed": "0x8041ee1c",
-    "SNDIrandseedorig": "0x802d65dc"
-  },
+  "externals": {},
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "srandom.c",
