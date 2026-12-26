@@ -23,6 +23,9 @@ from sdk_build import (compile_sdk, sdk_link_script, resolve_external,
                        validate_string_fragment, place_string_fragment)
 
 
+SHN_COMMON = 0xfff2
+
+
 def allocated(elf):
     return [s for s in elf.sections if s["flags"] & 2 and s["size"]]
 
@@ -137,11 +140,14 @@ def code_section(unit):
 
 
 def target_section(section):
-    """Permit read-only subsections and named native SN vtables, never code/BSS."""
+    """Permit read-only subsections and named native SN vtables, never code/BSS.
+
+    A class with several bases has further vtables, named _vt.CLASS.BASE.
+    """
     name = section["name"]
     target = section.get("target_name", name)
     readonly = target == ".rodata" and name.startswith(".rodata.")
-    vtable = target == ".data" and re.fullmatch(r"\.gnu\.linkonce\.d\._vt\.[A-Za-z0-9_]+", name)
+    vtable = target == ".data" and re.fullmatch(r"\.gnu\.linkonce\.d\._vt\.[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)?", name)
     if target != name and (not (readonly or vtable) or section.get("type", 1) != 1):
         raise ValueError("Unsupported source section mapping")
     return target
@@ -186,6 +192,28 @@ def validate_shared_rodata(unit, section, by_id):
         expected = {k: v for k, v in section.items() if k != "shared_from"}
     if [s for s in owner["sections"] if s["name"] == expected["name"]] != [expected]:
         raise ValueError("Shared read-only pool needs one complete, independent owner")
+
+
+def common_storage(unit):
+    """Static members without an initializer: SN emits commons, which the original linker placed itself."""
+    commons = unit.get("commons", {})
+    if "commons" in unit and (not isinstance(commons, dict) or not commons or
+                              unit.get("compiler_family", "ProDG") != "ProDG" or
+                              any(set(c) != {"address", "size"} or type(c["size"]) is not int or c["size"] <= 0
+                                  for c in commons.values()) or
+                              set(commons) & set(unit["externals"])):
+        raise ValueError("Invalid common storage declaration")
+    return {name: (int(c["address"], 16), c["size"]) for name, c in commons.items()}
+
+
+def check_common_original(unit, symbols, sections):
+    """Each common must be one complete global object of the original's zero-initialized storage."""
+    for name, (address, size) in common_storage(unit).items():
+        found = [s for s in symbols if s["name"] == name and s["section"]]
+        if (len(found) != 1 or found[0]["type"] not in (0, 1) or found[0]["binding"] != 1
+                or (found[0]["address"], found[0]["size"]) != (address, size)
+                or sections[found[0]["section"]]["type"] != 8):
+            raise ValueError(f"Common storage differs from the original object: {name}")
 
 
 def destructor_sections(unit):
@@ -291,6 +319,9 @@ def validate_units(original, units):
                     raise ValueError("Shared pool must be initialized read-only data")
             else:
                 intervals.append((address, address + size, unit["id"], section["name"]))
+        check_common_original(unit, symbols, original.sections)
+        for name, (address, size) in common_storage(unit).items():
+            intervals.append((address, address + size, unit["id"], name))
         for name, address in unit["externals"].items():
             resolve_external(original, unit, name)
             if start <= int(address, 16) < end:
@@ -388,6 +419,9 @@ def validate_object(obj, unit):
             obj_symbol = check_vtable_storage(obj, section, 0, (2,))
             if actual["flags"] != 3 or obj_symbol["section"] != actual["index"]:
                 raise ValueError("Native vtable compiler section differs")
+    commons = {s["name"]: s["size"] for s in symbols if s["section"] == SHN_COMMON}
+    if commons != {name: size for name, (_, size) in common_storage(unit).items()}:
+        raise ValueError(f"Undeclared or missing common storage: {sorted(commons)}")
     absent = set(unit["undefined_in_discarded_code"])
     undefined = {s["name"] for s in symbols if s["binding"] and not s["section"] and s["name"]}
     if undefined != set(unit["externals"]) | absent:
@@ -438,6 +472,9 @@ def inspect_unit(original, linked, unit):
         raise ValueError("Linked source functions differ from original")
     if any(s["type"] in (4, 9) and s["size"] for s in linked.sections):
         raise ValueError("Linked source still has relocations")
+    for name, (address, _) in common_storage(unit).items():
+        if [s["address"] for s in linked.symbols() if s["name"] == name] != [address]:
+            raise ValueError(f"Linked common storage differs: {name}")
     undefined_symbols = [s for s in linked.symbols() if s["binding"] and not s["section"] and s["name"]]
     # SN drops empty anchor sections but keeps their resolved symbol values.
     # Accept only the reviewed SDA externals, at their pinned original address.
@@ -638,6 +675,7 @@ def compile_unit(unit, original, tools, compilers, work, *, comparison=False):
             if weak and name == ".text":
                 inputs = " ".join(f"*({section})" for section in weak) + " *(.text)"
             script += f"{name} {section['address']} : {{ {inputs} }}\n"
+        script += "".join(f"{name} = {address:#x};\n" for name, (address, _) in common_storage(unit).items())
         script += "".join(f"{name} = {address};\n" for name, address in unit["externals"].items()) + "}\n"
     (work / "source.ld").write_text(script)
     strip_args = ["--strip-unused"] + [arg for f in unit["functions"] if f["binding"]

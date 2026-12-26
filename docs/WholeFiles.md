@@ -31,3 +31,11 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `MorphOperationName` in `MorphNames.h` | Its three strings, in every file that includes the character headers. |
 | `NewUnknownCRC250`, `NewUnknownCRC259` and `NewUnknownCRC268` in `CRC.h` | Three allocation labels after `NewCRC32`'s, in every file that includes the header. |
 | `AnimShape::StepToPreviousFrame` in `anim_texture.cpp` | A `-1.0f` right after `StepToNextFrame`'s `1.0f`. |
+
+## Storage the manifests can declare
+
+- **Static members without an initializer.** SN emits them as commons, and the original linker placed them apart
+  from the file's other storage. A unit that defines one lists it under `commons` with its address and size.
+  Each must be one complete global object of the original, and only one unit can own it.
+- **Secondary vtables.** A class with several bases has further tables, named `_vt.CLASS.BASE`. They map like
+  primary vtables and get the same check for one complete object.
