@@ -19,6 +19,7 @@
 struct BSObject;
 class TriggerObject;
 int BSSendMessage(unsigned short, BSObject *, TriggerObject *, BSObject *, void *);
+void DebugMsg(const char *, ...);
 int TLT_IsCompartmentReady();
 void TLT_InitCompartment();
 int GetVisualSizeFromIndex(int);

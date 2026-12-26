@@ -135,6 +135,8 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `ResetOneShotBank` in `sound.cpp` | Its message, `"Waiting for one shot sound bank to finish loading...\n"`. Frontline has the function. |
 | `AmbientTrack_Stop` in `sound.cpp` | Its message, which names it. |
 | `AiVocalsSoundEvent::AiVocalsSoundEvent()` in `Moh3SoundEvents.h` | An eleventh `0.0f, 1.0f` pair at the end of `Moh3SoundEvent.cpp`'s pool. The classes' other default constructors and the startup function account for ten. |
+| `CCompartment::RemovedFunction` in `compartment.cpp` | A `1.0f` between the constants of `InitGeomExt` and `CullTreeNodes`. |
+| `FindCompartmentMaterialVariables` in `CompartmentMaterialVariables.h` | `EAGL::ViewPort::gpViewMatrix` and `Compartment::Lights` between the shared headers' strings and `compartment.cpp`'s own. |
 
 ## Storage the manifests can declare
 

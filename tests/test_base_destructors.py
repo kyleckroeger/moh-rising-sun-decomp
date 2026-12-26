@@ -60,7 +60,7 @@ class BaseDestructors(unittest.TestCase):
         cases = [
             ("Moh3", "Q211CMemoryCard8ScanTask", 0, None),
             ("frontend_FEngine", "16FEObjectCallback", 0, None),
-            ("SerializeAnyDtor", "Q29Serialize3Any", 0, None),
+            ("geometry_compartment", "Q29Serialize3Any", 0, None),
             ("ai_serialize", "Q29Serialize2In", 0, "Q29Serialize3Any"),
             ("IGameObjectDtor", "11IGameObject", 4, None),
             ("PauseMenu", "9CUIObject", 0, None),

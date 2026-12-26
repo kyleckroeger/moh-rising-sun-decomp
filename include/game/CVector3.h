@@ -2,7 +2,7 @@
 #ifndef GAME_CVECTOR3_H
 #define GAME_CVECTOR3_H
 
-// Sixteen bytes: three components and a fourth word that every constructor sets
+// Sixteen bytes: three components and a fourth word that the constructors set
 // to 1.0. Member names and the inline helpers are descriptive reconstruction
 // choices; the constructor and assignment shapes are those that reproduce the
 // original temporaries. Assignment copies only x, y and z and returns by value.
@@ -12,6 +12,8 @@ class CVector3 {
     float x, y, z, w;
     CVector3() : w(1.0f) {}
     CVector3(float ax, float ay, float az) : x(ax), y(ay), z(az), w(1.0f) {}
+    // Inferred from the start-up code of compartment.cpp, which passes the fourth word like the others.
+    CVector3(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
     CVector3(const CVector3 &o) : x(o.x), y(o.y), z(o.z), w(1.0f) {}
     CVector3 operator=(const CVector3 &o) {
         x = o.x;

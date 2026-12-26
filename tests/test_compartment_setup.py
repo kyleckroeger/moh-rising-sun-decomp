@@ -188,9 +188,9 @@ class CompartmentSetup(unittest.TestCase):
         ppc.symbols = {s['name']: s for s in ppc.original.symbols() if s['section']}
 
     def check(self, **options):
-        path = native('compartment_setup')
+        path = native('geometry_compartment')
         if not (path / 'compiled.elf').exists():
-            self.skipTest('Build compartment_setup first')
+            self.skipTest('Build geometry_compartment first')
         original = run(Run(), **options)
         self.assertEqual(original, run(Run(path), **options))
         return original

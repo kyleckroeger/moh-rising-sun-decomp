@@ -6,26 +6,9 @@
 #pragma interface
 #endif
 #include "CharacterTasks.h"
-#include "SerializeAny.h"
+#include "Serializable.h"
 #include <stdlib.h>
 
-// The small members are defined in the classes, as in the original. Units that are still fragments only see them
-// declared, because the unit that owns the bodies is separate.
-#ifdef GAME_WHOLE_FILE
-#define IN_CLASS(body) body
-#else
-#define IN_CLASS(body) ;
-#endif
-Serialize::Any &operator<<(Serialize::Any &stream, Serializable *&object);
-template <class T> inline Serialize::Any &operator<<(Serialize::Any &stream, T &value) {
-    stream.serialize(&value, sizeof(T), 1);
-    return stream;
-}
-inline unsigned int RoundUp(const unsigned int &value, const unsigned int &alignment) {
-    unsigned int rounded = value - 1;
-    rounded += alignment;
-    return rounded / alignment * alignment;
-}
 // Inferred: the arguments of one out-of-line block in the stream, with the size rounded up to the alignment.
 struct SerializedBlock {
     void *pointer;

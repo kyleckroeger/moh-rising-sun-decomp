@@ -2,7 +2,8 @@
 #ifndef MOH_SERIALIZE_INPUT_H
 #define MOH_SERIALIZE_INPUT_H
 #pragma interface
-#include "CharacterOperationBase.h"
+#include <map>
+#include "Serializable.h"
 
 namespace Serialize {
 class In : public Any {

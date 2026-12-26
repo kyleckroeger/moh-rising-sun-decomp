@@ -1132,37 +1132,36 @@ and the packed bounds already used by `IsVisible`. A ten-plane mask carries
 only intersections into each child. Light positions are tested against the
 oriented bounds and at most four indices go to each eligible leaf record.
 Bit 0x800 remembers visibility.
-[HideNodes](../src/geometry/compartment_hide.cpp) now matches all 300 bytes
+[HideNodes](../src/geometry/compartment.cpp) now matches all 300 bytes
 at `0x80070c24`. Local pointers to the per-part group and model entries
 preserve the original base and index order. The loop skips absent groups,
 clears the referenced visibility bytes and preserves all other node flags.
 
-[InitClass](../src/geometry/compartment_class.cpp) checks the file-local
+[InitClass](../src/geometry/compartment.cpp) checks the file-local
 `bReady.4954`, stores the screen pointer and registers `Compartment::Lights`
 when the flag is clear. The symbol alias follows the original local entry,
 as in the static mesh initializer. The function leaves the flag unchanged.
 `GetShared` returns the address of `g_GlobalCpt` and `UnLoadShared` passes
 it to `DeInit`.
 
-The [light block](../src/geometry/compartment_light_block.cpp) holds sixteen
+The [light block](../src/geometry/compartment.cpp) holds sixteen
 32-byte entries and a count at +512. The file-local `Clamp0to255` at
 `0x8006d4dc` bounds each floating RGB channel. The fourth color word comes
 from the scalar argument. Its interpretation as a radius is inferred.
-The position's fourth component is one. [DrawCompartment](../src/geometry/compartment_draw_callback.cpp)
+The position's fourth component is one. [DrawCompartment](../src/geometry/compartment.cpp)
 matches 264 bytes at `0x80071b84`. It walks four 544-byte slots, stopping at
 the first matching index. The slot pointer supplies the count while the
 slot number indexes the source entries. Only active entries are copied to
 the registered block.
 
-[DrawInstance](../src/geometry/compartment_draw_instance.cpp) matches 408 bytes
+[DrawInstance](../src/geometry/compartment.cpp) matches 408 bytes
 at `0x80071c8c`. It sets writable computation indices to three, then applies
 the byte scale and four offsets from the record at argument 3. Each offset
 is an unsigned byte multiplied by `1/127` and biased by minus one. The
 instance uses the context matrix at +192. Drawing is followed by restoring
 the global color defaults. The name at `0x8029ace4` and conversion factor at
-`0x8029ad18` use separate native read-only sections around the eight-byte
-aligned constant pool. All 56 bytes are checked, ending immediately before
-the existing `IsVisible` constant at `0x8029ad1c`. The model variable walk
+`0x8029ad18` lie around the eight-byte aligned conversion constant in the
+file's pool, just before `IsVisible`'s constant at `0x8029ad1c`. The model variable walk
 follows the same interface as `CStaticMesh::DrawMesh` above.
 
 `CVolFrustum::Set` stores the projection dimensions and clip distances at
@@ -1244,7 +1243,7 @@ preserves the original capacity assumptions. The first model uses bin 3,
 later models use distance keys in bin 8, and instance variations use bin 9.
 The original draw-context matrix is restored after the instance loop.
 The root test uses the same packed bounds as the existing
-[Frontline-derived traversal](../src/geometry/compartment_cull.cpp).
+[Frontline-derived traversal](../src/geometry/compartment.cpp).
 
 [Isolated PowerPC tests](../tests/test_geometry_effects.py) compare the
 original and compiled entries, including light selection, model bins,

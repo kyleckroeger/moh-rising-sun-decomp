@@ -186,14 +186,14 @@ geometry through the compartment light cache.
 
 ## Level geometry
 
-[`CCompartment::Draw`](../src/geometry/compartment_draw.cpp) walks the same scene-light list. For each light it transforms
+[`CCompartment::Draw`](../src/geometry/compartment.cpp) walks the same scene-light list. For each light it transforms
 the light's position into the compartment's box axes and accumulates the squared
 distance outside the box's half-extents; a light whose radius (`CLight` `+0xdc`)
 reaches the box is recorded in a bit mask and added with
 `CLightCache::CLightBlock::AddLight`. `AddLight` keeps at most sixteen 32-byte
 entries per compartment: the color clamped to 0-255, the radius, the position and
 1.0. The mask is then passed to `CCompartment::CullTreeNodes` for the partition
-tree, which [collects each group's lights](../src/geometry/compartment_cull.cpp) through
+tree, which [collects each group's lights](../src/geometry/compartment.cpp) through
 `CActiveLightIndices::SetLightIndex`. The
 shading applied to level surfaces was not read.
 

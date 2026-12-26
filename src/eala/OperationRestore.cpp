@@ -1,5 +1,6 @@
 // AI-assisted reconstruction from GR8E69. See docs/Animation.md.
 #include "profile.h"
+#include "CharacterOperation.h"
 #include "RegisterSerializable.h"
 
 using namespace EALA::Character;

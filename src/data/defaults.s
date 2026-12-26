@@ -31,14 +31,6 @@ storage g_curShot
 storage g_curSamplesPerPixel
 storage g_poissonDiscSamples
 storage g_poissonNumSamples
-storage _12CCompartment.ms_pLights
-storage g_pScreen_802c1cc0
-storage g_pFrustum
-storage g_SharedCompartmentSize
-storage _11CLightCache.ms_iCurrSlot
-storage _11CLightCache.ms_iLastSlot
-storage g_pGeomExtMap
-storage bReady.4954
 storage _Q34EALA9Character9Animation.m_pHead
 storage _49_GLOBAL_.N.__Q44EALA9Character8Skeleton9Partition.g_pCurrentPartition
 storage _Q34EALA9Character13PoolAllocator.m_pHead
@@ -152,7 +144,6 @@ storage _ctors, 8
 storage _dtors, 8
 
 # All bits set in .data
-storage _11CLightCache.ms_iCurrFrame, 4, -1
 storage lastUsedSlotOnTop.8031, 4, -1
 storage _Q212EAGLInternal20RenderContextPrivate.gFrameCycles, 4, -1
 storage _Q24EAGL26RenderContextExtensionBase.gOverrideFilterMode, 4, -1

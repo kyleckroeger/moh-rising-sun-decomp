@@ -189,7 +189,7 @@ and both near-parallel paths.
 
 ## Empty compartment shadow pass
 
-[DrawShadows](../src/geometry/compartment_draw_shadows.cpp) at
+[DrawShadows](../src/geometry/compartment.cpp) at
 `0x80071e24` enters a 56-byte frame, restores the stack pointer and
 returns. The only memory write is the stack backchain. The
 [world traversal](../src/scene/world_object.cpp) calls it for visible

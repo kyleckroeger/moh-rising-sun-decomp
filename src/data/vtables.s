@@ -412,40 +412,7 @@ begin_table _vt.15IParticleSystem
     method AsMeshParticleSystem__C15IParticleSystem
 end_table _vt.15IParticleSystem
 
-begin_table _vt.12CCompartment
-    scene_lifetime type=12CCompartment
-    scene_begin begin=12CCompartment
-    scene_collision
-    scene_commit draw=12CCompartment
-    scene_bounds local=12CCompartment, world=12CCompartment
-    scene_axes
-    scene_visibility visible=12CCompartment, get=12CCompartment
-    scene_script
-    scene_node_casts
-    scene_player_casts
-    scene_other_casts
-    scene_properties
-end_table _vt.12CCompartment
-
 # Partitions and character animation
-
-begin_table _vt.8LeafNode
-    method Serialize__8LeafNodeRQ29Serialize3Any
-    method SizeOf__C8LeafNode
-    method ClassName__C8LeafNode
-end_table _vt.8LeafNode
-
-begin_table _vt.10BranchNode
-    method Serialize__10BranchNodeRQ29Serialize3Any
-    method SizeOf__C10BranchNode
-    method ClassName__C10BranchNode
-end_table _vt.10BranchNode
-
-begin_table _vt.13PartitionNode
-    method Serialize__13PartitionNodeRQ29Serialize3Any
-    method SizeOf__C13PartitionNode
-    method ClassName__C13PartitionNode
-end_table _vt.13PartitionNode
 
 begin_table _vt.Q24EALA8Resource
     method _._Q24EALA8Resource

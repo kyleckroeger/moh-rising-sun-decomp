@@ -289,8 +289,6 @@
     "GetNextSymbol__CQ24EAGL13DynamicLoaderPCcRiRQ34EAGL13DynamicLoader6Symbol": "0x801eae88",
     "Release__Q24EAGL13DynamicLoader": "0x801eacb0",
     "GetTARList__CQ24EAGL5ModelPCc": "0x801d9e78",
-    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField": "0x8027b3f8",
-    "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator": "0x8027b414",
     "RegisterTAR__9AnimShapeRQ24EAGL3TAR": "0x8006adb4",
     "DWI_alloc": "0x801a8670",
     "sprintf": "0x80263a3c",
@@ -298,7 +296,6 @@
     "IsModifiable__CQ34EAGL5Model8Variable": "0x801dae24",
     "memmove": "0x8026668c",
     "Orthonormalize__7CMatrix": "0x8007b5a4",
-    "_vt.Q29Serialize3Any": "0x802e2c18",
     "TLT_FindFirstExtension__FR15TLT_FindExtDataPc": "0x801aa154",
     "RegisterVar__Q24EAGL13DynamicLoaderPCcPv": "0x801eb030",
     "TLT_FindNextExtension__FR15TLT_FindExtData": "0x801aa1bc",
@@ -319,12 +316,19 @@
     "SetLightBlock__6CLightP14BPDLightVolumeP12CDrawContextf": "0x8012f6dc",
     "find_end__CQ34EAGL5Model13VariableTablePCc": "0x801da9fc",
     "Draw__Q24EAGL5ModelRC7MATRIX4": "0x801da0ac",
-    "__builtin_vec_delete": "0x801a89b0"
+    "__builtin_vec_delete": "0x801a89b0",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [
     "__15CStaticAnimMesh"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "staticmesh.cpp",
-  "original_file_index": 2056
+  "original_file_index": 2056,
+  "weak_copies": [
+    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField",
+    "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator",
+    "_vt.Q29Serialize3Any",
+    "_._Q29Serialize3Any"
+  ]
 }

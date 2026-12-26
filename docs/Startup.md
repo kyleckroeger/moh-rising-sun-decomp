@@ -252,19 +252,20 @@ recompile and verify their full pools using the respective owner's profile.
 [StartupPool](../include/game/StartupPool.h) captures the common 20-byte
 header and reverse link construction. A previous owned allocation is freed
 before the supplied buffer is installed. The first word of each constructed
-slot becomes its free link. The observed compartment stride is 304, while
-the known class view ends at 300. Each 48-byte contact starts with two
+slot becomes its free link. The observed compartment stride is 304; the last
+word of the class is not used by any known code. Each 48-byte contact starts with two
 vectors whose fourth components are set to one. The two startup paths use
 their own fixed buffers. The fallback allocation branch remains in the
 code and is untested here.
 
 The compartment registers the 72-byte partition node and two 80-byte
 derivatives through the same temporary-object lookup as the operation
-registry. The empty vector constructor in [LightCache](../include/game/LightCache.h)
+registry. The empty vector constructor in [`CLightCache`](../src/geometry/compartment.cpp)
 reproduces the observed 16-iteration loop before each block reset. Four
 544-byte slots follow the standalone block. The final stores give
 `g_Scale` three 256s and a fourth component of one, then bind 32
-four-byte slots in `g_ProjectorMem`. Their payload type remains unknown.
+four-byte slots in `g_ProjectorMem`. They presumably held projectors: the file's first
+global was `CCompartment::ms_pProjector`.
 The separate light initializer zeros three directions and the RGB
 channels of all four colors, leaving alpha untouched.
 

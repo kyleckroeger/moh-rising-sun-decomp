@@ -95,8 +95,8 @@ class CompartmentInstances(unittest.TestCase):
         return original
 
     def test_definition_keys_and_empty_storage(self):
-        self.assertEqual(self.check('compartment_instances', instances, 0), ([], 0, 0))
-        calls, first, finish = self.check('compartment_instances', instances, 3)
+        self.assertEqual(self.check('geometry_compartment', instances, 0), ([], 0, 0))
+        calls, first, finish = self.check('geometry_compartment', instances, 3)
         self.assertEqual((first, finish), (HEAP, HEAP + 96))
         self.assertEqual(calls, [('new', 96)] + [
             ('definition', HEAP + i * 32, DEFS + i * 96, 7 + i, FILE, HEADER, bytes(32))
@@ -105,7 +105,7 @@ class CompartmentInstances(unittest.TestCase):
 
     def test_reserve_before_checking_size(self):
         for size in (0, -1):
-            state = self.check('compartment_instance_load', definition, size, 3, True, [], (0, 0))
+            state = self.check('geometry_compartment', definition, size, 3, True, [], (0, 0))
             self.assertEqual(state, ([12, 12], [('new', 12), ('new', 12)], [], [], 0))
 
     def test_model_iteration_and_loader_retention(self):
@@ -117,7 +117,7 @@ class CompartmentInstances(unittest.TestCase):
             (False, [], (TEXTURES, 128)),
         ]:
             with self.subTest(rtc=rtc, symbols=symbols, textures=textures):
-                state = self.check('compartment_instance_load', definition, 64, 1, rtc, symbols, textures)
+                state = self.check('geometry_compartment', definition, 64, 1, rtc, symbols, textures)
                 blocks, trace, models, loaders, refs = state
                 self.assertEqual((models, loaders, refs), (symbols, [RESOURCE], 1))
                 self.assertEqual(blocks, [4, 4, 8] if len(symbols) > 1 else [4, 4])

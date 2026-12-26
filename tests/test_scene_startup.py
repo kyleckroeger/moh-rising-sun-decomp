@@ -241,7 +241,7 @@ class SceneStartup(unittest.TestCase):
     def test_empty_shadow_pass(self):
         from unicorn import UC_HOOK_MEM_WRITE
 
-        path = native("compartment_draw_shadows")
+        path = native("geometry_compartment")
         if not (path / "compiled.elf").is_file():
             self.skipTest("Build the compartment shadow pass first")
         initial_sp = 0x10FF0000

@@ -1,8 +1,7 @@
 # Compartment instances
 
 AI-assisted reconstruction from the pinned GR8E69 executable. Both functions
-in `compartment.cpp` match with the existing `compartment_instance_storage`
-compiler profile. The native objects emit only code.
+in [`compartment.cpp`](../../src/geometry/compartment.cpp) match, as does the rest of the file.
 
 | Function | Address | Matching bytes |
 | --- | --- | ---: |
@@ -20,7 +19,7 @@ index and advances the key. The code assumes an initially empty vector.
 The serializer in `CCompartment::Init(CRtcFile *)` at `0x8006d60c` processes
 the two model tables as counts followed by eight-byte entries. It requests
 96 bytes for each instance definition. The field names in the
-[instance view](../../include/game/CompartmentInstanceData.h) are inferred.
+[file layout](../../include/game/CPTHeader.h) are inferred.
 Only the first three words of each definition matter here. They point to
 its model table, provide the vector reserve count, and supply the type
 read by `GetInstanceType`, respectively.

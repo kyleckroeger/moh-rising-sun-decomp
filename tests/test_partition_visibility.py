@@ -62,10 +62,10 @@ class PartitionVisibility(unittest.TestCase):
             return result, r.trace
 
         lights = addr('_11CLightCache.ms_CompartmentLights')
-        self.assertEqual(self.check('compartment_class', load, 0), (OBJ, 0, [('Compartment::Lights', lights)]))
-        self.assertEqual(self.check('compartment_class', load, 1), (0, 1, []))
+        self.assertEqual(self.check('geometry_compartment', load, 0), (OBJ, 0, [('Compartment::Lights', lights)]))
+        self.assertEqual(self.check('geometry_compartment', load, 1), (0, 1, []))
         shared = addr('g_GlobalCpt')
-        self.assertEqual(self.check('compartment_shared_release', release),
+        self.assertEqual(self.check('geometry_compartment', release),
                          (shared, [('DeInit__12CCompartment', shared)]))
 
     def test_clamped_light_entries(self):
@@ -91,9 +91,9 @@ class PartitionVisibility(unittest.TestCase):
             return size, before, memory(r, LIGHTS, 528), added
 
         for x in (-1, 0, 7.5, 255, 256):
-            self.assertEqual(self.check('compartment_clamp_color', clamp, x), min(255, max(x, 0)))
+            self.assertEqual(self.check('geometry_compartment', clamp, x), min(255, max(x, 0)))
         for count in (0, 15, 16):
-            size, before, after, entry = self.check('compartment_light_block', append, count)
+            size, before, after, entry = self.check('geometry_compartment', append, count)
             self.assertEqual(size, min(16, count + 1))
             if count == 16:
                 self.assertEqual(before, after)
@@ -110,7 +110,7 @@ class PartitionVisibility(unittest.TestCase):
             return r.rd(ROOT + 8), r.rd(LEAF + 8), r.rd(SHAPES + 4), r.rd(SHAPES + 8)
 
         for v in (0, 1):
-            state = self.check('compartment_hide', hide, v)
+            state = self.check('geometry_compartment', hide, v)
             self.assertEqual(state, (0x20, 0x20, 0x11000000, 0x22000000))
 
     def test_plane_mask_rejection_and_active_lights(self):
@@ -145,7 +145,7 @@ class PartitionVisibility(unittest.TestCase):
         for visible, distance, mask in [(1, None, 0), (1, -4, 0), (0, -4, 1), (0, 4, 0),
                                         (0, 1, 2), (0, 0, 1), (1, 0, 0x3f)]:
             with self.subTest(visible=visible, distance=distance, mask=mask):
-                calls, root, leaf, first, second, out = self.check('compartment_cull', cull, visible, distance, mask)
+                calls, root, leaf, first, second, out = self.check('geometry_compartment', cull, visible, distance, mask)
                 if distance is None or distance < -2:
                     self.assertEqual(len(calls), visible)
                     if visible:
@@ -188,7 +188,7 @@ class PartitionVisibility(unittest.TestCase):
             return r.trace, tuple(r.rd(OUTPUT + 4 * i) for i in range(3))
 
         for count in (0, 3):
-            calls, values = self.check('compartment_draw_instance', draw, count)
+            calls, values = self.check('geometry_compartment', draw, count)
             key = 'ComputationIndex::ComputationIndex'
             self.assertEqual(calls[:2], [('first', MODEL, key), ('end', MODEL, key)])
             self.assertEqual(calls[2:-4], [('writable', i) for i in range(count)])
@@ -217,7 +217,7 @@ class PartitionVisibility(unittest.TestCase):
             return r.trace, r.rf(target, 24)
 
         for index, count in [(9, 2), (1, 0), (2, 1), (2, 2)]:
-            calls, copied = self.check('compartment_draw_callback', draw, index, count)
+            calls, copied = self.check('geometry_compartment', draw, index, count)
             self.assertEqual(calls[-1][1:], (MODEL, MODEL + 12))
             n = count * 8 if index != 9 else 0
             self.assertEqual(copied, tuple(range(index, index + n)) + (0,) * (24 - n))

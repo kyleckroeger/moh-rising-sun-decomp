@@ -2,7 +2,6 @@
 #ifndef GAME_REGISTER_SERIALIZABLE_H
 #define GAME_REGISTER_SERIALIZABLE_H
 
-#include "CharacterOperation.h"
 #include "SerializeInput.h"
 #include "PlacementNew.h"
 #include <string.h>

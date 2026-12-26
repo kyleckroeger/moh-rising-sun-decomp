@@ -140,9 +140,6 @@ pool_\address:
     pool \addr, BadAlloc, Memory, Buffer, MorphOps, Volume
 .endr
 
-.irp addr, 8029aa78
-    pool \addr, BadAlloc
-.endr
 .irp addr, 8029e260, 802a207c
     pool \addr, BadAlloc
 .endr
@@ -200,7 +197,6 @@ pool 802ad000, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader, FrontEnd
 pool 802a85f8, Memory, Sphere, BadAlloc
 pool 80299790, Memory, BadAlloc, Sphere, Buffer, MorphOps
 pool 802abed0, Memory, BadAlloc, Sphere, Buffer, MorphOps, Frustum, RightHand
-pool 8029aaac, Memory, Buffer, MorphOps, Sphere, Frustum, CrcHeader, Camera
 pool 802a8720, Memory, Sphere, BadAlloc, Buffer, MorphOps
 
 .irp addr, 802972e8, 802974f0, 802979b4

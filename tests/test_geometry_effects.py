@@ -162,7 +162,7 @@ class GeometryEffects(unittest.TestCase):
 
         for shared in (False, True):
             for models in (0, MODEL):
-                ptr, header, enabled, calls = self.check('compartment_deinit', release, shared, models)
+                ptr, header, enabled, calls = self.check('geometry_compartment', release, shared, models)
                 self.assertEqual((ptr, header, enabled), (0, 0, 0))
                 self.assertEqual([value for fn, value in calls if fn.startswith('UnRegister')],
                                  [] if models else [TEXTURE + i for i in (1, 2, 3, 0)])
@@ -233,7 +233,7 @@ class GeometryEffects(unittest.TestCase):
 
         # None starts a fresh frame. Slot 2 is a miss with two prior slots in use.
         for slot in (None, 0, 1, 2):
-            calls, saved, current = self.check('compartment_draw', draw, slot)
+            calls, saved, current = self.check('geometry_compartment', draw, slot)
             self.assertEqual((saved, current), (SHAPE, slot or 0))
             self.assertIn(('visible', ROOT, 1023, 1, 1, LIGHT), calls)
             self.assertIn(('light', addr('_11CLightCache.ms_slots') + current * 544,

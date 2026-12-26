@@ -5,21 +5,8 @@
 #include "ResourceTypes.h"
 #include "TargetTypes.h"
 #include "EAGLTransform.h"
+#include "Serializable.h"
 void DebugMsg(const char *, ...);
-namespace Serialize {
-class Any;
-}
-// Serialized objects restore their tables through a NoInit constructor, so they have no constructing base.
-class Serializable {
-  public:
-    // Restore passes a zero-initialized word by reference. Only that storage
-    // and the name NoInit are known, not the tag's historical declaration.
-    struct NoInit { unsigned int value; };
-    virtual void Serialize(Serialize::Any &stream) = 0;
-    virtual unsigned int SizeOf() const = 0;
-    virtual const char *ClassName() const = 0;
-    void operator delete(void *p);
-};
 namespace EAGLAnim {
 class AnimBank;
 class FnAnimMemoryMap;

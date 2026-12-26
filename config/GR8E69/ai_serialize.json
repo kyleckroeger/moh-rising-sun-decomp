@@ -186,12 +186,16 @@
     "__builtin_new": "0x801a8910",
     "atexit": "0x80264e58",
     "insert_unique__Q24_STLt8_Rb_tree5ZiZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt4less1ZiZQ24_STLt9allocator1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCiZP21IRegisterSerializableZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCiZP21IRegisterSerializableRCQ24_STLt4pair2ZCiZP21IRegisterSerializable": "0x80291888",
-    "_vt.Q29Serialize3Any": "0x802e2c18"
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [
     "alloc__20Serialize_MemManagerUi"
   ],
   "undefined_in_discarded_code": [],
   "original_file": "serialize.cpp",
-  "original_file_index": 2241
+  "original_file_index": 2241,
+  "weak_copies": [
+    "_vt.Q29Serialize3Any",
+    "_._Q29Serialize3Any"
+  ]
 }

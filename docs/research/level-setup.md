@@ -95,7 +95,7 @@ The PowerPC fixtures compare original and native calls with deterministic inputs
 
 ## Compartment lifetime
 
-The GR8E69 constructor, destructor and DeInit at `0x8007062c`, `0x80070774` and `0x80070270` match the pinned executable. [CompartmentStorage.h](../../include/game/CompartmentStorage.h) enables the seven 16-byte vectors for these fragments. Destruction walks animated shapes in reverse container order, destroys each instance model and releases two lists of reference-counted loaders. The intervening pointer vector is named by analogy with the first model list. Its elements are only observed through container teardown here.
+The GR8E69 constructor, destructor and DeInit at `0x8007062c`, `0x80070774` and `0x80070270` match the pinned executable. [Compartment.h](../../include/game/Compartment.h) has seven 16-byte vectors. Destruction walks animated shapes in reverse container order, destroys each instance model and releases two lists of reference-counted loaders. The intervening pointer vector is named by analogy with the first model list. Its elements are only observed through container teardown here.
 
 DeInit disables drawing and unregisters each loaded model's matching texture references from the global animated and swap lists. The local animated list is destroyed and reconstructed between these walks. The two loops have distinct native texture iterator temporaries. An inline count accessor taking the list by reference preserves those lifetimes. The global object's symbol is resolved in the original `compartment.cpp` file scope.
 
@@ -103,9 +103,9 @@ Only nonshared compartments delete the per-material binding vectors. The two sha
 
 ## Register allocation in CCompartment::Init
 
-[`CCompartment::Init`](../../src/geometry/compartment_setup.cpp) now
+[`CCompartment::Init`](../../src/geometry/compartment.cpp) now
 matches all 10,592 bytes at `0x8006d60c`, plus 168 read-only bytes and
-12 writable bytes under the same ProDG 3.8.1 profile.
+12 writable bytes. The whole file is compiled with ProDG 3.9.3.
 
 In the texture swap loop, `GetData` returns the variable's data when
 modifiable and clears its output on failure. The lookup passes a local

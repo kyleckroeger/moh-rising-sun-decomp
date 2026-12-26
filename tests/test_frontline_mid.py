@@ -185,7 +185,7 @@ class FrontlineMid(unittest.TestCase):
             (True, 2, 1),
             (True, 3, 0),
         ):
-            self.assertEqual(self.compare("compartment_is_visible", execute), visible)
+            self.assertEqual(self.compare("geometry_compartment", execute), visible)
 
     def test_static_frame_events(self):
         obj = 0x10030000

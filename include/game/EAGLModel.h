@@ -3,7 +3,7 @@
 // AI-assisted runtime view based on GR8E69 model drawing. See docs/Rendering.md.
 #include "EAGLTransform.h"
 class SHAPE;
-namespace EAGLInternal { class BitField; }
+#include "EAGLBitField.h"
 namespace EAGL {
 class TAR;
 class GeoPrim;
@@ -131,5 +131,17 @@ class Model {
     void Patch(Variation *);
     void CheckIfSafeToDelete();
 };
+
+// Defined after TARList, whose members therefore call them out of line.
+#ifdef GAME_WHOLE_FILE
+inline Model::ModelShape::TAR_iterator::TAR_iterator(char **base, int first, int total, int offset,
+                                                     EAGLInternal::BitField *bits)
+    : items(base), index(first), count(total), stride(offset), mask(bits) {}
+
+inline TAR &Model::ModelShape::TAR_iterator::operator*() const {
+    int offset = mask->GetBit(index) ? stride : 0;
+    return *(TAR *)(items[index] + offset);
+}
+#endif
 }
 #endif

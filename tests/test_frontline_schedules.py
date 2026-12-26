@@ -118,7 +118,7 @@ class FrontlineSchedules(unittest.TestCase):
     def test_compartment_volume(self):
         for kind in (0, 1, 5, 6):
             for database in (0, TABLE):
-                for r in self.runs("compartment_local_volume"):
+                for r in self.runs("geometry_compartment"):
                     r.wr(OBJ + 116, database)
                     result = r.call("GetLocalBoundingVolume__C12CCompartmentQ210ISceneNode11EVolumeType",
                                     OBJ, kind)

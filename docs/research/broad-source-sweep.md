@@ -90,7 +90,7 @@ both versions across all playback modes, repeated boundary crossings and
 unordered inputs. It checks when the integer frame changes and triggers
 decompression. It does not guarantee the same NaN behavior on other compilers.
 
-`RebindTARs` uses the existing STLport vector view from `AnimShapeSetup.h`.
+`RebindTARs` uses the existing STLport vector in `AnimShape.h`.
 When dirty, it swaps the active and pending shapes and clears the flag
 before the first `SwapShape` callback. Its tests include empty and populated
 lists with both flag values. The graphics callbacks are stubbed.

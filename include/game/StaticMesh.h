@@ -10,7 +10,7 @@
 // the reconstructed methods.
 class AnimShape;
 class CAnimObject;
-class MaterialAnim;
+struct MaterialAnimList; // See MaterialAnim.h.
 namespace EAGL { class Model; }
 namespace _STL {
 template <class T> class allocator;
@@ -26,10 +26,6 @@ struct StaticMeshPart {
     float radius;        // +0x98
 };
 
-struct MaterialAnimList {
-    int count;
-    MaterialAnim *anims[1];
-};
 
 // A mesh file's image, read in place.
 struct StaticMesh {

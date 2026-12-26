@@ -14,5 +14,9 @@ class MaterialAnim {
         unsigned int words[7];
     } entries[1]; // Variable length.
 };
+struct MaterialAnimList {
+    int count;
+    MaterialAnim *anims[1];
+};
 typedef char CheckMaterialAnimSize[sizeof(MaterialAnim) == 68 ? 1 : -1];
 #endif

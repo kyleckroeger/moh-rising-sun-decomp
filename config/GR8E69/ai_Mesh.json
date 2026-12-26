@@ -100,17 +100,20 @@
     "_M_erase__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListPQ24_STLt13_Rb_tree_node1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList": "0x8027d258",
     "_vt.Q24EALA8Resource": "0x802e2ed8",
     "_M_increment__Q24_STLt10_Rb_global1ZbPQ24_STL18_Rb_tree_node_base": "0x8027a1dc",
-    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField": "0x8027b3f8",
-    "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator": "0x8027b414",
     "GetShape__CQ24EAGL3TAR": "0x801e0b64",
     "SwapShape__Q24EAGL3TARPC5SHAPE": "0x801e0dfc",
     "Draw__Q24EAGL5ModelRC7MATRIX4": "0x801da0ac",
     "SHAPE_name": "0x80206e94",
     "insert_unique__Q24_STLt8_Rb_tree5ZP5SHAPEZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt10_Select1st1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt4less1ZP5SHAPEZQ24_STLt9allocator1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListGQ24_STLt17_Rb_tree_iterator2ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListZQ24_STLt16_Nonconst_traits1ZQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARListRCQ24_STLt4pair2ZCP5SHAPEZQ34EAGL5Model7TARList": "0x8027da98",
-    "GetTARList__CQ24EAGL5ModelPCc": "0x801d9e78"
+    "GetTARList__CQ24EAGL5ModelPCc": "0x801d9e78",
+    "GetBit__CQ212EAGLInternal8BitFieldi": "0x801eb78c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "Mesh.cpp",
-  "original_file_index": 579
+  "original_file_index": 579,
+  "weak_copies": [
+    "__Q44EAGL5Model10ModelShape12TAR_iteratorPPciiiPQ212EAGLInternal8BitField",
+    "__ml__CQ44EAGL5Model10ModelShape12TAR_iterator"
+  ]
 }

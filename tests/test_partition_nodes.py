@@ -19,9 +19,9 @@ class PartitionNodes(unittest.TestCase):
         except (FileNotFoundError, ValueError):
             raise unittest.SkipTest("Pinned original unavailable")
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
-        cls.unit = ROOT / "build/reconstruction/units/partition_nodes"
+        cls.unit = ROOT / "build/reconstruction/units/geometry_compartment"
         if not (cls.unit / "compiled.elf").exists():
-            raise unittest.SkipTest("Build partition_nodes first")
+            raise unittest.SkipTest("Build geometry_compartment first")
 
     def test_restore_and_identity(self):
         for name, size in (("PartitionNode", 72), ("BranchNode", 80), ("LeafNode", 80)):
