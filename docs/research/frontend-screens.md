@@ -59,7 +59,7 @@ The complete generated string pools are placed at the original addresses:
 | Fragment | Pool address | Bytes |
 | --- | --- | ---: |
 | `handler_briefing_events` | `0x802b4fb8` | 128 |
-| `handler_coop_level_start` | `0x802b0ca0` | 264 |
+| `frontend_packageHandlerEvents` | `0x802b0ca0` | 264 |
 | `frontend_handlerCoopGameOptions` | `0x802b3718` | 212 |
 | `handler_coop_split` | `0x802b3664` | 40 |
 | `frontend_handlerLoadGame` | `0x802b3c6c` | 60 |
@@ -166,7 +166,7 @@ measurements.
 | Source fragment | Functions | Original bytes | Similarity | Differing bytes |
 | --- | ---: | ---: | ---: | ---: |
 | `handler_briefing_events` | 1 | 424 | 74.64% | 250 |
-| `handler_coop_level_start` | 1 | 476 | 98.29% | 87 |
+| `frontend_packageHandlerEvents` | 1 | 476 | 98.29% | 87 |
 | `frontend_handlerCoopGameOptions` | 1 | 916 | 85.72% | 456 |
 | `frontend_handlerCoopGameOptions` | 1 | 144 | 52.31% | 90 |
 | `handler_coop_split` | 2 | 344 | 90.38% | 59 |

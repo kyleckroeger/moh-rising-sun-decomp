@@ -49,7 +49,7 @@ class MovieAndQueryEvents(unittest.TestCase):
 
     def test_movies(self):
         shell = addr("g_Shell")
-        original, native = self.machines("handler_movie_event")
+        original, native = self.machines("frontend_packageHandlerMovies")
         cases = {
             "Play Demo Movie": [],
             "Play Credits Movie": [("credits", shell, shell + 0x3B08, 1)],
@@ -87,7 +87,7 @@ class MovieAndQueryEvents(unittest.TestCase):
         return list(r.trace), r.rd(flag)
 
     def test_queries(self):
-        original, native = self.machines("handler_queries")
+        original, native = self.machines("frontend_packageHandlerEvents")
         cases = [
             ("Query Game Profiles Exist", 0, "Game No Profiles"),
             ("Query Game Profiles Exist", 1, "Game Profiles Exist"),
@@ -107,7 +107,7 @@ class MovieAndQueryEvents(unittest.TestCase):
                 self.assertEqual([x for x in trace if x[0] == "message"], expected)
 
     def test_scan_callback(self):
-        for r in self.machines("handler_query_scan"):
+        for r in self.machines("frontend_packageHandlerEvents"):
             flag = addr("g_Shell") + 0x20
             r.wr(flag, 0)
             r.call("Execute__16QuickMemcardScanPCcUi", OBJ, 0, 2)

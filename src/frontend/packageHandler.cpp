@@ -1,6 +1,7 @@
 // packageHandler.cpp: what the shell screens' handlers share. This part has the sounds and the screen's strings and
-// buttons. Strings of functions the original linker dropped lie between the parts' own, so the file stays in parts:
-// packageHandlerLists.cpp and packageHandlerEvents.cpp follow, and pkgh_setgroupshowonly.cpp is the end.
+// buttons. Strings of functions the original linker dropped lie between the parts' own, so the file stays in parts. The
+// list functions stay apart too, because SetGroupShowOnly at the end of the file shares their Show and Hide strings.
+// packageHandlerMovies.cpp and packageHandlerEvents.cpp have the longest of the other runs.
 // See docs/Frontend.md, docs/research/handler-sounds.md and docs/research/frontend-screens.md.
 #include "FEString.h"
 #include "FEGroup.h"

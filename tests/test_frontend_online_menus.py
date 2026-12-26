@@ -379,7 +379,7 @@ class OnlineMenuTests(unittest.TestCase):
 
     def test_multiplayer_name_and_save_use_joined_player_index(self):
         method = "HandleSaveGameEvent__14PackageHandlerUiP8FEObject"
-        for unit in ("frontend_handlerNameEntry", "handler_save_game_event"):
+        for unit in ("frontend_handlerNameEntry", "frontend_packageHandlerEvents"):
             for r in self.machines(unit):
                 r.wr(addr("g_Shell") + 0x18BC, 1)
                 byte(r, addr("g_Shell") + 0x18A1, 0b1010)

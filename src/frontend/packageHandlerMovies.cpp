@@ -1,6 +1,35 @@
-// AI-assisted reconstruction from GR8E69. See docs/research/handler-movies.md.
+// packageHandler.cpp's scripts and movie events. See packageHandler.cpp for why the file is in parts, and
+// docs/research/handler-movies.md.
+#include "FEString.h"
+#include "FEGroup.h"
+#include "FESimpleImage.h"
+#include "profile.h"
+#include <map>
+#include "FEImage.h"
+#include <string.h>
+#include "FEngine.h"
+#include "FEScript.h"
+#include "ShellManager.h"
 #include "PackageHandlers.h"
-#include "Shell.h"
+
+int PackageHandler::SetScript(FEPackage *package, const char *name, const char *script) {
+    FEString *object = (FEString *)package->FindObjectByName(name);
+    if (!object) return -1;
+    FEScript *found = object->FindScript(FEHashUpper(script));
+    if (!found) return -2;
+    object->SetCurrentScript(found);
+    object->flags |= 0x00400000;
+    return 0;
+}
+int PackageHandler::SetScript(FEPackage *package, unsigned long hash, const char *script) {
+    FEString *object = (FEString *)package->FindObjectByHash(hash);
+    if (!object) return -1;
+    FEScript *found = object->FindScript(FEHashUpper(script));
+    if (!found) return -2;
+    object->SetCurrentScript(found);
+    object->flags |= 0x00400000;
+    return 0;
+}
 
 // Keep the original dispatch groups. A match in levels 1 or 2 skips
 // directly to level 3. Later levels are each checked independently.
