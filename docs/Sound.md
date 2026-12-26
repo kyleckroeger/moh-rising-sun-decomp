@@ -141,7 +141,7 @@ matching bytes in the explosion helpers or `CommitUpdate`.
 | `sound_entry_update` | `UpDateSoundParams` | `0x8015bb70` | 212 | None |
 | `sound_entry_volume` | `CalculateVolDistance` | `0x8015bc44` | 84 | 8 bytes at `0x802a9fe8` |
 | `sound_SoundEntryPool` | `SoundEntryPool::Clear`, `AddEntry` | `0x80168720` | 364 | None |
-| `sound_schedule_add` | `SoundSchedule::AddSounds` | `0x8015a284` | 244 | None |
+| `sound_soundschedule` | `SoundSchedule::AddSounds` | `0x8015a284` | 244 | None |
 
 Original file records are `SoundEntry.cpp` (1409), `SoundEntryPool.cpp` (1462)
 and `soundschedule.cpp` (1406). The project sources remain fragments of those
@@ -817,7 +817,7 @@ The AI-assisted scheduler and mixer work adds **16 exact functions and
 | `SoundEntryPool.cpp` | Constructor and virtual destructor | 960 |
 | `SoundMan.cpp` | Effects volume, stream service, bank pause and column settings | 3,484 |
 
-[SoundSchedule](../src/sound/ScheduleLifetime.cpp) starts the event counter
+[SoundSchedule](../src/sound/soundschedule.cpp) starts the event counter
 at 99. It reserves 150 bank nodes, 10 stream nodes and 160 pointers. The value
 lists construct copies in place and destroy them before releasing the nodes.
 Shutdown walks the pointer list without calling its entries. It then rebuilds

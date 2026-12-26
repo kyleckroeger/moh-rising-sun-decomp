@@ -1,0 +1,164 @@
+{
+  "id": "sound_soundschedule",
+  "source": "src/sound/soundschedule.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": false,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801595bc",
+      "size": 6876
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a9e30",
+      "size": 204
+    }
+  ],
+  "functions": [
+    {
+      "name": "__13SoundSchedule",
+      "address": "0x801595bc",
+      "size": 280,
+      "binding": 1
+    },
+    {
+      "name": "Init__13SoundSchedule",
+      "address": "0x801596d4",
+      "size": 2224,
+      "binding": 1
+    },
+    {
+      "name": "Shutdown__13SoundSchedule",
+      "address": "0x80159f84",
+      "size": 768,
+      "binding": 1
+    },
+    {
+      "name": "AddSounds__13SoundScheduleRC14SoundEntryPool",
+      "address": "0x8015a284",
+      "size": 244,
+      "binding": 1
+    },
+    {
+      "name": "GetAllStreams__13SoundScheduleRQ23dwit4list1ZP16SoundEntryStream",
+      "address": "0x8015a378",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "GetAllBankSounds__13SoundScheduleRQ23dwit4list1ZP14SoundEntryBank",
+      "address": "0x8015a440",
+      "size": 200,
+      "binding": 1
+    },
+    {
+      "name": "RemoveSound__13SoundScheduleUi",
+      "address": "0x8015a508",
+      "size": 196,
+      "binding": 1
+    },
+    {
+      "name": "GetSoundEntries__13SoundScheduleUiRQ23dwit4list1ZP10SoundEntry",
+      "address": "0x8015a5cc",
+      "size": 264,
+      "binding": 1
+    },
+    {
+      "name": "Update__13SoundSchedulef",
+      "address": "0x8015a6d4",
+      "size": 300,
+      "binding": 1
+    },
+    {
+      "name": "CommitSNDSounds__13SoundSchedulef",
+      "address": "0x8015a800",
+      "size": 624,
+      "binding": 1
+    },
+    {
+      "name": "CleanListandCallBackObj__13SoundSchedule",
+      "address": "0x8015aa70",
+      "size": 476,
+      "binding": 1
+    },
+    {
+      "name": "ActivateBuss__13SoundScheduleUi",
+      "address": "0x8015ac4c",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "InitBuss__13SoundSchedule",
+      "address": "0x8015ac80",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "AddBuss__13SoundScheduleUiPUcP9ColumnMapi",
+      "address": "0x8015acb4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "Add__13SoundScheduleP10SoundEntry",
+      "address": "0x8015ace8",
+      "size": 392,
+      "binding": 1
+    },
+    {
+      "name": "Remove__13SoundScheduleGQ23dwit9list_iter1ZP10SoundEntry",
+      "address": "0x8015ae70",
+      "size": 552,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "__10SoundEntry": "0x8015b098",
+    "_vt.14SoundEntryBank": "0x802ea998",
+    "__14SoundEntryBankRC14SoundEntryBank": "0x8015bc98",
+    "_._10SoundEntry": "0x8015b1cc",
+    "__16SoundEntryStream": "0x8015bffc",
+    "__16SoundEntryStreamRC16SoundEntryStream": "0x8015c060",
+    "_vt.16SoundEntryStream": "0x802eaa00",
+    "__13cSoundBussMan": "0x8015e82c",
+    "DWI_allocalign": "0x801a8744",
+    "DWI_free": "0x801a8894",
+    "Shutdown__13cSoundBussMan": "0x8015f4c0",
+    "g_bDisableSound": "0x802c4de0",
+    "RetroFitNewSound__13cSoundBussManP10SoundEntry": "0x8015f85c",
+    "Calculate3D__10SoundEntry": "0x8015ba60",
+    "Update__13cSoundBussManf": "0x8015f6f8",
+    "ApplyActiveBusses__13cSoundBussManP10SoundEntry": "0x8015fb60",
+    "DoNotifyCallback__10SoundEntry16SoundCBEventCode": "0x8015b940",
+    "g_SoundMan": "0x80330c60",
+    "UpDateSoundParams__10SoundEntry": "0x8015bb70",
+    "ActivateBuss__13cSoundBussManUi": "0x8015f7f0",
+    "Init__13cSoundBussMan": "0x8015e894",
+    "AddBuss__13cSoundBussManUiPUcP9ColumnMapi": "0x8015f614"
+  },
+  "discarded_functions": [],
+  "undefined_in_discarded_code": [],
+  "original_file": "soundschedule.cpp",
+  "original_file_index": 1406,
+  "evidence": "docs/research/audio-scheduling.md"
+}

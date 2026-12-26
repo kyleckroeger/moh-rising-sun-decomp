@@ -514,15 +514,15 @@ class AudioScheduling(unittest.TestCase):
                 [method], [0, 1], ['normal', 'invalid', 'done', 'silent', 'fail'], [0, 1], [0, 1]))
 
     def test_collection(self):
-        self.check('schedule_collect', collect, product(['banks', 'streams'], [0, 1], range(4)))
-        self.check('schedule_find', collect, product(['find'], [0, 1], range(4)))
+        self.check('sound_soundschedule', collect, product(['banks', 'streams'], [0, 1], range(4)))
+        self.check('sound_soundschedule', collect, product(['find'], [0, 1], range(4)))
 
     def test_list_ownership(self):
-        self.check('schedule_insert', ownership, product(['insert'], [0, 1], [0, 1], [0, 1]))
-        self.check('schedule_remove', ownership, product(['remove'], [0, 1], [0, 1], [0]))
+        self.check('sound_soundschedule', ownership, product(['insert'], [0, 1], [0, 1], [0, 1]))
+        self.check('sound_soundschedule', ownership, product(['remove'], [0, 1], [0, 1], [0]))
 
     def test_table_lookup(self):
-        self.check('schedule_busses', busses, product(['forward'], [0, 1]))
+        self.check('sound_soundschedule', busses, product(['forward'], [0, 1]))
         self.check('sound_bus_table', busses, product(['load'], [0, 1, 4]))
         self.check('sound_alias_search', alias_search, product(
             range(7), [0, 2, 3, 65, 67, 0x80000000, 0xFFFF0000, 0xFFFFFFFF]))

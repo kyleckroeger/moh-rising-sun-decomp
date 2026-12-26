@@ -31,7 +31,7 @@ pointer, list and scene-node views. File records 1406, 1414 and 1427 identify
 tables are scoped to record 1427. The separate `SoundEvent` assignment operator
 has a global symbol and no source-file claim.
 
-The fragments use existing ProDG 3.8.1 profiles from `sound_schedule_add`,
+The fragments use existing ProDG 3.8.1 profiles from `sound_soundschedule`,
 `moh3soundevent_pause` and `sound_event_defaults`, all with
 `-O2 -G0 -fno-exceptions -fno-implicit-templates` and their existing include paths.
 The compiler release, original source boundaries, field names and signatures

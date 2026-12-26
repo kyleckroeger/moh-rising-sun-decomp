@@ -149,7 +149,7 @@ pool_\address:
 .irp addr, 8029aa78
     pool \addr, BadAlloc
 .endr
-.irp addr, 8029d068, 8029e260, 802a207c, 802a7a58, 802a9e30
+.irp addr, 8029d068, 8029e260, 802a207c, 802a7a58
     pool \addr, BadAlloc
 .endr
 .irp addr, 802aa1b8, 802acf70, 802acfd8, 802ad4e8
@@ -186,10 +186,6 @@ pool 802ac6a0, BadAlloc, Memory, Sphere, Buffer, MorphOps, Frustum, RightHand, F
 pool 802a1b58, BadAlloc, FrontEnd, FESimpleImage, FEImage
 pool 802aa894, BadAlloc, CrcHeader, Buffer, MorphOps, Volume
 
-.irp addr, 802a9e58
-    pool \addr, Buffer, MorphOps, Volume
-.endr
-
 .irp addr, 802b8594, 802bd928, 802bdc20
     pool \addr, Buffer
 .endr
@@ -207,7 +203,6 @@ pool 802aa1e0, Buffer, MorphOps, Volume, CrcHeader
 pool 802bdaa8, GCBuffer, GCBuffer
 pool 802bdafc, MorphOps
 pool 802ad000, Sphere, Buffer, MorphOps, Frustum, RightHand, CrcHeader, FrontEnd, FESimpleImage, FEImage
-
 
 pool 802a85f8, Memory, Sphere, BadAlloc
 pool 80299790, Memory, BadAlloc, Sphere, Buffer, MorphOps

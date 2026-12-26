@@ -100,7 +100,7 @@ class SoundLists(unittest.TestCase):
                 self.assertEqual((r.rd(base + 4), r.rd(base + 8)), (0, 0))
             return before, memory(r, OBJ, 556), r.trace
 
-        self.check('schedule_lifetime', run)
+        self.check('sound_soundschedule', run)
 
     def test_stream_and_bank_controls(self):
         def run(r):
