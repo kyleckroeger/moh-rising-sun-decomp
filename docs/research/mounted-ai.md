@@ -29,7 +29,7 @@ At `0x800e47a8` the cache scans 12-byte trigger records with flag
 flag and saves it under `NodeID`. The last `IsFirst` entry selects the starting
 ID. Following `NextNodeID` assigns order starting at zero. The original loop
 assumes a valid terminating chain. The shared 20-byte field-name pool at
-`0x802a368c` belongs to `ai_BuddyCheckpoints`.
+`0x802a368c` belongs to `ai_BuddyLeadBehavior`.
 
 ## Threats
 
