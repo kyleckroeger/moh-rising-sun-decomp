@@ -182,6 +182,7 @@ supplies them, only where the pool holds a value that no surviving function uses
 | `RenderMethod::InsertUserDraw`, `SetVolatileBufferSize`, `GetVolatileBufferHighWaterMark`, `ResetVolatileBufferHighWaterMark`, `GetCurrentVolatileBuffer`, `StartDataStuffing`, `StuffData` and `StopDataStuffing` in `rendermethod.cpp` | Their deprecation messages, which name them. |
 | `RenderMethod::UnknownProfile` in `rendermethod.cpp` | Eight names from `Poly Submission` to `Deferred Draws` after those messages. |
 | `GeoPrimStateExtension::UnknownProfile` in `state.cpp` | The string `Set State`, the last of the file. |
+| `RemovedFunction1` and `2` in `line.cpp` | A `1.0f` before the constants of `CLine3::GetProjection`, and `1, 0.0001, 0` after them. |
 | `RemovedFunction1` to `18` and `Transform::BuildTranslate` in `transform.cpp` | Runs of `0`, `1`, `-1`, `360`, `±0.00001` and `0.017453292` (degrees to radians) before and after the constants of `BuildScale`, `BuildIdentity` and `AppendTranslate`. A new function starts where a value repeats, so this is the smallest number. `AppendTranslate` has the body of `BuildTranslate`. |
 | `ViewPort::UnknownSign` and `UnknownScale` in `viewport.cpp` | `0, -1, 1` and a second `1.0f` between the constants of the functions around them. |
 | `DynamicModel::UnknownIdentity`, `UnknownDisplayList`, `UnknownDrawName`, `UnknownUnsigned` and `UnknownSigned` in `model.cpp` | `1, 0`, the strings `DisplayList` and `Dynamic Model Draw`, and the two conversion constants. |

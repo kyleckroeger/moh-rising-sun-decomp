@@ -31,7 +31,7 @@ UNITS = {
     "cdb_object_line": ("geometry_cdbobject", "TestCollision__C10CCDBObjectRC6CLine3R10CCollisionb"),
     "triangle_nearest": ("geometry_cdbgeom", "GetNearestPoint__C12CCDBTriangleRC8CVector3PfT2"),
     "box_capsule": ("geometry_box", "TestCollision__C7CVolBoxRC11CVolCapsuleR10CCollisionb"),
-    "line_segment_distance": ("line_segment_distance", "GetSquaredDistanceBetweenSegments__C6CLine3RC6CLine3RfT2Pf"),
+    "line_segment_distance": ("geometry_line", "GetSquaredDistanceBetweenSegments__C6CLine3RC6CLine3RfT2Pf"),
     "sphere_visibility": ("geometry_sphere", "TestVisibility__C10CVolSphereR12CDrawContext"),
     "box_sphere": ("geometry_box", "TestCollision__C7CVolBoxRC10CVolSphereR10CCollisionb"),
     "capsule_visibility": ("geometry_capsule", "TestVisibility__C11CVolCapsuleR12CDrawContext"),

@@ -110,7 +110,7 @@ class GeometryEffects(unittest.TestCase):
 
         for args, result in [((0.25, FILE), (1, (2, 0))), ((0.5, FILE), (0, (11, 9))),
                              ((0, 0), (1, (11, 9)))]:
-            self.assertEqual(self.check('line2_intersect', intersect, *args), result)
+            self.assertEqual(self.check('geometry_line', intersect, *args), result)
 
     def test_glare_position(self):
         def move(r):

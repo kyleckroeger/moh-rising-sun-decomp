@@ -1,0 +1,84 @@
+{
+  "id": "geometry_line",
+  "source": "src/geometry/line.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE",
+    "-ffast-math"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x8007c21c",
+      "size": 2604
+    },
+    {
+      "name": ".rodata",
+      "address": "0x8029b088",
+      "size": 52
+    }
+  ],
+  "functions": [
+    {
+      "name": "Intersect__C6CLine2RC6CLine2fP8CVector2",
+      "address": "0x8007c21c",
+      "size": 316,
+      "binding": 1
+    },
+    {
+      "name": "GetClosestPointSquared__C6CLine2RC8CVector2P8CVector2",
+      "address": "0x8007c358",
+      "size": 360,
+      "binding": 1
+    },
+    {
+      "name": "IsDegenerate__C6CLine2",
+      "address": "0x8007c4c0",
+      "size": 80,
+      "binding": 1
+    },
+    {
+      "name": "GetProjection__C6CLine3RC8CVector3R8CVector3Rf",
+      "address": "0x8007c510",
+      "size": 344,
+      "binding": 1
+    },
+    {
+      "name": "GetSquaredDistanceBetweenSegments__C6CLine3RC6CLine3RfT2Pf",
+      "address": "0x8007c668",
+      "size": 1424,
+      "binding": 1
+    },
+    {
+      "name": "IsDegenerate__C6CLine3",
+      "address": "0x8007cbf8",
+      "size": 80,
+      "binding": 1
+    }
+  ],
+  "externals": {},
+  "discarded_functions": [
+    "RemovedFunction1__FPf",
+    "RemovedFunction2__FPf"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "line.cpp",
+  "original_file_index": 552
+}

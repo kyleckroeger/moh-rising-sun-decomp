@@ -1,9 +1,88 @@
-// AI-assisted reconstruction using CC0 Frontline references and GR8E69
-// evidence. Provenance and validation:
-// docs/research/collision-distance-traversal.md.
-
+// Lines in two and three dimensions: whether they are points, where they cross, and what on them is nearest. See docs/Geometry.md.
+#include "CLine2.h"
 #include "CLine3.h"
 #include "CollisionVector.h"
+
+int CLine2::Intersect(const CLine2 &other, float margin, CVector2 *out) const {
+    CVector2 a = end;
+    a -= start;
+    CVector2 b = other.end;
+    b -= other.start;
+    float upper = 1.0f - margin;
+    float t = (b.y * (other.start.x - start.x) + b.x * (start.y - other.start.y)) / (a.x * b.y - a.y * b.x);
+    if (t < margin || t > upper) {
+        return 0;
+    }
+    float u = (a.x * (other.start.y - start.y) + a.y * (start.x - other.start.x)) / (a.y * b.x - a.x * b.y);
+    if (u < margin || !(u <= upper)) {
+        return 0;
+    }
+    if (out) {
+        a *= t;
+        *out = start;
+        *out += a;
+    }
+    return 1;
+}
+
+float CLine2::GetClosestPointSquared(const CVector2& point,CVector2* out) const {
+    CVector2 direction=end;
+    direction-=start;
+    CVector2 delta=point;
+    delta-=start;
+    float dot=direction.Dot(delta);
+    float squaredLength=direction.LengthSquared();
+    CVector2 closest;
+    if (!(dot<squaredLength)) closest=end;
+    else if (!(dot>=0.0f)) closest=start;
+    else {
+        direction*=dot/squaredLength;
+        closest=start;
+        closest+=direction;
+    }
+    if(out) *out=closest;
+    closest-=point;
+    return closest.LengthSquared();
+}
+
+int CLine2::IsDegenerate() const {
+    CVector2 direction;
+    direction.Set(end.x - start.x, end.y - start.y);
+    return direction.x == 0 && direction.y == 0;
+}
+
+// The numbered functions stand in for ones that the linker dropped: only their constants are left. The rest is a guess.
+void RemovedFunction1(float *out) {
+    out[0] = 1.0f;
+}
+
+static inline float DotComponents(const CVector3& a,const CVector3& b){
+    return a.x*b.x+a.y*b.y+a.z*b.z;
+}
+static inline void ScaleComponents(CVector3& out,const CVector3& v,float s){
+    out.x=v.x*s;
+    out.y=v.y*s;
+    out.z=v.z*s;
+}
+void CLine3::GetProjection(const CVector3& point,CVector3& out,float& t) const {
+    if(!IsDegenerate()) {
+        CVector3 delta;
+        delta.Set(point.x-start.x,point.y-start.y,point.z-start.z);
+        t=DotComponents(direction,delta)/CachedLengthSquared();
+        ScaleComponents(out,direction,t);
+        out+=start;
+    }
+    else {
+        out=start;
+        t=0.5f;
+    }
+}
+
+void RemovedFunction2(float *out) {
+    out[0] = 1.0f;
+    out[1] = 0.0001f;
+    out[2] = 0.0f;
+}
 
 // One inline level further out than VisibilityDot: the sum stays in the result's register.
 static inline float Dot(const CVector3 &a, const CVector3 &b) { return VisibilityDot(a, b); }
@@ -241,4 +320,8 @@ bool CLine3::GetSquaredDistanceBetweenSegments(const CLine3 &other, float &fS,
   if (pfSqrDist)
     *pfSqrDist = (float)fabs(fSqrDist);
   return parallel;
+}
+
+int CLine3::IsDegenerate() const {
+    return CachedLengthSquared()<1.0e-12f;
 }
