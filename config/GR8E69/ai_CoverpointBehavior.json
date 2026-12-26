@@ -7,7 +7,6 @@
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates",
     "-fno-static-dtors",
     "-DGAME_WHOLE_FILE"
   ],
@@ -54,6 +53,18 @@
       "name": ".ctors",
       "address": "0x80295a78",
       "size": 4
+    },
+    {
+      "name": ".gnu.linkonce.t.clear__Q24_STLt10_List_base2ZP11CCoverPointZQ24_STLt9allocator1ZP11CCoverPoint",
+      "address": "0x8028645c",
+      "size": 104,
+      "target_name": ".text"
+    },
+    {
+      "name": ".gnu.linkonce.t.find__H2ZQ24_STLt14_List_iterator2ZP11CCoverPointZQ24_STLt16_Nonconst_traits1ZP11CCoverPointZP11CCoverPoint_4_STLX01X01RCX11_X01",
+      "address": "0x802864c4",
+      "size": 92,
+      "target_name": ".text"
     }
   ],
   "functions": [
@@ -242,6 +253,18 @@
       "address": "0x800f3048",
       "size": 44,
       "binding": 0
+    },
+    {
+      "name": "clear__Q24_STLt10_List_base2ZP11CCoverPointZQ24_STLt9allocator1ZP11CCoverPoint",
+      "address": "0x8028645c",
+      "size": 104,
+      "binding": 1
+    },
+    {
+      "name": "find__H2ZQ24_STLt14_List_iterator2ZP11CCoverPointZQ24_STLt16_Nonconst_traits1ZP11CCoverPointZP11CCoverPoint_4_STLX01X01RCX11_X01",
+      "address": "0x802864c4",
+      "size": 92,
+      "binding": 1
     }
   ],
   "externals": {
@@ -288,10 +311,8 @@
     "CheckCollisionLineToEnvironment__15CAIFilterGlobalRC8CVector3T1P10ISceneNodeT3": "0x800d8a84",
     "FinishPath__18CAIAreaPathFinding": "0x800eb82c",
     "strcmp": "0x802669b4",
-    "clear__Q24_STLt10_List_base2ZP11CCoverPointZQ24_STLt9allocator1ZP11CCoverPoint": "0x8028645c",
     "DWI_getallocid": "0x801a8664",
     "DWI_setallocid": "0x801a8658",
-    "find__H2ZQ24_STLt14_List_iterator2ZP11CCoverPointZQ24_STLt16_Nonconst_traits1ZP11CCoverPointZP11CCoverPoint_4_STLX01X01RCX11_X01": "0x802864c4",
     "InitFlags__11CCoverPoint": "0x800e1a44",
     "__builtin_new": "0x801a8910",
     "GetID__C13TriggerObject": "0x80122fd8",
@@ -307,7 +328,8 @@
     "DistanceSquaredXY__C8CVector3RC8CVector3": "0x8007be08",
     "GetCRC__9CBehavior": "0x800e28ec",
     "Enable__9CBehavior": "0x800e28f4",
-    "Disable__9CBehavior": "0x800e2900"
+    "Disable__9CBehavior": "0x800e2900",
+    "__builtin_delete": "0x801a8990"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
