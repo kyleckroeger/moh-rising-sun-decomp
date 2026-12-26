@@ -1,4 +1,4 @@
-// A fragment of the original thread.cpp: background jobs run from a single worker thread. Class and
+// AI-assisted reconstruction from GR8E69 thread.cpp: background jobs run from a single worker thread. Class and
 // method names come from the symbol table; the file name from the allocation labels. Member names are
 // inferred from this code. The mutex is at the start of the object.
 #include "Thread.h"

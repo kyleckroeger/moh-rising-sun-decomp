@@ -1839,7 +1839,7 @@
     "felocalizer_widetoescape.json",
     "felocalizer_readnextstring.json",
     "sound_BankMan.json",
-    "system_thread.json",
+    "thread.json",
     "shell_ListBoxCtor.json",
     "shell_ListBoxScroll.json",
     "shell_ListBoxRows.json",

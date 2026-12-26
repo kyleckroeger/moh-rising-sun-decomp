@@ -1,20 +1,25 @@
 {
-  "id": "system_thread",
+  "id": "thread",
   "source": "src/game/thread.cpp",
   "category": "reconstructed_game",
-  "compiler_version": "3.8.1",
+  "compiler_version": "3.9.3",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
   ],
   "include_dirs": [
     "include/game",
-    "include/stlport-runtime",
+    "include/dolphin-sn",
     "include/newlib-compiler",
     "include/newlib",
-    "include/stlport-containers"
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
   ],
   "strip_unused": false,
   "sections": [
@@ -25,8 +30,8 @@
     },
     {
       "name": ".rodata",
-      "address": "0x802b7360",
-      "size": 60
+      "address": "0x802b7354",
+      "size": 72
     }
   ],
   "functions": [
@@ -122,26 +127,28 @@
     }
   ],
   "externals": {
+    "_M_initialize_map__Q24_STLt11_Deque_base2ZP9ThreadJobZQ24_STLt9allocator1ZP9ThreadJobUi": "0x80278eec",
+    "_._Q24_STLt5queue2ZP9ThreadJobZQ24_STLt5deque2ZP9ThreadJobZQ24_STLt9allocator1ZP9ThreadJob": "0x80290288",
+    "__builtin_delete": "0x801a8990",
     "DWI_alloc": "0x801a8670",
-    "DWI_free": "0x801a8894",
     "DWI_intfill": "0x801a88f4",
-    "MUTEX_create": "0x80217f28",
-    "MUTEX_destroy": "0x80217f50",
-    "MUTEX_lock": "0x80217f7c",
-    "MUTEX_unlock": "0x80217fa0",
+    "_M_push_back_aux_v__Q24_STLt5deque2ZP9ThreadJobZQ24_STLt9allocator1ZP9ThreadJobRCP9ThreadJob": "0x80290190",
     "THREAD_createparam": "0x80217b7c",
+    "MUTEX_create": "0x80217f28",
+    "DWI_free": "0x801a8894",
+    "THREAD_waitexit": "0x80217ebc",
     "THREAD_destroy": "0x80217bf8",
-    "THREAD_exit": "0x80217f04",
+    "MUTEX_destroy": "0x80217f50",
     "THREAD_getpriority": "0x80217dd0",
     "THREAD_setpriority": "0x80217e10",
-    "THREAD_waitexit": "0x80217ebc",
     "THREAD_yieldticks": "0x80217d48",
-    "_._Q24_STLt5queue2ZP9ThreadJobZQ24_STLt5deque2ZP9ThreadJobZQ24_STLt9allocator1ZP9ThreadJob": "0x80290288",
-    "_M_initialize_map__Q24_STLt11_Deque_base2ZP9ThreadJobZQ24_STLt9allocator1ZP9ThreadJobUi": "0x80278eec",
+    "THREAD_exit": "0x80217f04",
+    "MUTEX_lock": "0x80217f7c",
     "_M_pop_front_aux__Q24_STLt5deque2ZP9ThreadJobZQ24_STLt9allocator1ZP9ThreadJob": "0x80290230",
-    "_M_push_back_aux_v__Q24_STLt5deque2ZP9ThreadJobZQ24_STLt9allocator1ZP9ThreadJobRCP9ThreadJob": "0x80290190",
-    "__builtin_delete": "0x801a8990"
+    "MUTEX_unlock": "0x80217fa0"
   },
   "discarded_functions": [],
-  "undefined_in_discarded_code": []
+  "undefined_in_discarded_code": [],
+  "original_file": "thread.cpp",
+  "original_file_index": 2165
 }
