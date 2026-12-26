@@ -582,7 +582,7 @@ class ShortlistComparisons(unittest.TestCase):
 
     def test_loader_lookup(self):
         self.cases(
-            "loading_DynamicLoaderGetAddr",
+            "eagl_dlopen",
             itertools.product(
                 ["null", "absolute", "relative", "wrong_type", "empty"], [False, True]
             ),
@@ -598,7 +598,7 @@ class ShortlistComparisons(unittest.TestCase):
 
     def test_loader_initialize(self):
         self.cases(
-            "loading_DynamicLoaderInitialize",
+            "eagl_dlopen",
             itertools.product(
                 [False, True],
                 [0, 1, 4, 5, 6, 8, 9, 10, 11, 123, 0x70000005, 0x70000006, 0x7FFFF420, 0x7FFFF421],

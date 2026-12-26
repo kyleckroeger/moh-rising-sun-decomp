@@ -1,6 +1,7 @@
 // Scoped loader interface and ELF32 storage; see docs/Loading.md and src/eagl_loading/NOTICE.
 #ifndef GAME_EAGL_DYNAMIC_LOADER_H
 #define GAME_EAGL_DYNAMIC_LOADER_H
+#pragma interface
 #include "EAGLLoading.h"
 namespace EAGL {
 struct DestructorEntry {
@@ -73,6 +74,7 @@ class DynamicLoader {
     static const char *RegisterVar(const char *, void *);
     static void UnRegisterVar(const char *);
     static void *GetRegisteredVar(const char *, bool &);
+    void AddPatchAddress(unsigned *); // Stand-in; see dlopen.cpp.
 };
 typedef unsigned int Elf32_Addr;
 typedef short unsigned int Elf32_Half;
@@ -165,7 +167,6 @@ struct HashPointer {
     DynamicLoader *mpDynamicLoader;
     DynamicUserCallback pSearchFunction;
 };
-extern HashPointer *hashhead;
 int PrintMessage(int, const char *, ...);
 static inline unsigned long elfhash(const char *name) {
     unsigned long h = 0, g;

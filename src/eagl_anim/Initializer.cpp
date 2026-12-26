@@ -17,6 +17,6 @@ void Initializer::InitInternal(unsigned int poolSize, bool) {
         MemoryPoolManager::gMemoryManager = MemoryPoolManager::gDefaultMemoryManager;
     MemoryPoolManager::gMemoryManager->InitAux(poolSize);
     FnAnimFactory::mpFactory = new FnAnimFactory;
-    EAGL::DynamicLoader::gConsPool.AddType("AnimationBank", AnimBank::Constructor, AnimBank::Destructor);
+    EAGL::DynamicLoader::gConsPool.AddType(EAGL::DynamicLoader::AnimBankType, AnimBank::Constructor, AnimBank::Destructor);
 }
 } // namespace EAGLAnim

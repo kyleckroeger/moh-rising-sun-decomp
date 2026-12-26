@@ -22,18 +22,6 @@
     finish \label
 .endm
 
-.macro text label, value
-    constant \label
-    .asciz "\value"
-    finish \label
-.endm
-
-text gRuntimeAllocType, "RUNTIME_ALLOC::"
-text _Q24EAGL13DynamicLoader.ModelType, Model
-text _Q24EAGL13DynamicLoader.ShapeType, SHAPE
-text _Q24EAGL13DynamicLoader.SkeletonType, Skeleton
-text _Q24EAGL13DynamicLoader.BoneType, Bone
-
 word BUFSTART_PADSIZE, 16
 word BUFEND_PADSIZE, 0
 scalar DEFAULT_FOV, 35.0

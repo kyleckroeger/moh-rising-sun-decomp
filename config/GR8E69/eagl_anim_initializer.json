@@ -8,11 +8,6 @@
       "name": ".text",
       "address": "0x801ecea8",
       "size": 200
-    },
-    {
-      "name": ".rodata",
-      "address": "0x802be284",
-      "size": 16
     }
   ],
   "functions": [
@@ -32,7 +27,8 @@
     "_Q28EAGLAnim13FnAnimFactory.mpFactory": "0x802d3310",
     "_Q24EAGL13DynamicLoader.gConsPool": "0x803ff3a4",
     "Constructor__Q28EAGLAnim8AnimBankPvPQ24EAGL13DynamicLoaderPCc": "0x801ee0a4",
-    "Destructor__Q28EAGLAnim8AnimBankPv": "0x801ee110"
+    "Destructor__Q28EAGLAnim8AnimBankPv": "0x801ee110",
+    "_Q24EAGL13DynamicLoader.AnimBankType": "0x802be284"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],

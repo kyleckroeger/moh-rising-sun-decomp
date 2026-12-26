@@ -1,0 +1,210 @@
+{
+  "id": "eagl_dlopen",
+  "source": "src/eagl_loading/dlopen.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.8.1",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/newlib-compiler",
+    "include/newlib"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x801e93ec",
+      "size": 7420
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802be26c",
+      "size": 1868
+    },
+    {
+      "name": ".data",
+      "address": "0x802d2e1c",
+      "size": 4
+    },
+    {
+      "name": ".bss",
+      "address": "0x803ff390",
+      "size": 100,
+      "type": 8
+    },
+    {
+      "name": ".ctors",
+      "address": "0x80295ba8",
+      "size": 4
+    }
+  ],
+  "functions": [
+    {
+      "name": "RunConstructors__Q24EAGL13DynamicLoader",
+      "address": "0x801e93ec",
+      "size": 328,
+      "binding": 1
+    },
+    {
+      "name": "Resolve__Q24EAGL13DynamicLoader",
+      "address": "0x801e9534",
+      "size": 1660,
+      "binding": 1
+    },
+    {
+      "name": "Initialize__Q24EAGL13DynamicLoaderPFPCcRb_Pv",
+      "address": "0x801e9bb0",
+      "size": 2752,
+      "binding": 1
+    },
+    {
+      "name": "GetAddr__CQ24EAGL13DynamicLoaderPCcT1RPv",
+      "address": "0x801ea670",
+      "size": 476,
+      "binding": 1
+    },
+    {
+      "name": "GetSymbol__CQ24EAGL13DynamicLoaderi",
+      "address": "0x801ea84c",
+      "size": 372,
+      "binding": 1
+    },
+    {
+      "name": "dlsym__FPvPCc",
+      "address": "0x801ea9c0",
+      "size": 312,
+      "binding": 0
+    },
+    {
+      "name": "__static_initialization_and_destruction_0",
+      "address": "0x801eaaf8",
+      "size": 172,
+      "binding": 0
+    },
+    {
+      "name": "__Q24EAGL13DynamicLoaderPvUiT1bPFPCcRb_Pv",
+      "address": "0x801eaba4",
+      "size": 132,
+      "binding": 1
+    },
+    {
+      "name": "DoVersionCheck__Q24EAGL13DynamicLoader",
+      "address": "0x801eac28",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "_._Q24EAGL13DynamicLoader",
+      "address": "0x801eac30",
+      "size": 128,
+      "binding": 1
+    },
+    {
+      "name": "Release__Q24EAGL13DynamicLoader",
+      "address": "0x801eacb0",
+      "size": 220,
+      "binding": 1
+    },
+    {
+      "name": "RunDestructors__Q24EAGL13DynamicLoader",
+      "address": "0x801ead8c",
+      "size": 216,
+      "binding": 1
+    },
+    {
+      "name": "GetCount__CQ24EAGL13DynamicLoader",
+      "address": "0x801eae64",
+      "size": 28,
+      "binding": 1
+    },
+    {
+      "name": "GetElfData__CQ24EAGL13DynamicLoader",
+      "address": "0x801eae80",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetNextSymbol__CQ24EAGL13DynamicLoaderPCcRiRQ34EAGL13DynamicLoader6Symbol",
+      "address": "0x801eae88",
+      "size": 192,
+      "binding": 1
+    },
+    {
+      "name": "GetNextAddr__CQ24EAGL13DynamicLoaderPCcRiRPv",
+      "address": "0x801eaf48",
+      "size": 232,
+      "binding": 1
+    },
+    {
+      "name": "RegisterVar__Q24EAGL13DynamicLoaderPCcPv",
+      "address": "0x801eb030",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "UnRegisterVar__Q24EAGL13DynamicLoaderPCc",
+      "address": "0x801eb060",
+      "size": 44,
+      "binding": 1
+    },
+    {
+      "name": "GetRegisteredVar__Q24EAGL13DynamicLoaderPCcRb",
+      "address": "0x801eb08c",
+      "size": 48,
+      "binding": 1
+    },
+    {
+      "name": "_GLOBAL_.I._Q24EAGL13DynamicLoader.ModelType",
+      "address": "0x801eb0bc",
+      "size": 44,
+      "binding": 0
+    }
+  ],
+  "externals": {
+    "FindConstructor__Q24EAGL15ConstructorPoolPCc": "0x801e8664",
+    "_12EAGLInternal.EAGLMalloc": "0x802d2e08",
+    "FindDestructor__Q24EAGL15ConstructorPoolPCc": "0x801e8698",
+    "Search__Q24EAGL10SymbolPoolPCcRb": "0x801eb418",
+    "strlen": "0x80266b70",
+    "strncmp": "0x80266cf4",
+    "FindConstructor__Q24EAGL27RuntimeAllocConstructorPoolPCc": "0x801e87bc",
+    "FindDestructor__Q24EAGL27RuntimeAllocConstructorPoolPCc": "0x801e87f0",
+    "PrintMessage__4EAGLiPCce": "0x801e8890",
+    "strcmp": "0x802669b4",
+    "strstr": "0x80266f6c",
+    "strcpy": "0x80266a7c",
+    "memmove": "0x8026668c",
+    "__Q24EAGL10SymbolPool": "0x801eb530",
+    "_._Q24EAGL27RuntimeAllocConstructorPool": "0x801e86d0",
+    "_._Q24EAGL15ConstructorPool": "0x801e8578",
+    "_._Q24EAGL10SymbolPool": "0x801eb5ac",
+    "_12EAGLInternal.EAGLFree": "0x802d2e0c",
+    "AddSymbol__Q24EAGL10SymbolPoolPCcPv": "0x801eb628",
+    "RemoveSymbol__Q24EAGL10SymbolPoolPCc": "0x801eb2f8"
+  },
+  "discarded_functions": [
+    "AddPatchAddress__Q24EAGL13DynamicLoaderPUi",
+    "ELFAddr__Q24EAGL13DynamicLoaderUi",
+    "GetDynamicLoader__Q24EAGL11HashPointer",
+    "IsResolved__Q24EAGL11HashPointer",
+    "UnknownBeforeInitialize__4EAGLv",
+    "_._Q24EAGL11HashPointer",
+    "__Q24EAGL11HashPointerPQ24EAGL13DynamicLoader",
+    "__Q34EAGL13DynamicLoader6Symbol",
+    "__dl__Q24EAGL11HashPointerPvUi",
+    "__dl__Q24EAGL13DynamicLoaderPvUi",
+    "__dl__Q24EAGL27RuntimeAllocDestructorEntryPvUi",
+    "__nw__Q24EAGL13DynamicLoaderUi",
+    "__nw__Q24EAGL13DynamicLoaderUiPCc",
+    "_GLOBAL_.D._Q24EAGL13DynamicLoader.ModelType"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "dlopen.cpp",
+  "original_file_index": 2682,
+  "dropped_destructor": "_GLOBAL_.D._Q24EAGL13DynamicLoader.ModelType"
+}

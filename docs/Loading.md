@@ -68,10 +68,8 @@ original does. These are reconstructions, not runtime fixes. The reference's
 explicitly described fake `Search` cast was not imported to force a match.
 
 Native ProDG 3.8.1 with `-O2 -G0 -fno-exceptions -fno-implicit-templates`
-reproduces the accepted fragments; it does not establish the original release.
-Separate fragments preserve the observed inlining while sharing one storage
-model. The local `dlsym` and private `hashhead` dependency are bound to the
-original `dlopen.cpp` file record. All generated strings, code, symbols and
+reproduces the whole file, `src/eagl_loading/dlopen.cpp`; it does not establish the
+original release. All generated strings, code, symbols and
 section boundaries are checked, with complete-image verification required before
 publication. No instruction substitutions or clipped constant pools are used.
 The game's loading and destructor path has not been exercised in Dolphin.
@@ -432,9 +430,8 @@ The destructor, `Display` and the rest of the class remain original.
 
 ## Dynamic loader initialization and lookup
 
-[Initialize](../src/eagl_loading/DynamicLoaderInitialize.cpp) matches all
-2,752 code bytes under the existing `eagl_loading_dynamic_loader_symbol.json`
-ProDG profile. The reconstruction retains the NFS attribution and ELF
+`Initialize` in [dlopen.cpp](../src/eagl_loading/dlopen.cpp) matches all
+2,752 code bytes. The reconstruction retains the NFS attribution and ELF
 declarations described above.
 
 `GetAddr` distinguishes the name and optional `0x7f`-prefixed type, returns either

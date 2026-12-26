@@ -202,7 +202,6 @@ storage _Q24EAGL8Profiler.gRoot, 20
 storage gpDisplayList
 storage gDisplayListSize
 storage gPrintHandler
-storage _4EAGL.hashhead
 storage _Q24EAGL29TextureRenderContextExtension.sVerbosityControl, 12
 storage _Q28EAGLAnim17MemoryPoolManager.gDefaultMemoryManager
 storage _Q28EAGLAnim17MemoryPoolManager.gMemoryManager

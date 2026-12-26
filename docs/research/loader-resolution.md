@@ -15,13 +15,10 @@ The field and helper names describe observations in this version of the game.
 | --- | ---: | ---: | ---: |
 | [Four-argument LoadFromMemory](../../src/eagl_loading/EAGLLoader.cpp) at `0x801ac190` | 500 | 500 | 100% |
 | [EALA::EAGLLoader](../../src/eagl_loading/EAGLLoader.cpp) at `0x801ab444` | 1,056 | 1,056 | 100% |
-| [EAGL::DynamicLoader::Resolve](../../src/eagl_loading/DynamicLoaderResolve.cpp) at `0x801e9534` | 1,660 | 1,648 | 94.48675% |
+| [EAGL::DynamicLoader::Resolve](../../src/eagl_loading/dlopen.cpp) at `0x801e9534` | 1,660 | 1,660 | 100% |
 
-All three use ProDG 3.8.1 with the existing `EAGLLoader.cpp` or `dlopen.cpp`
-profile. The loader constructor and both memory overloads are now exact,
-including the allocation label at `0x802b7f20`. The resolver still has 472
-differing bytes in register allocation, instruction order and relocation
-dispatch. It remains a guarded comparison.
+All three use ProDG 3.8.1 with the profile of `EAGLLoader.cpp` or `dlopen.cpp`
+and are exact, including the allocation label at `0x802b7f20`.
 
 ## Cache and construction
 
@@ -72,7 +69,7 @@ the original entries even though its boolean result is discarded.
 `Resolve` marks the handle before searching other loaders. The loader's own
 resolved flag is set after constructor dispatch. Section type 9 contains
 little-endian eight-byte relocation records. The section links have already
-been rebased by [Initialize](../../src/eagl_loading/DynamicLoaderInitialize.cpp).
+been rebased by [Initialize](../../src/eagl_loading/dlopen.cpp).
 Each successful external lookup caches the result relative to section 1 and
 retries the symbol. Its `st_other` value records the source in search order.
 
