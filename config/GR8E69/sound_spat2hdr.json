@@ -1,6 +1,6 @@
 {
   "id": "sound_spat2hdr",
-  "source": "src/sound/ea/spat2hdr.cpp",
+  "source": "src/sound/ea/spat2hdr.c",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -8,7 +8,8 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-xc++"
   ],
   "include_dirs": [
     "include/game",

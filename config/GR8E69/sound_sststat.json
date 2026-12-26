@@ -1,6 +1,6 @@
 {
   "id": "sound_sststat",
-  "source": "src/sound/ea/sststat.cpp",
+  "source": "src/sound/ea/sststat.c",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -8,7 +8,8 @@
     "-G8",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-xc++"
   ],
   "include_dirs": [
     "include/game",

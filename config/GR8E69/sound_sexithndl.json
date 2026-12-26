@@ -1,6 +1,6 @@
 {
   "id": "sound_sexithndl",
-  "source": "src/sound/ea/sexithndl.cpp",
+  "source": "src/sound/ea/sexithndl.c",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
@@ -8,7 +8,8 @@
     "-G0",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-xc++"
   ],
   "include_dirs": [
     "include/game",

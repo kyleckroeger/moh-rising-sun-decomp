@@ -1,4 +1,4 @@
-// User-data clients of the sound system: a callback list in sndgs. Render-mode selection is in srender.cpp.
+// User-data clients of the sound system: a callback list in sndgs. Render-mode selection is in srender.c.
 // Adapted from the Frontline decompilation (CC0); see docs/research/frontline-audio.md.
 #include "SNDGlobals.h"
 

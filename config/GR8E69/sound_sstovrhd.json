@@ -6,7 +6,10 @@
   "compiler_flags": [
     "-O2",
     "-G8",
-    "-fno-strength-reduce"
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-strength-reduce",
+    "-xc++"
   ],
   "include_dirs": [
     "include/game",

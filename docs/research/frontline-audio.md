@@ -56,7 +56,7 @@ checks the complete linked image separately.
 
 ## Filter coefficients
 
-[`calcFIRCoeffs`](../../src/sound/ea/sfir.cpp) matches all 936
+[`calcFIRCoeffs`](../../src/sound/ea/sfir.c) matches all 936
 code bytes. The inferred `SetupFIR` helper selects the center tap and caps
 the low cutoff for types 3 and 4. Reading both band-pass cutoffs through
 a shared reference picks up the updated value. The writable filter

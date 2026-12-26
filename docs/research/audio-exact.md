@@ -60,8 +60,8 @@ contiguous playback unit accounts for all 184 bytes of read-only data.
 
 The EA fragments use the existing ProDG profiles with `-fno-strength-reduce`.
 The generic patch reader shares the inferred sample layout with
-[`spat2hdr.cpp`](../../src/sound/ea/spat2hdr.cpp). Its tag loops adapt
-[`stpparse.cpp`](../../src/sound/ea/stpparse.cpp), derived from the
+[`spat2hdr.c`](../../src/sound/ea/spat2hdr.c). Its tag loops adapt
+[`stpparse.c`](../../src/sound/ea/stpparse.c), derived from the
 [Frontline reconstruction by kyleckroeger and contributors](frontline-audio.md)
 under CC0 1.0. Generic records start at byte eight. Tag 20 adds a payload,
 extended tags provide the format and descriptor, and marker 254 ends parsing.

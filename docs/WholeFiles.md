@@ -12,6 +12,14 @@ text spells the option `-fno-static-dtor`; that spelling is accepted and does no
 
 This shows the setting reproduces the original bytes. It does not prove which compiler release was used.
 
+## C++ in files named .c
+
+Sources carry the name recorded in the symbol table. In `src/sound/ea` that is `.c` for 115 files that are C++: 64 of them
+define functions with mangled names, so the original library was compiled as C++ in spite of the extension. Their manifests
+pass `-xc++`, and a port's build has to mark them as C++ too. See [Sound.md](Sound.md#ea-audio-and-real-runtime-libraries).
+`src/game/screenshot.c` and the Newlib math files (see [Newlib.md](Newlib.md)) also pass `-xc++`, but only because the
+source needs it here: nothing shows which language the originals were.
+
 ## The EAGL libraries and -O3
 
 The EAGL render library in `src/eagl` was built with `-O3`, that is `-O2` with `-finline-functions`. None of the files

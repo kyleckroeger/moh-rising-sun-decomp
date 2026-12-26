@@ -1,6 +1,6 @@
 {
   "id": "sound_smixfilt",
-  "source": "src/sound/ea/smixfilt.cpp",
+  "source": "src/sound/ea/smixfilt.c",
   "category": "reconstructed_game",
   "compiler_family": "ProDG",
   "compiler_version": "3.8.1",
@@ -9,7 +9,8 @@
     "-G8",
     "-fno-exceptions",
     "-fno-implicit-templates",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-xc++"
   ],
   "include_dirs": [
     "include/game",

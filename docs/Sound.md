@@ -31,8 +31,7 @@ assisted the analysis and verification. Private `sound.cpp` storage and the priv
   position is null; otherwise it copies the position into the 16-byte
   `g_ambientSourcePos` (a `CVector3`).
 
-`include/game/SoundAmbience.h` is a member-only view of the event: it names the
-touched fields and the two methods, and declares no table pointer or base class.
+`AmbientStreamSoundEvent` is declared in `include/game/Moh3SoundEvents.h`; the names of its fields are inferred.
 
 The `.rodata` between the two fragments holds an `AmbientTrack_Stop(): EndEvent()
 FAILED` message. No `AmbientTrack_Stop` code exists in the executable; it is left as
@@ -377,6 +376,14 @@ every function was compiled with ProDG 3.8.1 and checked against GR8E69. Their
 record layouts and most member names are inferred; a type named in a mangled symbol
 is evidence for the name only.
 
+**The `.c` files here are C++.** They carry the original names from the symbol table's file records, but the original
+library was compiled as C++. Of the 115 such files in `src/sound/ea/`, 64 define functions with mangled names, for
+example `iSNDcalcvol__Fi` in [`slib.c`](../src/sound/ea/slib.c), which C cannot produce, and more call such functions.
+Their manifests pass `-xc++` to the compiler. The other files define only `extern "C"` functions; for those C++ is
+inferred from the rest of the library. A port's build has to mark these files as C++ too, because compilers go by the
+extension: `-x c++`, or in CMake `set_source_files_properties(... PROPERTIES LANGUAGE CXX)`. The one real C file in the
+directory is `path.c`, see below.
+
 `sndgs` is 0x324 bytes here and its members sit at different offsets from
 Frontline's: the bank slot table is at `+0x1f4`, the memory pool at `+0x220` and the
 abort-message hook at `+0xc8`. The sound system's public calls are partly C++ in this
@@ -484,7 +491,7 @@ The DSP mixer's channel records (`__MIXChannel`, 76 bytes each) hold a current a
 from `+36`. `SNDDRV_DSPMixerUpdate` copies targets to the current values on flags in the channel's mode word
 (`0x20000000` and `0x10000000` for the volume, `0x80000000` and `0x40000000` for the pan) and writes deltas over
 320 samples to the AX voice. Those offsets and flags are verified; the member names are inferred.
-[`SNDDRV_DSPMixerResetChannel`](../src/sound/ea/sdspmix.cpp) sets the mode word to `0x50000000` and clears the
+[`SNDDRV_DSPMixerResetChannel`](../src/sound/ea/sdspmix.c) sets the mode word to `0x50000000` and clears the
 volume and the first value of each level pair.
 
 `sndgs` holds a channel map at `+716`, six rows of six 16-bit values indexed by channel count less one; `SNDI_patchtohdr`
@@ -497,7 +504,7 @@ copy the record `__builtin_saveregs` builds with inline word moves. Under `cc1pl
 form is inferred. The same functions also match with the standard macro when compiled as C, but the code map names
 their files `.cpp`. The mixer hooks (`MIXinitfn` through `MIXsetpitchfn`) are declared with the signatures of the
 `MIX_*` functions they hold; `MIX_audioslice`'s parameter types are inferred from its
-[body](../src/sound/ea/smixer.cpp) and its caller in the sound driver thread. `TIMER_init` reads the bus clock from low memory at `0x800000F8`; `OSLOWMEM` is an
+[body](../src/sound/ea/smixer.c) and its caller in the sound driver thread. `TIMER_init` reads the bus clock from low memory at `0x800000F8`; `OSLOWMEM` is an
 inferred view.
 
 `MEM_free` passes a record to two class hooks at `+100` and `+104` around the free; the alloc hooks at `+92` and `+96`
@@ -527,7 +534,7 @@ exclude previously linked functions in the same fragments.
 | `MEM_copy`, `SNDI_memcpy` | 2 | 1,008 |
 | Print initialization, dispatch and four state helpers | 6 | 848 |
 
-The [allocator](../src/sound/ea/salloc.cpp) first reserves idle voices
+The [allocator](../src/sound/ea/salloc.c) first reserves idle voices
 by oldest unsigned tick. It fills the remaining channels by priority and age.
 Priorities above 100 are protected. A nonzero byte at `sndgs+0x3c` allows a
 tie with the requested priority. Only a complete set is committed. The sorted
@@ -578,7 +585,7 @@ section before consulting the player count. A positive count enables
 the table lookup with a four-byte stride. The tests cover a free slot,
 a failed platform call and a full table.
 
-[`SNDI_precalcaztospkrvol`](../src/sound/ea/satospkr.cpp) matches
+[`SNDI_precalcaztospkrvol`](../src/sound/ea/satospkr.c) matches
 1,044 code bytes at `0x80222d48` and 12 bytes of constants at `0x802bf9e4`.
 Both wrap paths load the last speaker angle first. Assigning the turn
 length and subtracting it in one expression preserves the compiler's
@@ -725,7 +732,7 @@ with the existing ProDG 3.8.1 sound profile.
 | Gunshot, impact, movement opcode, reload and weapon selection dispatch | 5 | 3,364 |
 
 The constructors convert a signed integer distance from different parameter
-offsets to float. The [default values](../include/game/SoundParameterInit.h)
+offsets to float. The default values
 occupy a separate read-only section, preserving their four-byte alignment
 and the conversion constant's eight-byte alignment. The initial zero at
 `+0x0c` also supplies `+0x28` before the parameter-specific write.
@@ -921,7 +928,7 @@ request *after* subtracting the decoded samples. This preserves the
 original test even when another decode is needed before refilling.
 The caller must supply valid loop bounds and data.
 
-The [DMA submission](../src/sound/ea/snddrv.cpp) shares the
+The [DMA submission](../src/sound/ea/snddrv.c) shares the
 [slot layout](../include/game/SNDDriver.h) with the allocator, callback and
 resubmission code. A fresh slot stores the parameters and tick. Reposting reuses the old owner ID.
 Both round the transfer to 32 bytes, submit it and increment the request

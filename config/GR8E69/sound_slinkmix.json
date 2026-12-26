@@ -1,13 +1,14 @@
 {
   "id": "sound_slinkmix",
-  "source": "src/sound/ea/slinkmix.cpp",
+  "source": "src/sound/ea/slinkmix.c",
   "category": "reconstructed_game",
   "compiler_version": "3.8.1",
   "compiler_flags": [
     "-O2",
     "-G0",
     "-fno-exceptions",
-    "-fno-implicit-templates"
+    "-fno-implicit-templates",
+    "-xc++"
   ],
   "include_dirs": [
     "include/game",
