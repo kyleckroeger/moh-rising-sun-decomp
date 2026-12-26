@@ -135,7 +135,6 @@
     "sprintf": "0x80263a3c",
     "_._14CSaveGamePopup": "0x801a22e8",
     "FEHashUpper__FPCc": "0x800499a4",
-    "_vt.10SoundEvent": "0x802e4ce8",
     "_vt.15SoundAliasEvent": "0x802ead68",
     "g_GameFlow": "0x802f9ce0",
     "GetStringCRC__FPCc": "0x801acb98",
@@ -143,11 +142,21 @@
     "SetString__14CSaveGamePopupP8FEStringPCUwb": "0x801a2ccc",
     "g_Shell": "0x802f4420",
     "GetCombinedJoyPadActiveMask__C12ShellManager": "0x801812d8",
-    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8"
+    "QueueMessage__7FEngineUlP8FEObjectP9FEPackageT2Ul": "0x8004eda8",
+    "__builtin_delete": "0x801a8990",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "MemoryCardPopup.cpp",
   "original_file_index": 2094,
-  "evidence": "docs/research/save-popups.md"
+  "evidence": "docs/research/save-popups.md",
+  "weak_copies": [
+    "_vt.10SoundEvent",
+    "_._10SoundEvent",
+    "UpdateEvent__10SoundEventUi",
+    "EndEvent__10SoundEventUi",
+    "SetEmitter__10SoundEventP12SoundEmitter",
+    "SetListener__10SoundEventP8Listener"
+  ]
 }

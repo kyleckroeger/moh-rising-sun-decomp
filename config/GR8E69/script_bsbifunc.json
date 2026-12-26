@@ -3838,7 +3838,6 @@
     "GetSubObject__11CHierObjecti": "0x800d078c",
     "sprintf": "0x80263a3c",
     "SetAnimationState__19CPlayerWeaponObjectPCciQ219CPlayerWeaponObject9Partition": "0x800c980c",
-    "_vt.10SoundEvent": "0x802e4ce8",
     "_vt.22ChangeWeaponSoundEvent": "0x802eaa68",
     "GetWeaponSoundType__C7CWeapon": "0x8014ced8",
     "SendEvent__22ChangeWeaponSoundEvent": "0x80166c70",
@@ -4027,7 +4026,6 @@
     "SetSceneNode__21SceneNodeSoundEmitterP10ISceneNode": "0x80167b90",
     "SetPosition__20PositionSoundEmitterRC8CVector3": "0x801680d4",
     "_._9IObserver": "0x8014ad64",
-    "_vt.12SoundEmitter": "0x802e4ca0",
     "__10SoundEntry": "0x8015b098",
     "_vt.14SoundEntryBank": "0x802ea998",
     "GetSound__9cSoundManR14SoundEntryBankUi": "0x8015d618",
@@ -4291,7 +4289,8 @@
     "SetMovieName__12ShellManageriPc": "0x80181314",
     "BotDead__FP10CBotObject": "0x80092a28",
     "__10BSSchedule": "0x8011e6cc",
-    "__12PopUpMessage": "0x80178294"
+    "__12PopUpMessage": "0x80178294",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [
     "DoMMGPointCheck__FP8BSObjectiiiiiPiT6"
@@ -4300,6 +4299,15 @@
   "original_file": "bsbifunc.cpp",
   "original_file_index": 1146,
   "weak_copies": [
-    "GetSlot__7CMatrixUi"
+    "_vt.10SoundEvent",
+    "_vt.12SoundEmitter",
+    "GetSlot__7CMatrixUi",
+    "_._12SoundEmitter",
+    "GetFilterDef__C12SoundEmitter",
+    "_._10SoundEvent",
+    "UpdateEvent__10SoundEventUi",
+    "EndEvent__10SoundEventUi",
+    "SetEmitter__10SoundEventP12SoundEmitter",
+    "SetListener__10SoundEventP8Listener"
   ]
 }

@@ -72,7 +72,6 @@
     "AddHitDirection__15CHeadsUpDisplayUi": "0x80177cf0",
     "g_inputMgr": "0x803077c4",
     "SetFeedback__13CInputManagerUcUcUcff": "0x800d704c",
-    "_vt.10SoundEvent": "0x802e4ce8",
     "_vt.14Moh3SoundEvent": "0x802ead28",
     "_vt.20ProjImpactSoundEvent": "0x802eac28",
     "GetCurrentWeaponType__C14CSoldierObject": "0x800c2f38",
@@ -90,7 +89,8 @@
     "__9CVolFiberRC6CLine3": "0x80140db0",
     "IsShootThru__12CSurfaceTypeUsb": "0x8005cd8c",
     "_vt.10CVolSphere": "0x802e9520",
-    "VisitAllNodesInVolume__6CSceneRQ23dwit8IVisitor1Z10ISceneNodeRC7IVolumeQ210ISceneNode11EVolumeTypeb": "0x80147afc"
+    "VisitAllNodesInVolume__6CSceneRQ23dwit8IVisitor1Z10ISceneNodeRC7IVolumeQ210ISceneNode11EVolumeTypeb": "0x80147afc",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [
     "__7CImpactR6CSceneRC8CVector3ffff17EScriptBulletTypeP10ISceneNode"
@@ -99,8 +99,8 @@
   "original_file": "impact.cpp",
   "original_file_index": 1376,
   "weak_copies": [
+    "_vt.10SoundEvent",
     "_vt.7IVolume",
-    "Set__6CLine3RC8CVector3T1",
     "_._7IVolume",
     "Create__C7IVolume",
     "TransformedCopy__7IVolumeRC7IVolumeRC7CMatrix",
@@ -119,6 +119,12 @@
     "TestVisibility__C7IVolumeR12CDrawContext",
     "GetExtents__C7IVolumeR8CVector3T1",
     "GetRadius__C7IVolume",
-    "SetRadius__7IVolumef"
+    "SetRadius__7IVolumef",
+    "Set__6CLine3RC8CVector3T1",
+    "_._10SoundEvent",
+    "UpdateEvent__10SoundEventUi",
+    "EndEvent__10SoundEventUi",
+    "SetEmitter__10SoundEventP12SoundEmitter",
+    "SetListener__10SoundEventP8Listener"
   ]
 }

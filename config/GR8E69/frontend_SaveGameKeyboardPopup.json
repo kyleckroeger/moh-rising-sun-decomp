@@ -130,15 +130,24 @@
     "printf": "0x8026374c",
     "FindObjectByName__9FEPackagePCc": "0x80051238",
     "__as__12FEWideStringPCc": "0x80056ab8",
-    "_vt.10SoundEvent": "0x802e4ce8",
     "_vt.15SoundAliasEvent": "0x802ead68",
     "GetStringCRC__FPCc": "0x801acb98",
     "SendEvent__15SoundAliasEvent": "0x801679b0",
-    "__as__12FEWideStringPCs": "0x80056a60"
+    "__as__12FEWideStringPCs": "0x80056a60",
+    "__builtin_delete": "0x801a8990",
+    "__pure_virtual": "0x8026c80c"
   },
   "discarded_functions": [],
   "undefined_in_discarded_code": [],
   "original_file": "SaveGameKeyboardPopup.cpp",
   "original_file_index": 2106,
-  "evidence": "docs/research/save-popups.md"
+  "evidence": "docs/research/save-popups.md",
+  "weak_copies": [
+    "_vt.10SoundEvent",
+    "_._10SoundEvent",
+    "UpdateEvent__10SoundEventUi",
+    "EndEvent__10SoundEventUi",
+    "SetEmitter__10SoundEventP12SoundEmitter",
+    "SetListener__10SoundEventP8Listener"
+  ]
 }
