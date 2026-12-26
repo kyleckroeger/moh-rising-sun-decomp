@@ -40,7 +40,9 @@ void operator delete (void *, const std::nothrow_t&) throw();
 void operator delete[] (void *, const std::nothrow_t&) throw();
 
 // default placement versions of operator new
+#ifndef GAME_PLACEMENTNEW_H // The game header defines the same function.
 inline void *operator new(size_t, void *place) throw() { return place; }
+#endif
 inline void *operator new[](size_t, void *place) throw() { return place; }
 } // extern "C++"
 

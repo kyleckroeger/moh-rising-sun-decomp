@@ -22,24 +22,27 @@ B = 0x10021000
 C = 0x10022000
 T = 0x10023000
 O = 0x10024000
-UNITS = (
-    "cdb_branch_box",
-    "cdb_branch_sphere",
-    "cdb_branch_capsule",
-    "cdb_branch_animatedvolume",
-    "cdb_object_line",
-    "triangle_nearest",
-    "box_capsule",
-    "line_segment_distance",
-    "sphere_visibility",
-    "box_sphere",
-    "capsule_visibility",
-)
+# Case name: the unit that holds the function, and the function.
+UNITS = {
+    "cdb_branch_box": ("cdb_branch_box", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC7CVolBoxR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
+    "cdb_branch_sphere": ("cdb_branch_sphere", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC10CVolSphereR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
+    "cdb_branch_capsule": ("cdb_branch_capsule", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC11CVolCapsuleR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
+    "cdb_branch_animatedvolume": ("cdb_branch_animatedvolume", "TestCDBBranchNodeCollision__C10CCDBObjectRC13CDBBranchNodeRC15CAnimatedVolumeR10CCollisionbRQ23dwit8fast_vec1ZP11CDBTriGroup"),
+    "cdb_object_line": ("cdb_object_line", "TestCollision__C10CCDBObjectRC6CLine3R10CCollisionb"),
+    "triangle_nearest": ("triangle_nearest", "GetNearestPoint__C12CCDBTriangleRC8CVector3PfT2"),
+    "box_capsule": ("box_capsule", "TestCollision__C7CVolBoxRC11CVolCapsuleR10CCollisionb"),
+    "line_segment_distance": ("line_segment_distance", "GetSquaredDistanceBetweenSegments__C6CLine3RC6CLine3RfT2Pf"),
+    "sphere_visibility": ("geometry_sphere", "TestVisibility__C10CVolSphereR12CDrawContext"),
+    "box_sphere": ("box_sphere", "TestCollision__C7CVolBoxRC10CVolSphereR10CCollisionb"),
+    "capsule_visibility": ("capsule_visibility", "TestVisibility__C11CVolCapsuleR12CDrawContext"),
+}
 TARGETS = {
-    n: json.loads(ppc.unit_manifest(n).read_text())[
-        "functions"
-    ][0]
-    for n in UNITS
+    case: next(
+        f
+        for f in json.loads(ppc.unit_manifest(unit).read_text())["functions"]
+        if f["name"] == name
+    )
+    for case, (unit, name) in UNITS.items()
 }
 v = old.v
 box = old.box
@@ -421,14 +424,14 @@ class CollisionDistanceTraversal(unittest.TestCase):
         ppc.symbols = {s["name"]: s for s in ppc.original.symbols() if s["section"]}
         if any(
             not (
-                ppc.built_unit(n) / "compiled.elf"
+                ppc.built_unit(unit) / "compiled.elf"
             ).is_file()
-            for n in UNITS
+            for unit, _ in UNITS.values()
         ):
             raise unittest.SkipTest("Run comparisons.py with the collision batch first")
 
     def compare_cases(self, unit, inputs, body=run):
-        runners = [Run(), Run(ppc.built_unit(unit))]
+        runners = [Run(), Run(ppc.built_unit(UNITS[unit][0]))]
         for i, c in enumerate(inputs):
             with self.subTest(unit=unit, case=i):
                 a, b = [body(r, unit, c) for r in runners]

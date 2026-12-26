@@ -4,7 +4,6 @@
 // +16 are established by GetRadius/SetRadius and GetExtents; +4 is unknown.
 #ifndef GAME_SPHERE_H
 #define GAME_SPHERE_H
-#pragma interface
 #include "Volume.h"
 
 #ifdef GAME_WHOLE_FILE
@@ -15,12 +14,11 @@ class CVolSphere : public IVolume {
   public:
     virtual ~CVolSphere() {}
 #ifdef GAME_WHOLE_FILE
-    virtual IVolume *Create() const {
-        return new (DWI_alloc("source/volume/sphere.h:29", sizeof(CVolSphere), 1024)) CVolSphere;
-    }
-#else
-    virtual IVolume *Create() const;
+    // Create's label names this header, and every file that includes the header stores it, but Create
+    // itself stands first in sphere.cpp. So the class had an inline allocator.
+    static void *operator new(unsigned int size) { return DWI_alloc("source/volume/sphere.h:29", size, 1024); }
 #endif
+    virtual IVolume *Create() const;
     virtual void TransformedCopy(const IVolume &, const CMatrix &);
     virtual EClsnState TestCollision(const IVolume &, CCollision &, bool) const;
     virtual EClsnState TestCollision(const CVolBox &, CCollision &, bool) const;

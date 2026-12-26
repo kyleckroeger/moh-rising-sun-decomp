@@ -104,7 +104,7 @@ Native code-size and instruction differences remain visible in the receipts.
 | `triangle_nearest` | `0x80077d8c` | 1,036 | 932 | 61.274130 |
 | `box_capsule` | `0x8013b2e8` | 1,588 | 1,576 | 64.219150 |
 | `line_segment_distance` | `0x8007c668` | 1,424 | 1,516 | 85.553370 |
-| `sphere_visibility` | `0x801377f0` | 1,284 | 1,164 | 59.448597 |
+| `sphere_visibility` (now in `geometry_sphere`) | `0x801377f0` | 1,284 | 1,164 | 59.448597 |
 | `box_sphere` | `0x8013abe4` | 1,636 | 972 | 38.261612 |
 | `capsule_visibility` | `0x8014402c` | 2,284 | 1,912 | 58.763573 |
 

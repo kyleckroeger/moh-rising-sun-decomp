@@ -1,0 +1,183 @@
+{
+  "id": "geometry_sphere",
+  "source": "src/geometry/sphere.cpp",
+  "category": "reconstructed_game",
+  "compiler_version": "3.9.3",
+  "compiler_flags": [
+    "-O2",
+    "-G0",
+    "-fno-exceptions",
+    "-fno-implicit-templates",
+    "-fno-static-dtors",
+    "-DGAME_WHOLE_FILE"
+  ],
+  "include_dirs": [
+    "include/game",
+    "include/dolphin-sn",
+    "include/newlib-compiler",
+    "include/newlib",
+    "include/dolphin-sdk",
+    "include/stlport-runtime",
+    "include/stlport-containers",
+    "include/game-containers"
+  ],
+  "strip_unused": true,
+  "sections": [
+    {
+      "name": ".text",
+      "address": "0x80136a0c",
+      "size": 5032
+    },
+    {
+      "name": ".rodata",
+      "address": "0x802a7e8c",
+      "size": 240
+    },
+    {
+      "name": ".gnu.linkonce.d._vt.10CVolSphere",
+      "address": "0x802e9520",
+      "size": 176,
+      "target_name": ".data"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Create__C10CVolSphere",
+      "address": "0x80136a0c",
+      "size": 76,
+      "binding": 1
+    },
+    {
+      "name": "TransformedCopy__10CVolSphereRC7IVolumeRC7CMatrix",
+      "address": "0x80136a58",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC7IVolumeR10CCollisionb",
+      "address": "0x80136b74",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC7CVolBoxR10CCollisionb",
+      "address": "0x80136bd4",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC10CVolSphereR10CCollisionb",
+      "address": "0x80136c34",
+      "size": 432,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC15CAnimatedVolumeR10CCollisionb",
+      "address": "0x80136de4",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC10CCSGVolumeR10CCollisionb",
+      "address": "0x80136e18",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC12CWorldVolumeR10CCollisionb",
+      "address": "0x80136e78",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC11CVolCapsuleR10CCollisionb",
+      "address": "0x80136ed8",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC9CVolFiberR10CCollisionb",
+      "address": "0x80136f38",
+      "size": 112,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC10CCDBObjectR10CCollisionb",
+      "address": "0x80136fa8",
+      "size": 96,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC8CVector3R10CCollisionb",
+      "address": "0x80137008",
+      "size": 416,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC6CLine3R10CCollisionb",
+      "address": "0x801371a8",
+      "size": 1316,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC6CPlaneR10CCollisionb",
+      "address": "0x801376cc",
+      "size": 284,
+      "binding": 1
+    },
+    {
+      "name": "TestCollision__C10CVolSphereRC9CTriangleR10CCollisionb",
+      "address": "0x801377e8",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "TestVisibility__C10CVolSphereR12CDrawContext",
+      "address": "0x801377f0",
+      "size": 1284,
+      "binding": 1
+    },
+    {
+      "name": "GetExtents__C10CVolSphereR8CVector3T1",
+      "address": "0x80137cf4",
+      "size": 124,
+      "binding": 1
+    },
+    {
+      "name": "_._10CVolSphere",
+      "address": "0x80137d70",
+      "size": 52,
+      "binding": 1
+    },
+    {
+      "name": "SetRadius__10CVolSpheref",
+      "address": "0x80137da4",
+      "size": 8,
+      "binding": 1
+    },
+    {
+      "name": "GetRadius__C10CVolSphere",
+      "address": "0x80137dac",
+      "size": 8,
+      "binding": 1
+    }
+  ],
+  "externals": {
+    "DWI_alloc": "0x801a8670",
+    "sqrtf": "0x80270538",
+    "SwapOrder__10CCollision": "0x80134070",
+    "AddContact__10CCollisionRC12SClsnContact": "0x80133f5c",
+    "GetLine__C9CVolFiber": "0x801412f0",
+    "_vt.7IVolume": "0x802e1c38",
+    "__builtin_delete": "0x801a8990"
+  },
+  "discarded_functions": [
+    "__nw__10CVolSphereUi",
+    "__10CVolSphere",
+    "GetCenter__C10CVolSphere",
+    "__10CVolSpherefRC8CVector3"
+  ],
+  "undefined_in_discarded_code": [],
+  "original_file": "sphere.cpp",
+  "original_file_index": 1314
+}

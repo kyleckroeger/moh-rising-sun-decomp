@@ -38,21 +38,18 @@ can only be emitted by a source that also defines `Create`, so they wait for the
 of those files. `CLight::IsVisible` inlines the sphere destructor, confirming that it
 is inline. Fragment files here are project boundaries, not original ones.
 
-`sphere_tail.cpp` and `box_tail.cpp` emit those tail functions and class tables with
-`#pragma implementation`, because the file's other functions are not all reconstructed
-and `CVolSphere::Create` cannot land yet: see below. `CVolBox::Create` uses `__builtin_new`
-and has no label.
-Their inline constructors are recorded as discarded. Their literals are placed by
-inference at `0x802a7f70..78` and `0x802a80e4`, unreferenced `1.0f` words near the end of
-each file's literals; no instruction reads those words, so the position is not proven.
+`src/geometry/sphere.cpp` is one source again, so `Create` is its key function and the tail follows without a
+pragma. `box_tail.cpp` still emits its destructor and class table with `#pragma implementation`, because that
+file is still in parts. `CVolBox::Create` uses `__builtin_new` and has no label. The literal of its inline
+constructor is placed by inference at `0x802a80e4`: no instruction reads that word, so the position is not proven.
 
-**Why `Create` is parked.** `.rodata` holds strings from inline functions even when no
-code uses them, because ProDG writes them at parse time. 124 files begin with the label
-`source/volume/sphere.h:29`, the class's inline `operator new`, and most follow it with
-`bad_alloc` and `source/system/crc.h:241..268`. `Create` reads that label and a literal
-after those strings, so a source that defines only `Create` has a non-contiguous
-`.rodata`. Matching it means giving the headers the unused inline functions those strings
-came from, and their bodies are unknown.
+**The label in `Sphere.h`.** `.rodata` holds strings from inline functions even when no code uses them, because
+ProDG writes them at parse time. 124 files store the label `source/volume/sphere.h:29`, yet `CVolSphere::Create`,
+which passes it to `DWI_alloc`, is an ordinary function at the start of `sphere.cpp`. An inline `operator new` in
+the class explains both, and the merged file matches with it. That it was a member `operator new` is inferred; the
+linker dropped its own copy, as it did the inline constructors, so the manifest lists them as discarded.
+`bad_alloc` and `source/system/crc.h:241..268`, which follow the label, come from the C++ library's `<new>` and
+from `CRC.h`.
 
 A class's inline default constructor is emitted with its table too. The original link
 strips it, but its literal stays: the word at `0x802a8490` between the fiber line
