@@ -41,8 +41,7 @@ their observed destruction paths.
   twenty label strings in order. The input, game and shell constructors
   remain separate calls.
 - The [STLport profile](STLport.md) supplies the map, vector and list
-  constructors. [StartupStorage](../include/game/StartupStorage.h) models
-  placement in an existing, non-null slot. The declarations follow the
+  constructors. The declarations follow the
   container uses and emitted instantiations. The loader and skeleton
   string keys use an empty comparator for initialization. No comparison
   runs here, so initialization alone cannot establish ordering behavior.

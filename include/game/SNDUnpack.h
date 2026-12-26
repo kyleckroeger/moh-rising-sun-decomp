@@ -51,7 +51,7 @@ struct UNPACKPSTATE : SFILTER {
     unsigned char channel;
 };
 
-/* MicroTalk speech: once, looping and from packets (supmutf.cpp, supmutlf.cpp, supmutpf.cpp) */
+/* MicroTalk speech: once, looping and from packets (supmutf.c, supmutlf.c, supmutpf.c) */
 struct UNPACKMTSTATE : SFILTER {
     unsigned int length;
     unsigned int position;

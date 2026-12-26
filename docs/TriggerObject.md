@@ -384,7 +384,7 @@ trigger array. Its original symbol has 384 bytes at `0x8032cb28`. The original
 producer `FindAllMGPointsInBPDFile` writes trigger pointers at entry `+0` and
 `+4` at `0x80122200`/`0x80122204`, then advances twelve bytes. The nearest search
 reads the second pointer and passes it to `TriggerObject::GetPosition`.
-`src/bpd/propdat.cpp` records this evidence as `MGTriggerEntryView`, with
+`src/bpd/propdat.cpp` records this evidence as `MGTriggerEntry`, with
 descriptive `sourceTrigger`/`positionTrigger` names and an opaque four-byte word
 at `+8`. It does not reuse the `TriggerObject` layout or claim a recovered
 historical entry type. `ClearMGTriggerObjects` clears all three words in each of

@@ -28,8 +28,7 @@ the storage, including the inferred 16-byte alignment of the vertex array.
   after a clear into the old word; the original keeps the masked word.
 - **Squared length.** `CVector3::LengthSquared` adds into one variable. Two calls in
   the tracer share their squares but not their sums.
-- **Matrix set-up.** `InitMatrix` in [`MatrixInit.h`](../../include/game/MatrixInit.h)
-  stands for a constructor with a defaulted argument. The unused zero argument is
+- **Matrix set-up.** `CMatrix`'s constructor has a defaulted argument. The unused zero argument is
   visible in the instructions.
 - **Accuracy.** Three identical switches are one inline member,
   `CAIObject::SetAccuracy`.

@@ -126,8 +126,8 @@ the relocation base at that call site and the setup order. Those callers are now
 ### Record and container evidence
 
 The `ChangeEndian<FlexPropClassFormat *>` calls and STL map symbols recover the
-class name `FlexPropClassFormat`. It replaces the descriptive class-view name;
-`FlexPropClassView` remains an alias for earlier source. The loader and existing
+class name `FlexPropClassFormat`. It replaces an earlier descriptive name.
+The loader and existing
 field/class-name/ancestry queries independently establish this variable prefix:
 
 | Class-record offset | Reconstructed field | Evidence |

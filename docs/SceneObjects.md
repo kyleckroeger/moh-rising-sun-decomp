@@ -232,9 +232,8 @@ the array's relation to that view's `+0x40` fields are not settled here.
 
 `CHearingVolume` is a moving scene node with two spheres, which `Init` places at a given height
 above an owner it then follows each update. Its table is original; field names are descriptive.
-`CheckedMatrix` in `HearingVolume.h` is a project name: the original `CMatrix` default constructor
-checks that the class is initialized, which the shared header writes out at each local, and a
-member needs the check to run in member order. The [destructor](research/frontline-review.md) and
+The original `CMatrix` default constructor checks that the class is initialized, so a matrix
+member runs that check in member order. The [destructor](research/frontline-review.md) and
 [`PlayBulletWhizBys`](research/frontline-mid.md) now verify. The
 [bullet response](#scene-motion-and-impact-response) also matches.
 
@@ -730,7 +729,7 @@ in the relevant units leaves the observer cleanup visible.
 
 The [Frontline soldier constructor by kyleckroeger and contributors, CC0-1.0](https://github.com/kyleckroeger/moh-frontline-decomp/blob/9ce7833e4dab6dd788bb86b43216159d6b628b35/src/game/Soldier_object_ctor.cpp)
 helped identify subobjects and suggested a default argument for matrix
-construction. `CheckedMatrix` checks the matrix class guard
+construction. `CMatrix`'s constructor checks the class guard
 and allows an optional initial matrix. The default form reproduces the
 initialization order across soldier attachment arrays, hierarchy fields
 and the player weapon. Only the default is observed. The type and behavior

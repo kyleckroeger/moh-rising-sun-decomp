@@ -24,8 +24,8 @@ space between `+0x6c` and the next known field.
 
 Runtime remains untested.
 
-Each accepted fragment shares `GameSettingsViews.h`, whose views of the player, shell and
-pause objects hold only the members these methods touch.
+The menus use the full classes for the settings, the shell and the pause menu, from
+`GameSettings.h`, `ShellManager.h` and `PauseMenu.h`.
 
 `SPlayerProfile` keeps one `SPlayerStats` per level at `+0xbafc` and a co-op set at `+0xbf68`,
 eleven each, indexed by level minus one; `CalculateCumulativeStats` adds the level's deltas to them,
@@ -197,7 +197,7 @@ Allocation sizes there are the evidence for the handler sizes in `PackageHandler
 The `HandleSoundEvent` methods, which use function-local statics with `.bss` guards, are described in the
 [menu event notes](research/frontend-menu-events.md).
 
-`SMPSetup` in `GameSettingsViews.h` views the multiplayer setup block at `+0x3201c`: screens update its flag word through an
+`SMPSetup` in `GameSettings.h` is the multiplayer setup block at `+0x3201c`: screens update its flag word through an
 address register pointing at the block, which a direct member access does not produce, so the block is one object in the
 original. `SCoreGameSettings` keeps naming its members separately until it is restructured. `SControllerPrefs` is the
 twelve bytes `HandlerControllerOptions` copies whole, with fields named for the buttons tied to them; `g_cheats`' words are

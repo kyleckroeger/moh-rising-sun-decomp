@@ -7,8 +7,7 @@ Medal of Honor: Frontline was a semantic reference; the layouts differ.
 
 `CPlayerObject` has one definition, in `include/game/PlayerObject.h`, with its real base, virtual functions and members
 (`0x1f20` bytes). `PlayerWeaponObject.h` holds `CPlayerWeaponObject` and `AnimatedPlayer.h` holds `CAnimatedPlayer`.
-`CameraShake.h` only forwards to `PlayerObject.h`, for `bsbifunc.cpp`. Member names
-are descriptive. Verified offsets: local-to-world matrix `+0x50`, camera matrix `+0x90`,
+Member names are descriptive. Verified offsets: local-to-world matrix `+0x50`, camera matrix `+0x90`,
 world capsule `+0x1d0`, velocity `+0x230`, force `+0x250`, position `+0x260`, yaw `+0x274`,
 pitch `+0x278`, collision id `+0xfc0`. `ApplyForceTo` scales the force by `1/512`
 and sets bit 18 of the flag word at `+0xd44`.

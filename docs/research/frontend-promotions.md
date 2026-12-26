@@ -17,8 +17,8 @@ current source units replace those comparisons in the reconstruction.
 
 The two multiplayer paths load the profile pointer, add `0x3201c`, and
 modify the word at offset `0x58`. They clear `0x40000000` and set
-`0x08000000` in separate operations. The existing
-[`MPSetup()` view](../../include/game/GameSettingsViews.h) addresses the same
+`0x08000000` in separate operations. `SMPSetup` in
+[GameSettings.h](../../include/game/GameSettings.h) describes the same
 block inside `SCoreGameSettings`. This establishes
 the relative word address `0x32074`. Its individual bit meanings and the
 historical type name remain open.

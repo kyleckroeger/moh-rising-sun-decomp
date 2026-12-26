@@ -244,7 +244,7 @@ both indices become `-1` and it is not inserted into that table. Removal repairs
 both neighbours or the head as applicable, then links the entry into the free list;
 it does not clear the remaining fields.
 
-The two free lists are distinct: `BSMessageListView` nodes belong to interpreter
+The two free lists are distinct: `BSMessageList` nodes belong to interpreter
 states, while `BSMessageRegistration_struct` entries belong to the message system.
 The state-node initializer advances the arena offset by `16 * count`, writes the
 next links, terminates the final node and returns zero. It requires a positive count
@@ -274,7 +274,7 @@ Seven more fragments reconstruct nine complete functions:
 | Three `BSMessage*Group*` functions | 592 | Test group membership, any shared group, or a shared group within the requested category. |
 
 `BSCreateThread` confirms the original `BSCode_struct` tag from its exported
-signature; `BSLevelView` remains a descriptive alias for that 28-byte runtime view.
+signature. It describes the 28-byte runtime record of a level.
 The code-base table is at level `+0`, and the initial state ID is at `+0x16`.
 The thread's formerly opaque first sixteen bytes hold frame, stack-top, context
 and instruction pointers at `+0`, `+4`, `+8` and `+0x0c`. Creation sets the stack top
@@ -1845,7 +1845,7 @@ zero-length tail; this does not establish its allocation extent or valid event
 range. The signed shift spelling reproduces the target compiler's word-bit
 operation, including bit 31; it is not a portable host implementation.
 `BSCode_EventHandlerEntry_struct` is recovered from the lookup signature and
-replaces the descriptive event-entry tag, with `BSEventView` retained as an alias.
+replaces the descriptive event-entry tag.
 The established eight-byte layout is unchanged.
 
 Declared-state lookup scans the current state's event entries, then its parents,

@@ -471,7 +471,7 @@ passes this word as the object size for its soldier and player pools.
 `LoadPropBSPTree` always calls the level-file loader, passing no size-output
 pointer. It stores the result in `g_pPBSPHeader`, computes `g_pPBSPHead` from the
 32-bit offset at header `+0x24`, and invokes `PatchUpPropBSPTreeNode` only with the
-flag clear. `PropertyBSPHeaderView` is a descriptive prefix for this one access;
+flag clear. `PropertyBSPHeader` is a descriptive prefix for this one access;
 it does not establish a full header format or file size. The flag's name describes
 skipping relocation, not proof that every supplied buffer is already relocated.
 
